@@ -1,0 +1,501 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    color: #e4e4e4;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.card h2 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    border-bottom: 2px solid #4a9eff;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.rules-content {
+    margin-bottom: 1.5rem;
+}
+
+.rules-content p {
+    margin-bottom: 1rem;
+}
+
+.rules-content ul {
+    list-style: none;
+    margin: 1rem 0 1.5rem 1rem;
+}
+
+.rules-content li {
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.rules-content li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #4a9eff;
+}
+
+.heads {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+.tails {
+    color: #f87171;
+    font-weight: 600;
+}
+
+.expected-value {
+    background: rgba(74, 158, 255, 0.1);
+    border: 1px solid rgba(74, 158, 255, 0.3);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.expected-value .math {
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.highlight {
+    color: #4ade80;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.challenge {
+    font-style: italic;
+    color: #fbbf24;
+    font-size: 1.1rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #4a9eff, #3b82f6);
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(74, 158, 255, 0.4);
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e4e4e4;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-content h3 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.round-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+}
+
+.round-btn {
+    background: rgba(74, 158, 255, 0.2);
+    color: #4a9eff;
+    border: 1px solid #4a9eff;
+}
+
+.round-btn:hover {
+    background: #4a9eff;
+    color: #fff;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.progress-container {
+    margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4a9eff, #4ade80);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+#progressText {
+    text-align: center;
+    color: #e4e4e4;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+.wealth-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.wealth-item {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.wealth-item .label {
+    display: block;
+    color: #888;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.wealth-item .value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: transform 0.1s ease;
+}
+
+.value.player {
+    color: #4a9eff;
+}
+
+.value.ensemble {
+    color: #4ade80;
+}
+
+/* Pulse animations for wealth changes */
+.pulse-up {
+    animation: pulseUp 0.3s ease-out;
+}
+
+.pulse-down {
+    animation: pulseDown 0.3s ease-out;
+}
+
+@keyframes pulseUp {
+    0% {
+        transform: scale(1);
+        color: #4ade80;
+    }
+    50% {
+        transform: scale(1.15);
+        color: #22c55e;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes pulseDown {
+    0% {
+        transform: scale(1);
+        color: #f87171;
+    }
+    50% {
+        transform: scale(1.15);
+        color: #ef4444;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Last flip indicator */
+.last-flip {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+}
+
+.flip-label {
+    color: #888;
+    margin-right: 0.5rem;
+}
+
+.change-indicator {
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    display: inline-block;
+    min-width: 60px;
+}
+
+.change-indicator.change-up {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.2);
+    animation: flashGreen 0.3s ease-out;
+}
+
+.change-indicator.change-down {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.2);
+    animation: flashRed 0.3s ease-out;
+}
+
+@keyframes flashGreen {
+    0% { background: rgba(74, 222, 128, 0.5); }
+    100% { background: rgba(74, 222, 128, 0.2); }
+}
+
+@keyframes flashRed {
+    0% { background: rgba(248, 113, 113, 0.5); }
+    100% { background: rgba(248, 113, 113, 0.2); }
+}
+
+/* Game controls */
+.game-controls {
+    margin-top: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.game-controls .btn {
+    min-width: 180px;
+}
+
+.game-controls .btn.primary {
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+}
+
+.controls-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.auto-play-status {
+    color: #fbbf24;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.chart-container {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    height: 400px;
+}
+
+.final-stats {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.stat-label {
+    color: #888;
+}
+
+.stat-value {
+    font-weight: bold;
+}
+
+.stat-value.player {
+    color: #4a9eff;
+}
+
+.stat-value.ensemble {
+    color: #4ade80;
+}
+
+.explain-link {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.explain-link a {
+    color: #fbbf24;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.explain-link a:hover {
+    color: #f59e0b;
+    text-decoration: underline;
+}
+
+.explanation-content {
+    margin-bottom: 2rem;
+}
+
+.explanation-content h3 {
+    color: #f87171;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.explanation-content h4 {
+    color: #4a9eff;
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.1rem;
+}
+
+.explanation-content p {
+    margin-bottom: 1rem;
+}
+
+.explanation-content ul {
+    margin: 1rem 0 1rem 1.5rem;
+}
+
+.explanation-content li {
+    margin-bottom: 0.5rem;
+}
+
+.math-block {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    text-align: center;
+    overflow-x: auto;
+}
+
+#playAgainBtn {
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+
+    .wealth-display {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+}

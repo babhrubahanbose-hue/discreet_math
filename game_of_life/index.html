@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wealth Game - Non-Ergodicity Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The Wealth Game</h1>
+            <p class="subtitle">A demonstration of non-ergodicity in economics</p>
+        </header>
+
+        <section id="rules" class="card">
+            <h2>The Rules</h2>
+            <div class="rules-content">
+                <p>You start with <strong>$1,000,000</strong> in wealth.</p>
+                <p>Each round, a fair coin is flipped:</p>
+                <ul>
+                    <li><span class="heads">Heads (50%):</span> Your wealth is multiplied by <strong>1.5</strong> (+50%)</li>
+                    <li><span class="tails">Tails (50%):</span> Your wealth is multiplied by <strong>0.6</strong> (-40%)</li>
+                </ul>
+                <div class="expected-value">
+                    <p><strong>Expected value per round:</strong></p>
+                    <p class="math">0.5 × 1.5 + 0.5 × 0.6 = <span class="highlight">1.05</span> (+5% gain!)</p>
+                </div>
+                <p class="challenge">With a positive expected value of +5% per round, this seems like a great deal. Would you take this gamble?</p>
+            </div>
+            <button id="acceptBtn" class="btn primary">Accept the Challenge</button>
+        </section>
+
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>How many rounds do you want to play?</h3>
+                <div class="round-options">
+                    <button class="btn round-btn" data-rounds="100">100</button>
+                    <button class="btn round-btn" data-rounds="200">200</button>
+                    <button class="btn round-btn" data-rounds="500">500</button>
+                    <button class="btn round-btn" data-rounds="1000">1,000</button>
+                    <button class="btn round-btn" data-rounds="2000">2,000</button>
+                    <button class="btn round-btn" data-rounds="5000">5,000</button>
+                    <button class="btn round-btn" data-rounds="100000">100,000</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="game" class="card hidden">
+            <h2>Simulation in Progress</h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p id="progressText">0% complete</p>
+            </div>
+            <div class="last-flip">
+                <span class="flip-label">Net result this block:</span>
+                <span id="changeIndicator" class="change-indicator"></span>
+            </div>
+            <div class="wealth-display">
+                <div class="wealth-item">
+                    <span class="label">Your Wealth:</span>
+                    <span id="currentWealth" class="value player">$1,000,000</span>
+                </div>
+                <div class="wealth-item">
+                    <span class="label">Expected (Ensemble Avg):</span>
+                    <span id="ensembleWealth" class="value ensemble">$1,000,000</span>
+                </div>
+            </div>
+            <div id="gameControls" class="game-controls">
+                <button id="continueBtn" class="btn primary">Continue to Next 5%</button>
+                <div class="controls-row">
+                    <button id="continueToEndBtn" class="btn secondary">Continue to End</button>
+                    <button id="detailedResultsBtn" class="btn secondary">Detailed Results</button>
+                </div>
+                <p id="autoPlayStatus" class="auto-play-status hidden">Auto-continuing in 3 seconds...</p>
+            </div>
+        </section>
+
+        <section id="results" class="card hidden">
+            <h2>Results</h2>
+            <div class="chart-container">
+                <canvas id="wealthChart"></canvas>
+            </div>
+            <div class="final-stats">
+                <div class="stat">
+                    <span class="stat-label">Starting Wealth:</span>
+                    <span class="stat-value">$1,000,000</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Your Final Wealth:</span>
+                    <span id="finalWealth" class="stat-value player"></span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Expected Final Wealth:</span>
+                    <span id="finalEnsemble" class="stat-value ensemble"></span>
+                </div>
+            </div>
+            <div id="explainLink" class="explain-link">
+                <a href="#" id="whyLostBtn">Do you want to know why you lost?</a>
+            </div>
+        </section>
+
+        <section id="explanation" class="card hidden">
+            <h2>The Mathematics of Non-Ergodicity</h2>
+            <div class="explanation-content">
+                <h3>Why Did You Lose?</h3>
+                <p>The game demonstrates a fundamental concept in probability theory: <strong>non-ergodicity</strong>.</p>
+
+                <h4>Ensemble Average vs. Time Average</h4>
+                <p>The <strong>ensemble average</strong> (expected value) considers what would happen across many parallel players at the same time. On average, the group's wealth grows by 5% per round:</p>
+                <div class="math-block">$$E[W_n] = W_0 \times 1.05^n$$</div>
+
+                <p>But <strong>you</strong> are a single player experiencing the game through time. What matters for you is the <strong>time average</strong> - what happens to your specific trajectory.</p>
+
+                <h4>The Time Average</h4>
+                <p>Your wealth after n rounds is:</p>
+                <div class="math-block">$$W_n = W_0 \times 1.5^H \times 0.6^T$$</div>
+                <p>where H = heads and T = tails (with H + T = n).</p>
+
+                <p>Taking the logarithm:</p>
+                <div class="math-block">$$\log(W_n) = \log(W_0) + H \cdot \log(1.5) + T \cdot \log(0.6)$$</div>
+
+                <p>The expected growth rate of log-wealth per round is:</p>
+                <div class="math-block">$$\frac{1}{2}\log(1.5) + \frac{1}{2}\log(0.6) = \frac{1}{2}\log(0.9) \approx -0.053$$</div>
+
+                <p>This is <strong>negative</strong>! Your wealth is expected to shrink over time, even though the expected value grows.</p>
+
+                <h4>The Key Insight</h4>
+                <p>This game is <strong>non-ergodic</strong>: the time average does not equal the ensemble average. The "expected value" tells you what would happen on average across infinitely many parallel universes - but you only live in one universe, experiencing outcomes sequentially.</p>
+
+                <p>In multiplicative processes like this game (and like many real-world financial scenarios), <strong>geometric mean</strong> matters, not arithmetic mean:</p>
+                <div class="math-block">$$\text{Geometric mean} = \sqrt{1.5 \times 0.6} = \sqrt{0.9} \approx 0.949$$</div>
+
+                <p>You lose about 5.1% per round on average - almost certain ruin over time.</p>
+
+                <h4>Real-World Implications</h4>
+                <p>This is why you should:</p>
+                <ul>
+                    <li>Never bet your entire wealth, even on "positive expected value" bets</li>
+                    <li>Use the <strong>Kelly criterion</strong> to size your bets</li>
+                    <li>Understand that volatility destroys wealth in multiplicative processes</li>
+                    <li>Be skeptical of financial products sold on "expected returns" alone</li>
+                </ul>
+            </div>
+            <button id="playAgainBtn" class="btn primary">Play Again</button>
+        </section>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            if (typeof renderMathInElement !== 'undefined') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "$", right: "$", display: false}
+                    ]
+                });
+            }
+        });
+    </script>
+</body>
+</html>
