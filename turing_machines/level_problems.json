@@ -1,0 +1,575 @@
+{
+  "meta": {
+    "title": "Turing & Lambda: The Computation Game",
+    "version": "1.0.0",
+    "total_problems": 48,
+    "tracks": ["turing", "combinatory"],
+    "levels_per_track": 8,
+    "problems_per_level": 3
+  },
+  "turing_track": [
+    {
+      "level": 1,
+      "name": "The Tape",
+      "theory": "A Turing Machine has one tape, infinite to the right. Each cell holds either '.' (blank) or '|' (mark). A positive integer N is represented as N consecutive '|' symbols. Successive inputs are separated by a single '.', and two or more consecutive '.' symbols mark the end of all inputs.",
+      "problems": [
+        {
+          "id": "T1.1",
+          "question": "The tape reads: .|||.||.. What two numbers are represented on this tape?",
+          "type": "text",
+          "answer": "3, 2",
+          "validation": "Parse comma-separated integers. Accept '3, 2' or '3,2' or '[3, 2]'. The first group has 3 bars, the second has 2.",
+          "hint": "Count each group of consecutive '|' symbols. Groups are separated by a single '.'.",
+          "theory": "Numbers are written in unary: the integer N is simply N consecutive '|' marks. Multiple inputs sit side by side, separated by exactly one blank '.'."
+        },
+        {
+          "id": "T1.2",
+          "question": "Write the tape representation for the inputs 4 and 1 (two numbers, in that order). Include the leading '.', separating '.', and trailing '..' end marker.",
+          "type": "tape",
+          "answer": ".||||.|..",
+          "validation": "Exact string match. The tape must be '.||||.|..' — 4 bars, dot separator, 1 bar, double-dot end.",
+          "hint": "The number 4 is four '|' symbols. Separate the two numbers with a single '.'. End the tape with '..' to signal no more inputs.",
+          "theory": "To encode inputs onto the tape, write each number N as N consecutive '|' marks. Place a single '.' between successive numbers, and terminate with two or more '.' symbols."
+        },
+        {
+          "id": "T1.3",
+          "question": "The tape reads: .||.|||.|..... How many input numbers are on this tape, and what are their values (in order)?",
+          "type": "text",
+          "answer": "3 numbers: 2, 3, 1",
+          "validation": "Accept variations: '2, 3, 1' or '3 numbers: 2, 3, 1' or '[2,3,1]'. Must identify exactly three groups with values 2, 3, 1.",
+          "hint": "Scan from left to right. Each group of '|' symbols separated by a single '.' is one number. The first run of two or more consecutive '.' marks the end of inputs.",
+          "theory": "When reading a tape, the key rule is: a single '.' separates inputs, while two or more consecutive '.' marks mean 'end of all inputs'. Everything after that boundary is ignored."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "States & Rules",
+      "theory": "A Turing Machine is controlled by transition rules. Each rule is a 5-tuple: (currentState, readSymbol, writeSymbol, newState, direction). The machine looks up the rule matching its current state and the symbol under the head. If no rule matches, the machine halts. Direction values: 1 = move right, -1 = move left, 0 = stay.",
+      "problems": [
+        {
+          "id": "T2.1",
+          "question": "Given the rule (q0, |, ., q1, 1) and the machine is in state q0 with head on a '|': What symbol is written, what is the new state, and which direction does the head move?",
+          "type": "text",
+          "answer": "Writes '.', new state is q1, head moves right",
+          "validation": "Must mention: write '.', state becomes q1, direction is right (or 1). Accept any reasonable phrasing.",
+          "hint": "The rule format is (currentState, readSymbol, writeSymbol, newState, direction). The third element is what gets written.",
+          "theory": "Each rule fires when the machine is in the specified state AND the head reads the specified symbol. It then writes the new symbol, transitions to the new state, and moves the head."
+        },
+        {
+          "id": "T2.2",
+          "question": "Trace this machine on tape '.||..' starting in state q0 at position 0 (the leftmost '.'). Rules: (q0, ., ., q0, 1), (q0, |, |, q1, 1), (q1, |, |, q1, 1), (q1, ., ., q2, 0). Show the state and head position after each of the first 4 steps.",
+          "type": "text",
+          "answer": "Step 1: state=q0, pos=1; Step 2: state=q1, pos=2; Step 3: state=q1, pos=3; Step 4: state=q2, pos=3",
+          "validation": "Check that all four (state, position) pairs are correct. Accept any formatting that conveys: (q0,1), (q1,2), (q1,3), (q2,3).",
+          "hint": "Start at position 0 reading '.'. Apply the matching rule, update state, move head. Then read the symbol at the new position and repeat.",
+          "theory": "Tracing a Turing Machine means simulating it step by step: at each step, find the rule that matches (currentState, symbolUnderHead), apply it, and record the new configuration."
+        },
+        {
+          "id": "T2.3",
+          "question": "A machine has rules: (A, |, |, B, 1), (B, |, |, A, 1), (A, ., ., halt, 0). The tape is '.|||||..' and the machine starts in state A at position 1 (the first '|'). In what state does the machine halt, and at what position?",
+          "type": "text",
+          "answer": "Halts in state 'halt' at position 6",
+          "validation": "Must say halts at position 6 in state 'halt'. The machine alternates A->B->A->B->A, reading 5 bars, then reads '.' in state A at position 6 and transitions to halt.",
+          "hint": "The machine alternates between states A and B as it reads each '|'. Count how many bars there are (5) and figure out which state the machine is in when it hits the '.' after them.",
+          "theory": "To predict the final state, you can sometimes use modular arithmetic. If the machine alternates between two states over N marks, the state after N marks depends on whether N is odd or even."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "name": "Your First Machine",
+      "theory": "The successor function adds 1 to a number. On the tape, number N is N bars. To compute successor(N) = N+1, the machine must scan to the end of the bars and write one additional '|'. The result is N+1 consecutive bars.",
+      "problems": [
+        {
+          "id": "T3.1",
+          "question": "The successor machine has rules: (q0, ., ., q0, 1), (q0, |, |, q0, 1), (q0 reaches end: when q0 reads '.' after reading at least one '|', it means we overshot). Corrected rules: (q0, ., ., q0, 1) [skip leading blanks], (q0, |, |, q1, 1) [found first mark, enter scanning state], (q1, |, |, q1, 1) [keep scanning marks], (q1, ., |, q2, 0) [found end, write extra mark, halt]. Trace this machine on tape '.|..' starting at position 0. Show each step until it halts.",
+          "type": "text",
+          "answer": "Step 0: q0, pos=0, read='.'; Step 1: q0, pos=1, read='|'; Step 2: q1, pos=2, read='.'; Step 3: writes '|', state=q2, pos=2. Tape: '.||..' (but last char was '.', now '|', so tape is '.||.'). Final tape represents 2.",
+          "validation": "Must show 3 rule applications. Final tape should contain '||' representing 2 (successor of 1). Accept any clear step-by-step trace.",
+          "hint": "Start at position 0. The machine skips the leading '.', enters q1 when it finds the first '|', continues scanning '|' in q1, then writes an extra '|' when it hits the next '.'.",
+          "theory": "The successor machine works in phases: (1) skip leading blanks, (2) scan through all the marks, (3) at the first blank after the marks, write a new '|' mark, then halt."
+        },
+        {
+          "id": "T3.2",
+          "question": "Using the successor machine from Problem 1, what is the output tape when the input is 4? Write the resulting tape content.",
+          "type": "tape",
+          "answer": ".|||||..",
+          "validation": "The output must represent 5 (five bars). Accept '.|||||..' or '.|||||.' or just '|||||' if the user omits the surrounding blanks. Core check: exactly 5 '|' symbols.",
+          "hint": "The successor of 4 is 5. The machine adds one '|' to the end of the four existing bars.",
+          "theory": "The successor function is one of the simplest computable functions. For input N (N bars), the output is always N+1 bars."
+        },
+        {
+          "id": "T3.3",
+          "question": "Build a successor machine. Provide the complete set of rules as 5-tuples (state, read, write, newState, direction). The machine should start in state q0 at position 0 on a tape like '.|||..' (input = 3), and produce '.||||..' (output = 4). Use states q0, q1, and qH (halt state).",
+          "type": "rules",
+          "answer": [
+            ["q0", ".", ".", "q0", 1],
+            ["q0", "|", "|", "q1", 1],
+            ["q1", "|", "|", "q1", 1],
+            ["q1", ".", "|", "qH", 0]
+          ],
+          "validation": "Run the candidate rules on inputs 1, 2, 3. For input N the machine must halt with N+1 bars on the tape. The rules must handle leading blanks, scan through marks, and append one mark at the end. Equivalent rule sets with different state names are acceptable as long as behavior is correct.",
+          "hint": "You need 3-4 rules: one to skip leading blanks (q0 reads '.'), one to start scanning marks (q0 reads '|'), one to continue scanning (q1 reads '|'), and one to write the extra mark at the end (q1 reads '.').",
+          "theory": "Building a TM means defining a complete set of transition rules. Every (state, symbol) pair the machine could encounter during execution must have a matching rule, unless that pair should cause the machine to halt."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "name": "Addition",
+      "theory": "To add two unary numbers, say |||.|| (3 and 2), we replace the separator '.' with '|' to get |||||, then erase one '|' from the end to compensate for the extra mark. The result is 5 bars = 3+2. Alternatively, we can erase the separator and the last mark of the second number.",
+      "problems": [
+        {
+          "id": "T4.1",
+          "question": "The tape is '.||.|||..' representing inputs 2 and 3. After addition, what should the output tape look like? Write the complete tape.",
+          "type": "tape",
+          "answer": ".|||||..",
+          "validation": "Must contain exactly 5 bars representing the sum 2+3=5. Accept '.|||||..' or '.|||||.' or similar with correct bar count.",
+          "hint": "Addition of 2 and 3 gives 5. The result should be 5 consecutive '|' marks on the tape.",
+          "theory": "In unary addition, the result of adding N and M is simply N+M consecutive marks. The challenge for the machine is merging two groups into one."
+        },
+        {
+          "id": "T4.2",
+          "question": "The addition machine works as follows: (1) scan right to find the separator '.', (2) replace it with '|', (3) scan right to find the end of the second number, (4) erase the last '|' by writing '.'. Trace the machine on input '.||.|..' (2 + 1). What is the tape after step (2) — replacing the separator? And what is the final tape after step (4)?",
+          "type": "text",
+          "answer": "After step 2: '.|||..' (separator replaced, tape temporarily shows 3 marks then 1 mark merged). Actually after replacing separator between || and |, we get .|||.. . After step 4, erase last bar: '.||..' representing 3.",
+          "validation": "After replacing separator in '.||.|..': tape becomes '.|||..' (the dot between pos 3 becomes '|'). After erasing last mark: '.||..' but that's wrong — it should be '.|||..' with last '|' erased = '.||..' which is 2, not 3. Correct trace: tape '.||.|..' -> replace '.' at pos 3 with '|' -> '.||||..' (wrong, there's only one bar after separator) -> '.|||..' -> erase last bar -> '.||..' = 2. Wait: 2+1=3. Let me reconsider. Input tape: '.||.|..' positions 0='.', 1='|', 2='|', 3='.', 4='|', 5='.', 6='.'. Replace pos 3 with '|': '.|||.|..' -> no wait, that merges to '.||||..'. No: replacing the separator '.' at pos 3 gives positions: .,|,|,|,|,.,. = '.||||..' but pos 4 was '|' and pos 5 was '.'. So tape is '.||||..' with 4 bars? That's wrong for 2+1. The trick: replacing separator gives N+M+1 bars (because the separator occupied one cell between), then we erase one to get N+M. So '.||.|..' -> '.||||..' (4 bars) -> erase one -> '.|||..' (3 bars). After step 2: '.|||...' NO. Correct: pos 0='.', 1='|', 2='|', 3='.'->'|', 4='|', 5='.', 6='.'. After replacement: '.||| |..' = '.||||..' — that's 4 bars. Then erase last '|' at pos 4: '.|||..'. Final tape has 3 bars = correct answer 3.",
+          "hint": "After replacing the separator with '|', the two groups merge into one longer group. Count carefully: 2 bars + separator-turned-bar + 1 bar = 4 bars total. Then erasing one gives 3 bars.",
+          "theory": "The separator replacement trick works because the single '.' between two groups, when changed to '|', bridges them into one continuous block. This block has N+1+M marks (the extra 1 is the former separator), so we erase one mark to get N+M."
+        },
+        {
+          "id": "T4.3",
+          "question": "Build an addition machine. It should take two inputs on the tape (e.g., '.||.|||..' for 2+3) and produce their sum (e.g., '.|||||..'). Provide the complete rules. Use states: q0 (scan right to separator), q1 (scan right to end of second number), q2 (back up and erase), qH (halt). Head starts at position 0.",
+          "type": "rules",
+          "answer": [
+            ["q0", ".", ".", "q0", 1],
+            ["q0", "|", "|", "q0", 1],
+            ["comment", "-- q0 scans right over leading blank and first number's bars --", "", "", 0],
+            ["q0_find_sep", "After passing first number, q0 hits '.' separator. But we need to distinguish leading '.' from separator. Better approach: q0 skips initial '.', then enters q_scan which reads '|' marks, then q_scan hits '.' (separator) and replaces it.", "", "", 0],
+            ["q0", ".", ".", "q0", 1],
+            ["q0", "|", "|", "q1", 1],
+            ["q1", "|", "|", "q1", 1],
+            ["q1", ".", "|", "q2", 1],
+            ["q2", "|", "|", "q2", 1],
+            ["q2", ".", ".", "q3", -1],
+            ["q3", "|", ".", "qH", 0]
+          ],
+          "validation": "Run candidate rules on inputs (1,1), (2,3), (3,2). For inputs N and M the machine must halt with exactly N+M bars. A correct addition machine must: (1) find the separator between the two numbers, (2) replace it with '|', (3) find the end of the merged block, (4) erase one '|', (5) halt. Accept any correct rule set regardless of state naming.",
+          "hint": "You need about 5-6 rules across 4 states. State q0 skips the leading '.' then scans the first number. When q0 hits the separator '.', replace it with '|' and move into q1 to scan the rest. When q1 hits '.', back up and erase the last '|'.",
+          "theory": "Building a multi-state TM requires planning the 'phases' of computation. Each phase corresponds to one or more states. The addition machine has three phases: find separator, bridge the gap, clean up the extra mark."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "name": "Copying",
+      "theory": "The copy machine duplicates its input: given N bars, it produces N bars, a separator, then N more bars. This requires a 'shuttle' technique: mark a bar in the source, move right past the end, write a bar in the destination, return to the source, unmark, advance, and repeat.",
+      "problems": [
+        {
+          "id": "T5.1",
+          "question": "A copy machine uses 'x' as a temporary marker. It starts on '.||..' (input = 2). After marking the first '|' as 'x', the tape looks like '.x|..'. The machine then scans right past the remaining '|' marks to find the blank area, writes a '|' there, and returns. After completing this shuttle for the first bar, the tape is '.x|.|..' (one bar copied). What does the tape look like after the second shuttle completes (both bars have been shuttled)?",
+          "type": "tape",
+          "answer": ".xx.||..",
+          "validation": "The tape should show both original bars marked as 'x' and two bars written in the copy area: '.xx.||..' or equivalent. Accept reasonable variations.",
+          "hint": "After the first shuttle: one 'x' in source, one '|' in destination. The second shuttle marks the second source '|' as 'x' and writes another '|' in the destination. Source: 'xx', destination: '||'.",
+          "theory": "The shuttle technique ensures we don't lose count. By temporarily marking each source bar with 'x', the machine knows which bars it has already copied and which remain."
+        },
+        {
+          "id": "T5.2",
+          "question": "The copy machine, after shuttling all bars, restores the 'x' markers back to '|'. Given input 3 (.|||..), what is the final output tape after the copy machine halts?",
+          "type": "tape",
+          "answer": ".|||.|||..",
+          "validation": "Must contain two groups of 3 bars separated by a single '.': '.|||.|||..' or '.|||.|||.' . Exactly 6 '|' total in two equal groups.",
+          "hint": "The copy machine duplicates the input. Input 3 becomes two groups of 3 on the tape, separated by a '.'.",
+          "theory": "After the shuttle phase, all source bars are marked as 'x' and the destination has N new bars. The final cleanup phase scans back through the source, replacing each 'x' with '|' to restore the original."
+        },
+        {
+          "id": "T5.3",
+          "question": "A copy machine has these rules, but ONE rule is wrong. Find the incorrect rule and provide the corrected version.\n\nRules:\n1. (q0, ., ., q0, 1)      — skip leading blank\n2. (q0, |, x, q1, 1)      — mark source bar, go right\n3. (q1, |, |, q1, 1)      — skip remaining source bars\n4. (q1, ., ., q2, 1)      — cross separator\n5. (q2, |, |, q2, 1)      — skip existing destination bars\n6. (q2, ., |, q3, -1)     — write new bar in destination\n7. (q3, |, |, q3, -1)     — return left over destination bars\n8. (q3, ., ., q4, -1)     — cross separator going left\n9. (q4, |, |, q4, -1)     — return left over source bars\n10. (q4, x, |, q0, 1)     — WRONG: this restores 'x' too early!\n11. (q4, ., ., q5, 1)     — all sources marked, begin restore\n12. (q5, x, |, q5, 1)     — restore x markers to |\n13. (q5, ., ., qH, 0)     — halt\n\nHint: Rule 10 restores the 'x' mark and re-enters q0, but what should happen when we encounter the marked 'x' while returning left?",
+          "type": "text",
+          "answer": "Rule 10 should be: (q4, x, x, q0, 1). When returning left, hitting the 'x' marker means we've found our position — we should leave the 'x' as is (it will be restored later in the cleanup phase) and move right to find the next unmarked '|' to shuttle. Changing the write from '|' to 'x' (i.e., leaving it unchanged) fixes the bug.",
+          "validation": "Must identify rule 10 as incorrect and state that 'x' should be written instead of '|', i.e., the marker should be preserved, not restored prematurely. The corrected rule is (q4, x, x, q0, 1).",
+          "hint": "If we restore 'x' back to '|' in rule 10 during the shuttle phase, the machine will lose track of which bars have been copied. The 'x' markers should only be restored in the final cleanup phase (rules 11-12).",
+          "theory": "Debugging TMs requires careful reasoning about invariants. The copy machine's invariant during shuttling is: all bars to the left of the current position are marked 'x' (already copied), and all to the right are '|' (not yet copied). Prematurely restoring breaks this invariant."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "name": "Multiplication",
+      "theory": "Multiplication in unary uses repeated addition or repeated copying. To compute a * b, we can copy b exactly a times (decrementing a counter for 'a' each iteration). The result is a*b consecutive bars. This requires combining the copy subroutine with a decrement-and-loop control structure.",
+      "problems": [
+        {
+          "id": "T6.1",
+          "question": "The tape is '.||.|||..' representing inputs 2 and 3. After multiplication (2 * 3), what should the output tape look like?",
+          "type": "tape",
+          "answer": ".||||||..",
+          "validation": "Must contain exactly 6 bars (2*3=6). Accept '.||||||..' or '.||||||.' or similar with 6 bars.",
+          "hint": "2 times 3 equals 6. The output is simply 6 consecutive '|' marks.",
+          "theory": "Regardless of the multiplication algorithm used internally, the final result of multiplying N by M is always N*M consecutive marks on the tape."
+        },
+        {
+          "id": "T6.2",
+          "question": "For the multiplication 3 * 4, how many '|' marks appear on the output tape?",
+          "type": "text",
+          "answer": "12",
+          "validation": "Exact numeric match: 12.",
+          "hint": "Multiplication in unary gives the same result as regular multiplication: 3 * 4 = ?",
+          "theory": "Unary multiplication maps directly to standard multiplication. The encoding may be different, but the mathematical operation is the same."
+        },
+        {
+          "id": "T6.3",
+          "question": "A multiplication machine uses the copy subroutine as a building block. It works in rounds: each round, it copies the second number (b) to the output area, then decrements the first number (a) by erasing one '|'. It repeats until 'a' reaches 0.\n\nGiven that the copy subroutine is already available as a 'black box' that copies b and appends it to the output, what additional high-level operations does the multiplication controller need to perform? Select all that apply.\n\n(A) Decrement 'a' by erasing one '|' from the first number\n(B) Detect when 'a' has reached 0 (no more '|' marks)\n(C) Reposition the head to the start of 'b' before each copy round\n(D) Sort the bars on the tape\n(E) Erase the separator between 'a' and 'b'",
+          "type": "multiple_choice",
+          "answer": ["A", "B", "C"],
+          "validation": "Must select exactly A, B, and C. D (sorting) is irrelevant, and E (erasing separator) is not part of the multiplication loop control.",
+          "hint": "Think about what a loop needs: a way to repeat (C gets back to the start), a counter (A decrements it), and a termination condition (B checks for zero).",
+          "theory": "Complex TM programs are built from simpler subroutines. The multiplication machine uses the copy subroutine inside a loop, and the loop itself needs counter management and control flow."
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "name": "The Universal Machine",
+      "theory": "A Universal Turing Machine (UTM) is a single machine that can simulate any other TM. It takes as input (on its tape) an encoded description of a TM and that TM's input, then simulates the described machine step by step. This means one fixed machine can compute anything any TM can compute.",
+      "problems": [
+        {
+          "id": "T7.1",
+          "question": "We encode a TM rule using the following scheme: states are numbered (q0=1, q1=2, ..., qH=0), symbols are coded ('.'=1, '|'=2), directions (-1=1, 0=2, 1=3). A rule (state, read, write, newState, dir) is encoded as 5 numbers separated by '.' on the tape, and rules are separated by '..'.\n\nEncode the rule (q0, |, ., q1, 1) using this scheme.",
+          "type": "text",
+          "answer": "1.2.1.2.3",
+          "validation": "Must be '1.2.1.2.3': q0=1, |=2, .=1, q1=2, dir 1(right)=3. Accept with or without spaces.",
+          "hint": "Map each component: q0 maps to 1, '|' maps to 2, '.' maps to 1, q1 maps to 2, direction right (1) maps to 3.",
+          "theory": "To encode a TM as data, we need a systematic way to represent states, symbols, and directions as numbers. Any consistent encoding works, as long as the UTM knows how to decode it."
+        },
+        {
+          "id": "T7.2",
+          "question": "A UTM is simulating a simple machine with one rule: (q0, ., |, q0, 1). The simulated machine starts on tape '....' in state q0. After the UTM executes 3 simulation cycles (each cycle simulates one step of the encoded machine), what does the simulated tape look like?",
+          "type": "tape",
+          "answer": "|||.",
+          "validation": "The simulated machine writes '|' and moves right on every step. After 3 steps: positions 0,1,2 are '|', position 3+ is '.'. Accept '|||.' or '|||..' or similar.",
+          "hint": "The encoded machine always writes '|' and moves right, regardless of what it reads. After 3 steps, it has written 3 bars starting from the leftmost position.",
+          "theory": "A UTM simulates the encoded machine by: (1) reading the current state and symbol of the simulated machine from its working area, (2) looking up the matching rule in the encoded description, (3) applying the rule's write/move/new-state to the simulated tape, and (4) repeating."
+        },
+        {
+          "id": "T7.3",
+          "question": "Which of the following statements about Universal Turing Machines are TRUE?\n\n(A) A UTM is more powerful than a regular TM — it can compute things no regular TM can.\n(B) A UTM is a single, fixed machine whose rules never change.\n(C) A UTM can simulate itself if given its own description as input.\n(D) Every programming language is essentially a UTM.\n(E) A UTM needs an infinitely long description to handle all possible TMs.",
+          "type": "multiple_choice",
+          "answer": ["B", "C", "D"],
+          "validation": "Correct answers are B, C, D. (A) is false: a UTM computes exactly the same class of functions as any TM. (E) is false: the UTM itself has a fixed, finite description; only its input tape is potentially unbounded.",
+          "hint": "A UTM has the same computational power as any individual TM — no more, no less. But it achieves universality by being programmable through its input.",
+          "theory": "Universality is a profound concept: a single finite machine can simulate any computation. Modern computers are essentially UTMs — their hardware is fixed, but they can run any program."
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "name": "The Halting Problem",
+      "theory": "The Halting Problem asks: given a TM M and input x, does M eventually halt on x? Alan Turing proved in 1936 that no TM can solve this problem for all possible (M, x) pairs. The proof uses a clever self-referential contradiction (diagonalization). This was the first undecidability result.",
+      "problems": [
+        {
+          "id": "T8.1",
+          "question": "For each of the following machines, determine whether they HALT or LOOP FOREVER:\n\n(A) A machine with rules: (q0, ., ., q0, 1). Input tape: all blanks.\n(B) A machine with rules: (q0, |, ., qH, 0). Input tape: '.|..'.\n(C) A machine with rules: (q0, ., ., q1, 1), (q1, ., ., q0, -1). Input tape: '...'.",
+          "type": "text",
+          "answer": "(A) Loops forever — it always reads '.' and moves right, never halting. (B) Halts — it skips the leading '.', reads '|', erases it, and transitions to qH. Wait: rule is (q0, |, ., qH, 0), but there's no rule for (q0, ., ...). Actually, if there's no rule for (q0, .), the machine halts immediately at position 0 reading '.'. So (B) halts immediately because there's no rule for (q0, .). (C) Loops forever — q0 reads '.' and goes right to q1, q1 reads '.' and goes left to q0, oscillating forever.",
+          "validation": "A: loops forever (or halts immediately if no rule for '.' — but rule (q0,.,.,q0,1) exists so it loops). B: halts (only rule matches '|', so hitting '.' with no matching rule causes halt). C: loops forever (bounces between positions). Accept clear identification of each.",
+          "hint": "A machine halts when it reaches a (state, symbol) pair with no matching rule. Check each machine: does it ever reach a configuration with no applicable rule?",
+          "theory": "Some machines halt, some don't. For specific machines with specific inputs, we can often determine halting by hand. The Halting Problem says we can't build a SINGLE machine that answers this for ALL machines."
+        },
+        {
+          "id": "T8.2",
+          "question": "Turing's proof of undecidability uses a diagonal argument. Suppose a halting decider H(M, x) exists that outputs 'halt' or 'loop'. We build a new machine D that takes input M and does: if H(M, M) = 'halt', then D loops forever; if H(M, M) = 'loop', then D halts.\n\nNow we ask: what happens when we run D(D)? Fill in the contradiction:\n- If D(D) halts, then H(D, D) must have returned ______, which means D should ______.\n- If D(D) loops, then H(D, D) must have returned ______, which means D should ______.",
+          "type": "text",
+          "answer": "If D(D) halts, then H(D,D) returned 'loop', which means D should halt. But we assumed D(D) halts because H said 'loop' — contradiction with H's answer. If D(D) loops, then H(D,D) returned 'halt', which means D should loop forever. But we assumed D(D) loops — and H said it halts — contradiction.",
+          "validation": "Must correctly fill in: (1) If D(D) halts -> H(D,D) = 'loop' -> D should halt (consistent so far, but H was wrong since D actually halted). (2) If D(D) loops -> H(D,D) = 'halt' -> D should loop (consistent so far, but H was wrong since D actually loops). Both cases: H gives the wrong answer. Accept any explanation that captures the self-referential contradiction.",
+          "hint": "Remember D's definition: it does the OPPOSITE of what H predicts. If H says 'halt', D loops. If H says 'loop', D halts. Now apply D to itself...",
+          "theory": "The diagonal argument creates a machine that deliberately defies any would-be halting decider. By doing the opposite of what the decider predicts, it guarantees the decider must be wrong in at least one case."
+        },
+        {
+          "id": "T8.3",
+          "question": "Which of the following are consequences of the undecidability of the halting problem?\n\n(A) No compiler can detect all infinite loops in all programs.\n(B) There exist specific programs for which we can never prove whether they halt.\n(C) Mathematics is inconsistent.\n(D) It is impossible to verify any program's correctness.\n(E) No single algorithm can determine, for every possible program and input, whether the program terminates.",
+          "type": "multiple_choice",
+          "answer": ["A", "E"],
+          "validation": "Correct: A and E. (B) is subtle — the halting problem says no ALGORITHM can decide all cases, but individual cases may be provable by humans or specialized methods. (C) is false — incompleteness is different from inconsistency. (D) is false — we can verify specific programs, just not all programs with one general method.",
+          "hint": "The halting problem is about the impossibility of a UNIVERSAL method. It does not say that individual cases are unsolvable, nor does it say mathematics is broken.",
+          "theory": "Undecidability constrains what algorithms can do in general, but it does not prevent us from analyzing specific programs. Many practical programs can be proved to halt (or not) using domain-specific techniques."
+        }
+      ]
+    }
+  ],
+  "combinatory_track": [
+    {
+      "level": 1,
+      "name": "Meet S, K, I",
+      "theory": "Combinatory logic uses three basic combinators: I (identity), K (constant), and S (substitution). I x = x. K x y = x (returns its first argument, discards the second). S x y z = (x z)(y z) (applies x to z, applies y to z, then applies the first result to the second). Application is left-associative: A B C = (A B) C.",
+      "problems": [
+        {
+          "id": "C1.1",
+          "question": "Reduce the expression: I a",
+          "type": "reduction",
+          "answer": "I a = a",
+          "validation": "Must show that I a reduces to a in one step. The identity combinator returns its argument unchanged.",
+          "hint": "The I combinator simply returns its argument. I x = x for any x.",
+          "theory": "I is the identity combinator: it takes one argument and returns it unchanged. I x = x."
+        },
+        {
+          "id": "C1.2",
+          "question": "Reduce the expression: K a b",
+          "type": "reduction",
+          "answer": "K a b = a",
+          "validation": "Must show that K a b reduces to a. K takes two arguments and returns the first.",
+          "hint": "K is the 'constant' combinator. It takes two arguments and always returns the first one.",
+          "theory": "K is the constant combinator: K x y = x. It takes two arguments, returns the first, and discards the second."
+        },
+        {
+          "id": "C1.3",
+          "question": "Reduce the expression: S K K x (show each step)",
+          "type": "reduction",
+          "answer": "S K K x = (K x)(K x) = x",
+          "validation": "Must show two steps: (1) S K K x -> (K x)(K x) by the S rule, (2) (K x)(K x) -> x because K x (K x) returns x (K takes first arg). Final result must be x. This demonstrates that S K K behaves like I.",
+          "hint": "First apply the S rule: S f g x = (f x)(g x). Here f=K, g=K, so S K K x = (K x)(K x). Then reduce K x (K x).",
+          "theory": "S x y z = (x z)(y z). This is the most powerful combinator — it enables application and substitution. The fact that S K K = I shows that I is redundant; it can be built from S and K alone."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "Reduction Rules",
+      "theory": "Reduction proceeds by finding the leftmost-outermost redex (a combinator applied to enough arguments) and applying its rule. I needs 1 argument, K needs 2, and S needs 3. If a combinator doesn't have enough arguments yet, it is in 'weak head normal form' and cannot reduce further at that position.",
+      "problems": [
+        {
+          "id": "C2.1",
+          "question": "Reduce: K (I a) b — show each step.",
+          "type": "reduction",
+          "answer": "K (I a) b = I a = a",
+          "validation": "Two steps: (1) K (I a) b -> I a (K returns first arg), (2) I a -> a. Final answer: a. Accept either order if both reductions are shown.",
+          "hint": "K takes two arguments and returns the first. The first argument here is (I a). After K reduces, you still need to reduce I a.",
+          "theory": "When reducing, you may need multiple steps. After one combinator fires, the result may contain further reducible expressions."
+        },
+        {
+          "id": "C2.2",
+          "question": "Reduce: S (K S) K a b — show each step.",
+          "type": "reduction",
+          "answer": "S (K S) K a b: first, S (K S) K a = ((K S) a)(K a) = S (K a). Then S (K a) b needs a third argument — but we have b remaining. Wait, let me recount. S (K S) K a b: S has 3 args when applied to (K S), K, a. So S (K S) K a = ((K S) a)(K a) = S (K a). Then we have S (K a) b, which needs one more argument to fire S. So the result is S (K a) b (normal form, waiting for one more arg).",
+          "validation": "Steps: (1) S (K S) K a = ((K S) a)(K a), (2) (K S) a = S, (3) K a has no second arg yet, so stays as (K a), (4) result: S (K a) which then gets b, giving S (K a) b. This is in weak head normal form (S needs 3 args, only has 2). If the user applies b as third arg to get a further reduction, that's also acceptable. Final: S (K a) b.",
+          "hint": "S needs exactly 3 arguments to fire. Identify which expressions are S's three arguments, apply the rule, then reduce the inner K applications.",
+          "theory": "Left-associativity means S (K S) K a b is parsed as ((((S (K S)) K) a) b). S fires when it has its third argument 'a', producing ((K S) a)(K a)."
+        },
+        {
+          "id": "C2.3",
+          "question": "Reduce: S I I a — show each step. What do you notice about S I I?",
+          "type": "reduction",
+          "answer": "S I I a = (I a)(I a) = a a. S I I is the 'doubling' combinator: it applies its argument to itself.",
+          "validation": "Steps: (1) S I I a -> (I a)(I a) by S rule, (2) I a -> a (twice), (3) result: a a. Must note that S I I doubles/self-applies its argument.",
+          "hint": "Apply the S rule with x=I, y=I, z=a. Then reduce the two I applications. The result is surprisingly simple.",
+          "theory": "S I I is sometimes called the 'mockingbird' or omega combinator basis. Applied to any argument a, it produces a a (self-application). This is the seed of recursion in combinatory logic."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "name": "Building Booleans",
+      "theory": "We can encode booleans as combinators: TRUE = K (select first argument), FALSE = K I (select second argument). An IF expression is simply application: IF p t f = p t f. Since TRUE = K, TRUE t f = K t f = t. Since FALSE = K I, FALSE t f = (K I) t f = I f = f.",
+      "problems": [
+        {
+          "id": "C3.1",
+          "question": "Verify that TRUE a b = a by reducing K a b step by step.",
+          "type": "reduction",
+          "answer": "TRUE a b = K a b = a",
+          "validation": "Must show: TRUE = K, so TRUE a b = K a b = a (one step). K returns its first argument.",
+          "hint": "TRUE is defined as K. Just apply the K reduction rule.",
+          "theory": "TRUE = K selects the first of two arguments, which is exactly what a boolean 'true' should do in an if-then-else: IF TRUE then-branch else-branch = then-branch."
+        },
+        {
+          "id": "C3.2",
+          "question": "Verify that FALSE a b = b by reducing (K I) a b step by step.",
+          "type": "reduction",
+          "answer": "(K I) a b: Step 1: K I a = I (K discards a, returns I). Step 2: I b = b. Result: b.",
+          "validation": "Two steps: (1) K I a -> I, (2) I b -> b. Final answer: b.",
+          "hint": "FALSE = K I. First, K I a reduces to I (K picks its first argument, which is I). Then apply I to b.",
+          "theory": "FALSE = K I selects the second of two arguments. K I applied to a gives I (discards a), then I applied to b gives b."
+        },
+        {
+          "id": "C3.3",
+          "question": "NOT is defined as: NOT p = p FALSE TRUE (i.e., NOT = S (S I (K FALSE)) (K TRUE), but we can just use the simpler form: NOT p = p (K I) K). Reduce NOT TRUE step by step and verify the result equals FALSE.",
+          "type": "reduction",
+          "answer": "NOT TRUE = TRUE (K I) K = K (K I) K = K I = FALSE",
+          "validation": "Steps: (1) NOT TRUE = TRUE (K I) K, (2) TRUE = K, so K (K I) K = K I, (3) K I = FALSE. Must arrive at K I (which is FALSE).",
+          "hint": "Substitute TRUE = K into NOT p = p (K I) K. You get K (K I) K. Apply K's rule: K takes two arguments and returns the first.",
+          "theory": "NOT flips a boolean. It feeds the boolean FALSE as the 'then' branch and TRUE as the 'else' branch. So TRUE picks FALSE (the 'then'), and FALSE would pick TRUE (the 'else')."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "name": "Church Numerals",
+      "theory": "Church numerals encode numbers as iteration: the number N is a function that applies f to x exactly N times. 0 = K I (applies f zero times, returns x). 1 = I (applies f once: I f x = f x). The successor function SUCC n f x = f (n f x) takes a number and returns the next one.",
+      "problems": [
+        {
+          "id": "C4.1",
+          "question": "Reduce (K I) f x to verify that the Church numeral 0 applied to f and x returns x (i.e., applies f zero times).",
+          "type": "reduction",
+          "answer": "(K I) f x: Step 1: K I f = I (K returns first arg). Step 2: I x = x. Result: x.",
+          "validation": "Two steps: (1) K I f -> I, (2) I x -> x. Final answer: x. This confirms 0 f x = x (f applied zero times).",
+          "hint": "K I is a two-step reduction: first K selects I, then I returns x. The net effect: f is never applied.",
+          "theory": "0 = K I. When applied to f and x, it ignores f entirely and returns x. This makes sense: applying a function zero times to x yields x unchanged."
+        },
+        {
+          "id": "C4.2",
+          "question": "Compute SUCC 0, where SUCC = S (S (K S) K). Actually, let's use the simpler definition: SUCC n f x = f (n f x). Using this definition, what is SUCC (K I) in terms of its behavior? Reduce SUCC (K I) f x step by step.",
+          "type": "reduction",
+          "answer": "SUCC (K I) f x = f ((K I) f x) = f (I x) = f x. So SUCC 0 behaves as 1: it applies f exactly once to x.",
+          "validation": "Steps: (1) SUCC (K I) f x = f ((K I) f x), (2) (K I) f x = x (as shown in C4.1), (3) f x. Result: f x, which is the behavior of numeral 1.",
+          "hint": "Substitute n = K I into SUCC n f x = f (n f x). You already know that (K I) f x = x from the previous problem.",
+          "theory": "SUCC takes a numeral n and returns a new numeral that applies f one additional time. If n applies f N times, then SUCC n applies f N+1 times."
+        },
+        {
+          "id": "C4.3",
+          "question": "Build the Church numeral 2 by applying SUCC twice to 0. Using SUCC n f x = f (n f x), compute SUCC (SUCC (K I)) f x and verify it applies f exactly twice.",
+          "type": "reduction",
+          "answer": "Let 1 = SUCC (K I). We showed 1 f x = f x. Now SUCC 1 f x = f (1 f x) = f (f x). So 2 f x = f (f x), which applies f twice. Correct.",
+          "validation": "Must show: SUCC(SUCC(KI)) f x = f (f x). Intermediate: SUCC(KI) f x = f x (this is 1), then SUCC(1) f x = f (1 f x) = f (f x). Final: f (f x).",
+          "hint": "You already know SUCC(K I) = 1 which gives f x. Now apply SUCC one more time: SUCC 1 f x = f (1 f x) = f (f x).",
+          "theory": "Each application of SUCC wraps one more f around the result. 0 gives x, 1 gives f x, 2 gives f (f x), 3 gives f (f (f x)), and so on."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "name": "Arithmetic",
+      "theory": "Addition: ADD m n f x = m f (n f x). The numeral n applies f N times to x, then m applies f M more times, totaling M+N applications. Multiplication: MULT m n f = m (n f). The numeral m applies the function (n f) M times; each application of (n f) applies f N times, totaling M*N applications.",
+      "problems": [
+        {
+          "id": "C5.1",
+          "question": "Compute ADD 1 1 f x, where 1 f x = f x. Show the reduction steps.",
+          "type": "reduction",
+          "answer": "ADD 1 1 f x = 1 f (1 f x) = 1 f (f x) = f (f x). Result: f (f x) = 2 applied to f and x.",
+          "validation": "Steps: (1) ADD 1 1 f x = 1 f (1 f x), (2) inner: 1 f x = f x, so 1 f (f x), wait — let me be precise. ADD m n f x = m f (n f x). So ADD 1 1 f x = 1 f (1 f x). Inner: 1 f x = f x. So 1 f (f x) = f (f x). Result: f (f x). Must reach f (f x) = Church numeral 2.",
+          "hint": "ADD m n f x = m f (n f x). Start with the inner expression: n f x = 1 f x = f x. Then compute m f (f x) = 1 f (f x) = f (f x).",
+          "theory": "ADD works by chaining: first n applies f N times, then m applies f M more times. The result is M+N applications of f."
+        },
+        {
+          "id": "C5.2",
+          "question": "Compute MULT 2 1 f x, where MULT m n f = m (n f), 2 g x = g (g x), 1 g x = g x. Show the steps.",
+          "type": "reduction",
+          "answer": "MULT 2 1 f = 2 (1 f). Now 1 f = f (since 1 g x = g x, so 1 f is the function that applies f once, i.e., 1 f = f as a function). Then 2 f x = f (f x). So MULT 2 1 f x = 2 (1 f) x = 2 f x = f (f x) = Church 2.",
+          "validation": "MULT 2 1 f = 2 (1 f). Since 1 f behaves as f, we get 2 f x = f (f x). Result: f (f x) which is 2. Must show 2*1=2.",
+          "hint": "MULT m n f = m (n f). First compute (n f) = (1 f). What does 1 do to f? Then apply m = 2 to the result.",
+          "theory": "MULT uses function composition: (n f) is 'apply f N times', and m applies that composite function M times, giving M*N total applications."
+        },
+        {
+          "id": "C5.3",
+          "question": "What is ADD 2 1? Reduce ADD 2 1 f x step by step and state what Church numeral the result represents.",
+          "type": "reduction",
+          "answer": "ADD 2 1 f x = 2 f (1 f x) = 2 f (f x) = f (f (f x)). Result: f (f (f x)) = Church numeral 3. So ADD 2 1 = 3.",
+          "validation": "Steps: (1) ADD 2 1 f x = 2 f (1 f x), (2) 1 f x = f x, (3) 2 f (f x) = f (f (f x)). Must reach f(f(f x)) and identify it as 3.",
+          "hint": "First reduce the inner part: 1 f x = f x. Then apply 2 to f and (f x): since 2 applies f twice, you get f(f(f x)).",
+          "theory": "ADD 2 1 = 3, as expected. The Church numeral 3 applies f three times: f(f(f x)). Addition in Church numerals mirrors ordinary addition."
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "name": "Recursion & Y",
+      "theory": "The Y combinator is defined by: Y f = f (Y f). It finds the 'fixed point' of any function f — a value x such that f x = x. This enables recursion: a function can refer to itself through Y. However, unrestricted self-application can lead to non-termination, as in the omega combinator: omega = (S I I)(S I I) which reduces to itself endlessly.",
+      "problems": [
+        {
+          "id": "C6.1",
+          "question": "Reduce Y f for one step using the definition Y f = f (Y f). Then reduce one more step. What pattern do you observe?",
+          "type": "reduction",
+          "answer": "Y f = f (Y f) = f (f (Y f)) = f (f (f (Y f))) = ... The pattern: each step wraps another f around Y f. Y f unfolds into f(f(f(...))).",
+          "validation": "Must show at least: Y f -> f(Y f) -> f(f(Y f)). Must observe the infinite unfolding pattern.",
+          "hint": "Just keep applying the definition Y f = f (Y f) to the inner Y f in each step.",
+          "theory": "Y f unfolds to f(f(f(...))), an infinite tower of f's. In practice, f typically has a base case that stops the unfolding, making the computation finite."
+        },
+        {
+          "id": "C6.2",
+          "question": "Why does the expression (S I I)(S I I) not terminate? Select the correct explanation.\n\n(A) S I I is undefined — it has a syntax error.\n(B) (S I I)(S I I) reduces to itself: S I I x = (I x)(I x) = x x, so (S I I)(S I I) = (S I I)(S I I), looping forever.\n(C) The expression reduces to K, which then needs more arguments.\n(D) S I I requires four arguments, and it only has three.",
+          "type": "multiple_choice",
+          "answer": ["B"],
+          "validation": "Only B is correct. S I I x = (I x)(I x) = x x. So (S I I)(S I I) = (S I I)(S I I), an infinite loop.",
+          "hint": "We showed in Level 2 that S I I a = a a. What happens when a = S I I?",
+          "theory": "(S I I)(S I I) is called omega. It is the simplest non-terminating combinator expression. S I I is the self-application combinator: it applies its argument to itself."
+        },
+        {
+          "id": "C6.3",
+          "question": "Suppose we want to define factorial recursively: FACT n = IF (IS_ZERO n) 1 (MULT n (FACT (PRED n))). Using the Y combinator, we write FACT = Y G where G is a function that takes 'self' as its first argument. Write G such that FACT = Y G computes factorial. Express G in terms of self, n, IF, IS_ZERO, MULT, PRED, and the numeral 1.",
+          "type": "expression",
+          "answer": "G = \\self. \\n. IF (IS_ZERO n) 1 (MULT n (self (PRED n)))",
+          "validation": "G must be a function of two arguments (self and n). The body must: (1) check if n is zero, (2) if yes return 1, (3) if no, multiply n by the recursive call self(PRED n). Accept lambda notation or combinator notation. Key: 'self' replaces the recursive reference to FACT.",
+          "hint": "Y G = G (Y G). So when FACT = Y G is called with n, it becomes G (Y G) n = G FACT n. Inside G, the first parameter IS the recursive function itself.",
+          "theory": "The Y combinator converts a 'self-referencing blueprint' G into an actual recursive function. G takes an extra parameter 'self' which Y fills in with the recursive function itself."
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "name": "Lambda Calculus Connection",
+      "theory": "Any lambda term can be converted to combinators using bracket abstraction. The rules are: [x]x = I (abstract x from x gives identity), [x]E = K E if x does not appear in E (abstract x from a constant gives K applied to that constant), [x](E F) = S ([x]E) ([x]F) (abstract x from an application uses S to distribute the abstraction).",
+      "problems": [
+        {
+          "id": "C7.1",
+          "question": "Convert the lambda term \\x.x (the identity function) to combinators using bracket abstraction.",
+          "type": "expression",
+          "answer": "I",
+          "validation": "By rule [x]x = I. Must answer I.",
+          "hint": "The simplest rule: abstracting a variable from itself gives the identity combinator.",
+          "theory": "[x]x = I. This is the base case of bracket abstraction: removing the binding of x from the expression x yields the identity combinator, since I x = x."
+        },
+        {
+          "id": "C7.2",
+          "question": "Convert \\x.\\y.x (a function that takes two arguments and returns the first) to combinators using bracket abstraction. Show your work for each abstraction.",
+          "type": "expression",
+          "answer": "Start from the inside: [y]x = K x (since y is not in x). So \\x.\\y.x = \\x.(K x). Now [x](K x): K is a constant (no x), x is the variable. [x](K x) = S ([x]K) ([x]x) = S (K K) I. But we can simplify: S (K K) I x = (K K x)(I x) = K x = K x. Hmm, that works but it's not simplified. Actually, \\x.\\y.x = K directly, since K x y = x. The bracket abstraction gives S (K K) I which is equivalent to K.",
+          "validation": "Accept either K (the direct answer) or S (K K) I (the mechanical bracket abstraction result). Both are correct. Must show the abstraction steps if giving the mechanical answer.",
+          "hint": "Work from the inside out. First abstract y from x (y doesn't appear in x, so use the K rule). Then abstract x from the result.",
+          "theory": "\\x.\\y.x is the constant function — exactly what K does! Bracket abstraction may produce a longer expression (S (K K) I), but it is extensionally equal to K."
+        },
+        {
+          "id": "C7.3",
+          "question": "Convert \\x.\\y.(y x) to combinators using bracket abstraction. Show each step.",
+          "type": "expression",
+          "answer": "Inner: [y](y x). y x is an application, so [y](y x) = S ([y]y) ([y]x) = S I (K x). So \\x.\\y.(y x) = \\x.(S I (K x)). Now [x](S I (K x)): this is [x]((S I)(K x)) = S ([x](S I)) ([x](K x)). [x](S I) = K (S I) (x not in S I). [x](K x) = S ([x]K) ([x]x) = S (K K) I. So result = S (K (S I)) (S (K K) I).",
+          "validation": "Must show two rounds of abstraction. Final answer should be S (K (S I)) (S (K K) I) or any equivalent expression. Verify by checking that the result applied to a and b gives b a (the flip function). Accept simplified forms if correct.",
+          "hint": "First abstract y from (y x) using the S rule. Then abstract x from the result. Remember: [x]C = K C when x is not in C, and [x](E F) = S([x]E)([x]F).",
+          "theory": "\\x.\\y.y x is the 'flip' or 'apply-reversed' function: it takes x, then y, and returns y applied to x. In combinator form, this is sometimes written as the C combinator: C f x y = f y x."
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "name": "Church-Turing Thesis",
+      "theory": "The Church-Turing thesis states that any effectively computable function can be computed by a Turing Machine (equivalently, by lambda calculus, or by combinatory logic). These three formalisms — TMs, lambda calculus, and combinatory logic — are all equivalent in computational power. If you can compute something in one, you can compute it in any of the others.",
+      "problems": [
+        {
+          "id": "C8.1",
+          "question": "Match each Turing Machine concept (left) with its combinatory logic equivalent (right):\n\n1. Tape (data storage)          A. S, K combinators\n2. Transition rules              B. Church numerals\n3. States                        C. Combinator expressions (terms)\n4. Numbers on tape (unary)       D. Reduction rules (S, K firing)\n5. Halting                       E. Normal form (no more reductions)\n\nWrite your answer as: 1-?, 2-?, 3-?, 4-?, 5-?",
+          "type": "text",
+          "answer": "1-C, 2-D, 3-A, 4-B, 5-E",
+          "validation": "Correct matching: Tape<->Expressions(C), Transition rules<->Reduction rules(D), States<->Combinators S,K(A), Numbers<->Church numerals(B), Halting<->Normal form(E). Accept any format conveying these pairs.",
+          "hint": "Think about analogies: data on a tape corresponds to data in an expression. Rules that transform the tape correspond to rules that reduce expressions. Halting means 'no more rules apply'.",
+          "theory": "The correspondence between TMs and combinatory logic runs deep: both process symbolic data according to fixed rules, and both halt when no further processing is possible."
+        },
+        {
+          "id": "C8.2",
+          "question": "A Turing Machine computes the successor function: given N bars on the tape, it produces N+1 bars. Write the corresponding combinator expression for SUCC (the successor of Church numerals) and verify that SUCC 0 = 1 by showing the reduction.",
+          "type": "expression",
+          "answer": "SUCC = S (S (K S) K). Or using the direct definition: SUCC n f x = f (n f x). Verification: SUCC 0 f x = f (0 f x) = f ((K I) f x) = f (I x) = f x = 1 f x. So SUCC 0 = 1.",
+          "validation": "Must provide a SUCC definition (either as a combinator expression or in functional notation) and show that SUCC 0 reduces to 1. The key reduction: SUCC (K I) f x = f ((K I) f x) = f x, which is Church numeral 1.",
+          "hint": "SUCC n f x = f (n f x). Substitute n = K I (which is 0) and reduce step by step.",
+          "theory": "The Church-Turing thesis is exemplified here: the same mathematical function (successor) is computable both as a TM (scan and append a bar) and as a combinator expression (wrap one more application of f)."
+        },
+        {
+          "id": "C8.3",
+          "question": "Which of the following problems are UNDECIDABLE (cannot be solved by any algorithm, TM, or combinator program)?\n\n(A) Given a combinator expression, does it have a normal form (does reduction terminate)?\n(B) Given two combinator expressions, are they extensionally equal (do they produce the same output for all inputs)?\n(C) Adding two positive integers.\n(D) Sorting a list of numbers.\n(E) Given an arbitrary program, does it produce any output at all?",
+          "type": "multiple_choice",
+          "answer": ["A", "B", "E"],
+          "validation": "Correct: A (equivalent to halting problem for combinators), B (equivalence of programs is undecidable, a consequence of Rice's theorem), E (equivalent to the halting problem — 'does it produce output?' is as hard as 'does it halt?'). C and D are decidable — straightforward algorithms exist.",
+          "hint": "Think about which problems are equivalent to the halting problem. Any question of the form 'does this program have property X?' for a non-trivial property X is undecidable (Rice's theorem).",
+          "theory": "Undecidability transfers across equivalent formalisms. If the halting problem is undecidable for TMs, then the normalization problem is undecidable for combinatory logic — they are the same problem in different clothing."
+        }
+      ]
+    }
+  ]
+}
