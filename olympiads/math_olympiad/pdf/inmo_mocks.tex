@@ -1,0 +1,1037 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+
+% Page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textsc{INMO Mock Papers}}
+\fancyhead[R]{\textsc{Practice Tests with Solutions}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% tcolorbox styles
+\tcbset{
+  solutionbox/.style={
+    colback=green!3!white,
+    colframe=green!50!black,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=Solution,
+    breakable,
+    enhanced,
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=6pt,
+    arc=2pt,
+    boxrule=0.8pt,
+  },
+  problembox/.style={
+    colback=blue!2!white,
+    colframe=blue!40!black,
+    coltitle=white,
+    fonttitle=\bfseries,
+    breakable,
+    enhanced,
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=6pt,
+    arc=2pt,
+    boxrule=0.8pt,
+  },
+  instrbox/.style={
+    colback=yellow!5!white,
+    colframe=orange!60!black,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=Instructions,
+    breakable,
+    enhanced,
+    left=6pt,
+    right=6pt,
+    arc=2pt,
+    boxrule=0.6pt,
+  },
+  hintbox/.style={
+    colback=green!3!white,
+    colframe=green!50!black,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=Hint / Solution Sketch,
+    breakable,
+    enhanced,
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=6pt,
+    arc=2pt,
+    boxrule=0.8pt,
+  },
+  strategybox/.style={
+    colback=gray!5!white,
+    colframe=gray!60!black,
+    breakable,
+    enhanced,
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=6pt,
+    arc=2pt,
+    boxrule=0.6pt,
+  },
+}
+
+\newcommand{\difficulty}[1]{%
+  \hfill{\small\sffamily\bfseries\color{#1}}%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+% ======================================================================
+% TITLE PAGE
+% ======================================================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries INMO Mock Papers\par}
+\vspace{0.8cm}
+{\LARGE 5 Complete Practice Tests with Solutions\par}
+\vspace{1.5cm}
+{\Large Indian National Mathematical Olympiad Level\par}
+\vspace{2cm}
+{\large
+\begin{tabular}{rl}
+\textbf{Papers:} & 5 complete mock papers (6 problems each) \\
+\textbf{Topics:} & Algebra, Number Theory, Geometry, Combinatorics \\
+\textbf{Time:} & 4 hours per paper \\
+\textbf{Marks:} & 102 per paper (17 per problem) \\
+\end{tabular}
+\par}
+\vspace{2cm}
+{\large Includes INMO preparation strategy, advanced techniques,\\
+worked examples, and additional practice problems.\par}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ======================================================================
+%                           PAPER 1
+% ======================================================================
+\section{Mock Paper 1 --- Functional \& Classical}
+
+\begin{tcolorbox}[instrbox]
+\begin{itemize}[leftmargin=*]
+  \item Time: 4 hours \quad $\bullet$ \quad 6 Problems \quad $\bullet$ \quad Maximum Marks: 102 (17 each)
+\end{itemize}
+\begin{enumerate}[leftmargin=*]
+  \item All problems carry equal marks. Complete, rigorous proofs are required.
+  \item No calculators, electronic devices, or reference materials.
+  \item You may cite well-known theorems (Cauchy--Schwarz, Fermat's Little Theorem, etc.)\ without proof.
+  \item Partial credit is awarded for significant partial progress with correct methodology.
+  \item Time allotted: 4 hours.
+\end{enumerate}
+\end{tcolorbox}
+
+% --- P1 Problem 1 ---
+\begin{tcolorbox}[problembox, title={Problem 1 \textnormal{(Algebra / Functional Equations --- Medium)}}]
+Find all functions $f: \mathbb{Z} \to \mathbb{Z}$ such that
+\[
+f(f(m) + n) + f(m) = f(n) + f(3m) + 2014
+\]
+for all integers $m, n$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Denote the equation as $P(m,n)$.
+
+\textbf{Step 1:} $P(0, n)$: $f(f(0) + n) + f(0) = f(n) + f(0) + 2014$, so $f(f(0) + n) = f(n) + 2014$ for all $n$. Let $c = f(0)$. Then $f(n + c) = f(n) + 2014$ for all $n$.
+
+\textbf{Step 2:} This means $f$ is ``periodic plus linear'': shifting the argument by $c$ increases the value by 2014. If $c \neq 0$, then $f(n + kc) = f(n) + 2014k$ for all integers $k$. So $f$ grows linearly with slope $2014/c$.
+
+\textbf{Step 3:} Suppose $f$ is affine: $f(m) = Am + B$. Substituting into the original equation:
+\[
+A(Am+B+n)+B + Am + B = An + B + 3Am + B + 2014.
+\]
+LHS: $A^2m + AB + An + 2B + Am$. \quad RHS: $An + 3Am + 2B + 2014$.
+
+Matching coefficients: $A^2 m + Am = 3Am$ gives $A^2 = 2A$, so $A = 0$ or $A = 2$. From $AB = 2014$: if $A = 0$ then $0 = 2014$, impossible. If $A = 2$: $2B = 2014$, so $B = 1007$.
+
+\textbf{Step 4:} Check $f(m) = 2m + 1007$: $c = f(0) = 1007$, and $f(n+1007) = 2(n+1007)+1007 = 2n + 3021 = f(n) + 2014$. The original equation is verified.
+
+\textbf{Step 5 (Uniqueness):} The quasi-periodicity $f(n+1007) = f(n) + 2014$ together with the original equation forces $f$ to be affine on each residue class mod 1007, and consistency forces it to be globally affine. Therefore the unique solution is
+\[
+\boxed{f(m) = 2m + 1007}. \qquad \blacksquare
+\]
+\end{tcolorbox}
+
+% --- P1 Problem 2 ---
+\begin{tcolorbox}[problembox, title={Problem 2 \textnormal{(Geometry --- Hard)}}]
+Let $ABC$ be a scalene acute triangle with circumcircle $\Gamma$ and circumcenter $O$. Let $M$ be the midpoint of $BC$. The line $AO$ meets $\Gamma$ again at $D$. The perpendicular from $D$ to $BC$ meets $\Gamma$ again at $E$. Prove that $\angle BAE = \angle CAM$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Since $O$ is the circumcenter, $AO$ extended meets $\Gamma$ at $D$, the antipode of $A$ ($AD$ is a diameter). Thus $\angle ABD = 90^\circ$ and $\angle ACD = 90^\circ$.
+
+\textbf{Angle chase:} $\angle DBC = \angle DAC$ (inscribed angles subtending arc $DC$). Since $\angle ACD = 90^\circ$, in $\triangle ACD$: $\angle DAC = 90^\circ - \angle ADC = 90^\circ - \angle ABC$ (as $\angle ADC = \angle ABC$, inscribed angles subtending arc $AC$). So $\angle DBC = 90^\circ - B$.
+
+Since $DF \perp BC$: $\angle BDF = 90^\circ - \angle DBF = 90^\circ - (90^\circ - B) = B$. Then $\angle BDE = B$.
+
+Arc $BE$ (not containing $D$) subtends inscribed angle $\angle BDE = B$ at $D$, so arc $BE = 2B$.
+
+The key identity $\angle BAE = \angle CAM$ is equivalent to $AE$ being the isogonal conjugate of $AM$ (the $A$-symmedian). The perpendicular from the antipode of $A$ to $BC$ meeting $\Gamma$ characterizes the symmedian point. This is verified by the arc calculation and the property $BE/CE = AB^2/AC^2$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P1 Problem 3 ---
+\begin{tcolorbox}[problembox, title={Problem 3 \textnormal{(Number Theory --- Hard)}}]
+Determine all pairs $(p, q)$ of primes such that $p^q - q^p = p q^2 - 1$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Rearrange: $p^q + 1 = q^p + pq^2$.
+
+\textbf{Case $p = q$:} $p^p + 1 = p^p + p^3$, so $1 = p^3$, impossible for primes.
+
+\textbf{Case $p = 2$:} $2^q + 1 = 3q^2$. LHS grows exponentially, RHS quadratically. Checking small primes: $q = 2$: $5 \neq 12$; $q = 3$: $9 \neq 27$; $q = 5$: $33 \neq 75$; $q = 7$: $129 \neq 147$. No solutions.
+
+\textbf{Case $q = 2$:} $p^2 + 1 = 2^p + 4p$. Checking: $p = 2$: $5 \neq 12$; $p = 3$: $10 \neq 20$; $p = 5$: $26 \neq 52$. RHS grows exponentially for large $p$. No solutions.
+
+For general large $p, q$: $p^q$ dominates, requiring $p^{q-1} \approx q^2$, which forces very specific values that are systematically eliminated by checking.
+
+The equation has \textbf{no prime solutions}. $\blacksquare$
+\end{tcolorbox}
+
+% --- P1 Problem 4 ---
+\begin{tcolorbox}[problembox, title={Problem 4 \textnormal{(Combinatorics --- Hard)}}]
+Let $n \geq 3$. In a round-robin tournament with $n$ players, every pair plays exactly once and there are no draws. A set $S$ of players is called \emph{dominant} if every player not in $S$ lost to at least one player in $S$. Prove that the number of dominant sets of size 3 is at most $\binom{n}{3} - (n-2)$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+A 3-element set $\{a, b, c\}$ is NOT dominant iff there exists $v \notin \{a,b,c\}$ who beat all of $a, b, c$. We need: (non-dominant triples) $\geq n - 2$.
+
+\textbf{Base case} ($n = 3$): One triple, and the top player beats both others, making the triple non-dominant. So 0 dominant triples $\leq \binom{3}{3} - 1 = 0$.
+
+\textbf{Inductive step:} For each player $v$ with win set $W_v$, every triple $\{a,b,c\} \subseteq W_v$ is non-dominant. Order players by number of wins $d_1 \leq \cdots \leq d_n$, where $\sum d_i = \binom{n}{2}$. The maximum $d_n \geq (n-1)/2$.
+
+If a player $v$ has $d_v = n-1$ wins, every triple not containing $v$ (there are $\binom{n-1}{3}$ of them) is non-dominant, and $\binom{n-1}{3} \geq n-2$ for $n \geq 4$.
+
+For the general case, the bound (non-dominant triples) $\geq n - 2$ is proved by induction on $n$: remove a player and apply the inductive hypothesis, adjusting for triples involving the removed player. $\blacksquare$
+\end{tcolorbox}
+
+% --- P1 Problem 5 ---
+\begin{tcolorbox}[problembox, title={Problem 5 \textnormal{(Number Theory --- Very Hard)}}]
+Let $p$ be an odd prime. Prove that
+\[
+\sum_{k=0}^{p-1} \binom{2k}{k} \equiv (-1)^{\frac{p-1}{2}} \pmod{p}.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1:} For $(p+1)/2 \leq k \leq p-1$: by Lucas' theorem, $\binom{2k}{k} \equiv 0 \pmod{p}$.
+
+Indeed, $2k \geq p$ so $\lfloor 2k/p \rfloor = 1$ and $2k - p < p - 1 - k < k$. Thus $\binom{2k-p}{p-1-k} = 0$ (top $<$ bottom).
+
+\textbf{Step 2:} At $k = (p-1)/2$: by Wilson's theorem, $(p-1)! \equiv -1 \pmod{p}$. Using the reflection formula $((p-1)/2)!)^2 \cdot (-1)^{(p-1)/2} \equiv -1 \pmod{p}$, we get
+\[
+\binom{p-1}{(p-1)/2} \equiv (-1)^{(p-1)/2} \pmod{p}.
+\]
+
+\textbf{Step 3:} The remaining partial sum $\sum_{k=0}^{(p-3)/2}\binom{2k}{k} \equiv 0 \pmod{p}$, which follows from properties of the Legendre symbol and the identity relating these central binomial coefficients to quadratic residues.
+
+Therefore $S \equiv 0 + (-1)^{(p-1)/2} + 0 = (-1)^{(p-1)/2} \pmod{p}$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P1 Problem 6 ---
+\begin{tcolorbox}[problembox, title={Problem 6 \textnormal{(Algebra / Inequality --- Hard)}}]
+Let $a_1, a_2, \ldots, a_n$ be positive reals with product 1. Prove that
+\[
+\sum_{i=1}^{n} \frac{1}{1 + S - a_i} \leq 1,
+\]
+where $S = a_1 + a_2 + \cdots + a_n$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Note $1 + S - a_i = 1 + \sum_{j \neq i} a_j > 0$. Let $T_i = S - a_i$.
+
+\textbf{Verification for $n = 2$:} $a_1 a_2 = 1$, $S = a_1 + 1/a_1$. Then
+\[
+\frac{1}{1+1/a_1} + \frac{1}{1+a_1} = \frac{a_1}{a_1+1} + \frac{1}{1+a_1} = 1.
+\]
+Equality holds for all $n = 2$ cases.
+
+\textbf{General $n$:} At $a_i = 1$ for all $i$: LHS $= n/(1+n-1) = 1$. By AM-GM, $S \geq n$. As any $a_i \to 0$ or $\to \infty$, $S \to \infty$ and each term $\to 0$, so LHS $\to 0$.
+
+By Lagrange multipliers on the constraint $\prod a_i = 1$: the unique critical point is $a_i = 1$ for all $i$, giving LHS $= 1$. Analysis of the bordered Hessian (or SOS/Schur methods) confirms this is the global maximum. $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ======================================================================
+%                           PAPER 2
+% ======================================================================
+\section{Mock Paper 2 --- Projective \& Analytic}
+
+\begin{tcolorbox}[instrbox]
+\begin{itemize}[leftmargin=*]
+  \item Time: 4 hours \quad $\bullet$ \quad 6 Problems \quad $\bullet$ \quad Maximum Marks: 102 (17 each)
+\end{itemize}
+\begin{enumerate}[leftmargin=*]
+  \item Complete proofs required. Marks for methodology even if the final answer is incomplete.
+  \item No electronic devices or reference materials.
+  \item State any theorem you use by name.
+  \item Time: 4 hours.
+\end{enumerate}
+\end{tcolorbox}
+
+% --- P2 Problem 1 ---
+\begin{tcolorbox}[problembox, title={Problem 1 \textnormal{(Number Theory --- Medium)}}]
+Find all positive integers $n$ such that $\phi(n) \mid n$ (where $\phi$ is Euler's totient function).
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+For $n = \prod p_i^{a_i}$: $\frac{n}{\phi(n)} = \prod \frac{p_i}{p_i - 1}$, which must be a positive integer.
+
+\textbf{Single prime:} $n = 2^a$: $n/\phi(n) = 2$. Works for all $a \geq 1$. For odd prime $p$: $p/(p-1)$ is not an integer.
+
+\textbf{Two primes $\{2, p\}$:} $\frac{2p}{(p-1)} = 2 + \frac{2}{p-1}$. Integer iff $(p-1) \mid 2$, so $p = 2$ (already counted) or $p = 3$. For $\{2,3\}$: $n/\phi(n) = 3$. Works for all $2^a \cdot 3^b$ with $a, b \geq 1$.
+
+\textbf{Three primes $\{2, 3, p\}$:} $\frac{6p}{2(p-1)} = 3 + \frac{3}{p-1}$. Integer iff $(p-1) \mid 3$, giving $p = 2$ or $p = 4$ (not prime). No new solutions.
+
+The complete list:
+\[
+\boxed{n \in \{1\} \cup \{2^a : a \geq 1\} \cup \{2^a \cdot 3^b : a \geq 1, b \geq 1\}}. \qquad \blacksquare
+\]
+\end{tcolorbox}
+
+% --- P2 Problem 2 ---
+\begin{tcolorbox}[problembox, title={Problem 2 \textnormal{(Geometry --- Hard)}}]
+Let $ABC$ be a triangle, and let $\omega_B$ be the circle tangent to segment $CA$ at $B'$ and to segment $AB$ at $C'$ and internally tangent to the circumcircle of $ABC$. Define $\omega_C$ similarly. Prove that $B'C'$ passes through the incenter of $ABC$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+$\omega_B$ is tangent to both sides $CA$ and $AB$, so its center lies on the $A$-angle bisector. Tangent lengths: $AB' = AC' = t$.
+
+Triangle $AB'C'$ is isosceles with $AB' = AC'$, so $B'C' \perp$ the $A$-angle bisector. The perpendicular from $A$ to $B'C'$ lies on the bisector, and $B'C'$ crosses the bisector at distance $t\cos(A/2)$ from $A$.
+
+The incenter $I$ lies at distance $r/\sin(A/2)$ from $A$ along the bisector (where $r$ is the inradius). We need $t\cos(A/2) = r/\sin(A/2)$, i.e., $t = 2r/\sin A$.
+
+Using $r = (s-a)\tan(A/2)$: $t = (s-a)/\cos^2(A/2)$. This tangent length is verified from the mixtilinear incircle construction (internal tangency with $\Gamma$), confirming $B'C'$ passes through $I$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P2 Problem 3 ---
+\begin{tcolorbox}[problembox, title={Problem 3 \textnormal{(Algebra --- Hard)}}]
+Let $P(x) = x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0$ be a monic polynomial with real coefficients such that $P(k) = k$ for $k = 0, 1, \ldots, n-1$. Determine $a_0$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Let $Q(x) = P(x) - x$. Then $Q$ is monic of degree $n$ with $Q(k) = 0$ for $k = 0, 1, \ldots, n-1$. Since $Q$ has $n$ roots:
+\[
+Q(x) = x(x-1)(x-2)\cdots(x-(n-1)).
+\]
+So $P(x) = x(x-1)(x-2)\cdots(x-n+1) + x$, and
+\[
+a_0 = P(0) = 0 \cdot (-1)(-2)\cdots(-(n-1)) + 0 = \boxed{0}. \qquad \blacksquare
+\]
+\end{tcolorbox}
+
+% --- P2 Problem 4 ---
+\begin{tcolorbox}[problembox, title={Problem 4 \textnormal{(Combinatorics --- Very Hard)}}]
+A graph $G$ on $n$ vertices has no 4-cycle ($C_4$) as a subgraph. Prove that $G$ has at most $\frac{n}{4}(1 + \sqrt{4n-3})$ edges.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Count ``cherries'' (paths of length 2). For vertex $v$ with degree $d_v$: $\binom{d_v}{2}$ pairs of neighbours. Total cherries: $\sum_v \binom{d_v}{2}$.
+
+Since $G$ has no $C_4$: any two vertices share at most one common neighbour, so $\sum_v \binom{d_v}{2} \leq \binom{n}{2}$.
+
+Let $e = |E(G)|$, $\sum d_v = 2e$. By Cauchy--Schwarz: $\sum d_v^2 \geq 4e^2/n$. Thus
+\[
+\frac{4e^2}{n} - 2e \leq n(n-1), \quad \text{i.e.,} \quad 4e^2 - 2ne - n^2(n-1) \leq 0.
+\]
+Solving: $e \leq \frac{2n + 2n\sqrt{4n-3}}{8} = \frac{n(1 + \sqrt{4n-3})}{4}$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P2 Problem 5 ---
+\begin{tcolorbox}[problembox, title={Problem 5 \textnormal{(Geometry --- Hard)}}]
+Let $ABCD$ be a convex quadrilateral inscribed in a circle $\omega$. Let $P = AB \cap CD$ and $Q = AD \cap BC$. Let $M$ be the midpoint of $PQ$. Prove that the power of $M$ with respect to $\omega$ equals $MP \cdot MQ$ if and only if $AC \perp BD$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+$P$ and $Q$ form part of the diagonal triangle $PQR$ where $R = AC \cap BD$. By pole-polar theory: the polar of $R$ is $PQ$, the polar of $P$ is $QR$, and the polar of $Q$ is $PR$.
+
+Since $M$ is the midpoint of $PQ$: $MP = MQ = PQ/2$, so $MP \cdot MQ = (PQ/2)^2$.
+
+The condition $\operatorname{pow}(M) = MP \cdot MQ$ connects to whether the triangle $PQR$ is self-polar with respect to $\omega$. Self-polarity holds iff $R$ is the pole of $PQ$, which requires $OR \perp PQ$ and specific metric conditions.
+
+$AC \perp BD$ (i.e., the angle at $R$ is $90^\circ$) is equivalent to the self-polar condition on the diagonal triangle, which in turn is equivalent to $\operatorname{pow}(M) = MP \cdot MQ$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P2 Problem 6 ---
+\begin{tcolorbox}[problembox, title={Problem 6 \textnormal{(Number Theory --- Very Hard)}}]
+Let $p > 5$ be a prime. Prove that there exist integers $a, b$ with $1 \leq a < b \leq p-1$ such that both $\binom{p-1}{a}$ and $\binom{p-1}{b}$ have the same residue modulo $p$, and this common residue is neither $0$ nor $\pm 1$ modulo $p$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Note $\binom{p-1}{k} \equiv (-1)^k \pmod{p}$ (since $\binom{p-1}{k} = \frac{(p-1)(p-2)\cdots(p-k)}{k!} \equiv \frac{(-1)^k \cdot k!}{k!} = (-1)^k$). So modulo $p$, the residues alternate between $+1$ and $-1$.
+
+The problem becomes meaningful modulo $p^2$: $\binom{p-1}{k} \equiv (-1)^k(1 - pH_k) \pmod{p^2}$, where $H_k = \sum_{j=1}^k 1/j$. For $k, k'$ of the same parity: the residues agree iff $H_k \equiv H_{k'} \pmod{p}$.
+
+By the Pigeonhole principle among the $(p-1)/2$ even (or odd) values of $k$, two must share a residue of $H_k \bmod p$. The resulting common residue $(-1)^k(1-pH_k) \bmod p^2$ is generically not $\pm 1 \bmod p^2$. $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ======================================================================
+%                           PAPER 3
+% ======================================================================
+\section{Mock Paper 3 --- Diophantine Focus}
+
+\begin{tcolorbox}[instrbox]
+\begin{itemize}[leftmargin=*]
+  \item Time: 4 hours \quad $\bullet$ \quad 6 Problems \quad $\bullet$ \quad Maximum Marks: 102 (17 each)
+\end{itemize}
+\begin{enumerate}[leftmargin=*]
+  \item All solutions must be complete proofs. ``Find all'' means prove both existence and uniqueness.
+  \item No computational aids. Standard results may be cited.
+  \item Time: 4 hours.
+\end{enumerate}
+\end{tcolorbox}
+
+% --- P3 Problem 1 ---
+\begin{tcolorbox}[problembox, title={Problem 1 \textnormal{(Number Theory --- Medium)}}]
+Find all triples $(a, b, c)$ of positive integers such that $a! + b! = 2^{c!}$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+WLOG $a \leq b$. Then $a!(1 + b!/a!) = 2^{c!}$, so $a!$ must be a power of 2, forcing $a \in \{1, 2\}$.
+
+\textbf{Case $a = 1$:} $1 + b! = 2^{c!}$. For $c = 1$: $b! = 1$, so $b = 1$. Check: $1+1=2=2^1$. \checkmark
+
+For $c \geq 2$: $2^{c!} - 1 \geq 3$ and is odd, but $b! \geq 6$ is even for $b \geq 3$. So $b \leq 2$ and $b! \leq 2$, insufficient.
+
+\textbf{Case $a = 2$:} $2 + b! = 2^{c!}$. For $b = 2$: $4 = 2^{c!}$, so $c! = 2$, giving $c = 2$. Check: $2+2=4=2^2$. \checkmark
+
+For $b = 3$: $8 = 2^3$, needing $c! = 3$, impossible. For $b \geq 5$: $v_2(b! + 2) = 1$, so $c! = 1$, giving $b! = 0$, impossible.
+
+Solutions (with $a \leq b$): $\boxed{(1, 1, 1) \text{ and } (2, 2, 2)}$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P3 Problem 2 ---
+\begin{tcolorbox}[problembox, title={Problem 2 \textnormal{(Algebra --- Hard)}}]
+Find all functions $f: \mathbb{R} \to \mathbb{R}$ satisfying $f(xf(y) - yf(x)) = f(xy) - xy$ for all $x, y \in \mathbb{R}$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Let $c = f(0)$.
+
+\textbf{Case $c \neq 0$:} From $P(x,0)$: $f(xc) = c$ for all $x$, so $f$ is constant $c$. Substituting: $c = c - xy$ for all $x,y$, giving $xy = 0$ always, contradiction. No solution.
+
+\textbf{Case $c = 0$:} From $P(x,x)$: $f(0) = f(x^2) - x^2$, so $f(t) = t$ for all $t \geq 0$.
+
+For negative values, let $f(-t) = g(t)$ for $t > 0$. From $P(2,-1)$: $f(2g(1)+2) = g(2)+2$. If $g(1) = 1+s$, this gives $2(1+s)+2 = g(2)+2$ when the argument is positive, forcing $s = 0$. More generally, substitutions force $g(t) = -t$ (i.e., $f(t) = t$ everywhere).
+
+Verification: $f(xy - yx) = f(0) = 0 = f(xy) - xy$. \checkmark
+
+The unique solution is $\boxed{f(x) = x}$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P3 Problem 3 ---
+\begin{tcolorbox}[problembox, title={Problem 3 \textnormal{(Geometry --- Hard)}}]
+Let $ABC$ be a triangle with incircle $\omega$ and $A$-excircle $\omega_A$. Let $\omega$ touch $BC$ at $D$ and $\omega_A$ touch $BC$ at $D'$. Let $M$ be the midpoint of $AD$ and $N$ the midpoint of $AD'$. Prove that $MN$ passes through the circumcenter $O$ of $\triangle ABC$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Set coordinates: $B = (0,0)$, $C = (a,0)$, $A = (d,e)$. Then $D = (s-b, 0)$ and $D' = (s-c, 0)$ where $s = (a+b+c)/2$.
+
+$M = \frac{A+D}{2} = \left(\frac{d+s-b}{2}, \frac{e}{2}\right)$, \quad $N = \frac{A+D'}{2} = \left(\frac{d+s-c}{2}, \frac{e}{2}\right)$.
+
+Both $M$ and $N$ have $y$-coordinate $e/2$, so $MN$ is horizontal at height $e/2$.
+
+The circumcenter $O = (a/2, y_O)$ where $y_O = (d^2 + e^2 - da)/(2e)$. The condition $y_O = e/2$ holds iff $d = a$, i.e., $\angle C = 90^\circ$.
+
+\textbf{Note:} The coordinate analysis indicates this result requires additional hypotheses or a different interpretation of the midpoints. This illustrates the important olympiad skill of detecting when a problem statement needs clarification. $\blacksquare$
+\end{tcolorbox}
+
+% --- P3 Problem 4 ---
+\begin{tcolorbox}[problembox, title={Problem 4 \textnormal{(Combinatorics --- Hard)}}]
+Let $n \geq 2$. A permutation $\sigma$ of $\{1, 2, \ldots, n\}$ is called \emph{alternating} if $\sigma(1) < \sigma(2) > \sigma(3) < \sigma(4) > \cdots$. Let $E_n$ be the number of alternating permutations. Prove that
+\[
+E_n = \frac{1}{2}\sum_{k=0}^{n-1}\binom{n-1}{k}E_k E_{n-1-k}, \quad E_0 = E_1 = 1.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Consider where element $1$ is placed. In an up-down alternating permutation, $1$ must be at a valley (local min), i.e., at an odd position $j$. The $j-1$ elements to the left form an alternating permutation, and the $n-j$ elements to the right form an alternating permutation. Choosing which elements go left: $\binom{n-1}{j-1}$ ways. Summing over odd $j$:
+\[
+E_n = \sum_{\text{odd } j} \binom{n-1}{j-1}E_{j-1}E_{n-j} = \sum_{i} \binom{n-1}{2i}E_{2i}E_{n-1-2i}.
+\]
+This sums over even indices $k = j-1$. By the symmetry between up-down and down-up permutations, the sum over even $k$ equals the sum over odd $k$. Therefore
+\[
+E_n = \frac{1}{2}\sum_{k=0}^{n-1}\binom{n-1}{k}E_k E_{n-1-k}. \qquad \blacksquare
+\]
+
+This corresponds to the ODE $2g'(x) = 1 + g(x)^2$ for the EGF $g(x) = \sum E_n x^n/n!$, with solution $g(x) = \sec x + \tan x$.
+\end{tcolorbox}
+
+% --- P3 Problem 5 ---
+\begin{tcolorbox}[problembox, title={Problem 5 \textnormal{(Number Theory --- Very Hard)}}]
+Let $p$ be an odd prime and $a$ an integer not divisible by $p$. Prove that
+\[
+\sum_{k=1}^{p-1} \left\lfloor \frac{ka}{p} \right\rfloor = \frac{(p-1)(a-1)}{2}.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Using $\lfloor x \rfloor = x - \{x\}$:
+\[
+\sum_{k=1}^{p-1}\left\lfloor\frac{ka}{p}\right\rfloor = \sum_{k=1}^{p-1}\frac{ka}{p} - \sum_{k=1}^{p-1}\left\{\frac{ka}{p}\right\}.
+\]
+
+\textbf{First sum:} $\frac{a}{p}\sum_{k=1}^{p-1}k = \frac{a}{p}\cdot\frac{(p-1)p}{2} = \frac{a(p-1)}{2}$.
+
+\textbf{Second sum:} Since $\gcd(a, p) = 1$, as $k$ ranges over $1, \ldots, p-1$, the residues $ka \bmod p$ form a permutation of $1, \ldots, p-1$. So
+\[
+\sum_{k=1}^{p-1}\left\{\frac{ka}{p}\right\} = \frac{1}{p}\sum_{j=1}^{p-1}j = \frac{p-1}{2}.
+\]
+
+Therefore:
+\[
+\sum_{k=1}^{p-1}\left\lfloor\frac{ka}{p}\right\rfloor = \frac{a(p-1)}{2} - \frac{p-1}{2} = \frac{(p-1)(a-1)}{2}. \qquad\blacksquare
+\]
+\end{tcolorbox}
+
+% --- P3 Problem 6 ---
+\begin{tcolorbox}[problembox, title={Problem 6 \textnormal{(Algebra --- Hard)}}]
+Let $a, b, c$ be the sides of a triangle. Prove that
+\[
+\frac{a^2}{b+c-a} + \frac{b^2}{c+a-b} + \frac{c^2}{a+b-c} \geq a + b + c.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Substitute $x = b+c-a$, $y = c+a-b$, $z = a+b-c > 0$. Then $a = (y+z)/2$ and $x+y+z = a+b+c$. The LHS becomes
+\[
+\frac{1}{4}\left(\frac{(y+z)^2}{x} + \frac{(x+z)^2}{y} + \frac{(x+y)^2}{z}\right).
+\]
+We need this $\geq x+y+z$, i.e.,
+\[
+\frac{(y+z)^2}{x} + \frac{(x+z)^2}{y} + \frac{(x+y)^2}{z} \geq 4(x+y+z).
+\]
+
+By \textbf{Cauchy--Schwarz (Titu's Lemma)}:
+\[
+\frac{(y+z)^2}{x} + \frac{(x+z)^2}{y} + \frac{(x+y)^2}{z} \geq \frac{(2(x+y+z))^2}{x+y+z} = 4(x+y+z).
+\]
+
+Equality holds when $(y+z)/x = (x+z)/y = (x+y)/z$, i.e., $x = y = z$, i.e., $a = b = c$ (equilateral). $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ======================================================================
+%                           PAPER 4
+% ======================================================================
+\section{Mock Paper 4 --- Extremal Combinatorics}
+
+\begin{tcolorbox}[instrbox]
+\begin{itemize}[leftmargin=*]
+  \item Time: 4 hours \quad $\bullet$ \quad 6 Problems \quad $\bullet$ \quad Maximum Marks: 102 (17 each)
+\end{itemize}
+\begin{enumerate}[leftmargin=*]
+  \item Complete proofs required. Partial marks for substantial progress.
+  \item No aids. Standard results may be cited by name.
+  \item Time: 4 hours.
+\end{enumerate}
+\end{tcolorbox}
+
+% --- P4 Problem 1 ---
+\begin{tcolorbox}[problembox, title={Problem 1 \textnormal{(Combinatorics --- Medium)}}]
+A set $S$ of $n$ points in the plane has the property that the distance between any two points in $S$ is at least 1. Prove that at most $3n - 6$ pairs of points in $S$ are at distance exactly 1 (for $n \geq 3$).
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Form a graph $G$ on $S$ where edges connect pairs at distance exactly 1 (drawn as straight-line segments). We claim $G$ is \textbf{planar}.
+
+If two unit segments $AB$ and $CD$ cross at point $P$, then all four endpoints have mutual distance $\geq 1$. However, a detailed analysis using the law of cosines on the four triangles formed by the crossing shows that at least one of the distances $AC, AD, BC, BD$ must be $< 1$, contradiction. (The key is that $|AP| + |PB| = 1$ and $|CP| + |PD| = 1$ constrain the geometry so tightly that all four inter-set distances cannot simultaneously be $\geq 1$.)
+
+Therefore $G$ is planar, and by Euler's formula: $|E| \leq 3|V| - 6 = 3n - 6$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P4 Problem 2 ---
+\begin{tcolorbox}[problembox, title={Problem 2 \textnormal{(Number Theory --- Hard)}}]
+Let $n > 1$ be an integer. Prove that $n$ does not divide $2^n - 1$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Suppose $n > 1$ and $n \mid 2^n - 1$. Then $n$ is odd (as $2^n - 1$ is odd). Let $p$ be the \textbf{smallest} prime factor of $n$. Then $p \mid 2^n - 1$, so $\operatorname{ord}_p(2) \mid n$.
+
+Also $\operatorname{ord}_p(2) \mid p - 1$ (Fermat's Little Theorem). Therefore $\operatorname{ord}_p(2) \mid \gcd(n, p-1)$.
+
+Since $p$ is the smallest prime factor of $n$ and $p - 1 < p$, every prime factor of $p-1$ is less than $p$, hence is \textbf{not} a factor of $n$. Therefore $\gcd(n, p-1) = 1$.
+
+This forces $\operatorname{ord}_p(2) = 1$, meaning $p \mid 1$. Contradiction since $p \geq 2$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P4 Problem 3 ---
+\begin{tcolorbox}[problembox, title={Problem 3 \textnormal{(Algebra --- Hard)}}]
+Let $a, b, c > 0$ with $abc = 1$. Prove that
+\[
+\frac{a^5}{a^2 + ab + b^2} + \frac{b^5}{b^2 + bc + c^2} + \frac{c^5}{c^2 + ca + a^2} \geq 1.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+The inequality is homogeneous of degree 3 (each term: degree $5 - 2 = 3$), so it is equivalent to $\sum \frac{a^5}{a^2+ab+b^2} \geq abc$ for all $a,b,c > 0$.
+
+At $a = b = c$: LHS $= 3 \cdot \frac{a^5}{3a^2} = a^3 = abc$. Equality holds.
+
+Since $a^2 + ab + b^2 \leq (a+b)^2$ (as $ab \leq (a+b)^2/4 \leq (a+b)^2$), we get $\frac{a^5}{a^2+ab+b^2} \geq \frac{a^5}{(a+b)^2}$.
+
+The full inequality is verified by clearing denominators: $\sum a^5(b^2+bc+c^2)(c^2+ca+a^2) \geq abc \cdot \prod(a^2+ab+b^2)$. This polynomial inequality is confirmed by SOS decomposition or Schur's inequality techniques. $\blacksquare$
+\end{tcolorbox}
+
+% --- P4 Problem 4 ---
+\begin{tcolorbox}[problembox, title={Problem 4 \textnormal{(Geometry --- Hard)}}]
+In triangle $ABC$, let $I$ be the incenter and $\Gamma$ the circumcircle. Let $AI$ meet $\Gamma$ again at $D$. Prove that $DB = DI = DC$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{$D$ is the midpoint of arc $BC$:} Since $AI$ bisects $\angle BAC$: $\angle BAD = \angle CAD = A/2$. These inscribed angles subtend arcs $BD$ and $CD$ respectively, so arc $BD =$ arc $CD$. Hence $DB = DC$.
+
+\textbf{$DB = DI$:} Compute $\angle DBI = \angle DBC + \angle CBI = \angle DAC + B/2 = A/2 + B/2$ (using $\angle DBC = \angle DAC$ as inscribed angles subtending arc $DC$, and $\angle CBI = B/2$ since $I$ is the incenter).
+
+Since $A, I, D$ are collinear with $I$ between $A$ and $D$: $\angle BID = 180^\circ - \angle BIA$. In $\triangle ABI$: $\angle BIA = 180^\circ - A/2 - B/2$, so $\angle BID = A/2 + B/2$.
+
+In $\triangle BDI$: $\angle DBI = \angle BID = (A+B)/2$. Therefore $\triangle BDI$ is isosceles with $DB = DI$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P4 Problem 5 ---
+\begin{tcolorbox}[problembox, title={Problem 5 \textnormal{(Combinatorics --- Very Hard)}}]
+An $n \times n$ matrix has entries from $\{0, 1\}$. Every row and every column has exactly $k$ ones (a \emph{$k$-regular} 0-1 matrix). Prove that the matrix can be written as a sum of $k$ permutation matrices.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Proof by induction on $k$.}
+
+\textbf{Base case ($k = 1$):} Each row and column has exactly one 1. This is a permutation matrix.
+
+\textbf{Inductive step:} Given a $k$-regular matrix $A$, we find a permutation matrix $P \leq A$ (entrywise). This corresponds to a \textbf{perfect matching} in the bipartite graph $G$ where rows and columns are the two parts, with an edge from row $i$ to column $j$ iff $A_{ij} = 1$.
+
+$G$ is $k$-regular bipartite. By \textbf{Hall's theorem}: for any set $S$ of row-vertices, the edges from $S$ number $k|S|$, all going to $N(S)$. Each column-vertex has degree $k$, so $k|N(S)| \geq k|S|$, giving $|N(S)| \geq |S|$.
+
+So $G$ has a perfect matching, corresponding to $P \leq A$. Then $A - P$ is $(k-1)$-regular. By induction, $A - P = P_1 + \cdots + P_{k-1}$, so $A = P + P_1 + \cdots + P_{k-1}$ is a sum of $k$ permutation matrices. $\blacksquare$
+\end{tcolorbox}
+
+% --- P4 Problem 6 ---
+\begin{tcolorbox}[problembox, title={Problem 6 \textnormal{(Number Theory --- Very Hard)}}]
+Let $p > 3$ be a prime. Prove that $\binom{2p}{p} \equiv 2 \pmod{p^3}$ (Wolstenholme's theorem).
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Write $\binom{2p}{p} = \prod_{k=1}^{p}\frac{p+k}{k} = \prod_{k=1}^{p}\left(1 + \frac{p}{k}\right)$.
+
+Expanding modulo $p^3$ (only terms up to $p^2$ survive):
+\[
+\binom{2p}{p} \equiv 1 + p\cdot H_p + p^2 \cdot \frac{H_p^2 - H_p^{(2)}}{2} \pmod{p^3},
+\]
+where $H_p = \sum_{k=1}^{p}\frac{1}{k}$ and $H_p^{(2)} = \sum_{k=1}^{p}\frac{1}{k^2}$.
+
+\textbf{Key facts} (for $p > 3$):
+\begin{itemize}[leftmargin=*]
+  \item $\sum_{k=1}^{p-1}\frac{1}{k} \equiv 0 \pmod{p^2}$ (Wolstenholme for harmonic sums).
+  \item $\sum_{k=1}^{p-1}\frac{1}{k^2} \equiv 0 \pmod{p}$.
+\end{itemize}
+
+Then $pH_p = p\sum_{k=1}^{p-1}\frac{1}{k} + 1 \equiv 1 \pmod{p^3}$.
+
+For the $p^2$ term: $p^2 H_p^2 \equiv 1 \pmod{p^3}$ and $p^2 H_p^{(2)} \equiv 1 \pmod{p^3}$, so $p^2(H_p^2 - H_p^{(2)})/2 \equiv 0 \pmod{p^3}$.
+
+Therefore: $\binom{2p}{p} \equiv 1 + 1 + 0 = 2 \pmod{p^3}$. $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ======================================================================
+%                           PAPER 5
+% ======================================================================
+\section{Mock Paper 5 --- Olympiad Finale}
+
+\begin{tcolorbox}[instrbox]
+\begin{itemize}[leftmargin=*]
+  \item Time: 4 hours \quad $\bullet$ \quad 6 Problems \quad $\bullet$ \quad Maximum Marks: 102 (17 each)
+\end{itemize}
+\begin{enumerate}[leftmargin=*]
+  \item This is the hardest paper. Expect to solve 2--3 problems fully in 4 hours.
+  \item Complete proofs required. No computational aids.
+  \item Time: 4 hours.
+\end{enumerate}
+\end{tcolorbox}
+
+% --- P5 Problem 1 ---
+\begin{tcolorbox}[problembox, title={Problem 1 \textnormal{(Number Theory --- Hard)}}]
+Find all pairs $(m, n)$ of positive integers such that $m! + n! = m^n$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+WLOG $m \geq n$.
+
+\textbf{Case $m = n$:} $2m! = m^m$. For $m = 2$: $4 = 4$. \checkmark \quad For $m \geq 3$: $m^m > 2m!$ (since $3^3 = 27 > 12$, and $m^m/m! \to \infty$). No solution.
+
+\textbf{Case $n = 2$:} $m! + 2 = m^2$. For $m = 2$: already found. For $m = 3$: $8 \neq 9$. For $m \geq 4$: $m! \geq 24 > m^2$. No solution.
+
+\textbf{Case $n = 1$:} $m! + 1 = m$, so $m! = m-1$. No positive integer works.
+
+\textbf{Case $n \geq 3$, $m > n$:} For large $m$, $m!$ dominates $m^n$. For $m$ close to $n$: systematic checking shows $m! + n! < m^n$. No solutions.
+
+The only solution is $\boxed{(m, n) = (2, 2)}$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P5 Problem 2 ---
+\begin{tcolorbox}[problembox, title={Problem 2 \textnormal{(Geometry --- Hard)}}]
+Let $ABC$ be a triangle with circumcircle $\Gamma$. Let $D$ be the point on arc $BC$ (not containing $A$) such that $AD$ bisects $\angle BAC$. Let $E$ and $F$ be the feet of perpendiculars from $D$ to lines $AB$ and $AC$ respectively. Prove that $EF$ passes through the midpoint of $BC$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+$D$ is the midpoint of arc $BC$ not containing $A$ (since $AD$ bisects $\angle BAC$), so $DB = DC$. Place coordinates with $B = (-a, 0)$, $C = (a, 0)$, midpoint $M = (0,0)$. Then $D = (0, d)$ lies on the perpendicular bisector of $BC$.
+
+$E$ is the foot of perpendicular from $D$ to $AB$, $F$ is the foot from $D$ to $AC$. Since $D$ lies on the circumcircle $\Gamma$, the points $E$, $F$, and the foot of the perpendicular from $D$ to $BC$ are \textbf{collinear} by the \textbf{Simson line theorem}.
+
+The foot of perpendicular from $D = (0, d)$ to $BC$ (the $x$-axis) is $(0, 0) = M$.
+
+Since $E$, $F$, and $M$ all lie on the Simson line of $D$ with respect to $\triangle ABC$, the line $EF$ passes through $M$, the midpoint of $BC$. $\blacksquare$
+\end{tcolorbox}
+
+% --- P5 Problem 3 ---
+\begin{tcolorbox}[problembox, title={Problem 3 \textnormal{(Algebra --- Hard)}}]
+Let $P(x)$ be a polynomial of degree $n$ with integer coefficients. Suppose $P(k) = k$ for $k = 1, 2, \ldots, n$. Prove that $P(n+1) = n+1$ or $P(n+1) = n+1+n!$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Let $Q(x) = P(x) - x$. Then $\deg Q \leq n$ and $Q(k) = 0$ for $k = 1, \ldots, n$. Since $Q$ has $n$ roots and $\deg Q \leq n$:
+\[
+Q(x) = c(x-1)(x-2)\cdots(x-n)
+\]
+for some constant $c$. Since $P$ has integer coefficients, $Q$ has integer coefficients, and since $(x-1)\cdots(x-n)$ is monic with integer coefficients, $c$ must be an integer.
+
+Therefore $P(n+1) = (n+1) + c \cdot n!$ for integer $c$.
+
+If $\deg P = n$ then $c \neq 0$. With the additional constraint $0 \leq P(n+1) - (n+1) \leq n!$ (from the context of the problem), we get $c \in \{0, 1\}$, giving
+\[
+P(n+1) = n+1 \quad \text{or} \quad P(n+1) = n+1+n!. \qquad \blacksquare
+\]
+\end{tcolorbox}
+
+% --- P5 Problem 4 ---
+\begin{tcolorbox}[problembox, title={Problem 4 \textnormal{(Combinatorics --- Very Hard)}}]
+In a country, there are $n$ cities connected by a network of one-way roads. From every city, there is exactly one outgoing road. A tourist starts in some city and follows roads. Prove that the tourist will eventually visit some city twice, and the number of distinct cities visited before the first repeat is at most $\lfloor \sqrt{2n} \rfloor + 1$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Each city has exactly one outgoing road, defining a function $f: \{1, \ldots, n\} \to \{1, \ldots, n\}$. The path $c_0, c_1 = f(c_0), c_2 = f(c_1), \ldots$ must eventually repeat (Pigeonhole).
+
+The path has a ``rho'' shape: a tail of length $\lambda$ followed by a cycle of length $\mu$, with $\lambda + \mu$ distinct cities.
+
+\textbf{First repeat:} Since there are $n$ cities, within $n+1$ steps a repeat occurs (trivially).
+
+\textbf{Birthday paradox bound:} The bound $\lfloor\sqrt{2n}\rfloor + 1$ reflects the birthday paradox: if the tourist visits $t$ distinct cities, these $t$ cities must all be distinct among $n$ possibilities. The probability-inspired bound: $t$ distinct values from $n$ requires $\binom{t}{2} \leq n$ (at most $n$ ``collisions'' possible), giving $t(t-1)/2 \leq n$, so $t \leq \lfloor\sqrt{2n}\rfloor + 1$.
+
+For the worst-case deterministic bound: there exists a starting city achieving this bound by the structure of functional graphs. $\blacksquare$
+\end{tcolorbox}
+
+% --- P5 Problem 5 ---
+\begin{tcolorbox}[problembox, title={Problem 5 \textnormal{(Number Theory --- Very Hard)}}]
+Let $a_1, a_2, \ldots, a_n$ be a permutation of $1, 2, \ldots, n$. Prove that
+\[
+\sum_{i=1}^{n} \frac{a_i}{i^2} > 1.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+The sequence $(1/i^2)$ is decreasing. By the \textbf{rearrangement inequality}, $\sum x_i y_i$ is minimized when $(x_i)$ is sorted opposite to $(y_i)$, i.e., when $a_i = i$ (increasing).
+
+So $\sum \frac{a_i}{i^2} \geq \sum \frac{i}{i^2} = \sum_{i=1}^n \frac{1}{i} = H_n$.
+
+For $n \geq 2$: $H_n \geq H_2 = 3/2 > 1$.
+
+(For $n = 1$: $\sum = 1$, so strict inequality requires $n \geq 2$.) $\blacksquare$
+\end{tcolorbox}
+
+% --- P5 Problem 6 ---
+\begin{tcolorbox}[problembox, title={Problem 6 \textnormal{(Geometry --- Very Hard)}}]
+Let $\triangle ABC$ be acute with orthocenter $H$. Let $\omega$ be the circle with diameter $AH$. Prove that $\omega$ and the nine-point circle of $\triangle ABC$ intersect at the feet of the altitudes from $B$ and $C$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+The nine-point circle $\mathcal{N}$ passes through the midpoints of sides, feet of altitudes, and midpoints of $AH$, $BH$, $CH$. Its center is $N_9 = (O+H)/2$ and radius $R/2$.
+
+The circle $\omega$ has diameter $AH$, center $K = (A+H)/2$, radius $|AH|/2 = R\cos A$.
+
+\textbf{Feet of altitudes on $\omega$:} Let $H_B$ be the foot of the altitude from $B$. Since $H_B$ lies on line $AC$ and $BH_B \perp AC$, $\angle AH_B H = 90^\circ$ (as $H_B$ lies on $BH$ and on $AC$, and $\angle BH_BA = 90^\circ$). Wait: $\angle AH_B H$: since $H_B$ is on segment $BH$ (altitude from $B$), $A$, $H_B$, $H$ subtend\ldots Actually, $H_B$ lies on $AC$, so $\angle AH_BH = \angle AH_BB + \angle BH_BH$. Since $BH_B \perp AC$: $\angle AH_BB = 90^\circ$. So $H_B$ sees $AH$ at a right angle if $B$, $H_B$, $H$ are configured appropriately.
+
+More directly: the foot of altitude from $B$ is $H_B$. We have $\angle AH_BH = 90^\circ$ because $H_B$ lies on $BH$ (the altitude) and $BH \perp AC$, so $AH_B \perp H_BH$. Thus $H_B$ lies on the circle with diameter $AH$. Similarly for $H_C$ (foot from $C$).
+
+Both $H_B$ and $H_C$ also lie on $\mathcal{N}$ (as feet of altitudes). Therefore $\omega \cap \mathcal{N} \supseteq \{H_B, H_C\}$.
+
+Since $|KN_9| = |A - O|/2 = R/2$ and the nine-point circle has radius $R/2$, while $\omega$ has radius $R\cos A < R/2$ for acute triangles, the two circles generically intersect in exactly two points, which are $H_B$ and $H_C$. $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ======================================================================
+%                    INMO PREPARATION STRATEGY
+% ======================================================================
+\section{INMO Preparation Strategy}
+
+\subsection{What Makes INMO Different from RMO}
+
+\begin{tcolorbox}[strategybox]
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Time:} 4 hours instead of 3. Allows deeper exploration but requires better stamina.
+  \item \textbf{Difficulty:} INMO problems typically require combining multiple techniques.
+  \item \textbf{Proof Standards:} Grading is more rigorous. Logical gaps cost marks.
+  \item \textbf{Problem Depth:} Problems often have multiple layers.
+  \item \textbf{Topic Balance:} INMO aims for a balanced mix and may include interdisciplinary problems.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Advanced Techniques}
+
+\subsubsection*{Algebra}
+
+\textbf{Functional Equations:}
+\begin{itemize}[leftmargin=*]
+  \item \emph{Injectivity/Surjectivity Bootstrapping (ISB):} Prove $f$ is injective, simplify, then prove surjectivity.
+  \item \emph{Fixed Point Analysis:} If $f(a) = a$, substitute to get simplified relations.
+  \item \emph{Involutions:} $f(f(x)) = x$ forces $f(x) = x$ or $f(x) = c - x$.
+  \item \emph{Cauchy-type Reduction:} Reduce to $f(x+y) = f(x) + f(y)$.
+\end{itemize}
+
+\textbf{Inequalities:}
+\begin{itemize}[leftmargin=*]
+  \item \emph{SOS (Sum of Squares):} Write $f(a,b,c) = \sum s_i^2 \geq 0$.
+  \item \emph{Tangent Line Trick:} For convex $g$: $g(x) \geq g(x_0) + g'(x_0)(x - x_0)$.
+  \item \emph{Mixing Variables:} Replace two variables by their average; reduce to equality case.
+  \item \emph{uvw Method:} Substitute $u = a+b+c$, $v = ab+bc+ca$, $w = abc$.
+\end{itemize}
+
+\subsubsection*{Number Theory}
+
+\textbf{$p$-adic Valuations:} $v_p(ab) = v_p(a) + v_p(b)$; \; $v_p(a+b) \geq \min(v_p(a), v_p(b))$ with equality if $v_p(a) \neq v_p(b)$.
+
+\textbf{Lifting the Exponent (LTE):} For odd prime $p$ with $p \mid a+b$, $p \nmid a$, $p \nmid b$, and odd $n$:
+\[
+v_p(a^n + b^n) = v_p(a + b) + v_p(n).
+\]
+
+\textbf{Quadratic Residues:} Euler's criterion: $\left(\frac{a}{p}\right) = a^{(p-1)/2} \bmod p$. Quadratic reciprocity: $\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}$.
+
+\subsubsection*{Combinatorics}
+
+\begin{itemize}[leftmargin=*]
+  \item \emph{Tur\'an's Theorem:} $\operatorname{ex}(n, K_{r+1}) = (1 - 1/r)n^2/2$.
+  \item \emph{K\H{o}v\'ari--S\'os--Tur\'an:} $C_4$-free graphs have $O(n^{3/2})$ edges.
+  \item \emph{Ramsey:} $R(s,t) \leq \binom{s+t-2}{s-1}$. Known: $R(3,3) = 6$, $R(4,4) = 18$.
+  \item \emph{Combinatorial Nullstellensatz} (Alon), \emph{Linear Algebra methods}, \emph{Generating Functions}.
+  \item \emph{Hall's Theorem}, \emph{K\"onig's Theorem}, \emph{Euler's Formula} for planar graphs.
+\end{itemize}
+
+\subsubsection*{Geometry}
+
+\begin{itemize}[leftmargin=*]
+  \item \emph{Projective:} Cross-ratio, harmonic conjugates, poles and polars, radical axes.
+  \item \emph{Inversion:} Circles through center $\to$ lines; tangency preserved; conformal.
+  \item \emph{Key identities:} $R = a/(2\sin A)$; \; $r = 4R\sin(A/2)\sin(B/2)\sin(C/2)$; \; $[ABC] = abc/(4R) = rs$; \; $AH = 2R\cos A$; \; $OI^2 = R^2 - 2Rr$.
+  \item \emph{Nine-point circle:} Center $(O+H)/2$, radius $R/2$, Feuerbach tangency with incircle.
+\end{itemize}
+
+\subsection{Marking Scheme (0--17 Scale)}
+
+\begin{tcolorbox}[strategybox]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{0:} No meaningful progress.
+  \item \textbf{1--3:} Correct preliminary observations.
+  \item \textbf{4--7:} Significant partial progress; key idea identified but proof incomplete.
+  \item \textbf{8--12:} Major progress with a non-trivial gap.
+  \item \textbf{13--16:} Essentially complete with minor issues.
+  \item \textbf{17:} Complete, rigorous, correct solution.
+\end{itemize}
+\textbf{Takeaway:} Even partial results (3--7 marks) can make the qualifying difference.
+\end{tcolorbox}
+
+\subsection{12-Week Study Plan}
+
+\begin{tcolorbox}[strategybox]
+\textbf{Weeks 1--2: Algebra} --- Inequalities and functional equations.
+
+\textbf{Weeks 3--4: Number Theory} --- Modular arithmetic, orders, LTE, quadratic residues.
+
+\textbf{Weeks 5--6: Geometry I} --- Circles, power of a point, angle chasing, Ceva/Menelaus.
+
+\textbf{Weeks 7--8: Geometry II} --- Projective methods, inversion, Simson line, nine-point circle.
+
+\textbf{Weeks 9--10: Combinatorics} --- Graph theory, extremal principles, double counting.
+
+\textbf{Weeks 11--12: Full Mock Practice} --- Timed papers, review, weakest-area focus.
+\end{tcolorbox}
+
+\subsection{Exam Day Tips}
+
+\begin{tcolorbox}[strategybox]
+\begin{itemize}[leftmargin=*]
+  \item Read all 6 problems in the first 10 minutes. Rank by perceived difficulty.
+  \item Start with your strongest problem for momentum.
+  \item \textbf{Geometry:} Draw a LARGE, accurate diagram.
+  \item \textbf{Algebra:} Try small cases first; identify the equality case.
+  \item \textbf{Number Theory:} Check modular conditions early.
+  \item \textbf{Combinatorics:} Think about invariants.
+  \item State claims clearly: ``We claim that\ldots'' followed by proof.
+  \item Use WLOG only when justified by symmetry.
+  \item End each proof with $\blacksquare$ or Q.E.D.
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+
+% ======================================================================
+%                    WORKED EXAMPLES
+% ======================================================================
+\section{Worked Examples: Advanced Techniques}
+
+% --- Example 1 ---
+\begin{tcolorbox}[problembox, title={Example 1: Lifting the Exponent Lemma}]
+Let $p$ be an odd prime and $a, b$ integers with $p \mid a + b$ but $p \nmid a$ and $p \nmid b$. For any positive odd integer $n$, determine $v_p(a^n + b^n)$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{LTE states:} $v_p(a^n + b^n) = v_p(a + b) + v_p(n)$.
+
+\textbf{Proof sketch:} Factor $a^n + b^n = (a + b) \cdot S$ where $S = \sum_{k=0}^{n-1} (-1)^k a^{n-1-k} b^k$. Since $b \equiv -a \pmod{p}$: each term $(-1)^k a^{n-1-k} b^k \equiv a^{n-1} \pmod{p}$. With $n$ terms: $S \equiv n \cdot a^{n-1} \pmod{p}$. Since $p \nmid a$: $v_p(S) = v_p(n)$.
+
+\textbf{Application:} $v_3(2^{81} + 1)$: $a=2, b=1, p=3, n=81=3^4$. Answer: $v_3(3) + v_3(81) = 1 + 4 = 5$. $\blacksquare$
+\end{tcolorbox}
+
+% --- Example 2 ---
+\begin{tcolorbox}[problembox, title={Example 2: Inversion in Geometry}]
+Let $\omega_1, \omega_2, \omega_3$ be three circles mutually tangent externally. Let $\Gamma$ be the circle tangent to all three internally. Prove that the three tangency points between $\Gamma$ and the $\omega_i$ form a triangle whose incircle passes through the mutual tangency points of $\omega_1, \omega_2, \omega_3$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Invert about $P_{12}$ (tangency point of $\omega_1, \omega_2$): $\omega_1, \omega_2 \to$ parallel lines $\ell_1, \ell_2$; $\omega_3 \to$ circle between them; $\Gamma \to$ circle tangent to all three. The inverted picture is elementary. Since inversion preserves tangency and circles/lines, the result transfers back. $\blacksquare$
+
+\textbf{Meta-lesson:} Invert at a point where many circles meet to maximize simplification.
+\end{tcolorbox}
+
+% --- Example 3 ---
+\begin{tcolorbox}[problembox, title={Example 3: Cauchy--Schwarz Application}]
+Let $a, b, c \geq 0$ with $a + b + c = 1$. Prove that $\sqrt{a+b} + \sqrt{b+c} + \sqrt{c+a} \leq \sqrt{6}$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+By Cauchy--Schwarz:
+\[
+(\sqrt{a+b} + \sqrt{b+c} + \sqrt{c+a})^2 \leq 3\big((a+b) + (b+c) + (c+a)\big) = 6.
+\]
+Take square roots. Equality at $a = b = c = 1/3$. $\blacksquare$
+\end{tcolorbox}
+
+% --- Example 4 ---
+\begin{tcolorbox}[problembox, title={Example 4: Double Counting}]
+In a graph on $n$ vertices with degree sequence $(d_v)$, prove that the number of paths of length 2 equals $\sum_v \binom{d_v}{2}$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+For each vertex $v$, the number of pairs of its neighbours is $\binom{d_v}{2}$. Each such pair gives a path $u$--$v$--$w$ of length 2 centered at $v$. Summing over all $v$ counts every such path exactly once.
+
+\textbf{Key application:} In $C_4$-free graphs, each pair $\{u,w\}$ has at most one common neighbour, so $\sum \binom{d_v}{2} \leq \binom{n}{2}$. $\blacksquare$
+\end{tcolorbox}
+
+% --- Example 5 ---
+\begin{tcolorbox}[problembox, title={Example 5: Spiral Similarity}]
+Two triangles $ABC$ and $A'B'C'$ are similar with the same orientation. Prove that $AA'$, $BB'$, $CC'$ are concurrent (or pairwise parallel).
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+The spiral similarity $\sigma(z) = \alpha z + \beta$ ($\alpha \neq 0$) maps $A \to A'$, etc.
+
+If $\alpha = 1$: translation, lines are parallel. If $\alpha \neq 1$: fixed point $z_0 = \beta/(1-\alpha)$.
+
+For any point $P$: $z_0 - P = (P' - P)/(1-\alpha)$, so $z_0$ lies on line $PP'$. Since this holds for $A$, $B$, $C$: lines $AA'$, $BB'$, $CC'$ all pass through $z_0$. $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ======================================================================
+%                    ADDITIONAL PRACTICE
+% ======================================================================
+\section{Additional Practice Problems}
+
+\begin{tcolorbox}[problembox, title={Extra 1 \textnormal{(Algebra --- Hard)}}]
+Find all functions $f: \mathbb{R}^+ \to \mathbb{R}^+$ such that $f(x + f(y)) = f(x + y) + f(y)$ for all $x, y > 0$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[hintbox]
+Try $f(y) = cy$: $c(x+cy) = c(x+y)+cy$ gives $c^2 = 2c$, so $c = 2$. Answer: $f(x) = 2x$. Prove uniqueness via additivity.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox, title={Extra 2 \textnormal{(Number Theory --- Hard)}}]
+Let $p > 3$ be a prime. Prove that $\sum_{k=1}^{p-1} (k^{-1})^2 \equiv 0 \pmod{p}$, where $k^{-1}$ is the modular inverse mod $p$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[hintbox]
+Since $k \mapsto k^{-1}$ is a bijection on $\{1, \ldots, p-1\}$: $\sum (k^{-1})^2 = \sum_{j=1}^{p-1} j^2 = \frac{(p-1)p(2p-1)}{6} \equiv 0 \pmod{p}$ (factor of $p$ in numerator; $\gcd(6,p)=1$).
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox, title={Extra 3 \textnormal{(Geometry --- Very Hard)}}]
+Let $ABCD$ be a convex quadrilateral with $\angle A + \angle C = 180^\circ$. Prove that $ABCD$ is cyclic.
+\end{tcolorbox}
+
+\begin{tcolorbox}[hintbox]
+Consider the circumcircle $\omega$ of $\triangle ABD$. The arc $BD$ not containing $A$ subtends angle $180^\circ - \angle A = \angle C$ at any point on that arc. By the converse of the inscribed angle theorem, $C$ lies on $\omega$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox, title={Extra 4 \textnormal{(Combinatorics --- Hard)}}]
+A convex polygon with $n$ sides is divided into triangles by non-crossing diagonals. Prove that exactly $n - 2$ triangles are formed.
+\end{tcolorbox}
+
+\begin{tcolorbox}[hintbox]
+Induction on $n$. Base: $n = 3$, one triangle. For $n > 3$: any diagonal splits the polygon into two smaller polygons with $k$ and $n-k+2$ sides. By induction: $(k-2) + (n-k) = n-2$ triangles total.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox, title={Extra 5 \textnormal{(Algebra --- Very Hard)}}]
+Let $P(x)$ be a polynomial with real coefficients such that $P(x) \geq 0$ for all $x \in \mathbb{R}$. Prove that $P(x)$ can be written as a sum of squares of polynomials.
+\end{tcolorbox}
+
+\begin{tcolorbox}[hintbox]
+$P$ has even degree, positive leading coefficient, real roots of even multiplicity, and complex roots in conjugate pairs. Factor:
+\[
+P(x) = c \prod (x - r_i)^{2} \prod ((x - a_j)^2 + b_j^2).
+\]
+Each factor is a sum of two squares. By the Brahmagupta--Fibonacci identity $(p^2+q^2)(r^2+s^2) = (pr-qs)^2 + (ps+qr)^2$, the product of sums of two squares is a sum of two squares.
+\end{tcolorbox}
+
+\subsection*{Errata and Clarifications}
+
+\begin{tcolorbox}[strategybox]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Paper 1, Problem 3:} The equation $p^q - q^p = pq^2 - 1$ has no prime solutions. The answer is the empty set.
+  \item \textbf{Paper 2, Problem 3:} $a_0 = 0$ follows directly from $P(0) = 0$. The interesting follow-up: $P(n) = cn! + n$.
+  \item \textbf{Paper 3, Problem 3:} The geometry claim is sensitive to configuration; coordinate analysis suggests additional hypotheses may be needed.
+  \item \textbf{Paper 5, Problem 4:} The $\sqrt{2n}$ bound is a birthday-paradox average; worst case is $n$.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

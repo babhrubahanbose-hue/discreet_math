@@ -1,0 +1,2270 @@
+% ══════════════════════════════════════════════════════════════
+% CHAPTER 6: OPERATOR THEORY AND VON NEUMANN ALGEBRAS
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Operator Theory and Von Neumann Algebras}
+
+\section{Bounded Operators on Hilbert Space}
+
+Throughout this chapter, $H$ denotes a complex, separable Hilbert space with inner
+product $\langle\cdot,\cdot\rangle$ linear in the second argument.
+
+\begin{definition}[Bounded Linear Operator]
+A linear map $T:H\to H$ is \emph{bounded} if the \emph{operator norm}
+\[
+   \|T\| \;:=\; \sup_{\substack{u\in H\\\|u\|=1}} \|Tu\|
+   \;=\; \sup_{\substack{u,v\in H\\\|u\|=\|v\|=1}} |\langle Tu,v\rangle|
+\]
+is finite.  The collection of all bounded linear operators on $H$ is denoted
+$\mathcal{B}(H)$.
+\end{definition}
+
+\begin{theorem}[Properties of the Operator Norm]
+\label{thm:opnorm}
+$(\mathcal{B}(H),\|\cdot\|)$ is a Banach algebra, i.e.\
+\begin{enumerate}[(i)]
+\item $\|T+S\|\le\|T\|+\|S\|$, \quad $\|\alpha T\|=|\alpha|\,\|T\|$.
+\item $\|TS\|\le\|T\|\,\|S\|$ \; (submultiplicativity).
+\item $\|I\|=1$.
+\item $\mathcal{B}(H)$ is complete in this norm.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is standard from linearity and the triangle inequality in $H$.
+
+(ii) $\|TSu\|\le\|T\|\,\|Su\|\le\|T\|\,\|S\|\,\|u\|$.
+
+(iii) $\|Iu\|=\|u\|$ for all $u$, so $\|I\|=1$.
+
+(iv) Let $(T_n)$ be Cauchy in $\mathcal{B}(H)$. For each $u\in H$, $\|T_nu-T_mu\|\le
+\|T_n-T_m\|\,\|u\|\to 0$, so $T_nu$ converges to some $Tu$. Linearity of $T$ follows
+from linearity of each $T_n$. For boundedness: $\|Tu\|=\lim\|T_nu\|\le
+(\limsup\|T_n\|)\|u\|<\infty$. Finally $\|T-T_n\|\to 0$ by a standard
+$\epsilon/3$-argument.
+\end{proof}
+
+\section{The Adjoint Operator and Special Classes}
+
+\begin{theorem}[Existence of the Adjoint]
+For every $T\in\mathcal{B}(H)$ there exists a unique $T^*\in\mathcal{B}(H)$ satisfying
+\[
+   \langle Tu,v\rangle \;=\; \langle u,T^*v\rangle
+   \qquad\text{for all } u,v\in H.
+\]
+Moreover $\|T^*\|=\|T\|$ and $\|T^*T\|=\|T\|^2$.
+\end{theorem}
+
+\begin{proof}
+Fix $v\in H$.  The map $u\mapsto\langle Tu,v\rangle$ is a bounded linear functional
+with norm $\le\|T\|\,\|v\|$.  By the Riesz Representation Theorem, there exists a
+unique $w\in H$ with $\langle Tu,v\rangle=\langle u,w\rangle$ and $\|w\|\le\|T\|\,\|v\|$.
+Define $T^*v:=w$.  Uniqueness of $w$ gives linearity of $T^*$; the bound
+$\|T^*v\|\le\|T\|\,\|v\|$ gives $\|T^*\|\le\|T\|$.  Symmetrically
+$\|T\|=\|T^{**}\|\le\|T^*\|$, so $\|T^*\|=\|T\|$.
+
+For the $C^*$-identity: $\|T^*T\|\le\|T^*\|\,\|T\|=\|T\|^2$. Conversely,
+$\|Tu\|^2=\langle Tu,Tu\rangle=\langle u,T^*Tu\rangle\le\|T^*T\|\,\|u\|^2$,
+so $\|T\|^2\le\|T^*T\|$.
+\end{proof}
+
+\begin{definition}[Special Classes of Operators]
+Let $T\in\mathcal{B}(H)$.
+\begin{enumerate}[(i)]
+\item $T$ is \emph{self-adjoint} (Hermitian) if $T=T^*$.
+\item $T$ is \emph{unitary} if $T^*T=TT^*=I$.
+\item $T$ is \emph{normal} if $TT^*=T^*T$.
+\item $T$ is a \emph{(orthogonal) projection} if $T=T^*=T^2$.
+\item $T$ is \emph{positive} ($T\ge 0$) if $T=T^*$ and $\langle Tu,u\rangle\ge 0$ for all $u$.
+\item $T$ is \emph{compact} if $T$ maps bounded sets to relatively compact sets.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Properties of the Adjoint Map]
+\label{lem:adjointprops}
+For all $S,T\in\mathcal{B}(H)$ and $\alpha\in\mathbb{C}$:
+\begin{enumerate}[(i)]
+\item $(S+T)^*=S^*+T^*$, \quad $(\alpha T)^*=\overline{\alpha}\,T^*$.
+\item $(ST)^*=T^*S^*$.
+\item $T^{**}=T$.
+\item $\|T^*T\|=\|T\|^2$ \quad ($C^*$-identity).
+\item If $T$ is self-adjoint, $\sigma(T)\subseteq\mathbb{R}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i)--(iv) follow directly from the definition and the Riesz representation argument.
+
+(v) Suppose $T=T^*$ and $\lambda=a+bi$ with $b\neq 0$. Then for $\|u\|=1$:
+$\|(T-\lambda I)u\|^2=\|(T-aI)u\|^2+b^2\ge b^2>0$.  So $T-\lambda I$ is bounded
+below.  Similarly $T-\bar{\lambda}I$ is bounded below, so $T-\lambda I$ has dense range.
+Hence $\lambda\notin\sigma(T)$.
+\end{proof}
+
+\section{The Spectral Theorem for Bounded Self-Adjoint Operators}
+
+We present the full proof via the $C^*$-algebra approach.
+
+\begin{definition}[Spectrum]
+The \emph{spectrum} of $T\in\mathcal{B}(H)$ is
+$\sigma(T)=\{\lambda\in\mathbb{C} : T-\lambda I \text{ is not invertible in }\mathcal{B}(H)\}$.
+For self-adjoint $T$, $\sigma(T)\subseteq[\,m,M\,]$ where
+$m=\inf_{\|u\|=1}\langle Tu,u\rangle$, $M=\sup_{\|u\|=1}\langle Tu,u\rangle$.
+\end{definition}
+
+\begin{definition}[Gelfand Transform]
+Let $\mathcal{A}$ be a commutative unital $C^*$-algebra.  The \emph{Gelfand spectrum}
+$\Omega(\mathcal{A})$ is the set of nonzero multiplicative linear functionals
+(characters) $\omega:\mathcal{A}\to\mathbb{C}$, equipped with the weak-$*$ topology.
+The \emph{Gelfand transform} is
+$\Gamma:\mathcal{A}\to C(\Omega(\mathcal{A}))$, $\;\Gamma(a)(\omega)=\omega(a)$.
+\end{definition}
+
+\begin{theorem}[Gelfand--Naimark Theorem for Commutative $C^*$-Algebras]
+\label{thm:gelfandnaimark}
+If $\mathcal{A}$ is a commutative unital $C^*$-algebra, then
+$\Gamma:\mathcal{A}\to C(\Omega(\mathcal{A}))$ is an isometric $*$-isomorphism.
+\end{theorem}
+
+\begin{theorem}[Continuous Functional Calculus]
+\label{thm:contfuncalc}
+Let $T\in\mathcal{B}(H)$ be normal.  There exists a unique isometric $*$-homomorphism
+$\Phi:C(\sigma(T))\to\mathcal{B}(H)$ such that $\Phi(1)=I$ and $\Phi(\mathrm{id})=T$
+where $\mathrm{id}(\lambda)=\lambda$.  We write $f(T):=\Phi(f)$.  Moreover
+$\sigma(f(T))=f(\sigma(T))$ for all $f\in C(\sigma(T))$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{A}=C^*(T,I)$, the $C^*$-subalgebra of $\mathcal{B}(H)$ generated by $T$
+and $I$.  Since $T$ is normal, $\mathcal{A}$ is commutative.  The Gelfand spectrum
+$\Omega(\mathcal{A})$ can be identified with $\sigma(T)$ via $\omega\mapsto\omega(T)$:
+this is a homeomorphism because every character is determined by its value on the
+generator $T$.  The Gelfand transform $\Gamma:\mathcal{A}\to C(\sigma(T))$ is an
+isometric $*$-isomorphism by Theorem~\ref{thm:gelfandnaimark}.  Define
+$\Phi=\Gamma^{-1}$.  Then $\Phi(1)=\Gamma^{-1}(1)=I$ and
+$\Phi(\mathrm{id})=\Gamma^{-1}(\mathrm{id})=T$.
+\end{proof}
+
+\begin{theorem}[Spectral Theorem for Bounded Self-Adjoint Operators]
+\label{thm:spectralsa}
+Let $T\in\mathcal{B}(H)$ be self-adjoint with $\sigma(T)\subseteq[m,M]$.  There exists
+a unique \emph{projection-valued measure} (spectral measure)
+$E:\mathcal{B}(\mathbb{R})\to\mathcal{B}(H)$ supported on $\sigma(T)$ such that
+\[
+   T = \int_{\sigma(T)} \lambda\,dE(\lambda),
+\]
+meaning $\langle Tu,v\rangle=\int_{\sigma(T)}\lambda\,d\langle E(\lambda)u,v\rangle$
+for all $u,v\in H$.  Moreover, $E$ satisfies:
+\begin{enumerate}[(a)]
+\item Each $E(\Delta)$ is an orthogonal projection.
+\item $E(\emptyset)=0$, $E(\sigma(T))=I$.
+\item $E(\Delta_1\cap\Delta_2)=E(\Delta_1)E(\Delta_2)$.
+\item For pairwise disjoint $\{\Delta_k\}$:
+      $E\bigl(\bigcup_k\Delta_k\bigr)=\sum_k E(\Delta_k)$ (SOT convergence).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Continuous functional calculus.}
+By Theorem~\ref{thm:contfuncalc}, we have an isometric $*$-homomorphism
+$\Phi:C(\sigma(T))\to\mathcal{B}(H)$ with $\Phi(\mathrm{id})=T$.
+
+\textbf{Step 2: Positive linear functionals and measures.}
+For each $u\in H$, define $\mu_u:C(\sigma(T))\to\mathbb{C}$ by
+$\mu_u(f)=\langle\Phi(f)u,u\rangle$.  Since $\Phi$ is a $*$-homomorphism,
+$f\ge 0\Rightarrow\Phi(f)\ge 0\Rightarrow\mu_u(f)\ge 0$.  By the Riesz--Markov
+Representation Theorem, $\mu_u$ extends to a unique regular Borel measure on
+$\sigma(T)$ with $\mu_u(\sigma(T))=\|u\|^2$.
+
+\textbf{Step 3: Polarization and sesquilinear form.}
+For $u,v\in H$, define the complex measure
+$\mu_{u,v}=\tfrac{1}{4}\sum_{k=0}^{3}i^k\mu_{u+i^kv}$
+(polarization identity).  Then $\langle\Phi(f)u,v\rangle=\int f\,d\mu_{u,v}$ for all
+$f\in C(\sigma(T))$.
+
+\textbf{Step 4: Extension to Borel functions.}
+For each Borel set $\Delta\subseteq\sigma(T)$, the map
+$(u,v)\mapsto\mu_{u,v}(\Delta)$ is a bounded sesquilinear form with
+$|\mu_{u,v}(\Delta)|\le\|u\|\,\|v\|$ (since $\mu_u$ is a probability-like measure).
+By the Riesz lemma for sesquilinear forms, there exists a unique operator
+$E(\Delta)\in\mathcal{B}(H)$ with
+$\langle E(\Delta)u,v\rangle=\mu_{u,v}(\Delta)$.
+
+\textbf{Step 5: $E(\Delta)$ is a projection.}
+For the characteristic function $\mathbf{1}_\Delta$, we have
+$\mathbf{1}_\Delta^2=\mathbf{1}_\Delta=\overline{\mathbf{1}_\Delta}$.
+The functional calculus (extended to bounded Borel functions by monotone class
+arguments) preserves products:
+$E(\Delta)^2=\Phi(\mathbf{1}_\Delta^2)=\Phi(\mathbf{1}_\Delta)=E(\Delta)$
+and $E(\Delta)^*=\Phi(\overline{\mathbf{1}_\Delta})=E(\Delta)$.
+So $E(\Delta)$ is an orthogonal projection.
+
+\textbf{Step 6: Countable additivity.}
+For pairwise disjoint $\{\Delta_k\}$,
+$\langle E(\bigcup\Delta_k)u,u\rangle=\mu_u(\bigcup\Delta_k)=\sum_k\mu_u(\Delta_k)=
+\sum_k\langle E(\Delta_k)u,u\rangle$ by countable additivity of $\mu_u$.
+Since convergence in the inner product against arbitrary $u$ gives SOT convergence
+of orthogonal projections to orthogonal complements, we obtain
+$E(\bigcup\Delta_k)=\sum_k E(\Delta_k)$ in SOT.
+
+\textbf{Step 7: The integral representation.}
+By construction, $\langle Tu,v\rangle=\langle\Phi(\mathrm{id})u,v\rangle=
+\int_{\sigma(T)}\lambda\,d\mu_{u,v}(\lambda)=\int\lambda\,d\langle E(\lambda)u,v\rangle$.
+
+\textbf{Step 8: Uniqueness.}
+If $E'$ is another such spectral measure, then
+$\int f\,d\langle E'u,u\rangle=\langle f(T)u,u\rangle=\int f\,d\langle Eu,u\rangle$
+for all $f\in C(\sigma(T))$.  By uniqueness in the Riesz--Markov theorem,
+$\langle E'(\Delta)u,u\rangle=\langle E(\Delta)u,u\rangle$ for all $u$ and all Borel
+$\Delta$, hence $E'=E$.
+\end{proof}
+
+\begin{corollary}[Spectral Mapping]
+\label{cor:specmap}
+For bounded self-adjoint $T$ and continuous $f:\sigma(T)\to\mathbb{R}$,
+$\sigma(f(T))=f(\sigma(T))$.
+\end{corollary}
+
+\begin{proof}
+$\lambda\in\sigma(f(T))$ iff $f(T)-\lambda I$ is not invertible iff
+$\Phi(f-\lambda)$ is not invertible iff $f-\lambda$ vanishes somewhere on
+$\sigma(T)$ (since $\Phi$ is isometric: $\|\Phi(g)\|=\|g\|_\infty$) iff
+$\lambda\in f(\sigma(T))$.
+\end{proof}
+
+\section{The Spectral Theorem for Compact Self-Adjoint Operators}
+
+\begin{theorem}[Hilbert--Schmidt Theorem]
+\label{thm:hilbertschmidt}
+Let $T\in\mathcal{B}(H)$ be compact and self-adjoint.  Then:
+\begin{enumerate}[(i)]
+\item The eigenvalues $\{\lambda_n\}$ of $T$ are real, at most countable, and can
+      accumulate only at $0$.
+\item Eigenvectors corresponding to distinct eigenvalues are orthogonal.
+\item $H=\ker(T)\oplus\overline{\operatorname{span}\{e_n\}}$ where $\{e_n\}$ is an
+      orthonormal basis of eigenvectors for $(\ker T)^\perp$.
+\item $T=\sum_n\lambda_n\langle\cdot,e_n\rangle e_n$ (norm convergence).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Existence of an eigenvalue achieving $\|T\|$.}
+Since $T=T^*$, we have $\|T\|=\sup_{\|u\|=1}|\langle Tu,u\rangle|$.  Choose a
+sequence $(u_k)$ with $\|u_k\|=1$ and $|\langle Tu_k,u_k\rangle|\to\|T\|$.
+Passing to a subsequence, $\langle Tu_k,u_k\rangle\to\lambda$ where
+$|\lambda|=\|T\|$.  Since $T$ is compact, $Tu_k$ has a convergent subsequence.
+Compute:
+\[
+  \|Tu_k-\lambda u_k\|^2 = \|Tu_k\|^2 - 2\lambda\langle Tu_k,u_k\rangle + \lambda^2
+  \;\le\; \|T\|^2 - 2\lambda\langle Tu_k,u_k\rangle + \lambda^2 \;\to\; 0.
+\]
+So $Tu_{k_j}\to\lambda e$ for some unit vector $e$, and $u_{k_j}\to e/1=e$, giving
+$Te=\lambda e$.
+
+\textbf{Step 2: Eigenspaces are finite-dimensional for $\lambda\neq 0$.}
+If $\dim\ker(T-\lambda I)=\infty$, choose an orthonormal sequence $(e_n)$ in this
+eigenspace.  Then $Te_n=\lambda e_n$ and $\|Te_m-Te_n\|=|\lambda|\sqrt{2}$ for
+$m\neq n$, contradicting compactness.
+
+\textbf{Step 3: Inductive construction.}
+Let $\lambda_1$ achieve $\|T\|$, and $H_1=\ker(T-\lambda_1 I)^\perp$.  Since $T$ is
+self-adjoint, $T(H_1)\subseteq H_1$, so $T|_{H_1}$ is a compact self-adjoint operator.
+Apply Step~1 to obtain $\lambda_2$ with $|\lambda_2|\le|\lambda_1|$.  Continue
+inductively.  If $\lambda_n\not\to 0$, we could extract an orthonormal sequence
+$(e_n)$ with $\|Te_n\|\ge\epsilon>0$, contradicting compactness.
+
+\textbf{Step 4: Completeness.}
+Let $W=\overline{\bigoplus_n\ker(T-\lambda_nI)}$.  Then $T|_{W^\perp}$ is compact and
+self-adjoint on $W^\perp$.  If $W^\perp\neq\ker T$, then by Step~1, $T|_{W^\perp}$ has
+a nonzero eigenvalue, contradiction.  Hence $W^\perp=\ker T$.
+\end{proof}
+
+\section{Von Neumann Algebras}
+
+\begin{definition}[Operator Topologies on $\mathcal{B}(H)$]
+Let $(T_\alpha)$ be a net in $\mathcal{B}(H)$.
+\begin{enumerate}[(i)]
+\item \emph{Weak Operator Topology (WOT):}
+$T_\alpha\xrightarrow{\mathrm{WOT}} T$ iff
+$\langle T_\alpha u,v\rangle\to\langle Tu,v\rangle$ for all $u,v\in H$.
+\item \emph{Strong Operator Topology (SOT):}
+$T_\alpha\xrightarrow{\mathrm{SOT}} T$ iff
+$\|T_\alpha u - Tu\|\to 0$ for all $u\in H$.
+\item \emph{Norm topology:} $\|T_\alpha - T\|\to 0$.
+\end{enumerate}
+We have: norm $\Rightarrow$ SOT $\Rightarrow$ WOT.
+\end{definition}
+
+\begin{definition}[Commutant]
+For $\mathcal{S}\subseteq\mathcal{B}(H)$, the \emph{commutant} is
+$\mathcal{S}'=\{T\in\mathcal{B}(H) : TS=ST\text{ for all }S\in\mathcal{S}\}$.
+The \emph{double commutant} is $\mathcal{S}''=(\mathcal{S}')'$.
+\end{definition}
+
+\begin{definition}[Von Neumann Algebra]
+A \emph{von Neumann algebra} is a unital $*$-subalgebra
+$\mathcal{M}\subseteq\mathcal{B}(H)$ that is closed in the WOT.
+Equivalently, by the Double Commutant Theorem below, $\mathcal{M}=\mathcal{M}''$.
+\end{definition}
+
+\begin{lemma}[Basic Properties of the Commutant]
+\label{lem:commutant}
+\begin{enumerate}[(i)]
+\item $\mathcal{S}\subseteq\mathcal{S}''$.
+\item $\mathcal{S}_1\subseteq\mathcal{S}_2 \Rightarrow \mathcal{S}_2'\subseteq\mathcal{S}_1'$.
+\item $\mathcal{S}'=\mathcal{S}'''$.
+\item $\mathcal{S}'$ is always WOT-closed.
+\item If $\mathcal{S}=\mathcal{S}^*$, then $\mathcal{S}'$ is a von Neumann algebra.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $S\in\mathcal{S}$ and $T\in\mathcal{S}'$, then $ST=TS$, so $S\in\mathcal{S}''$.
+
+(ii) If $T\in\mathcal{S}_2'$ then $T$ commutes with every element of
+$\mathcal{S}_2\supseteq\mathcal{S}_1$, so $T\in\mathcal{S}_1'$.
+
+(iii) $\mathcal{S}\subseteq\mathcal{S}''$ gives $\mathcal{S}'''\subseteq\mathcal{S}'$.
+Also $\mathcal{S}'\subseteq(\mathcal{S}')''=\mathcal{S}'''$.
+
+(iv) If $T_\alpha\xrightarrow{\mathrm{WOT}}T$ with each $T_\alpha\in\mathcal{S}'$,
+then for any $S\in\mathcal{S}$:
+$\langle TSu,v\rangle=\lim\langle T_\alpha Su,v\rangle=\lim\langle ST_\alpha u,v\rangle
+=\langle STu,v\rangle$, so $TS=ST$ and $T\in\mathcal{S}'$.
+
+(v) If $\mathcal{S}=\mathcal{S}^*$ and $T\in\mathcal{S}'$, then
+$\langle T^*Su,v\rangle=\overline{\langle S^*Tu,v\rangle^*}=
+\overline{\langle TS^*u,v\rangle^*}=\langle ST^*u,v\rangle$
+(using $S^*\in\mathcal{S}$), so $T^*\in\mathcal{S}'$.  Combined with (iv),
+$\mathcal{S}'$ is a von Neumann algebra.
+\end{proof}
+
+\begin{theorem}[Von Neumann Double Commutant Theorem (1929)]
+\label{thm:doublecommutant}
+Let $\mathcal{M}\subseteq\mathcal{B}(H)$ be a unital $*$-subalgebra (i.e., $I\in\mathcal{M}$
+and $\mathcal{M}^*=\mathcal{M}$).  The following are equivalent:
+\begin{enumerate}[(i)]
+\item $\mathcal{M}$ is WOT-closed.
+\item $\mathcal{M}$ is SOT-closed.
+\item $\mathcal{M}=\mathcal{M}''$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)$\Rightarrow$(ii):} Since the SOT is finer than the WOT, every WOT-closed
+set is SOT-closed.
+
+\textbf{(ii)$\Rightarrow$(iii):} We always have $\mathcal{M}\subseteq\mathcal{M}''$
+by Lemma~\ref{lem:commutant}(i).  We must show $\mathcal{M}''\subseteq\mathcal{M}$.
+Assume $\mathcal{M}$ is SOT-closed.
+
+\emph{Claim 1:} For any $T\in\mathcal{M}''$ and any $u\in H$,
+$Tu\in\overline{\mathcal{M}u}$ (the closure of $\{Su : S\in\mathcal{M}\}$).
+
+Let $K=\overline{\mathcal{M}u}$ and let $P_K$ be the orthogonal projection onto $K$.
+For every $S\in\mathcal{M}$, $S(K)\subseteq K$ (since $\mathcal{M}$ is an algebra and
+$u\in K$).  Also $S(K^\perp)\subseteq K^\perp$: if $w\perp K$ and $R\in\mathcal{M}$,
+then $\langle Sw,Ru\rangle=\langle w,S^*Ru\rangle=\langle w,(S^*R)u\rangle=0$ since
+$S^*R\in\mathcal{M}$.  So $P_K$ commutes with every $S\in\mathcal{M}$, meaning
+$P_K\in\mathcal{M}'$.  Since $T\in\mathcal{M}''$, $TP_K=P_KT$.  Now $u\in K$
+gives $P_Ku=u$, so $Tu=TP_Ku=P_KTu\in K$.  This proves Claim~1.
+
+\emph{Claim 2 (Amplification):}  Let $T\in\mathcal{M}''$ and
+$u_1,\ldots,u_n\in H$, $\epsilon>0$.  We must find $S\in\mathcal{M}$ with
+$\|Su_k-Tu_k\|<\epsilon$ for all $k$.
+
+Consider $H^{(n)}=H\oplus\cdots\oplus H$ ($n$ copies) and
+$\tilde{\mathcal{M}}=\{S^{(n)} : S\in\mathcal{M}\}$ where
+$S^{(n)}=\operatorname{diag}(S,\ldots,S)$.  The commutant of $\tilde{\mathcal{M}}$
+in $\mathcal{B}(H^{(n)})$ consists of all $n\times n$ matrices $[B_{ij}]$ with
+$B_{ij}\in\mathcal{M}'$.  (To see this: if $C$ commutes with all $S^{(n)}$, then
+examining the $(i,j)$ entry gives $C_{ij}S=SC_{ij}$ for all $S\in\mathcal{M}$.)
+
+The double commutant $\tilde{\mathcal{M}}''$ then consists of operators that commute
+with all such matrix operators, and one verifies that
+$\tilde{\mathcal{M}}''=\{T^{(n)} : T\in\mathcal{M}''\}$.
+
+Now apply Claim~1 to $\tilde{\mathcal{M}}$, $T^{(n)}$, and
+$\xi=(u_1,\ldots,u_n)\in H^{(n)}$:
+$T^{(n)}\xi\in\overline{\tilde{\mathcal{M}}\xi}$.
+Hence there exists $S\in\mathcal{M}$ with
+$\|S^{(n)}\xi-T^{(n)}\xi\|<\epsilon$, i.e.,
+$\sum_{k=1}^n\|Su_k-Tu_k\|^2<\epsilon^2$.
+
+\emph{Conclusion:}  For any SOT-basic neighborhood
+$\{R : \|Ru_k-Tu_k\|<\epsilon,\; k=1,\ldots,n\}$ of $T$, we have found
+$S\in\mathcal{M}$ in this neighborhood.  So $T\in\overline{\mathcal{M}}^{\mathrm{SOT}}=\mathcal{M}$.
+
+\textbf{(iii)$\Rightarrow$(i):} $\mathcal{M}''$ is WOT-closed by
+Lemma~\ref{lem:commutant}(iv) (applied twice).
+\end{proof}
+
+\begin{theorem}[Kaplansky Density Theorem]
+\label{thm:kaplansky}
+If $\mathcal{A}\subseteq\mathcal{B}(H)$ is a $*$-subalgebra and
+$\mathcal{M}=\overline{\mathcal{A}}^{\mathrm{SOT}}$ is the SOT-closure, then:
+\begin{enumerate}[(i)]
+\item The unit ball of $\mathcal{A}$ is SOT-dense in the unit ball of $\mathcal{M}$.
+\item The self-adjoint part of the unit ball of $\mathcal{A}$ is SOT-dense in the
+      self-adjoint part of the unit ball of $\mathcal{M}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remarkbox}
+The Kaplansky Density Theorem is essential in von Neumann algebra theory because the
+unit ball of $\mathcal{B}(H)$ is WOT-compact (by Alaoglu's theorem), and approximating
+operators in a von Neumann algebra by bounded nets from a generating $*$-subalgebra is
+fundamental to many constructions (e.g., the Tomita--Takesaki theory).
+\end{remarkbox}
+
+\begin{definition}[Murray--von Neumann Equivalence of Projections]
+\label{def:mvn-equiv}
+Two projections $p,q\in\mathcal{M}$ are \emph{Murray--von Neumann equivalent},
+written $p\sim q$, if there exists a partial isometry $v\in\mathcal{M}$ with
+$v^*v=p$ and $vv^*=q$.  We write $p\precsim q$ if $p\sim q_0\le q$ for some
+projection $q_0$.
+\end{definition}
+
+\begin{definition}[Factor and the Murray--von Neumann Classification]
+\label{def:factors}
+A von Neumann algebra $\mathcal{M}$ is a \emph{factor} if its center
+$\mathcal{Z}(\mathcal{M})=\mathcal{M}\cap\mathcal{M}'=\mathbb{C}\cdot I$.
+Factors are classified as follows:
+\begin{itemize}
+\item \textbf{Type~I$_n$ ($n\in\mathbb{N}$):} $\mathcal{M}\cong M_n(\mathbb{C})$.
+      Example: the algebra of all $n\times n$ matrices.
+\item \textbf{Type~I$_\infty$:} $\mathcal{M}\cong\mathcal{B}(H)$ for
+      infinite-dimensional $H$.
+\item \textbf{Type~II$_1$:} $\mathcal{M}$ is infinite-dimensional but admits a unique
+      faithful normal tracial state $\tau:\mathcal{M}\to\mathbb{C}$ with $\tau(I)=1$.
+      Example: the hyperfinite II$_1$ factor
+      $\mathcal{R}=\overline{\bigcup_{n=1}^\infty M_{2^n}(\mathbb{C})}^{\mathrm{WOT}}$.
+\item \textbf{Type~II$_\infty$:} $\mathcal{M}\cong\mathcal{N}\mathbin{\bar{\otimes}}\mathcal{B}(H)$ where $\mathcal{N}$ is a II$_1$ factor.
+      Admits a semifinite but not finite trace.
+\item \textbf{Type~III:} Every nonzero projection is Murray--von Neumann equivalent to
+      $I$.  No faithful normal semifinite trace exists.
+      Example: Araki--Woods factors arising from free quantum fields at finite
+      temperature; the Powers factors $\mathcal{R}_\lambda$ for $0<\lambda<1$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}
+The Murray--von Neumann classification (1936--1943) parallels the theory of cardinal
+numbers for sets: comparing projections in a factor is like comparing cardinalities.
+The existence of Type~II and~III factors --- discovered by Murray and von Neumann ---
+was one of the great surprises of twentieth-century mathematics.
+\end{remark}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that $A\ge 0$ (self-adjoint) if and only if $\langle Av,v\rangle\ge 0$ for all $v\in H$.
+\end{exercisebox}
+\begin{solution}
+$(\Rightarrow)$: By definition.  $(\Leftarrow)$: We must show $\sigma(A)\subseteq[0,\infty)$.
+If $\lambda<0$ were in $\sigma(A)$, the spectral theorem gives a nonzero projection
+$E((-\infty,0))$ and for $u=E((-\infty,0))v\neq 0$:
+$\langle Au,u\rangle=\int_{(-\infty,0)}\lambda\,d\langle E(\lambda)u,u\rangle<0$,
+contradicting positivity.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove that the commutant of a von Neumann algebra is a von Neumann algebra.
+\end{exercisebox}
+\begin{solution}
+Let $\mathcal{M}$ be a von Neumann algebra.  By Lemma~\ref{lem:commutant}(iv),
+$\mathcal{M}'$ is WOT-closed.  Since $\mathcal{M}=\mathcal{M}^*$, part (v) of the
+same lemma shows $\mathcal{M}'$ is a $*$-algebra.  It contains $I$ since $I$ commutes
+with everything.  Hence $\mathcal{M}'$ is a von Neumann algebra.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+For the unilateral shift $Se_n=e_{n+1}$ on $\ell^2(\mathbb{N})$: compute $S^*$, verify
+$S^*S=I\neq SS^*$, and identify $\sigma(S)$ and $\sigma_p(S^*)$.
+\end{exercisebox}
+\begin{solution}
+$S^*e_1=0$ and $S^*e_n=e_{n-1}$ for $n\ge 2$.  Then
+$(S^*S)e_n=S^*e_{n+1}=e_n$ for all $n$, so $S^*S=I$.  But
+$(SS^*)e_1=S(0)=0$ while $(SS^*)e_n=Se_{n-1}=e_n$ for $n\ge 2$, so
+$SS^*=I-\langle\cdot,e_1\rangle e_1\neq I$.
+
+$\|S\|=1$ so $\sigma(S)\subseteq\overline{\mathbb{D}}$.  For $|\lambda|<1$,
+$v=\sum_{n=0}^\infty\lambda^n e_{n+1}$ satisfies $S^*v=\lambda v$, so
+$\sigma_p(S^*)=\{|\lambda|<1\}$.  Since $\sigma(S^*)=\overline{\sigma(S)}$ and the
+spectrum is closed, $\sigma(S)=\overline{\mathbb{D}}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the spectral mapping theorem: $\sigma(f(T))=f(\sigma(T))$ for continuous $f$ and
+bounded normal $T$.
+\end{exercisebox}
+\begin{solution}
+By Corollary~\ref{cor:specmap} (proved above): $\lambda\in\sigma(f(T))$ iff
+$f(T)-\lambda I=\Phi(f-\lambda)$ is not invertible iff $\|f-\lambda\|_\infty^{-1}$
+does not exist iff $f-\lambda$ has a zero on $\sigma(T)$ iff $\lambda\in f(\sigma(T))$.
+The key step uses the fact that $\Phi$ is an isometric $*$-isomorphism, so $\Phi(g)$ is
+invertible iff $g$ is invertible in $C(\sigma(T))$ iff $g$ never vanishes.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show the hyperfinite II$_1$ factor
+$\mathcal{R}=\overline{\bigcup_n M_{2^n}(\mathbb{C})}^{\mathrm{WOT}}$ has a unique
+normalized trace.
+\end{exercisebox}
+\begin{solution}
+Each $M_{2^n}(\mathbb{C})$ has a unique tracial state $\tau_n(A)=2^{-n}\operatorname{Tr}(A)$.
+The embeddings $M_{2^n}\hookrightarrow M_{2^{n+1}}$ via $A\mapsto A\otimes I_2$ are
+trace-preserving: $\tau_{n+1}(A\otimes I_2)=2^{-(n+1)}\operatorname{Tr}(A)\cdot 2=\tau_n(A)$.
+So the traces are compatible and extend to $\bigcup_n M_{2^n}$.  A tracial state is
+WOT-continuous on bounded sets (since $\tau(T)=\langle T\Omega,\Omega\rangle$ in the
+GNS representation), so $\tau$ extends uniquely to $\mathcal{R}$.  For uniqueness:
+any tracial state on $\mathcal{R}$ restricts to the unique tracial state on each
+$M_{2^n}$, so it agrees with $\tau$ on a SOT-dense subalgebra, hence everywhere.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Let $T\in\mathcal{B}(H)$ be normal with $\sigma(T)=\{z\in\mathbb{C}:|z|=1\}$.
+Show that $T$ is unitary.
+\end{exercisebox}
+\begin{solution}
+By the spectral theorem, $T=\int_{\sigma(T)}z\,dE(z)$.  Then
+$T^*T=\int|z|^2\,dE(z)=\int 1\,dE(z)=I$ since $|z|=1$ on $\sigma(T)$.
+Similarly $TT^*=I$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Let $P$ and $Q$ be orthogonal projections.  Show that $PQ$ is a projection if and only
+if $PQ=QP$.
+\end{exercisebox}
+\begin{solution}
+$(\Leftarrow)$: If $PQ=QP$, then $(PQ)^*=Q^*P^*=QP=PQ$ and $(PQ)^2=PQPQ=P^2Q^2=PQ$.
+
+$(\Rightarrow)$: If $PQ$ is a projection, then $PQ=(PQ)^*=QP$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Let $\mathcal{M}$ be a Type~II$_1$ factor with trace $\tau$, and let $p,q$ be projections
+in $\mathcal{M}$.  Show $p\precsim q$ if and only if $\tau(p)\le\tau(q)$.
+\end{exercisebox}
+\begin{solution}
+$(\Rightarrow)$: If $p\sim q_0\le q$ via partial isometry $v$, then
+$\tau(p)=\tau(v^*v)=\tau(vv^*)=\tau(q_0)\le\tau(q)$
+(trace property and $q_0\le q\Rightarrow\tau(q_0)\le\tau(q)$).
+
+$(\Leftarrow)$: In a Type~II$_1$ factor, the trace takes all values in $[0,1]$ on
+projections (this is the ``comparison theorem'' for II$_1$ factors).  If
+$\tau(p)\le\tau(q)$, there exists a subprojection $q_0\le q$ with $\tau(q_0)=\tau(p)$.
+In a factor, $\tau(p)=\tau(q_0)$ implies $p\sim q_0$ (since any two projections with the
+same trace are equivalent in a II$_1$ factor), hence $p\precsim q$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove that a von Neumann algebra $\mathcal{M}$ is a factor if and only if for any two
+nonzero projections $p,q\in\mathcal{M}$, there exists a unitary $u\in\mathcal{M}$ such
+that $upu^*q\neq 0$.
+\end{exercisebox}
+\begin{solution}
+$(\Rightarrow)$: In a factor, the center is trivial.  If $p$ and $q$ are nonzero projections
+with $upu^*\perp q$ for all unitaries $u$, then $z=\bigvee_u upu^*$ is a central projection
+(invariant under conjugation by all unitaries) with $z\le I-q$.  Since $p\le z$ and
+$p\neq 0$, $z\neq 0$.  But $z\neq I$ since $q\neq 0$ and $zq=0$.  This contradicts
+$\mathcal{Z}(\mathcal{M})=\mathbb{C}\cdot I$.
+
+$(\Leftarrow)$: If $\mathcal{M}$ is not a factor, there exists a nontrivial central
+projection $z$ with $0\neq z\neq I$.  Set $p=z$, $q=I-z$.  For any unitary $u$,
+$upu^*=uzu^*=z$ (since $z$ is central), so $upu^*q=z(I-z)=0$, contradicting the
+hypothesis.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Let $T\in\mathcal{B}(H)$ be compact and self-adjoint with eigenvalues
+$\lambda_1\ge\lambda_2\ge\cdots$.  Prove the min-max characterization
+\[
+  \lambda_k = \min_{\dim V=k-1}\;\max_{\substack{u\perp V\\\|u\|=1}} \langle Tu,u\rangle.
+\]
+\end{exercisebox}
+\begin{solution}
+Let $\{e_n\}$ be the orthonormal eigenbasis with $Te_n=\lambda_n e_n$.  For
+$V=\operatorname{span}\{e_1,\ldots,e_{k-1}\}$: if $u\perp V$ with $\|u\|=1$, then
+$u=\sum_{n\ge k}c_ne_n$ and $\langle Tu,u\rangle=\sum_{n\ge k}|c_n|^2\lambda_n\le\lambda_k$.
+Equality at $u=e_k$.  So the min over $(k{-}1)$-dimensional $V$ is $\le\lambda_k$.
+
+Conversely, for any $V$ with $\dim V=k-1$,
+$\operatorname{span}\{e_1,\ldots,e_k\}\cap V^\perp$ has dimension $\ge 1$.  Pick unit
+$u$ in this intersection: $\langle Tu,u\rangle\ge\lambda_k$ (since $u$ is a combination of
+$e_1,\ldots,e_k$ with eigenvalues $\ge\lambda_k$).  So
+$\max_{u\perp V}\langle Tu,u\rangle\ge\lambda_k$ for all $V$, giving the min $=\lambda_k$.
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+% CHAPTER 7: ERGODIC THEORY
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Ergodic Theory}
+
+\section{Measure-Preserving Dynamical Systems}
+
+\begin{definition}[Measure-Preserving System]
+A \emph{measure-preserving dynamical system} (m.p.s.) is a quadruple
+$(X,\mathcal{F},\mu,T)$ where $(X,\mathcal{F},\mu)$ is a probability space and
+$T:X\to X$ is a measurable map satisfying $\mu(T^{-1}A)=\mu(A)$ for all
+$A\in\mathcal{F}$.  The associated \emph{Koopman operator} is
+$U_T:L^2(\mu)\to L^2(\mu)$, $(U_Tf)(x)=f(Tx)$.
+\end{definition}
+
+\begin{lemma}[Koopman Operator is Unitary]
+If $T$ is invertible and measure-preserving, then $U_T$ is a unitary operator on $L^2(\mu)$.
+\end{lemma}
+
+\begin{proof}
+$\langle U_Tf,U_Tg\rangle = \int f(Tx)\overline{g(Tx)}\,d\mu(x) =
+\int f\bar{g}\,d(\mu\circ T^{-1}) = \int f\bar{g}\,d\mu = \langle f,g\rangle$.
+So $U_T$ is an isometry.  Since $T$ is invertible, $U_T^{-1}=U_{T^{-1}}$, so
+$U_T$ is surjective, hence unitary.
+\end{proof}
+
+\begin{definition}[Classical Examples]
+\begin{enumerate}[(i)]
+\item \textbf{Irrational rotation.} $X=[0,1)$, $\mu=\text{Lebesgue}$,
+      $T_\alpha(x)=x+\alpha\pmod{1}$ for irrational $\alpha$.
+\item \textbf{Bernoulli shift.} $X=\{0,1\}^{\mathbb{Z}}$,
+      $\mu=(\tfrac{1}{2},\tfrac{1}{2})^{\otimes\mathbb{Z}}$,
+      $(Tx)_n=x_{n+1}$.
+\item \textbf{Doubling map (Baker's map).} $X=[0,1)$, $\mu=\text{Lebesgue}$,
+      $T(x)=2x\pmod{1}$.
+\item \textbf{Arnold's cat map.} $X=\mathbb{T}^2=\mathbb{R}^2/\mathbb{Z}^2$,
+      $\mu=\text{Lebesgue}$,
+      $T\bigl(\begin{smallmatrix}x\\y\end{smallmatrix}\bigr)=
+      \bigl(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\bigr)
+      \bigl(\begin{smallmatrix}x\\y\end{smallmatrix}\bigr)\pmod{1}$.
+      This is measure-preserving since $\det\bigl(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\bigr)=1$.
+\end{enumerate}
+\end{definition}
+
+\section{Von Neumann Mean Ergodic Theorem}
+
+\begin{theorem}[Von Neumann Mean Ergodic Theorem (1931)]
+\label{thm:meanergodic}
+Let $U$ be a unitary operator on a Hilbert space $H$, and let $P$ be the orthogonal
+projection onto the closed subspace $\operatorname{Fix}(U)=\{g\in H : Ug=g\}$.
+Then for every $f\in H$:
+\[
+   A_Nf \;:=\; \frac{1}{N}\sum_{n=0}^{N-1} U^n f \;\xrightarrow{N\to\infty}\; Pf
+   \quad\text{in norm}.
+\]
+\end{theorem}
+
+\begin{proof}
+We decompose $H=M\oplus K$ where $M=\operatorname{Fix}(U)$ and
+$K=\overline{(I-U)H}$, and show convergence on each summand.
+
+\textbf{Step 1: $M\perp K$.}
+Let $g\in M$ and $h=(I-U)w$ for some $w\in H$.  Then
+$\langle g,h\rangle=\langle g,w\rangle-\langle g,Uw\rangle=\langle g,w\rangle-\langle U^*g,w\rangle=0$
+since $U^*g=g$ (as $Ug=g$ and $U$ is unitary).
+By continuity of the inner product, $g\perp\overline{(I-U)H}=K$.
+
+\textbf{Step 2: $M^\perp\subseteq K$, hence $H=M\oplus K$.}
+Suppose $f\perp K$, i.e., $f\perp(I-U)w$ for all $w$. Then
+$\langle f,w\rangle=\langle f,Uw\rangle=\langle U^*f,w\rangle$ for all $w$, giving
+$f=U^*f$.  Since $U$ is unitary, $\|Uf\|=\|f\|=\|U^*f\|$, and $U^*f=f$ gives
+$\|Uf-f\|^2=\|Uf\|^2-2\operatorname{Re}\langle Uf,f\rangle+\|f\|^2
+=2\|f\|^2-2\operatorname{Re}\langle f,U^*f\rangle=2\|f\|^2-2\|f\|^2=0$.
+So $Uf=f$, i.e., $f\in M$.  This shows $K^\perp\subseteq M$, hence
+$M^\perp\subseteq K$.
+
+\textbf{Step 3: Convergence on $M$.}
+If $f\in M$, then $U^nf=f$ for all $n$, so $A_Nf=f=Pf$.
+
+\textbf{Step 4: Convergence on $(I-U)H$.}
+Let $f=(I-U)w$.  Then
+$A_Nf=\frac{1}{N}\sum_{n=0}^{N-1}(U^n-U^{n+1})w=\frac{1}{N}(I-U^N)w$.
+Since $\|U^N\|=1$: $\|A_Nf\|\le\frac{2\|w\|}{N}\to 0=Pf$
+(since $f\in K=M^\perp$ gives $Pf=0$).
+
+\textbf{Step 5: Convergence on $K=\overline{(I-U)H}$.}
+Let $f\in K$ and $\epsilon>0$.  Choose $h\in(I-U)H$ with $\|f-h\|<\epsilon$.  Then
+$\|A_Nf-0\|\le\|A_N(f-h)\|+\|A_Nh\|$.  Since $\|A_N\|\le 1$ (by the triangle
+inequality and $\|U\|=1$), the first term is $\le\epsilon$.  By Step~4,
+$\|A_Nh\|\to 0$.  So $\limsup_{N}\|A_Nf\|\le\epsilon$.  Since $\epsilon$ is
+arbitrary, $A_Nf\to 0=Pf$.
+
+\textbf{Step 6: General $f$.}
+Write $f=Pf+(f-Pf)$ with $Pf\in M$ and $f-Pf\in K$.
+$A_Nf=A_N(Pf)+A_N(f-Pf)\to Pf+0=Pf$.
+\end{proof}
+
+\begin{theorem}[Birkhoff Pointwise Ergodic Theorem (1931)]
+\label{thm:birkhoff}
+Let $(X,\mathcal{F},\mu,T)$ be a measure-preserving system and $f\in L^1(\mu)$.  Then
+the time averages
+\[
+   \frac{1}{N}\sum_{n=0}^{N-1}f(T^nx) \;\to\; \tilde{f}(x) \quad\mu\text{-a.e.}
+\]
+where $\tilde{f}\in L^1(\mu)$ is $T$-invariant ($\tilde{f}\circ T=\tilde{f}$ a.e.)
+and $\int\tilde{f}\,d\mu=\int f\,d\mu$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The key tool is the \emph{maximal ergodic lemma}: for $f\in L^1(\mu)$, define
+$S_nf(x)=\sum_{k=0}^{n-1}f(T^kx)$ and $M_Nf(x)=\max_{1\le n\le N}S_nf(x)$.
+Then $\int_{\{M_Nf>0\}}f\,d\mu\ge 0$.
+
+From this, one shows that for any $f\in L^1$, the set
+$\{x:\limsup A_Nf(x)>\liminf A_Nf(x)\}$ has measure zero.  Indeed, for
+$r<s$, let $E_{r,s}=\{x:\liminf<r<s<\limsup\}$.  Applying the maximal lemma to
+$f-s$ shows $\mu(E_{r,s})$ is controlled; applying it to $r-f$ gives the complementary
+bound, yielding $\mu(E_{r,s})=0$.  Ranging over rational $r,s$ gives a.e.\
+convergence.
+
+Invariance of $\tilde{f}$ follows from
+$\tilde{f}(Tx)=\lim\frac{1}{N}\sum_{n=0}^{N-1}f(T^{n+1}x)=\lim\frac{1}{N}S_Nf(Tx)=\tilde{f}(x)$.
+The integral identity follows from $\int A_Nf\,d\mu=\int f\,d\mu$ and dominated
+convergence (for $f\in L^1$, use the maximal inequality to get a dominating function).
+\end{proof}
+
+\section{Ergodicity and Mixing}
+
+\begin{definition}[Ergodicity]
+A measure-preserving system $(X,\mathcal{F},\mu,T)$ is \emph{ergodic} if the only
+$T$-invariant sets (i.e., $T^{-1}A=A$) have measure $0$ or $1$.
+\end{definition}
+
+\begin{theorem}[Equivalent Characterizations of Ergodicity]
+\label{thm:ergodicequiv}
+The following are equivalent for a m.p.s.\ $(X,\mathcal{F},\mu,T)$:
+\begin{enumerate}[(i)]
+\item $T$ is ergodic.
+\item Every measurable $T$-invariant function ($f\circ T=f$ a.e.) is constant a.e.
+\item $\operatorname{Fix}(U_T)=\mathbb{C}\cdot\mathbf{1}$ in $L^2(\mu)$.
+\item For all $A,B\in\mathcal{F}$:
+      $\frac{1}{N}\sum_{n=0}^{N-1}\mu(T^{-n}A\cap B)\to\mu(A)\mu(B)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii): If $f\circ T=f$ a.e., then $\{f>c\}$ is $T$-invariant for
+each $c$, hence has measure $0$ or $1$.  So $f$ is constant a.e.  Conversely, if $A$ is
+$T$-invariant, $\mathbf{1}_A$ is $T$-invariant, hence constant, so $\mu(A)\in\{0,1\}$.
+
+(ii)$\Leftrightarrow$(iii): $f\in\operatorname{Fix}(U_T)$ iff $f\circ T=f$ a.e.  By
+(ii), such $f$ is constant a.e., so $\operatorname{Fix}(U_T)=\mathbb{C}\cdot\mathbf{1}$.
+
+(iii)$\Leftrightarrow$(iv): By the Mean Ergodic Theorem,
+$\frac{1}{N}\sum U_T^n\to P$ in SOT, where $P$ projects onto $\operatorname{Fix}(U_T)$.
+Taking inner products: $\frac{1}{N}\sum\langle U_T^n\mathbf{1}_A,\mathbf{1}_B\rangle\to
+\langle P\mathbf{1}_A,\mathbf{1}_B\rangle$.  The left side is
+$\frac{1}{N}\sum\mu(T^{-n}A\cap B)$.  If (iii) holds, $P\mathbf{1}_A=\mu(A)\cdot\mathbf{1}$,
+so the limit is $\mu(A)\mu(B)$.  Conversely, if (iv) holds for all $A,B$, then for
+$T$-invariant $A$, taking $B=A$: $\mu(A)=\mu(A)^2$, so $\mu(A)\in\{0,1\}$.
+\end{proof}
+
+\begin{definition}[Mixing]
+A m.p.s.\ $(X,\mathcal{F},\mu,T)$ is:
+\begin{itemize}
+\item \emph{Strongly mixing} if $\mu(T^{-n}A\cap B)\to\mu(A)\mu(B)$ for all
+      $A,B\in\mathcal{F}$.
+\item \emph{Weakly mixing} if
+      $\frac{1}{N}\sum_{n=0}^{N-1}|\mu(T^{-n}A\cap B)-\mu(A)\mu(B)|\to 0$
+      for all $A,B$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}
+Strong mixing $\Rightarrow$ weak mixing $\Rightarrow$ ergodic. None of these
+implications reverses. Irrational rotations are ergodic but not weakly mixing.
+The Bernoulli shift is strongly mixing.
+Arnold's cat map is strongly mixing (the eigenvalues of the matrix are irrational
+powers, and one can verify mixing via Fourier analysis on $\mathbb{T}^2$).
+\end{remark}
+
+\begin{theorem}[Ergodic Decomposition (Statement)]
+\label{thm:ergodicdecomp}
+Every measure-preserving system $(X,\mathcal{F},\mu,T)$ on a standard probability space
+admits an essentially unique decomposition
+$\mu=\int_Y\mu_y\,d\nu(y)$
+where $\nu$ is a probability measure on a parameter space $Y$ and each $\mu_y$ is an
+ergodic $T$-invariant probability measure on $X$.
+\end{theorem}
+
+\section{Applications}
+
+\begin{theorem}[Equidistribution --- Weyl's Theorem via Ergodic Theory]
+If $\alpha$ is irrational, the sequence $(n\alpha\bmod 1)_{n\ge 1}$ is equidistributed
+in $[0,1)$, i.e., for any interval $[a,b)\subseteq[0,1)$:
+\[
+   \frac{1}{N}\#\{1\le n\le N : n\alpha\bmod 1\in[a,b)\} \;\to\; b-a.
+\]
+\end{theorem}
+
+\begin{proof}
+The irrational rotation $T_\alpha$ is ergodic (shown below in Exercise~7.1).  By
+Birkhoff's theorem applied to $f=\mathbf{1}_{[a,b)}$:
+$\frac{1}{N}\sum_{n=0}^{N-1}\mathbf{1}_{[a,b)}(x+n\alpha)\to\int\mathbf{1}_{[a,b)}\,d\mu=b-a$
+for a.e.\ $x$.  The a.e.\ convergence for $x=0$ follows by a separate argument using
+the continuity of the rotation and uniqueness of the ergodic measure.
+\end{proof}
+
+\begin{corollary}[Normal Numbers]
+Lebesgue-almost every real number $x\in[0,1)$ is normal in base $2$, meaning the
+proportion of $1$'s in its binary expansion tends to $1/2$.
+\end{corollary}
+
+\begin{proof}
+Apply Birkhoff's theorem to the doubling map $T(x)=2x\bmod 1$ (which is ergodic)
+and $f=\mathbf{1}_{[1/2,1)}$.  The $n$-th binary digit of $x$ is $\mathbf{1}_{[1/2,1)}(T^nx)$.
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show $T_\alpha:x\mapsto x+\alpha\pmod{1}$ preserves Lebesgue measure and is ergodic if
+and only if $\alpha\notin\mathbb{Q}$.
+\end{exercisebox}
+\begin{solution}
+Measure preservation: $\mu(T_\alpha^{-1}[a,b))=\mu([a-\alpha,b-\alpha)\bmod 1)=b-a$.
+
+Ergodicity for $\alpha\notin\mathbb{Q}$: Let $f\in L^2$ with $f\circ T_\alpha=f$ a.e.
+Write $f(x)=\sum_{n\in\mathbb{Z}}a_ne^{2\pi inx}$.  Then
+$f(x+\alpha)=\sum a_ne^{2\pi in\alpha}e^{2\pi inx}$.  Comparing coefficients:
+$a_n e^{2\pi in\alpha}=a_n$ for all $n$.  Since $\alpha\notin\mathbb{Q}$,
+$e^{2\pi in\alpha}\neq 1$ for $n\neq 0$, so $a_n=0$ for $n\neq 0$.  Hence $f=a_0$ a.e.
+
+Non-ergodicity for $\alpha=p/q$: The function $f(x)=e^{2\pi iqx}$ satisfies
+$f\circ T_\alpha=e^{2\pi iqp/q}f=f$ but is non-constant.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show the doubling map $T(x)=2x\bmod 1$ is ergodic.  Deduce the Borel normal number
+theorem: a.e.\ real number is normal in base~$2$.
+\end{exercisebox}
+\begin{solution}
+Ergodicity: Let $f\circ T=f$ a.e.\ with $f\in L^2$.  Write $f=\sum a_ne^{2\pi inx}$.
+Then $(f\circ T)(x)=\sum a_ne^{2\pi i\cdot 2nx}$, so the Fourier coefficients of
+$f\circ T$ are: $\hat{(f\circ T)}(k)=a_{k}$ if $k$ is even (then $a_k=a_{k/2}$) and
+$0$ if $k$ is odd.  From $f\circ T=f$: $a_k=a_{2k}$ for all $k$.  For $k\neq 0$:
+$a_k=a_{2k}=a_{4k}=\cdots\to 0$ (Riemann--Lebesgue), so $a_k=0$.
+
+Normal numbers: The $n$-th binary digit of $x$ is $d_n(x)=\lfloor 2T^n(x)\rfloor=\mathbf{1}_{[1/2,1)}(T^nx)$.
+By Birkhoff: $\frac{1}{N}\sum_{n=0}^{N-1}d_n(x)\to\int\mathbf{1}_{[1/2,1)}\,dx=1/2$ a.e.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that the full two-sided shift on $\{1,\ldots,k\}^{\mathbb{Z}}$ with product measure
+$(\tfrac{1}{k},\ldots,\tfrac{1}{k})^{\otimes\mathbb{Z}}$ is strongly mixing.
+\end{exercisebox}
+\begin{solution}
+It suffices to check on cylinder sets.  Let $A=\{x:x_{i_1}=a_1,\ldots,x_{i_r}=a_r\}$
+and $B=\{x:x_{j_1}=b_1,\ldots,x_{j_s}=b_s\}$ be cylinder sets.
+$T^{-n}A=\{x:x_{i_1+n}=a_1,\ldots\}$.  For $n$ large enough, the indices
+$\{i_\ell+n\}$ and $\{j_m\}$ are disjoint, so by independence:
+$\mu(T^{-n}A\cap B)=\mu(A)\mu(B)$.  Hence $\mu(T^{-n}A\cap B)\to\mu(A)\mu(B)$
+(eventually constant), and strong mixing on cylinder sets extends to all measurable sets
+by a standard approximation argument.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Give an example of a non-ergodic system and describe its ergodic decomposition.
+\end{exercisebox}
+\begin{solution}
+Let $X=[0,1)\sqcup[0,1)$ (two copies), $\mu=\frac{1}{2}\mu_1+\frac{1}{2}\mu_2$ (each
+Lebesgue), and $T=T_\alpha$ (irrational rotation) acting on each copy independently.
+Then $A=\text{first copy}$ is $T$-invariant with $\mu(A)=1/2\notin\{0,1\}$, so
+$T$ is not ergodic.  The ergodic decomposition is $\mu=\frac{1}{2}\mu_1+\frac{1}{2}\mu_2$,
+where each $\mu_i$ is the ergodic irrational rotation on one copy.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the ergodic theorem implies the strong law of large numbers for i.i.d.\ random
+variables with finite expectation.
+\end{exercisebox}
+\begin{solution}
+Let $(X_n)_{n\ge 1}$ be i.i.d.\ with $E|X_1|<\infty$.  Set
+$\Omega=\mathbb{R}^{\mathbb{N}}$ with product measure $\mathbb{P}=\mu^{\otimes\mathbb{N}}$
+and left shift $T(\omega_1,\omega_2,\ldots)=(\omega_2,\omega_3,\ldots)$.
+By the Kolmogorov 0-1 law, $T$ is ergodic (any $T$-invariant event is a tail event,
+hence has probability $0$ or $1$).
+Define $f(\omega)=\omega_1$.  Then $f(T^n\omega)=\omega_{n+1}=X_{n+1}(\omega)$.
+By Birkhoff: $\frac{1}{N}\sum_{n=0}^{N-1}X_{n+1}\to\int f\,d\mathbb{P}=E[X_1]$ a.s.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that Arnold's cat map
+$T\bigl(\begin{smallmatrix}x\\y\end{smallmatrix}\bigr)=\bigl(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\bigr)\bigl(\begin{smallmatrix}x\\y\end{smallmatrix}\bigr)\bmod 1$
+is ergodic (in fact strongly mixing).
+\end{exercisebox}
+\begin{solution}
+Write $A=\bigl(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\bigr)$.
+Let $f\in L^2(\mathbb{T}^2)$ with $f\circ T=f$.  Fourier expand:
+$f(x)=\sum_{k\in\mathbb{Z}^2}\hat{f}(k)e^{2\pi ik\cdot x}$.
+Then $\hat{f}(k)=\hat{f}(A^Tk)$ for all $k$.  Since $A$ has eigenvalues
+$\frac{3\pm\sqrt{5}}{2}$ (one $>1$, one $<1$), no nonzero integer vector is periodic
+under $A^T$: $\|A^{Tn}k\|\to\infty$ for $k\neq 0$.  By Riemann--Lebesgue,
+$\hat{f}(A^{Tn}k)\to 0$, so $\hat{f}(k)=0$ for $k\neq 0$.
+
+For strong mixing: $\langle U_T^n\mathbf{1}_A,\mathbf{1}_B\rangle=\sum_k\hat{\mathbf{1}}_A(A^{Tn}k)\overline{\hat{\mathbf{1}}_B(k)}$.
+The $k=0$ term gives $\mu(A)\mu(B)$; the remaining terms $\to 0$ by Riemann--Lebesgue
+since $|A^{Tn}k|\to\infty$ for $k\neq 0$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that an ergodic system with discrete spectrum (i.e., $L^2(\mu)$ has an orthonormal
+basis of eigenfunctions of $U_T$) is isomorphic to a rotation on a compact abelian group.
+\end{exercisebox}
+\begin{solution}
+The eigenvalues of $U_T$ form a countable subgroup $\Lambda\le\mathbb{T}$.  The
+eigenfunctions $\{f_\lambda\}_{\lambda\in\Lambda}$ span $L^2$ and satisfy
+$f_\lambda f_\mu=c_{\lambda,\mu}f_{\lambda\mu}$.  The Pontryagin dual
+$G=\hat{\Lambda}$ is a compact abelian group.  Define $\phi:X\to G$ by
+$\hat{\phi}(\lambda)=f_\lambda$.  Then $\phi$ is a measure-preserving isomorphism
+(after modifying on null sets) and $T$ corresponds to a rotation $g\mapsto g+g_0$ on $G$
+where $g_0\in G$ is determined by $\lambda(g_0)=\lambda$ (the eigenvalue) for each
+character $\lambda\in\Lambda$.  This is Halmos--von Neumann's theorem (1942).
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Let $T$ be an ergodic measure-preserving transformation of $(X,\mu)$.  Show that for
+any measurable $A$ with $\mu(A)>0$ and any $\epsilon>0$, the set
+$\{n\ge 1:\mu(T^{-n}A\cap A)>\mu(A)^2-\epsilon\}$ has positive lower density.
+\end{exercisebox}
+\begin{solution}
+By the ergodic characterization (Theorem~\ref{thm:ergodicequiv}(iv)):
+$\frac{1}{N}\sum_{n=0}^{N-1}\mu(T^{-n}A\cap A)\to\mu(A)^2$.
+If the set $S=\{n:\mu(T^{-n}A\cap A)>\mu(A)^2-\epsilon\}$ had density $0$, then the
+complementary set $S^c$ has density $1$, and on $S^c$,
+$\mu(T^{-n}A\cap A)\le\mu(A)^2-\epsilon$.  The Ces\`aro average would be
+$\le\mu(A)^2-\epsilon\cdot 1+\epsilon\cdot 0=\mu(A)^2-\epsilon<\mu(A)^2$,
+contradicting the limit.
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+% CHAPTER 8: MATHEMATICAL FOUNDATIONS OF QUANTUM MECHANICS
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Mathematical Foundations of Quantum Mechanics}
+
+\section{The Hilbert Space Formalism}
+
+Von Neumann's 1932 monograph \emph{Mathematische Grundlagen der Quantenmechanik}
+established the mathematical framework of quantum mechanics on rigorous Hilbert space
+foundations, replacing the ad hoc matrix mechanics of Heisenberg and the wave mechanics
+of Schr\"odinger with a unified theory.
+
+\begin{definition}[Quantum Mechanical Postulates (Von Neumann)]
+\label{def:qmpostulates}
+\begin{enumerate}
+\item \textbf{State space.} The states of a quantum system are represented by unit
+      vectors $|\psi\rangle$ in a complex separable Hilbert space $H$.  Two vectors
+      differing by a phase $e^{i\theta}$ represent the same physical state; the true
+      state space is the projective Hilbert space $\mathbb{P}(H)$.
+
+\item \textbf{Observables.} Every physical observable corresponds to a self-adjoint
+      operator $A=A^*$ on $H$.  The possible measurement outcomes are the elements of
+      $\sigma(A)$.
+
+\item \textbf{Born rule.} If $A=\int\lambda\,dE(\lambda)$ is the spectral decomposition
+      of observable $A$, then the probability of obtaining a measurement result in
+      $\Delta\subseteq\mathbb{R}$ is
+      $P(\Delta)=\langle\psi|E(\Delta)|\psi\rangle=\|E(\Delta)|\psi\rangle\|^2$.
+
+\item \textbf{Expectation values.}
+      $\langle A\rangle_\psi=\langle\psi|A|\psi\rangle$.
+
+\item \textbf{State collapse (measurement postulate).} Upon measuring $A$ and obtaining
+      a result in $\Delta$, the state becomes
+      $|\psi'\rangle=E(\Delta)|\psi\rangle/\|E(\Delta)|\psi\rangle\|$
+      (L\"uders--von Neumann projection postulate).
+
+\item \textbf{Time evolution.} The state evolves according to the Schr\"odinger
+      equation $i\hbar\frac{d}{dt}|\psi(t)\rangle=H|\psi(t)\rangle$, where $H$ is the
+      Hamiltonian (self-adjoint).  The solution is
+      $|\psi(t)\rangle=e^{-iHt/\hbar}|\psi(0)\rangle$.
+\end{enumerate}
+\end{definition}
+
+\section{Observables and the Uncertainty Principle}
+
+\begin{definition}[Compatible Observables]
+Two observables $A$ and $B$ are \emph{compatible} (simultaneously measurable) if and only
+if their spectral measures commute: $E_A(\Delta_1)E_B(\Delta_2)=E_B(\Delta_2)E_A(\Delta_1)$
+for all Borel sets $\Delta_1,\Delta_2$.  For bounded operators, this is equivalent to
+$[A,B]=AB-BA=0$.
+\end{definition}
+
+\begin{definition}[Variance]
+The \emph{variance} of observable $A$ in state $|\psi\rangle$ is
+$\sigma_A^2=\langle\psi|(A-\langle A\rangle)^2|\psi\rangle=\langle A^2\rangle-\langle A\rangle^2$.
+The \emph{standard deviation} is $\sigma_A=\sqrt{\sigma_A^2}$.
+\end{definition}
+
+\begin{theorem}[Robertson Uncertainty Relation (1929)]
+\label{thm:robertson}
+For any two observables $A$, $B$ and any state $|\psi\rangle$:
+\[
+   \sigma_A\,\sigma_B \;\ge\; \frac{1}{2}\bigl|\langle\psi|[A,B]|\psi\rangle\bigr|.
+\]
+In particular, for the canonical commutation relation $[Q,P]=i\hbar I$:
+$\sigma_Q\,\sigma_P\ge\hbar/2$.
+\end{theorem}
+
+\begin{proof}
+Without loss of generality, replace $A$ by $A-\langle A\rangle I$ and $B$ by
+$B-\langle B\rangle I$ so that $\langle A\rangle=\langle B\rangle=0$ (this does not
+change $\sigma_A$, $\sigma_B$, or $[A,B]$).
+
+Define $|\phi\rangle=A|\psi\rangle$ and $|\chi\rangle=B|\psi\rangle$.  Then
+$\sigma_A^2=\langle\phi|\phi\rangle=\|\phi\|^2$ and
+$\sigma_B^2=\|\chi\|^2$.
+
+By the Cauchy--Schwarz inequality:
+\[
+   \sigma_A^2\,\sigma_B^2 = \|\phi\|^2\|\chi\|^2
+   \;\ge\; |\langle\phi|\chi\rangle|^2 = |\langle\psi|AB|\psi\rangle|^2.
+\]
+
+Now decompose $AB=\frac{1}{2}\{A,B\}+\frac{1}{2}[A,B]$ where $\{A,B\}=AB+BA$ is the
+anticommutator.  Since $A$ and $B$ are self-adjoint:
+\begin{itemize}
+\item $\langle\psi|\{A,B\}|\psi\rangle$ is real (because
+      $\{A,B\}^*=B^*A^*+A^*B^*=BA+AB=\{A,B\}$).
+\item $\langle\psi|[A,B]|\psi\rangle$ is purely imaginary (because
+      $[A,B]^*=-[A,B]$).
+\end{itemize}
+
+Therefore
+\[
+   |\langle\psi|AB|\psi\rangle|^2
+   = \frac{1}{4}|\langle\{A,B\}\rangle|^2 + \frac{1}{4}|\langle[A,B]\rangle|^2
+   \;\ge\; \frac{1}{4}|\langle[A,B]\rangle|^2.
+\]
+
+Taking square roots: $\sigma_A\,\sigma_B\ge\frac{1}{2}|\langle[A,B]\rangle|$.
+\end{proof}
+
+\section{Schr\"odinger and Heisenberg Pictures}
+
+\begin{definition}[Schr\"odinger Picture]
+States evolve: $|\psi(t)\rangle=U(t)|\psi(0)\rangle$ where $U(t)=e^{-iHt/\hbar}$.
+Observables are fixed: $A_S=A$.
+\end{definition}
+
+\begin{definition}[Heisenberg Picture]
+States are fixed: $|\psi_H\rangle=|\psi(0)\rangle$.  Observables evolve:
+$A_H(t)=U(t)^*AU(t)=e^{iHt/\hbar}Ae^{-iHt/\hbar}$, satisfying the Heisenberg equation
+of motion
+\[
+   \frac{dA_H}{dt} = \frac{i}{\hbar}[H,A_H(t)].
+\]
+\end{definition}
+
+\begin{remark}
+Both pictures give identical predictions:
+$\langle\psi(t)|A_S|\psi(t)\rangle=\langle\psi_H|A_H(t)|\psi_H\rangle$.
+The Heisenberg picture is closer to classical mechanics (operators evolve like
+classical observables) and is the natural setting for quantum field theory.
+\end{remark}
+
+\section{Density Matrices and Von Neumann Entropy}
+
+\begin{definition}[Density Matrix]
+A \emph{density matrix} (density operator) is a positive semidefinite trace-class
+operator $\rho$ on $H$ with $\operatorname{Tr}(\rho)=1$.  A state is:
+\begin{itemize}
+\item \emph{Pure} if $\rho=|\psi\rangle\langle\psi|$ for some unit vector $|\psi\rangle$
+      (equivalently, $\rho^2=\rho$).
+\item \emph{Mixed} otherwise (statistical mixture of pure states).
+\end{itemize}
+Expectation values: $\langle A\rangle_\rho=\operatorname{Tr}(\rho A)$.
+\end{definition}
+
+\begin{definition}[Partial Trace]
+For a bipartite system $H=H_A\otimes H_B$, the \emph{partial trace} over $B$ is the
+unique linear map $\operatorname{Tr}_B:\mathcal{B}(H_A\otimes H_B)\to\mathcal{B}(H_A)$
+satisfying $\operatorname{Tr}_B(A\otimes B)=A\cdot\operatorname{Tr}(B)$.  The
+\emph{reduced density matrix} is $\rho_A=\operatorname{Tr}_B(\rho_{AB})$.
+\end{definition}
+
+\begin{definition}[Von Neumann Entropy]
+The \emph{von Neumann entropy} of a density matrix $\rho$ is
+\[
+   S(\rho) = -\operatorname{Tr}(\rho\log\rho) = -\sum_i\lambda_i\log\lambda_i,
+\]
+where $\{\lambda_i\}$ are the eigenvalues of $\rho$ (with the convention $0\log 0=0$).
+\end{definition}
+
+\begin{theorem}[Properties of Von Neumann Entropy]
+\label{thm:vnentropy}
+Let $\rho$ be a density matrix on a $d$-dimensional Hilbert space.
+\begin{enumerate}[(i)]
+\item \textbf{Non-negativity:} $S(\rho)\ge 0$, with equality iff $\rho$ is a pure state.
+\item \textbf{Maximum:} $S(\rho)\le\log d$, with equality iff $\rho=I/d$ (maximally mixed).
+\item \textbf{Concavity:} $S(\sum_ip_i\rho_i)\ge\sum_ip_iS(\rho_i)$ for any convex combination.
+\item \textbf{Unitary invariance:} $S(U\rho U^*)=S(\rho)$.
+\item \textbf{Additivity:} $S(\rho_A\otimes\rho_B)=S(\rho_A)+S(\rho_B)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Each $\lambda_i\in[0,1]$, so $-\lambda_i\log\lambda_i\ge 0$.
+$S(\rho)=0$ iff all $-\lambda_i\log\lambda_i=0$ iff each $\lambda_i\in\{0,1\}$,
+and $\sum\lambda_i=1$ forces exactly one $\lambda_i=1$: a pure state.
+
+(ii) By concavity of $\log$ and the constraint $\sum\lambda_i=1$:
+$S(\rho)=-\sum\lambda_i\log\lambda_i\le\log d$
+(by the inequality $-\sum p_i\log p_i\le\log n$ for probability vectors, which follows
+from $\log(1/p_i)\le 1/p_i-1$ applied with Lagrange multipliers, or from Jensen's
+inequality applied to the concave function $-x\log x$).
+Equality iff $\lambda_i=1/d$ for all $i$.
+
+(iii) Define $f(x)=-x\log x$ (concave on $[0,1]$). The eigenvalues of $\sum p_i\rho_i$
+are not simply related to those of $\rho_i$, so we use Klein's inequality:
+$\operatorname{Tr}(\rho\log\rho-\rho\log\sigma)\ge 0$ for density matrices $\rho,\sigma$
+(proved below in the quantum information chapter).  Apply with
+$\rho=\sum p_i\rho_i$ and $\sigma=\bigoplus p_i\rho_i$ on an extended space to obtain
+concavity.
+
+(iv) Unitary conjugation preserves eigenvalues: $\rho$ and $U\rho U^*$ have the same
+spectrum.
+
+(v) The eigenvalues of $\rho_A\otimes\rho_B$ are products $\lambda_i^A\lambda_j^B$,
+so $S(\rho_A\otimes\rho_B)=-\sum_{i,j}\lambda_i^A\lambda_j^B(\log\lambda_i^A+\log\lambda_j^B)
+=S(\rho_A)+S(\rho_B)$.
+\end{proof}
+
+\begin{theorem}[Stone's Theorem on One-Parameter Unitary Groups]
+\label{thm:stone}
+Let $\{U(t)\}_{t\in\mathbb{R}}$ be a strongly continuous one-parameter unitary group on
+$H$ (i.e., $U(0)=I$, $U(s+t)=U(s)U(t)$, $t\mapsto U(t)\psi$ is continuous for all
+$\psi\in H$).  Then there exists a unique (possibly unbounded) self-adjoint operator $A$
+on $H$ such that $U(t)=e^{itA}$ for all $t$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Define the generator $A$ on the domain
+$\mathcal{D}(A)=\{\psi\in H:\lim_{t\to 0}\frac{U(t)\psi-\psi}{it}\text{ exists}\}$
+by $A\psi=\lim_{t\to 0}\frac{U(t)\psi-\psi}{it}$.  One shows:
+
+(1) $\mathcal{D}(A)$ is dense: for any $\psi\in H$ and smooth compactly supported
+$\phi:\mathbb{R}\to\mathbb{R}$, the vector $\psi_\phi=\int\phi(t)U(t)\psi\,dt$ lies in
+$\mathcal{D}(A)$, and choosing $\phi$ to approximate a delta function shows density.
+
+(2) $A$ is symmetric: $\langle A\psi,\chi\rangle=\lim\langle\frac{U(t)\psi-\psi}{it},\chi\rangle
+=\lim\langle\psi,\frac{U(-t)\chi-\chi}{it}\rangle=\langle\psi,A\chi\rangle$.
+
+(3) $A$ is self-adjoint (not merely symmetric): one shows
+$\operatorname{ran}(A\pm iI)=H$ by constructing $(A\pm iI)^{-1}=\mp i\int_0^{\pm\infty}e^{\mp it}U(t)\,dt$.
+
+(4) $e^{itA}=U(t)$: both sides satisfy the same ODE on $\mathcal{D}(A)$ with the same
+initial condition, and the solution is unique.
+\end{proof}
+
+\section{Von Neumann's Measurement Theory and Hidden Variables}
+
+\begin{definition}[Von Neumann Measurement Model]
+A measurement of observable $A$ with discrete spectrum $\{a_i\}$ is modeled by coupling
+the system $S$ (state $|\psi\rangle=\sum c_i|a_i\rangle$) to an apparatus $M$ (initial
+state $|m_0\rangle$) via a unitary interaction:
+\[
+   U\bigl(\sum_i c_i|a_i\rangle\otimes|m_0\rangle\bigr)
+   = \sum_i c_i|a_i\rangle\otimes|m_i\rangle,
+\]
+where $\{|m_i\rangle\}$ are orthogonal apparatus states (pointer states).  Tracing out
+the apparatus yields the post-measurement state
+$\rho_S=\sum_i|c_i|^2|a_i\rangle\langle a_i|$.
+\end{definition}
+
+\begin{theorem}[Von Neumann's No-Go Theorem for Hidden Variables (1932)]
+\label{thm:nogo}
+There is no dispersion-free state (a state assigning definite values to all observables)
+that is consistent with the quantum mechanical rule
+$\langle A+B\rangle=\langle A\rangle+\langle B\rangle$ for all observables $A,B$
+(even non-commuting ones).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Suppose $v:\mathcal{O}\to\mathbb{R}$ is a value assignment to all observables with:
+(a) $v(A)\in\sigma(A)$; (b) $v(\alpha A+\beta B)=\alpha v(A)+\beta v(B)$ for all
+$A,B$ (linearity, even for non-commuting observables).  For a qubit, take the Pauli
+matrices: $\sigma_x+\sigma_z$ has eigenvalues $\pm\sqrt{2}$, but
+$v(\sigma_x)+v(\sigma_z)\in\{-2,0,2\}$, which does not intersect $\{\pm\sqrt{2}\}$.
+Contradiction.
+\end{proof}
+
+\begin{remarkbox}
+\textbf{Bell's critique (1966).}  John Bell pointed out that von Neumann's linearity
+assumption (b) is physically unreasonable for non-commuting observables: there is no
+reason a hidden variable theory should preserve the expectation rule for observables
+that cannot be simultaneously measured.  Bell then proved his own theorem (1964), using
+only the weaker assumption of \emph{locality}, showing that no local hidden variable
+theory can reproduce all quantum predictions.  Bell's inequality has been experimentally
+verified (Aspect et al.\ 1982; Hensen et al.\ 2015), confirming quantum nonlocality.
+\end{remarkbox}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Compute the Bloch vector for $|\psi\rangle=\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle$
+and show every qubit pure state corresponds to a point on the Bloch sphere.
+\end{exercisebox}
+\begin{solution}
+$\rho=|\psi\rangle\langle\psi|=\begin{pmatrix}\cos^2(\theta/2)&\frac{1}{2}\sin\theta\,e^{-i\phi}\\
+\frac{1}{2}\sin\theta\,e^{i\phi}&\sin^2(\theta/2)\end{pmatrix}$.
+The Bloch vector $\vec{n}=(\operatorname{Tr}(\rho\sigma_x),\operatorname{Tr}(\rho\sigma_y),\operatorname{Tr}(\rho\sigma_z))
+=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, so $|\vec{n}|=1$.
+Conversely, $\rho=\frac{1}{2}(I+\vec{n}\cdot\vec{\sigma})$ with $|\vec{n}|=1$ gives a
+pure state ($\rho^2=\rho$), and the map $(\theta,\phi)\mapsto\vec{n}$ covers the unit sphere.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Derive the energy eigenvalues $E_n=(n+\tfrac{1}{2})\hbar\omega$ of the quantum harmonic
+oscillator using ladder operators.
+\end{exercisebox}
+\begin{solution}
+Define $a=\sqrt{\frac{m\omega}{2\hbar}}(Q+\frac{i}{m\omega}P)$ and $a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}(Q-\frac{i}{m\omega}P)$.
+Then $[a,a^\dagger]=I$ and $H=\hbar\omega(a^\dagger a+\frac{1}{2})$.  Let $N=a^\dagger a$.
+If $N|n\rangle=n|n\rangle$, then $N(a^\dagger|n\rangle)=(n+1)(a^\dagger|n\rangle)$ and
+$N(a|n\rangle)=(n-1)(a|n\rangle)$.  Since $\langle n|N|n\rangle=\|a|n\rangle\|^2\ge 0$,
+$n\ge 0$.  The ground state satisfies $a|0\rangle=0$, giving $n=0,1,2,\ldots$ and
+$E_n=\hbar\omega(n+\frac{1}{2})$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+For a spin-$1/2$ particle in state $|\psi\rangle=\alpha|{+}\rangle+\beta|{-}\rangle$
+with $|\alpha|^2+|\beta|^2=1$, compute $\sigma_{S_x}$ and $\sigma_{S_z}$ and verify the
+Robertson uncertainty relation $\sigma_{S_x}\sigma_{S_z}\ge\frac{\hbar}{4}|\langle S_y\rangle|$.
+\end{exercisebox}
+\begin{solution}
+With $S_i=\frac{\hbar}{2}\sigma_i$, $[S_x,S_z]=-i\hbar S_y$.
+$\langle S_z\rangle=\frac{\hbar}{2}(|\alpha|^2-|\beta|^2)$,
+$\langle S_z^2\rangle=\frac{\hbar^2}{4}$, so
+$\sigma_{S_z}^2=\frac{\hbar^2}{4}(1-(|\alpha|^2-|\beta|^2)^2)=\hbar^2|\alpha|^2|\beta|^2$.
+Similarly $\langle S_x\rangle=\frac{\hbar}{2}\cdot 2\operatorname{Re}(\bar{\alpha}\beta)$
+and $\sigma_{S_x}^2=\frac{\hbar^2}{4}(1-4(\operatorname{Re}(\bar{\alpha}\beta))^2)$.
+$\langle S_y\rangle=\hbar\operatorname{Im}(\bar{\alpha}\beta)$.
+The Robertson bound:
+$\sigma_{S_x}\sigma_{S_z}\ge\frac{1}{2}|\langle[S_x,S_z]\rangle|=\frac{\hbar}{2}|\langle S_y\rangle|
+=\frac{\hbar^2}{2}|\operatorname{Im}(\bar{\alpha}\beta)|$.
+Direct computation confirms this holds (it follows from Cauchy--Schwarz applied to the
+proof of Theorem~\ref{thm:robertson}).
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that the four Bell states
+$|\Phi^\pm\rangle=\frac{1}{\sqrt{2}}(|00\rangle\pm|11\rangle)$,
+$|\Psi^\pm\rangle=\frac{1}{\sqrt{2}}(|01\rangle\pm|10\rangle)$
+form an orthonormal basis for $\mathbb{C}^2\otimes\mathbb{C}^2$, and compute
+$\rho_A=\operatorname{Tr}_B(|\Phi^+\rangle\langle\Phi^+|)$.
+\end{exercisebox}
+\begin{solution}
+Orthonormality: all four states are unit vectors.
+$\langle\Phi^+|\Phi^-\rangle=\frac{1}{2}(\langle 00|00\rangle-\langle 11|11\rangle)=0$.
+Similarly for all other pairs (the $\pm$ signs cause cancellations, and
+$\langle 0|1\rangle=0$ handles the $\Phi$-$\Psi$ cross terms).
+Since $\dim(\mathbb{C}^2\otimes\mathbb{C}^2)=4$, four orthonormal vectors form a basis.
+
+$\rho_{AB}=|\Phi^+\rangle\langle\Phi^+|=\frac{1}{2}(|00\rangle\langle 00|+|00\rangle\langle 11|+|11\rangle\langle 00|+|11\rangle\langle 11|)$.
+$\rho_A=\operatorname{Tr}_B(\rho_{AB})=\frac{1}{2}(|0\rangle\langle 0|\cdot\langle 0|0\rangle+|0\rangle\langle 1|\cdot\langle 1|0\rangle+|1\rangle\langle 0|\cdot\langle 0|1\rangle+|1\rangle\langle 1|\cdot\langle 1|1\rangle)=\frac{1}{2}(|0\rangle\langle 0|+|1\rangle\langle 1|)=I/2$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Compute $S(\rho)$ for $\rho=p|0\rangle\langle 0|+(1-p)|1\rangle\langle 1|$ and find
+the value of $p$ that maximizes the entropy.
+\end{exercisebox}
+\begin{solution}
+The eigenvalues are $p$ and $1-p$.
+$S(\rho)=-p\log p-(1-p)\log(1-p)=H(p)$ (binary entropy function).
+$H'(p)=-\log p+\log(1-p)=0\Rightarrow p=1/2$.
+$H''(1/2)=-4<0$, confirming maximum.  $S_{\max}=\log 2$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove Klein's inequality: for positive semidefinite matrices $\rho,\sigma$ with
+$\operatorname{Tr}(\rho)=\operatorname{Tr}(\sigma)=1$,
+$\operatorname{Tr}(\rho\log\rho-\rho\log\sigma)\ge 0$,
+with equality iff $\rho=\sigma$.
+\end{exercisebox}
+\begin{solution}
+Let $\rho=\sum_ip_i|e_i\rangle\langle e_i|$ and $\sigma=\sum_jq_j|f_j\rangle\langle f_j|$.
+Set $r_{ij}=|\langle e_i|f_j\rangle|^2$ (doubly stochastic-like: $\sum_jr_{ij}=1$,
+$\sum_ir_{ij}=1$).  Then
+$\operatorname{Tr}(\rho\log\rho)=\sum_ip_i\log p_i$ and
+$\operatorname{Tr}(\rho\log\sigma)=\sum_{i,j}p_ir_{ij}\log q_j$.
+So $\operatorname{Tr}(\rho\log\rho-\rho\log\sigma)=\sum_ip_i\log p_i-\sum_{i,j}p_ir_{ij}\log q_j
+=\sum_{i,j}p_ir_{ij}\log\frac{p_i}{q_j}$.
+By the log-sum inequality (or Jensen's inequality applied to $-\log$):
+$\sum_{i,j}p_ir_{ij}\log\frac{p_i}{q_j}\ge 0$ with equality iff $p_i=q_j$ whenever
+$r_{ij}>0$, which (with the normalization constraints) forces $\rho=\sigma$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Discuss von Neumann's hidden variable no-go theorem and Bell's objection.  Why is the
+linearity assumption for non-commuting observables physically unreasonable?
+\end{exercisebox}
+\begin{solution}
+Von Neumann assumed that a hidden variable model must assign values $v(A)$ to all
+observables $A$ satisfying $v(\alpha A+\beta B)=\alpha v(A)+\beta v(B)$ for \emph{all}
+$A,B$, even non-commuting ones.  As shown in Theorem~\ref{thm:nogo}, this leads to
+contradiction.
+
+Bell's objection: when $A$ and $B$ do not commute, $A+B$ is measured by a \emph{different}
+experimental setup than $A$ or $B$ individually.  A hidden variable model need only
+respect additivity for compatible observables (those measured simultaneously).
+Bell then proved a stronger result: even with this weaker assumption, \emph{locality}
+(measurement on one subsystem cannot instantaneously affect distant outcomes) is
+incompatible with quantum predictions.  The CHSH inequality
+$|\langle A_1B_1\rangle+\langle A_1B_2\rangle+\langle A_2B_1\rangle-\langle A_2B_2\rangle|\le 2$
+is violated by quantum mechanics (achieving $2\sqrt{2}$).
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that $\rho$ is a pure state if and only if $S(\rho)=0$ if and only if $\operatorname{Tr}(\rho^2)=1$.
+\end{exercisebox}
+\begin{solution}
+$\rho$ pure $\Leftrightarrow$ $\rho=|\psi\rangle\langle\psi|$ $\Leftrightarrow$
+eigenvalues are $(1,0,\ldots,0)$ $\Leftrightarrow$ $S(\rho)=0$.
+Also $\operatorname{Tr}(\rho^2)=\sum\lambda_i^2$.  By Cauchy--Schwarz or Lagrange
+multipliers, $\sum\lambda_i^2\le(\sum\lambda_i)^2=1$ with equality iff at most one
+$\lambda_i$ is nonzero, i.e., $\rho$ is pure.  Conversely, $\operatorname{Tr}(\rho^2)<1$
+for mixed states.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Consider a two-qubit system in the Werner state
+$\rho_W=p|\Phi^+\rangle\langle\Phi^+|+(1-p)\frac{I}{4}$ for $0\le p\le 1$.
+Show that $\rho_W$ is entangled for $p>1/3$ and compute $S(\rho_W)$.
+\end{exercisebox}
+\begin{solution}
+The eigenvalues of $\rho_W$: $|\Phi^+\rangle$ is an eigenvector with eigenvalue
+$p+(1-p)/4=(1+3p)/4$.  The three Bell states orthogonal to $|\Phi^+\rangle$ are
+eigenvectors with eigenvalue $(1-p)/4$.
+
+$S(\rho_W)=-\frac{1+3p}{4}\log\frac{1+3p}{4}-3\cdot\frac{1-p}{4}\log\frac{1-p}{4}$.
+
+For entanglement: compute the partial transpose.  The partial transpose of $|\Phi^+\rangle\langle\Phi^+|$
+has eigenvalues $\{1/2,1/2,1/2,-1/2\}$ (one negative eigenvalue).
+The partial transpose of $\rho_W$ has eigenvalues $\frac{1+p}{4}$ (triply degenerate)
+and $\frac{1-3p}{4}$.  By the Peres--Horodecki criterion (PPT criterion), $\rho_W$ is
+entangled iff the partial transpose has a negative eigenvalue, i.e., $\frac{1-3p}{4}<0$,
+i.e., $p>1/3$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+In the Heisenberg picture, show that for the harmonic oscillator
+($H=\hbar\omega(a^\dagger a+1/2)$), the ladder operators evolve as
+$a(t)=a(0)e^{-i\omega t}$ and $a^\dagger(t)=a^\dagger(0)e^{i\omega t}$.
+\end{exercisebox}
+\begin{solution}
+$\frac{da}{dt}=\frac{i}{\hbar}[H,a]=\frac{i}{\hbar}\hbar\omega[a^\dagger a,a]
+=i\omega(a^\dagger[a,a]+[a^\dagger,a]a)=i\omega(-a)=-i\omega a$.
+This is a linear ODE with solution $a(t)=a(0)e^{-i\omega t}$.
+Similarly $\frac{da^\dagger}{dt}=i\omega a^\dagger$ gives $a^\dagger(t)=a^\dagger(0)e^{i\omega t}$.
+(We used $[a^\dagger a,a]=[a^\dagger,a]a=-a$ and $[a^\dagger a,a^\dagger]=a^\dagger$.)
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+% CHAPTER 9: QUANTUM INFORMATION AND ENTROPY
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Quantum Information and Entropy}
+
+\section{Entropy Inequalities}
+
+The von Neumann entropy, introduced in Definition~8.4, is the quantum analogue of
+Shannon entropy and satisfies a rich collection of inequalities that constrain the
+correlations possible in quantum systems.
+
+\begin{theorem}[Subadditivity of Von Neumann Entropy]
+\label{thm:subadditivity}
+For a bipartite density matrix $\rho_{AB}$ on $H_A\otimes H_B$:
+\[
+   S(\rho_{AB}) \;\le\; S(\rho_A) + S(\rho_B),
+\]
+with equality if and only if $\rho_{AB}=\rho_A\otimes\rho_B$ (product state).
+\end{theorem}
+
+\begin{proof}
+Define the \emph{quantum relative entropy}
+$D(\rho\|\sigma)=\operatorname{Tr}(\rho\log\rho-\rho\log\sigma)$.
+By Klein's inequality (Exercise~8.6), $D(\rho\|\sigma)\ge 0$ with equality iff $\rho=\sigma$.
+
+Apply this with $\rho=\rho_{AB}$ and $\sigma=\rho_A\otimes\rho_B$:
+\begin{align*}
+D(\rho_{AB}\|\rho_A\otimes\rho_B)
+&= \operatorname{Tr}(\rho_{AB}\log\rho_{AB}) - \operatorname{Tr}(\rho_{AB}\log(\rho_A\otimes\rho_B))\\
+&= -S(\rho_{AB}) - \operatorname{Tr}(\rho_{AB}(\log\rho_A\otimes I + I\otimes\log\rho_B))\\
+&= -S(\rho_{AB}) - \operatorname{Tr}_A(\rho_A\log\rho_A) - \operatorname{Tr}_B(\rho_B\log\rho_B)\\
+&= -S(\rho_{AB}) + S(\rho_A) + S(\rho_B) \;\ge\; 0.
+\end{align*}
+Equality holds iff $\rho_{AB}=\rho_A\otimes\rho_B$.
+\end{proof}
+
+\begin{theorem}[Araki--Lieb Triangle Inequality]
+\label{thm:arakilieb}
+$|S(\rho_A)-S(\rho_B)| \;\le\; S(\rho_{AB})$.
+\end{theorem}
+
+\begin{proof}
+It suffices to show $S(\rho_A)-S(\rho_B)\le S(\rho_{AB})$ (the other direction follows
+by symmetry of the argument, swapping $A$ and $B$).
+
+\textbf{Purification.} By Stinespring/purification, there exists a pure state
+$|\Psi\rangle_{ABC}$ on $H_A\otimes H_B\otimes H_C$ such that
+$\rho_{AB}=\operatorname{Tr}_C(|\Psi\rangle\langle\Psi|)$.  For a pure state $|\Psi\rangle_{ABC}$:
+$S(\rho_{AB})=S(\rho_C)$ and $S(\rho_A)=S(\rho_{BC})$
+(since the Schmidt coefficients of a bipartition of a pure state are the same on both sides).
+
+Now apply subadditivity to $\rho_{BC}$:
+$S(\rho_{BC})\le S(\rho_B)+S(\rho_C)$.
+Substituting: $S(\rho_A)\le S(\rho_B)+S(\rho_{AB})$, i.e.,
+$S(\rho_A)-S(\rho_B)\le S(\rho_{AB})$.
+\end{proof}
+
+\begin{definition}[Quantum Relative Entropy]
+For density matrices $\rho$ and $\sigma$ with $\operatorname{supp}(\rho)\subseteq\operatorname{supp}(\sigma)$:
+\[
+   D(\rho\|\sigma) = \operatorname{Tr}(\rho\log\rho - \rho\log\sigma).
+\]
+\end{definition}
+
+\begin{theorem}[Properties of Quantum Relative Entropy]
+\begin{enumerate}[(i)]
+\item \textbf{Non-negativity (Klein's inequality):} $D(\rho\|\sigma)\ge 0$, with equality
+      iff $\rho=\sigma$.
+\item \textbf{Joint convexity:}
+      $D(\sum p_i\rho_i\|\sum p_i\sigma_i)\le\sum p_iD(\rho_i\|\sigma_i)$.
+\item \textbf{Monotonicity under partial trace:}
+      $D(\rho_{AB}\|\sigma_{AB})\ge D(\rho_A\|\sigma_A)$.
+\item \textbf{Additivity:}
+      $D(\rho_1\otimes\rho_2\|\sigma_1\otimes\sigma_2)=D(\rho_1\|\sigma_1)+D(\rho_2\|\sigma_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Strong Subadditivity (Lieb--Ruskai, 1973)]
+\label{thm:ssa}
+For a tripartite density matrix $\rho_{ABC}$:
+\[
+   S(\rho_{ABC}) + S(\rho_B) \;\le\; S(\rho_{AB}) + S(\rho_{BC}).
+\]
+Equivalently, the conditional entropy $S(A|B)_\rho:=S(\rho_{AB})-S(\rho_B)$ satisfies
+$S(A|BC)\le S(A|B)$: conditioning on more systems cannot increase conditional entropy.
+\end{theorem}
+
+\begin{remarkbox}
+Strong subadditivity is one of the deepest results in quantum information theory.
+It was conjectured by Lanford and Robinson (1968) and proved by Lieb and Ruskai (1973)
+using Lieb's concavity theorem.  It implies subadditivity and the Araki--Lieb
+inequality as special cases.
+\end{remarkbox}
+
+\section{Quantum Channels}
+
+\begin{definition}[Quantum Channel (CPTP Map)]
+\label{def:cptp}
+A \emph{quantum channel} is a linear map $\mathcal{E}:\mathcal{B}(H_A)\to\mathcal{B}(H_B)$
+that is:
+\begin{itemize}
+\item \emph{Completely positive (CP):} $(\mathcal{E}\otimes\mathrm{id}_n)(\rho)\ge 0$
+      for all $n\ge 1$ and all $\rho\ge 0$ on $H_A\otimes\mathbb{C}^n$.
+\item \emph{Trace-preserving (TP):} $\operatorname{Tr}(\mathcal{E}(\rho))=\operatorname{Tr}(\rho)$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Kraus Representation Theorem]
+\label{thm:kraus}
+$\mathcal{E}:\mathcal{B}(H_A)\to\mathcal{B}(H_B)$ is CPTP if and only if there exist
+operators $\{K_k\}_{k=1}^r$ (Kraus operators) with $K_k:H_A\to H_B$ satisfying
+$\sum_k K_k^*K_k=I_A$ and
+\[
+   \mathcal{E}(\rho) = \sum_{k=1}^r K_k\rho K_k^*.
+\]
+The Kraus representation is not unique: $\{K_k\}$ and $\{L_j\}$ represent the same
+channel iff $K_k=\sum_j U_{kj}L_j$ for some unitary matrix $U$.
+\end{theorem}
+
+\begin{theorem}[Stinespring Dilation Theorem (Statement)]
+\label{thm:stinespring}
+Every CPTP map $\mathcal{E}:\mathcal{B}(H_A)\to\mathcal{B}(H_B)$ can be realized as
+\[
+   \mathcal{E}(\rho) = \operatorname{Tr}_E(V\rho V^*),
+\]
+where $V:H_A\to H_B\otimes H_E$ is an isometry ($V^*V=I_A$) and $H_E$ is an auxiliary
+``environment'' Hilbert space.  This is the mathematical content of ``every quantum
+channel arises from a unitary interaction with an environment followed by discarding
+the environment.''
+\end{theorem}
+
+\begin{theorem}[Data Processing Inequality]
+\label{thm:dpi}
+For any CPTP map $\mathcal{E}$ and density matrices $\rho,\sigma$:
+\[
+   D(\mathcal{E}(\rho)\|\mathcal{E}(\sigma)) \;\le\; D(\rho\|\sigma).
+\]
+In particular, $S(\mathcal{E}(\rho))\ge S(\rho)$ for any unital channel
+($\mathcal{E}(I)=I$).
+\end{theorem}
+
+\begin{remarkbox}
+The data processing inequality says that no physical operation can increase the
+distinguishability of quantum states.  It is equivalent to strong subadditivity of
+the von Neumann entropy.
+\end{remarkbox}
+
+\begin{definition}[Common Quantum Channels]
+\begin{enumerate}[(i)]
+\item \textbf{Depolarizing channel:}
+      $\mathcal{E}_p(\rho)=(1-p)\rho+p\frac{I}{d}$, where $d=\dim H$.
+\item \textbf{Amplitude damping:}
+      $K_0=\begin{pmatrix}1&0\\0&\sqrt{1-\gamma}\end{pmatrix}$,
+      $K_1=\begin{pmatrix}0&\sqrt{\gamma}\\0&0\end{pmatrix}$ (models spontaneous emission).
+\item \textbf{Phase damping (dephasing):}
+      $K_0=\sqrt{1-p}\,I$, $K_1=\sqrt{p}\,\sigma_z$.
+\item \textbf{Erasure channel:}
+      $\mathcal{E}_p(\rho)=(1-p)\rho\oplus p|e\rangle\langle e|$, where $|e\rangle$ is an
+      erasure flag orthogonal to the code space.
+\end{enumerate}
+\end{definition}
+
+\section{Quantum Error Correction}
+
+\begin{definition}[Quantum Error-Correcting Code]
+A \emph{quantum error-correcting code} (QECC) is a subspace $\mathcal{C}\subseteq H$
+(the \emph{code space}) such that errors from a set $\{E_a\}$ can be detected and
+corrected.  The \emph{Knill--Laflamme condition} states that $\mathcal{C}$ corrects
+errors $\{E_a\}$ if and only if
+\[
+   P_{\mathcal{C}}\,E_a^*E_b\,P_{\mathcal{C}} = c_{ab}\,P_{\mathcal{C}}
+\]
+for some Hermitian matrix $(c_{ab})$, where $P_{\mathcal{C}}$ is the projection onto $\mathcal{C}$.
+\end{definition}
+
+\begin{remarkbox}
+The simplest example is the \emph{3-qubit bit-flip code}, encoding
+$|0\rangle\mapsto|000\rangle$, $|1\rangle\mapsto|111\rangle$.
+This corrects single bit-flip errors ($\sigma_x$ on any one qubit).
+Shor's 9-qubit code corrects arbitrary single-qubit errors.
+The theory of stabilizer codes (Gottesman, 1997) provides a systematic framework.
+\end{remarkbox}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Compute $\rho_A=\operatorname{Tr}_B(|\Phi^+\rangle\langle\Phi^+|)$ for the Bell state
+$|\Phi^+\rangle=\frac{1}{\sqrt{2}}(|00\rangle+|11\rangle)$ and its entropy $S(\rho_A)$.
+Verify the Araki--Lieb inequality.
+\end{exercisebox}
+\begin{solution}
+$\rho_A=\frac{1}{2}(|0\rangle\langle 0|+|1\rangle\langle 1|)=I/2$.
+$S(\rho_A)=\log 2$.  Similarly $\rho_B=I/2$ and $S(\rho_B)=\log 2$.
+Since $|\Phi^+\rangle$ is pure, $S(\rho_{AB})=0$.
+Araki--Lieb: $|S(\rho_A)-S(\rho_B)|=0\le 0=S(\rho_{AB})$.  \checkmark
+Subadditivity: $S(\rho_{AB})=0\le\log 2+\log 2=S(\rho_A)+S(\rho_B)$.  \checkmark
+Note the \emph{entanglement entropy} is $S(\rho_A)=\log 2=1$ ebit (maximal for a two-qubit system).
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Find the Kraus representation of the qubit depolarizing channel
+$\mathcal{E}(\rho)=(1-p)\rho+\frac{p}{3}(\sigma_x\rho\sigma_x+\sigma_y\rho\sigma_y+\sigma_z\rho\sigma_z)$
+and verify $\sum K_k^\dagger K_k=I$.
+\end{exercisebox}
+\begin{solution}
+$K_0=\sqrt{1-p}\,I$, $K_1=\sqrt{p/3}\,\sigma_x$, $K_2=\sqrt{p/3}\,\sigma_y$,
+$K_3=\sqrt{p/3}\,\sigma_z$.  Then
+$\sum K_k^\dagger K_k=(1-p)I+\frac{p}{3}(\sigma_x^2+\sigma_y^2+\sigma_z^2)=(1-p)I+pI=I$.
+The channel can also be written as $\mathcal{E}(\rho)=(1-\frac{4p}{3})\rho+\frac{4p}{3}\frac{I}{2}$
+using $\sigma_x\rho\sigma_x+\sigma_y\rho\sigma_y+\sigma_z\rho\sigma_z=3\frac{I}{2}\operatorname{Tr}(\rho)-\rho$,
+which shows it is the standard depolarizing channel with parameter $\frac{4p}{3}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+For the erasure channel $\mathcal{E}_p(\rho)=(1-p)\rho\oplus p|e\rangle\langle e|$,
+compute the output entropy $S(\mathcal{E}_p(\rho))$ in terms of $S(\rho)$.
+\end{exercisebox}
+\begin{solution}
+The output state on the extended space $H\oplus\mathbb{C}$ is block diagonal:
+$(1-p)\rho\oplus p|e\rangle\langle e|$.
+The eigenvalues are $(1-p)\lambda_i$ (from $\rho$) and $p$ (from $|e\rangle\langle e|$).
+$S(\mathcal{E}_p(\rho))=-\sum_i(1-p)\lambda_i\log((1-p)\lambda_i)-p\log p$
+$=(1-p)S(\rho)-(1-p)\log(1-p)-p\log p=(1-p)S(\rho)+H(p)$,
+where $H(p)=-p\log p-(1-p)\log(1-p)$ is the binary entropy.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the data processing inequality: $D(\mathcal{E}(\rho)\|\mathcal{E}(\sigma))\le D(\rho\|\sigma)$
+for any CPTP map $\mathcal{E}$.
+\end{exercisebox}
+\begin{solution}
+By the Stinespring dilation, $\mathcal{E}(\rho)=\operatorname{Tr}_E(V\rho V^*)$ where
+$V:H_A\to H_B\otimes H_E$ is an isometry.  Define $\tilde{\rho}=V\rho V^*$ on
+$H_B\otimes H_E$.  Then:
+
+Step 1: $D(\tilde{\rho}\|\tilde{\sigma})=D(\rho\|\sigma)$ since $V$ is an isometry
+(relative entropy is preserved by isometries: the eigenvalues of $\tilde{\rho}$
+restricted to $\operatorname{ran}(V)$ equal those of $\rho$).
+
+Step 2: $D(\mathcal{E}(\rho)\|\mathcal{E}(\sigma))=D(\operatorname{Tr}_E\tilde{\rho}\|\operatorname{Tr}_E\tilde{\sigma})\le D(\tilde{\rho}\|\tilde{\sigma})$.
+This follows from the monotonicity of relative entropy under partial trace, which in
+turn follows from the joint convexity of relative entropy (Lieb's theorem) or can be
+proved directly from strong subadditivity.
+
+Combining: $D(\mathcal{E}(\rho)\|\mathcal{E}(\sigma))\le D(\rho\|\sigma)$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Compute the entanglement entropy of the state
+$|\psi\rangle=\cos\theta|00\rangle+\sin\theta|11\rangle$ as a function of $\theta$.
+At what value of $\theta$ is it maximized?
+\end{exercisebox}
+\begin{solution}
+$\rho_A=\operatorname{Tr}_B(|\psi\rangle\langle\psi|)=\cos^2\theta|0\rangle\langle 0|+\sin^2\theta|1\rangle\langle 1|$.
+$S(\rho_A)=-\cos^2\theta\log\cos^2\theta-\sin^2\theta\log\sin^2\theta=H(\cos^2\theta)$.
+This is the binary entropy of $\cos^2\theta$, maximized when $\cos^2\theta=1/2$,
+i.e., $\theta=\pi/4$, giving $|\psi\rangle=|\Phi^+\rangle$ (up to normalization) and
+$S=\log 2$.  At $\theta=0$ or $\theta=\pi/2$, $S=0$ (product state).
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that the quantum capacity of the erasure channel $\mathcal{E}_p$ is $Q=\max(1-2p,0)$.
+\end{exercisebox}
+\begin{solution}
+The coherent information of a qubit erasure channel is
+$I_c(\rho,\mathcal{E}_p)=S(\mathcal{E}_p(\rho))-S((\mathcal{E}_p\otimes\mathrm{id})|\Phi\rangle\langle\Phi|)$
+where $|\Phi\rangle$ is a purification of $\rho$.
+
+For the erasure channel, the complementary channel sends $\rho$ to $p\rho\oplus(1-p)|e\rangle\langle e|$
+(the environment receives the state with probability $p$, or a flag with probability $1-p$).
+The exchange entropy can be computed:
+$I_c(\rho,\mathcal{E}_p)=(1-2p)S(\rho)$.
+Maximizing over $\rho$ (maximum at $\rho=I/2$): $\max I_c=(1-2p)\log 2$.
+For $p>1/2$, the coherent information is negative, giving $Q=0$.
+By the Lloyd--Shor--Devetak theorem (the quantum capacity equals the regularized coherent
+information, and the erasure channel is degradable so single-letter), $Q=\max(1-2p,0)\cdot\log 2$.
+In bits: $Q=\max(1-2p,0)$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+For the amplitude damping channel with parameter $\gamma$, compute the output state
+$\mathcal{E}(\rho)$ for general qubit $\rho=\frac{1}{2}(I+\vec{r}\cdot\vec{\sigma})$
+and determine which Bloch vectors are in the image.
+\end{exercisebox}
+\begin{solution}
+$K_0=\begin{pmatrix}1&0\\0&\sqrt{1-\gamma}\end{pmatrix}$,
+$K_1=\begin{pmatrix}0&\sqrt{\gamma}\\0&0\end{pmatrix}$.
+For $\rho=\frac{1}{2}\begin{pmatrix}1+r_z&r_x-ir_y\\r_x+ir_y&1-r_z\end{pmatrix}$:
+
+$K_0\rho K_0^\dagger=\frac{1}{2}\begin{pmatrix}1+r_z&\sqrt{1-\gamma}(r_x-ir_y)\\\sqrt{1-\gamma}(r_x+ir_y)&(1-\gamma)(1-r_z)\end{pmatrix}$,
+
+$K_1\rho K_1^\dagger=\frac{\gamma}{2}\begin{pmatrix}1-r_z&0\\0&0\end{pmatrix}$.
+
+Adding: $\mathcal{E}(\rho)=\frac{1}{2}\begin{pmatrix}1+\gamma+(1-\gamma)r_z&\sqrt{1-\gamma}(r_x-ir_y)\\\sqrt{1-\gamma}(r_x+ir_y)&(1-\gamma)(1-r_z)\end{pmatrix}$.
+
+In Bloch form: $r_x'=\sqrt{1-\gamma}\,r_x$, $r_y'=\sqrt{1-\gamma}\,r_y$,
+$r_z'=\gamma+(1-\gamma)r_z$.
+The Bloch sphere is mapped to an ellipsoid centered at $(0,0,\gamma)$ with semi-axes
+$\sqrt{1-\gamma}$, $\sqrt{1-\gamma}$, $1-\gamma$.  As $\gamma\to 1$, the image shrinks to
+the point $(0,0,1)=|0\rangle\langle 0|$ (the ground state).
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Verify the Knill--Laflamme condition for the 3-qubit bit-flip code
+$\mathcal{C}=\operatorname{span}\{|000\rangle,|111\rangle\}$ against single bit-flip
+errors $\{I,\sigma_x^{(1)},\sigma_x^{(2)},\sigma_x^{(3)}\}$.
+\end{exercisebox}
+\begin{solution}
+$P_\mathcal{C}=|000\rangle\langle 000|+|111\rangle\langle 111|$.
+We need $P_\mathcal{C}E_a^\dagger E_b P_\mathcal{C}=c_{ab}P_\mathcal{C}$.
+
+$E_0=I$: $P_\mathcal{C}I\cdot IP_\mathcal{C}=P_\mathcal{C}$, so $c_{00}=1$.
+
+$E_a=\sigma_x^{(i)}$, $E_b=\sigma_x^{(j)}$ with $i\neq j$:
+$E_a^\dagger E_b=\sigma_x^{(i)}\sigma_x^{(j)}$.  For example,
+$\sigma_x^{(1)}\sigma_x^{(2)}|000\rangle=|110\rangle$ and
+$P_\mathcal{C}|110\rangle=0$.  So $c_{ij}=0$ for $i\neq j$.
+
+$E_a=\sigma_x^{(i)}$, $E_b=I$:
+$P_\mathcal{C}\sigma_x^{(i)}P_\mathcal{C}$.  For $i=1$:
+$\sigma_x^{(1)}|000\rangle=|100\rangle$, $P_\mathcal{C}|100\rangle=0$.
+So $c_{i0}=c_{0i}=0$.
+
+$E_a=E_b=\sigma_x^{(i)}$: $E_a^\dagger E_b=I$, so $c_{ii}=1$.
+
+The matrix $(c_{ab})=I_4$ is Hermitian. $\checkmark$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+% CHAPTER 10: GAME THEORY I — ZERO-SUM GAMES
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Game Theory I --- Zero-Sum Games and the Minimax Theorem}
+
+\section{Two-Player Zero-Sum Games}
+
+\begin{definition}[Two-Player Zero-Sum Game in Strategic (Normal) Form]
+A \emph{two-player zero-sum game} is a triple $(S_1,S_2,A)$ where:
+\begin{itemize}
+\item $S_1=\{1,2,\ldots,m\}$ is the set of \emph{pure strategies} for Player~1 (the row player).
+\item $S_2=\{1,2,\ldots,n\}$ is the set of pure strategies for Player~2 (the column player).
+\item $A=(a_{ij})\in\mathbb{R}^{m\times n}$ is the \emph{payoff matrix}: if Player~1 plays
+      row $i$ and Player~2 plays column $j$, Player~1 receives $a_{ij}$ and Player~2
+      receives $-a_{ij}$.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Mixed Strategy]
+A \emph{mixed strategy} for Player~1 is a probability vector
+$x=(x_1,\ldots,x_m)\in\Delta_m:=\{x\in\mathbb{R}^m : x_i\ge 0,\;\sum x_i=1\}$.
+Similarly for Player~2: $y\in\Delta_n$.
+The \emph{expected payoff} under mixed strategies is $x^TAy=\sum_{i,j}x_ia_{ij}y_j$.
+\end{definition}
+
+\begin{definition}[Dominated Strategies and Saddle Points]
+\begin{itemize}
+\item Row $i$ is \emph{strictly dominated} by row $i'$ if $a_{ij}<a_{i'j}$ for all $j$.
+\item Row $i$ is \emph{weakly dominated} by a mixed strategy $x\in\Delta_m$ if
+      $\sum_k x_ka_{kj}\ge a_{ij}$ for all $j$ with strict inequality for at least one $j$.
+\item A pair $(i^*,j^*)$ is a \emph{saddle point} (pure strategy Nash equilibrium) if
+      $a_{ij^*}\le a_{i^*j^*}\le a_{i^*j}$ for all $i,j$.
+      Equivalently, $a_{i^*j^*}=\max_i\min_j a_{ij}=\min_j\max_i a_{ij}$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Dominated Strategies]
+\label{lem:dominated}
+A strictly dominated strategy is never played with positive probability in any Nash
+equilibrium.  Iterated elimination of strictly dominated strategies does not affect
+the set of Nash equilibria.
+\end{lemma}
+
+\begin{proof}
+Suppose row $i$ is strictly dominated by row $i'$.  If $(x^*,y^*)$ is a Nash equilibrium
+with $x_i^*>0$, define $\tilde{x}$ by shifting weight from $i$ to $i'$:
+$\tilde{x}_{i'}=x_{i'}^*+x_i^*$, $\tilde{x}_i=0$, $\tilde{x}_k=x_k^*$ otherwise.
+Then $\tilde{x}^TAy^*=x^{*T}Ay^*+x_i^*(a_{i'j}-a_{ij})y_j^*>x^{*T}Ay^*$
+(the sum $\sum_j(a_{i'j}-a_{ij})y_j^*>0$ since each term is positive and $y^*\neq 0$).
+This contradicts $x^*$ being a best response.
+
+For iterated elimination: if $(x^*,y^*)$ is a NE of the original game, then $x^*$ assigns
+zero weight to dominated strategies, so $(x^*,y^*)$ restricted to the surviving strategies
+is a NE of the reduced game, and conversely any NE of the reduced game extends to the
+original by assigning zero to eliminated strategies.
+\end{proof}
+
+\section{The Minimax Theorem}
+
+\begin{theorem}[Von Neumann Minimax Theorem (1928)]
+\label{thm:minimax}
+For any $m\times n$ real matrix $A$:
+\[
+   \max_{x\in\Delta_m}\min_{y\in\Delta_n} x^TAy
+   \;=\; \min_{y\in\Delta_n}\max_{x\in\Delta_m} x^TAy
+   \;=:\; V \quad(\text{the \emph{value} of the game}).
+\]
+Moreover, optimal strategies $x^*,y^*$ achieving $V$ exist (the $\max$ and $\min$ are
+attained).
+\end{theorem}
+
+\begin{proof}[Proof 1: Via Brouwer's Fixed Point Theorem]
+\textbf{Step 1: $\max\min\le\min\max$ always.}
+For any fixed $x\in\Delta_m$ and $y\in\Delta_n$:
+$\min_{y'}x^TAy'\le x^TAy\le\max_{x'}x'^TAy$.
+Taking $\max$ over $x$ on the left and $\min$ over $y$ on the right:
+$\max_x\min_y x^TAy\le\min_y\max_x x^TAy$.
+
+\textbf{Step 2: Construction of a continuous map.}
+Define $\phi:\Delta_m\times\Delta_n\to\Delta_m\times\Delta_n$ by
+\[
+   \phi_1(x,y)_i = \frac{x_i+\max(0,\,(Ay)_i-x^TAy)}{1+\sum_k\max(0,\,(Ay)_k-x^TAy)},
+   \qquad
+   \phi_2(x,y)_j = \frac{y_j+\max(0,\,x^TAy-(A^Tx)_j)}{1+\sum_\ell\max(0,\,x^TAy-(A^Tx)_\ell)}.
+\]
+The idea: $\phi_1$ shifts Player~1's weight toward rows $i$ that perform better than average
+(i.e., $(Ay)_i>x^TAy$), and $\phi_2$ shifts Player~2's weight toward columns $j$ that cost
+Player~1 less than average.
+
+\textbf{Step 3: $\phi$ is continuous on $\Delta_m\times\Delta_n$.}
+The numerators and denominators are continuous functions of $(x,y)$, and the denominators
+are $\ge 1>0$, so $\phi$ is continuous.  The domain $\Delta_m\times\Delta_n$ is a compact
+convex subset of $\mathbb{R}^{m+n}$.
+
+\textbf{Step 4: Fixed point.}
+By \emph{Brouwer's fixed point theorem}, $\phi$ has a fixed point $(x^*,y^*)$.
+
+\textbf{Step 5: At the fixed point, the max-min equals the min-max.}
+From $\phi_1(x^*,y^*)=x^*$: for each $i$,
+$x_i^*=\frac{x_i^*+\max(0,(Ay^*)_i-x^{*T}Ay^*)}{1+\sum_k\max(0,(Ay^*)_k-x^{*T}Ay^*)}$.
+Let $D=\sum_k\max(0,(Ay^*)_k-x^{*T}Ay^*)$.  Then $x_i^*(1+D)=x_i^*+\max(0,(Ay^*)_i-x^{*T}Ay^*)$,
+giving $x_i^*D=\max(0,(Ay^*)_i-x^{*T}Ay^*)$.
+
+Summing over $i$: $D=\sum_i x_i^*D=\sum_i\max(0,(Ay^*)_i-x^{*T}Ay^*)=D$, which is
+automatic.  But also $D\cdot 1=D$, and
+$x^{*T}Ay^*+D=\sum_i x_i^*\max((Ay^*)_i,x^{*T}Ay^*)$.  If $D>0$, there exists $i_0$
+with $(Ay^*)_{i_0}>x^{*T}Ay^*$.  But $x^{*T}Ay^*=\sum x_i^*(Ay^*)_i$, so the average
+$(Ay^*)_i$ weighted by $x^*$ equals $x^{*T}Ay^*$.  If some $(Ay^*)_{i_0}>x^{*T}Ay^*$ and
+$x_{i_0}^*D=((Ay^*)_{i_0}-x^{*T}Ay^*)>0$, then $x_{i_0}^*>0$.  Multiply the fixed-point
+equation by $(Ay^*)_i$ and sum: we get
+$x^{*T}Ay^*\cdot(1+D)=x^{*T}Ay^*+\sum_i(Ay^*)_i\max(0,(Ay^*)_i-x^{*T}Ay^*)$,
+hence $x^{*T}Ay^*\cdot D=\sum_i(Ay^*)_i\max(0,(Ay^*)_i-x^{*T}Ay^*)$.  But from the row
+equation, $x_i^*D=\max(0,(Ay^*)_i-x^{*T}Ay^*)$, so
+$\sum_i(Ay^*)_ix_i^*D=x^{*T}Ay^*D$, which is again automatic.
+
+The key consequence: for each $i$ with $x_i^*>0$, either $(Ay^*)_i=x^{*T}Ay^*$ or $D=0$.
+Similarly from $\phi_2$: for each $j$ with $y_j^*>0$, $(A^Tx^*)_j=x^{*T}Ay^*$ or the
+analogous sum is zero.
+
+If $D=0$: $(Ay^*)_i\le x^{*T}Ay^*$ for all $i$, which means
+$\max_i(Ay^*)_i\le x^{*T}Ay^*\le\max_x x^TAy^*$.  But also
+$x^{*T}Ay^*\le\max_i(Ay^*)_i$ (since $x^*\in\Delta_m$), so
+$\max_x x^TAy^*=x^{*T}Ay^*$.  Similarly the column condition gives
+$\min_y x^{*T}Ay=x^{*T}Ay^*$.  Therefore
+$\min_y\max_x x^TAy\le\max_x x^TAy^*=x^{*T}Ay^*=\min_y x^{*T}Ay\le\max_x\min_y x^TAy$.
+Combined with Step~1: equality throughout.
+\end{proof}
+
+\begin{proof}[Proof 2: Via Linear Programming Duality]
+Player~1's problem: $\max_{x\in\Delta_m}\min_{y\in\Delta_n}x^TAy$.
+Since $\min_{y\in\Delta_n}x^TAy=\min_j(A^Tx)_j$ (the minimum over pure strategies
+suffices for a linear function over a simplex), introduce $V_1=\max_{x,v}\{v : A^Tx\ge v\mathbf{1},\;x\in\Delta_m\}$.
+
+This is equivalent to the LP:
+\begin{align*}
+\text{maximize} &\quad v \\
+\text{subject to} &\quad A^Tx \ge v\mathbf{1}_n,\quad x\ge 0,\quad \mathbf{1}^Tx=1.
+\end{align*}
+
+Player~2's problem: $\min_{y\in\Delta_n}\max_{x\in\Delta_m}x^TAy=\min_{y,w}\{w : Ay\le w\mathbf{1},\;y\in\Delta_n\}$.
+
+This is the LP:
+\begin{align*}
+\text{minimize} &\quad w \\
+\text{subject to} &\quad Ay \le w\mathbf{1}_m,\quad y\ge 0,\quad \mathbf{1}^Ty=1.
+\end{align*}
+
+These two LPs are duals of each other (after a change of variables, e.g.,
+$\tilde{x}_i=x_i/(v+C)$ for a constant $C$ ensuring positivity).
+
+By \emph{strong LP duality} (which holds whenever both primal and dual are feasible, as
+they are here since $\Delta_m$ and $\Delta_n$ are nonempty), $V_1=V_2=V$.
+\end{proof}
+
+\begin{proof}[Proof 3: Via the Separating Hyperplane Theorem]
+Define $S=\{z\in\mathbb{R}^n : \exists\,x\in\Delta_m,\; A^Tx\ge z\}$
+(the set of payoff vectors achievable by Player~1).  Let
+$V_1=\max_{x\in\Delta_m}\min_j(A^Tx)_j$.
+
+\textbf{Claim:} $V_1\ge V_2:=\min_{y\in\Delta_n}\max_i(Ay)_i$.
+
+Consider the convex set $C=\{z\in\mathbb{R}^n : z_j\le V_2\text{ for all }j\}$ and the
+convex cone $K=\{A^Tx : x\in\Delta_m\}+\mathbb{R}_+^n$.
+Suppose $V_1<V_2$.  Then $(V_2,\ldots,V_2)\notin K$, so by the separating hyperplane
+theorem, there exists $y\in\mathbb{R}^n$ with $y\neq 0$ and $y^Tz\le y^T(V_2\mathbf{1})$
+for all $z\in K$.  Since $K$ contains $\mathbb{R}_+^n$-translates, $y\ge 0$.  Also
+$y^TA^Tx\le V_2\mathbf{1}^Ty$ for all $x\in\Delta_m$, i.e.,
+$\max_i(Ay)_i\le V_2\cdot\sum y_j$.  Normalizing: $\hat{y}=y/\sum y_j\in\Delta_n$ and
+$\max_i(A\hat{y})_i\le V_2$.  But $V_2=\min_{y\in\Delta_n}\max_i(Ay)_i\le\max_i(A\hat{y})_i\le V_2$,
+so equality.  However, the strict separation gives
+$V_1<V_2$, while also $V_1\ge\min_j(A^Tx)_j\ge V_2$ for the optimal $x$ from the
+separation---contradiction.  Hence $V_1\ge V_2$, and combined with $V_1\le V_2$
+(always true), we get $V_1=V_2$.
+\end{proof}
+
+\section{Solving Zero-Sum Games}
+
+\begin{definition}[Solving $2\times 2$ Games]
+For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with no saddle point (i.e.,
+$\max(\min(a,b),\min(c,d))<\min(\max(a,c),\max(b,d))$):
+
+Player~1 mixes with probability $p$ on row~1, solving $(Ay^*)_1=(Ay^*)_2$
+for indifference of Player~2.  By Player~1's indifference:
+$pa+(1-p)c=pb+(1-p)d$, giving
+$p=\frac{d-c}{a-b-c+d}$.
+
+The game value is $V=\frac{ad-bc}{a-b-c+d}$.
+\end{definition}
+
+\begin{theorem}[Worked Example: Matching Pennies]
+The game $A=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ (Player~1 wins if pennies match).
+\end{theorem}
+
+\begin{proof}[Solution]
+$p=\frac{1-(-1)}{1-(-1)-(-1)+1}=\frac{2}{4}=\frac{1}{2}$.
+$q=\frac{1}{2}$ by symmetry.  $V=\frac{1\cdot 1-(-1)(-1)}{4}=0$.
+Both players mix uniformly.  This is a fair game.
+\end{proof}
+
+\begin{theorem}[Worked Example: Rock-Paper-Scissors]
+The game with payoff matrix
+$A=\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix}$.
+\end{theorem}
+
+\begin{proof}[Solution]
+By symmetry, the unique minimax strategy is $x^*=y^*=(1/3,1/3,1/3)$ and $V=0$.
+To verify: $A^Tx^*=(0,0,0)^T$, so $\min_j(A^Tx^*)_j=0=V$.
+For any pure strategy $e_i$, $e_i^TAy^*=0=V$, confirming optimality.
+\end{proof}
+
+\begin{definition}[Solving $2\times n$ Games: Graphical Method]
+For Player~1 with 2 strategies, $A=\begin{pmatrix}a_1&a_2&\cdots&a_n\\b_1&b_2&\cdots&b_n\end{pmatrix}$:
+Player~1 chooses $p\in[0,1]$ (probability on row~1).  Against column $j$, the expected
+payoff is $L_j(p)=pa_j+(1-p)b_j$.  Player~2 minimizes:
+$V(p)=\min_j L_j(p)$.  This is the lower envelope of $n$ lines.
+Player~1 maximizes $V(p)$, which occurs at a vertex of the lower envelope (intersection
+of two lines).  The optimal $p$ is found by solving $L_j(p)=L_k(p)$ for the two active
+constraints at the optimum.
+\end{definition}
+
+\begin{theorem}[Worked Example: $2\times 3$ Game]
+\[
+   A = \begin{pmatrix} 4 & 1 & 0 \\ 0 & 2 & 4 \end{pmatrix}.
+\]
+\end{theorem}
+
+\begin{proof}[Solution]
+The three lines are:
+$L_1(p)=4p$, $L_2(p)=p+2(1-p)=2-p$, $L_3(p)=4(1-p)=4-4p$.
+Lower envelope: $V(p)=\min(4p,2-p,4-4p)$.
+
+$L_1=L_2$: $4p=2-p\Rightarrow p=2/5$, $V=8/5$.
+$L_1=L_3$: $4p=4-4p\Rightarrow p=1/2$, $V=2$.
+$L_2=L_3$: $2-p=4-4p\Rightarrow p=2/3$, $V=4/3$.
+
+The maximum of $V(p)$ occurs at $p=2/5$ (check: $V(2/5)=\min(8/5,8/5,12/5)=8/5$).
+Wait: verify $L_3(2/5)=4-8/5=12/5>8/5$, so $V(2/5)=8/5$.
+At $p=1/2$: $V(1/2)=\min(2,3/2,2)=3/2<8/5$.  At $p=2/3$: $V(2/3)=\min(8/3,4/3,4/3)=4/3$.
+
+So the maximum of the lower envelope is at $p=2/5$ with $V=8/5$.
+Player~1's optimal strategy: $x^*=(2/5,3/5)$.
+Player~2 uses only columns 1 and 2 (the active constraints).  From
+$x^{*T}A\hat{y}=V$ with $\hat{y}$ supported on $\{1,2\}$:
+$4\cdot(2/5)q+1\cdot(2/5)(1-q)=8/5$ gives $6q/5+2/5=8/5$, so $q=1$.
+Rechecking: Player~2's indifference between the columns that Player~1 uses,
+or directly: $y^*$ solves $Ay^*\le V\mathbf{1}$ with $y\in\Delta_3$.
+$y_1\cdot 4+y_2\cdot 1+y_3\cdot 0\le 8/5$ and $y_1\cdot 0+y_2\cdot 2+y_3\cdot 4\le 8/5$
+and $y_1+y_2+y_3=1$.  Taking $y_3=0$: $4y_1+y_2\le 8/5$ and $2y_2\le 8/5$, i.e.,
+$y_2\le 4/5$.  With $y_1=1-y_2$: $4-3y_2\le 8/5$, so $y_2\ge 4/5$.  Hence $y_2=4/5$,
+$y_1=1/5$, $y_3=0$.  Player~2's optimal: $y^*=(1/5,4/5,0)$.
+\end{proof}
+
+\section{Linear Programming Formulation and Applications}
+
+\begin{theorem}[LP Formulation of Zero-Sum Games]
+\label{thm:lp-game}
+Finding the value and optimal strategies of a zero-sum game with payoff matrix $A$
+is equivalent to solving the following pair of dual linear programs.
+
+\textbf{Player~1 (Primal):}  Assuming $V>0$ (add a constant to $A$ if needed), set
+$\tilde{x}_i=x_i/V$:
+\begin{align*}
+\text{minimize} &\quad \mathbf{1}^T\tilde{x} \\
+\text{subject to} &\quad A^T\tilde{x}\ge\mathbf{1}_n,\quad \tilde{x}\ge 0.
+\end{align*}
+Then $V=1/(\mathbf{1}^T\tilde{x}^*)$ and $x^*=V\tilde{x}^*$.
+
+\textbf{Player~2 (Dual):}
+\begin{align*}
+\text{maximize} &\quad \mathbf{1}^T\tilde{y} \\
+\text{subject to} &\quad A\tilde{y}\le\mathbf{1}_m,\quad \tilde{y}\ge 0.
+\end{align*}
+\end{theorem}
+
+\begin{remarkbox}
+The LP formulation means any zero-sum game can be solved in polynomial time using
+interior-point methods or the simplex algorithm.  Historically, the connection between
+game theory and linear programming was established by Dantzig, who showed that solving
+an LP can be reduced to solving a zero-sum game, and vice versa.
+\end{remarkbox}
+
+\begin{theorem}[Application: Simplified Poker (Borel--von Neumann)]
+Consider a simplified poker game: Player~1 is dealt a high (H) or low (L) card with
+equal probability $1/2$.  Player~1 can bet (B) or check (C).  If Player~1 checks, the
+game ends with payoff $+1$ (H) or $-1$ (L) to Player~1.  If Player~1 bets, Player~2
+can call (Ca) or fold (F).  If fold: Player~1 wins the ante ($+1$).
+If call: payoff is $+2$ (H) or $-2$ (L).
+\end{theorem}
+
+\begin{proof}[Analysis]
+Player~1's strategy: probability of betting with H ($p_H$) and with L ($p_L$, the
+bluffing probability).  Player~2's strategy: probability of calling ($q$).
+
+Expected payoff to Player~1:
+$V=\frac{1}{2}[p_H(q\cdot 2+(1-q)\cdot 1)+(1-p_H)\cdot 1]
++\frac{1}{2}[p_L(q\cdot(-2)+(1-q)\cdot 1)+(1-p_L)\cdot(-1)]$.
+
+$=\frac{1}{2}[p_H(1+q)+1-p_H]+\frac{1}{2}[p_L(1-3q)-1+p_L]$
+$=\frac{1}{2}[1+p_Hq]+\frac{1}{2}[-1+p_L(2-3q)]$.
+$=\frac{p_Hq}{2}+\frac{p_L(2-3q)}{2}$.
+
+Player~1 maximizes: clearly $p_H=1$ (always bet with H) is dominant.
+For the bluff: bet with L if $2-3q>0$, i.e., $q<2/3$.
+
+Player~2 minimizes: $V=q/2+p_L(2-3q)/2$.  If $q<2/3$, Player~1 sets $p_L=1$:
+$V=q/2+(2-3q)/2=1-q$.  Player~2 maximizes $q$: $q\to 2/3$.
+If $q>2/3$, Player~1 sets $p_L=0$: $V=q/2$, and Player~2 minimizes by $q\to 2/3$.
+
+At equilibrium: $q^*=2/3$, $p_L^*$ must make Player~2 indifferent.
+$\frac{\partial V}{\partial q}=\frac{1}{2}-\frac{3p_L}{2}=0$ gives $p_L=1/3$.
+$V=\frac{2/3}{2}+\frac{(1/3)(2-2)}{2}=1/3$.
+
+Optimal strategies: Player~1 always bets with H, bluffs with probability $1/3$ with L.
+Player~2 calls with probability $2/3$.  Game value: $V=1/3$ (favors Player~1 due to
+information asymmetry).
+
+This result shows that \emph{bluffing is mathematically optimal} in poker: even though
+betting with a low card is individually irrational, mixing makes the opponent unable
+to exploit the information.
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Solve the game $A=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$.
+\end{exercisebox}
+\begin{solution}
+No saddle point: $\max(\min(2,-1),\min(-1,1))=\max(-1,-1)=-1$ and
+$\min(\max(2,-1),\max(-1,1))=\min(2,1)=1$, so $-1\neq 1$.
+
+Player~1's indifference: $2p-(1-p)=-p+(1-p)$, i.e., $3p-1=1-2p$, so $5p=2$, $p=2/5$.
+$V=2\cdot 2/5-3/5=-1/5+2\cdot 2/5=3\cdot 2/5-1=1/5$.
+Check: $V=\frac{ad-bc}{a-b-c+d}=\frac{2\cdot 1-(-1)(-1)}{2+1+1+1}=\frac{1}{5}$.
+Player~2: $q=\frac{d-b}{a-b-c+d}=\frac{1+1}{5}=2/5$.
+$x^*=(2/5,3/5)$, $y^*=(2/5,3/5)$, $V=1/5$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that strictly dominated strategies are never used in Nash equilibria. Prove that
+iterated elimination of strictly dominated strategies preserves the set of Nash equilibria.
+\end{exercisebox}
+\begin{solution}
+This is Lemma~\ref{lem:dominated}, proved above.  The key argument: if row $i$ is
+strictly dominated by $i'$, and $x^*$ plays $i$ with positive probability, shifting that
+weight to $i'$ strictly improves the payoff against any $y^*$, contradicting equilibrium.
+For iterated elimination: NE of the original game assign zero weight to dominated
+strategies (by the above), so they survive elimination.  Conversely, any NE of the reduced
+game extends trivially (assign zero to eliminated strategies) and remains a NE since the
+eliminated strategies are suboptimal.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Solve the Colonel Blotto game with $N=3$ soldiers and $3$ battlefields, where each
+player distributes soldiers across battlefields and wins a battlefield if they have more
+soldiers there.  The winner is the player who wins more battlefields.
+\end{exercisebox}
+\begin{solution}
+Each player chooses an allocation $(a_1,a_2,a_3)$ with $a_i\ge 0$ and $\sum a_i=3$,
+$a_i\in\{0,1,2,3\}$.  The allocations are: $(3,0,0)$, $(0,3,0)$, $(0,0,3)$,
+$(2,1,0)$, $(2,0,1)$, $(1,2,0)$, $(0,2,1)$, $(1,0,2)$, $(0,1,2)$, $(1,1,1)$.
+
+By symmetry, the optimal strategy must be symmetric across battlefields.
+$(1,1,1)$ beats $(3,0,0)$ (wins 2 out of 3), ties with itself, loses to $(2,1,0)$
+(loses the first, ties second, wins third---actually: $(1,1,1)$ vs $(2,1,0)$:
+battlefield 1: $1<2$ lose, battlefield 2: $1=1$ tie, battlefield 3: $1>0$ win.
+Result: 1 win, 1 loss, 1 tie = tie).
+
+The optimal mixed strategy assigns equal probability $1/6$ to each of the six permutations
+of $(2,1,0)$.  Against any deterministic strategy, this wins at least half the time.
+The game value is $V=0$ (symmetric game).
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the Minimax Theorem using the Separating Hyperplane Theorem (i.e., provide
+full details of Proof~3 above).
+\end{exercisebox}
+\begin{solution}
+See Proof~3 in Section~10.2.  The key steps are:
+(1) Define $S=\{A^Tx:x\in\Delta_m\}+\mathbb{R}_+^n$ (the set of ``achievable or better''
+payoff vectors).  This is convex.
+(2) Let $c=(V_2,\ldots,V_2)$.  If $V_1<V_2$, then for all $x\in\Delta_m$,
+$\min_j(A^Tx)_j<V_2$, meaning $A^Tx\not\ge c$ componentwise, but after adding
+$\mathbb{R}_+^n$, we need to be more careful.
+(3) The separating hyperplane gives $y\ge 0$ with $y^TA^Tx\le V_2\sum y_j$ for all
+$x\in\Delta_m$.  Normalizing $\hat{y}=y/\|y\|_1\in\Delta_n$:
+$\max_x x^TA\hat{y}\le V_2$.  But $V_2=\min_{y}\max_x x^TAy\le\max_x x^TA\hat{y}$,
+so $\max_x x^TA\hat{y}=V_2$ and $V_1\ge\min_y x^{*T}Ay=V_2$ (where $x^*$ achieves
+the max against $\hat{y}$).  Contradiction with $V_1<V_2$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove that the set of minimax strategies for Player~1 is a convex polytope.
+\end{exercisebox}
+\begin{solution}
+The set of optimal strategies for Player~1 is
+$X^*=\{x\in\Delta_m:\min_j(A^Tx)_j\ge V\}=\{x\in\Delta_m:(A^Tx)_j\ge V\text{ for all }j\}$.
+This is the intersection of $\Delta_m$ (a polytope) with the half-spaces
+$\{x:\sum_i a_{ij}x_i\ge V\}$ for $j=1,\ldots,n$.  An intersection of finitely many
+half-spaces and a polytope is a polytope (possibly empty, but non-empty since optimal
+strategies exist).  Convexity is immediate from linearity of the constraints.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Formulate the game $A=\begin{pmatrix}3&0&2\\1&4&1\\2&2&3\end{pmatrix}$ as a linear
+program and solve it.
+\end{exercisebox}
+\begin{solution}
+All entries are positive, so $V>0$.  Set $\tilde{x}_i=x_i/V$, $\tilde{y}_j=y_j/V$.
+
+\textbf{Player~2's LP:} maximize $\tilde{y}_1+\tilde{y}_2+\tilde{y}_3$ subject to
+$3\tilde{y}_1+0\tilde{y}_2+2\tilde{y}_3\le 1$,
+$\tilde{y}_1+4\tilde{y}_2+\tilde{y}_3\le 1$,
+$2\tilde{y}_1+2\tilde{y}_2+3\tilde{y}_3\le 1$,
+$\tilde{y}\ge 0$.
+
+By inspection or simplex: try $\tilde{y}_1=\tilde{y}_3=0$:
+constraint 1: $0\le 1$, constraint 2: $4\tilde{y}_2\le 1$ so $\tilde{y}_2\le 1/4$,
+constraint 3: $2\tilde{y}_2\le 1$.  Objective: $1/4$.  So $V\ge 1/(1/4)=4$?
+But row~2 gives payoff~4 against column~2, and this is the max of column~2.
+Try row~2 vs column~2 as a candidate: $a_{22}=4$ with
+$\max_i a_{i2}=4$ and $\min_j a_{2j}=1$, no saddle point.
+
+Better approach: check for dominated strategies.
+Row~3: $(2,2,3)$ vs row~1: $(3,0,2)$ --- neither dominates.
+Column~2 is dominated by a mix? $4\cdot$ in row~2 is high.
+
+Numerically: trying $y=(1/4,1/4,1/2)$:
+$Ay=(3/4+0+1, 1/4+1+1/2, 2/4+2/4+3/2)=(7/4,7/4,5/2)$.
+$\max_i=5/2$, not balanced.
+
+Try the $3\times 3$ system for full support: $A^Tx=V\mathbf{1}$.
+$3x_1+x_2+2x_3=V$, $4x_2+2x_3=V$, $2x_1+x_2+3x_3=V$.
+$x_1+x_2+x_3=1$.
+
+Subtracting eq.1 from eq.3: $-x_1+x_3=0$, so $x_1=x_3$.
+From eq.2: $4x_2+2x_1=V$.
+From eq.1: $5x_1+x_2=V$.  So $4x_2+2x_1=5x_1+x_2$, giving $3x_2=3x_1$, so $x_1=x_2=x_3=1/3$.
+$V=3/3+1/3+2/3=2$.
+
+Verify: $A(1/3,1/3,1/3)^T=(5/3,2,7/3)^T$, $\min=5/3\neq 2$. Not all equal!
+So full support is not optimal. Let me recompute.
+
+$A^T(1/3,1/3,1/3)=(3+1+2,0+4+2,2+1+3)/3=(2,2,2)$. So $V=2$ and $y^*=(1/3,1/3,1/3)$.
+Check: $Ay^*=(5/3,2,7/3)^T$. Player~1 should play row~2 or row~3 only.
+
+Actually, $A^Tx^*\ge V\mathbf{1}$ requires $(A^Tx^*)_j\ge 2$ for all $j$.  With
+$x^*=(1/3,1/3,1/3)$, $A^Tx^*=(2,2,2)$, so $V\le 2$.  And
+$\min_j(A^Tx^*)_j=2$.  But $Ay^*=(5/3,2,7/3)$, $\max_i(Ay^*)_i=7/3>2$.
+Player~2 can do better: not full support.
+
+Let's try $y=(y_1,y_2,0)$, $y_1+y_2=1$:
+$Ay=(3y_1,y_1+4y_2,2y_1+2y_2)=(3y_1,1+3y_2,2)^T$ (using $y_1=1-y_2$, so $Ay=(3-3y_2,1+3y_2,2)$).
+$\min\max$: $\max_i=\max(3-3y_2,1+3y_2,2)$.  Set $3-3y_2=1+3y_2$: $y_2=1/3$, value $=2$.
+Check: $\max(2,2,2)=2$.  So $y^*=(2/3,1/3,0)$ gives $\max=2$.  And $V=2$.
+$x^*=(1/3,1/3,1/3)$ gives $\min_j=2$.  So $V=2$, $x^*=(1/3,1/3,1/3)$, $y^*=(2/3,1/3,0)$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+In the game of matching pennies $A=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$, show that
+any deviation from the optimal strategy $(1/2,1/2)$ can be exploited.
+\end{exercisebox}
+\begin{solution}
+Suppose Player~1 plays $(p,1-p)$ with $p\neq 1/2$.  Against column~1:
+payoff $=p-(1-p)=2p-1$.  Against column~2: payoff $=-p+(1-p)=1-2p$.
+If $p>1/2$: $2p-1>0$ and $1-2p<0$, so Player~2 plays column~2, getting payoff $2p-1>0$
+for Player~2 (i.e., $-(1-2p)=2p-1>0$ loss for Player~1).
+If $p<1/2$: Player~2 plays column~1, payoff to Player~1 is $2p-1<0$.
+Only at $p=1/2$: $2p-1=0$ and Player~2 cannot exploit.
+Similarly, any deviation by Player~2 from $(1/2,1/2)$ is exploitable by Player~1.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove: in a symmetric game ($A=-A^T$), the value is $V=0$ and both players have the
+same optimal strategy.
+\end{exercisebox}
+\begin{solution}
+If $A=-A^T$ (antisymmetric), then $x^TAx=0$ for all $x\in\Delta_n$ (when $m=n$).
+Let $(x^*,y^*)$ be optimal. $V=x^{*T}Ay^*$.  Consider the transposed game with matrix $A^T=-A$:
+Player~1 minimizes $x^T(-A)y$ = Player~2 maximizes $x^TAy$.  By the minimax theorem for
+$-A$: $\min_y\max_x x^T(-A)y=-V$.  But the transposed game is strategically equivalent
+to the original (swap player roles), so the value of $-A$ is $-V$.  This gives $-V=-V$,
+trivially.
+
+Better argument: $V=\max_x\min_y x^TAy$.  The transposed game (where Player~2 is the
+row player) has matrix $-A^T=A$ by antisymmetry, so it's the same game.  The value from
+Player~2's perspective is $-V$.  By symmetry of the game, $V=-V$, hence $V=0$.
+
+For equal strategies: if $y^*$ is optimal for Player~2, then in the transposed game,
+$y^*$ is optimal for Player~1 (by the symmetry argument).  Since both games are the same,
+both players can use the same optimal strategy.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Find the value and optimal strategies for the game
+$A=\begin{pmatrix}4&0\\2&3\\0&5\end{pmatrix}$ (a $3\times 2$ game).
+\end{exercisebox}
+\begin{solution}
+Player~2 has 2 strategies, so we use the dual graphical method.  Player~2 chooses
+$q\in[0,1]$ (probability on column~1).  Against each row $i$:
+$L_1(q)=4q$, $L_2(q)=2q+3(1-q)=3-q$, $L_3(q)=5(1-q)=5-5q$.
+Player~1 maximizes: upper envelope $V(q)=\max(4q,3-q,5-5q)$.
+Player~2 minimizes $V(q)$.
+
+$L_1=L_2$: $4q=3-q\Rightarrow q=3/5$, $V=12/5$.
+$L_1=L_3$: $4q=5-5q\Rightarrow q=5/9$, $V=20/9\approx 2.22$.
+$L_2=L_3$: $3-q=5-5q\Rightarrow q=1/2$, $V=5/2$.
+
+The minimum of the upper envelope: at $q=3/5$, $V=\max(12/5,12/5,2)=12/5$.
+At $q=5/9$, $V=\max(20/9,22/9,20/9)=22/9\approx 2.44$.
+At $q=1/2$, $V=\max(2,5/2,5/2)=5/2$.
+
+The minimum is at $q=3/5$ with $V=12/5$.
+Player~2: $y^*=(3/5,2/5)$.
+
+Player~1 uses rows 1 and 2 (the active rows at the optimum).
+Indifference: $4\cdot 3/5\cdot x_1+(3-3/5)\cdot x_2=12/5$.
+Actually, Player~1 needs $x^TAy\ge V$ for $y=y^*$:
+$x_1(4\cdot 3/5)+x_2(2\cdot 3/5+3\cdot 2/5)+x_3(5\cdot 2/5)=x_1\cdot 12/5+x_2\cdot 12/5+x_3\cdot 2$.
+For $x^*$ optimal: use only rows 1 and 2 (since $L_3(3/5)=2<12/5$).
+$Ay^*=(12/5,12/5,2)^T$, confirming row~3 is suboptimal.
+$x^*=(x_1,x_2,0)$ with $x_1+x_2=1$ and we need $x^{*T}A$ to make Player~2 indifferent:
+$4x_1+2x_2=4x_1+2(1-x_1)=2x_1+2$ and $3x_2=3-3x_1$.
+Indifference: $2x_1+2=3-3x_1\Rightarrow 5x_1=1\Rightarrow x_1=1/5$.
+$x^*=(1/5,4/5,0)$.  Check: $V=x^{*T}Ay^*=\frac{1}{5}\cdot\frac{12}{5}+\frac{4}{5}\cdot\frac{12}{5}=\frac{12}{5}$.  $\checkmark$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the minimax theorem for $2\times 2$ games directly (without Brouwer or LP duality)
+using elementary calculus.
+\end{exercisebox}
+\begin{solution}
+Let $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$.
+Player~1 plays $(p,1-p)$, Player~2 plays $(q,1-q)$.
+
+$f(p,q)=pqa+p(1-q)b+(1-p)qc+(1-p)(1-q)d$
+$=p(q(a-b-c+d)+(b-d))+(qc+(1-q)d)$
+$=p\alpha(q)+\beta(q)$ where $\alpha(q)=q(a-b-c+d)+(b-d)$ and $\beta(q)=q(c-d)+d$.
+
+Case 1: If $a-b-c+d=0$, then $f$ is linear in $p$ (or constant), and the minimax
+theorem holds trivially (saddle point at a corner).
+
+Case 2: $D:=a-b-c+d\neq 0$.  $\alpha(q)=0$ at $q_0=(d-b)/D$.  If $q_0\in[0,1]$:
+$\max_p\min_q f=\max_p[\text{min over }q\text{ of a linear function in }q]$.
+$\min_q f(p,q)$ is piecewise linear in $q$ (taking the min of two linear functions):
+$\min_q=\min(f(p,0),f(p,1))=\min(pb+(1-p)d,pa+(1-p)c)$.
+
+Set $pb+(1-p)d=pa+(1-p)c$: $p_0=(d-c)/(a-b-c+d)=(d-c)/D$.
+If $p_0\in[0,1]$, $\max\min=f(p_0,q_0)$.
+
+Similarly, $\min\max=f(p_0,q_0)$ by the same algebra.  Hence $\max\min=\min\max=(ad-bc)/D$.
+
+If $p_0\notin[0,1]$ or $q_0\notin[0,1]$: a saddle point exists at a corner of the
+$[0,1]\times[0,1]$ square, and $\max\min=\min\max$ trivially.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+A penalty kick in football: the kicker chooses left (L) or right (R), the goalkeeper
+dives L or R.  Suppose the payoff matrix (scoring probability for the kicker) is
+$A=\begin{pmatrix}0.4&0.9\\0.9&0.3\end{pmatrix}$ (diagonal = same side, off-diagonal = opposite side).
+Find the optimal mixed strategies and the scoring probability at equilibrium.
+\end{exercisebox}
+\begin{solution}
+$D=a-b-c+d=0.4-0.9-0.9+0.3=-1.1$.
+$p_0=(d-c)/D=(0.3-0.9)/(-1.1)=(-0.6)/(-1.1)=6/11$.
+$q_0=(d-b)/D=(0.3-0.9)/(-1.1)=6/11$.
+
+$V=(ad-bc)/D=(0.12-0.81)/(-1.1)=(-0.69)/(-1.1)=69/110\approx 0.627$.
+
+Kicker: kicks left with probability $6/11\approx 0.545$.
+Goalkeeper: dives left with probability $6/11\approx 0.545$.
+Scoring probability: $\approx 62.7\%$.
+
+The kicker slightly favors kicking left (where the opposite-side success is $0.9$ and
+same-side is $0.4$), balanced against right (opposite $0.9$, same $0.3$).  The goalkeeper
+mirrors this.  This matches empirical data showing goalkeepers and kickers mix roughly
+according to their payoff asymmetries.
+\end{solution}

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discrete Mathematics Lab</title>
+    <link rel="stylesheet" href="shared/theme.css">
+    <style>
+        .hub-header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+
+        .hub-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .hub-header .tagline {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Section headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 3rem 0 1.25rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .section-header .line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .section-header .section-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Grid layouts */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        /* Game card */
+        .game-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(74, 158, 255, 0.3);
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-card.coming-soon {
+            opacity: 0.55;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .game-card .card-icon {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .game-card h3 {
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .game-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin-bottom: 1.1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            background: rgba(74, 158, 255, 0.12);
+            color: #4a9eff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: 1px solid rgba(74, 158, 255, 0.2);
+        }
+
+        .badge-soon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.2rem 0.55rem;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Olympiad section */
+        .olympiad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .olympiad-card {
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .olympiad-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(74, 158, 255, 0.3);
+        }
+
+        .olympiad-card .olym-icon {
+            font-size: 1.8rem;
+        }
+
+        .olympiad-card .olym-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .olympiad-card .olym-count {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Reference card */
+        .ref-card {
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ref-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(74, 158, 255, 0.3);
+        }
+
+        .ref-card .ref-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ref-card .ref-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .ref-card .ref-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 0 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hub-header h1 {
+                font-size: 2.1rem;
+            }
+            .games-grid,
+            .olympiad-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header class="hub-header">
+            <h1>Discrete Mathematics Lab</h1>
+            <p class="tagline">Interactive games, simulations, and resources exploring the edges of mathematics and computation.</p>
+        </header>
+
+        <!-- GAMES -->
+        <div class="section-header">
+            <span class="section-icon">&#x25B6;</span>
+            <h2>Interactive Games</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="games-grid">
+
+            <a href="game_of_life/index.html" class="game-card">
+                <span class="card-icon">&#x24;</span>
+                <h3>The Wealth Game</h3>
+                <p>Experience the counterintuitive nature of non-ergodic systems — a game with positive expected value that almost always leads to ruin.</p>
+                <div class="tags">
+                    <span class="tag">Non-Ergodicity</span>
+                    <span class="tag">Probability</span>
+                    <span class="tag">Economics</span>
+                </div>
+            </a>
+
+            <a href="prisoner_dilemma/index.html" class="game-card">
+                <span class="card-icon">&#x2694;</span>
+                <h3>Prisoner's Dilemma</h3>
+                <p>Watch evolution unfold as 10 strategies compete for survival. Discover why cooperation emerges even when defection seems optimal.</p>
+                <div class="tags">
+                    <span class="tag">Game Theory</span>
+                    <span class="tag">Evolution</span>
+                    <span class="tag">Cooperation</span>
+                </div>
+            </a>
+
+            <a href="von_neumann_probe/index.html" class="game-card">
+                <span class="card-icon">&#x1F680;</span>
+                <h3>Von Neumann Probes</h3>
+                <p>Simulate self-replicating space probes that mutate and evolve. Watch populations explode, crash, and diversify across parameter space.</p>
+                <div class="tags">
+                    <span class="tag">Self-Replication</span>
+                    <span class="tag">Evolution</span>
+                    <span class="tag">Species Dynamics</span>
+                </div>
+            </a>
+
+            <a href="small_world/index.html" class="game-card">
+                <span class="card-icon">&#x1F310;</span>
+                <h3>Small World Networks</h3>
+                <p>Explore six degrees of separation on directed networks. Watch diseases spread through populations with varying social connectivity.</p>
+                <div class="tags">
+                    <span class="tag">Graph Theory</span>
+                    <span class="tag">Epidemiology</span>
+                    <span class="tag">Network Science</span>
+                </div>
+            </a>
+
+            <a href="turing_machines/index.html" class="game-card">
+                <span class="card-icon">&#x03BB;</span>
+                <h3>Turing &amp; Lambda</h3>
+                <p>Master the foundations of computation through two parallel tracks — build Turing machines and discover how S, K, I combinators express any algorithm.</p>
+                <div class="tags">
+                    <span class="tag">Turing Machines</span>
+                    <span class="tag">Combinatory Logic</span>
+                    <span class="tag">Computability</span>
+                </div>
+            </a>
+
+            <a href="von_neumann_game/index.html" class="game-card coming-soon">
+                <span class="badge-soon">Soon</span>
+                <span class="card-icon">&#x265E;</span>
+                <h3>Von Neumann: Life &amp; Works</h3>
+                <p>An educational journey through the ideas of John von Neumann — from game theory to cellular automata and self-reproducing machines.</p>
+                <div class="tags">
+                    <span class="tag">Biography</span>
+                    <span class="tag">Automata</span>
+                    <span class="tag">Game Theory</span>
+                </div>
+            </a>
+
+            <a href="combinatory_logic_game/index.html" class="game-card coming-soon">
+                <span class="badge-soon">Soon</span>
+                <span class="card-icon">&#x03A3;</span>
+                <h3>Combinatory Logic</h3>
+                <p>A dedicated deep-dive into combinatory logic — reduction strategies, fixed-point combinators, and the lambda calculus connection.</p>
+                <div class="tags">
+                    <span class="tag">Lambda Calculus</span>
+                    <span class="tag">Reduction</span>
+                    <span class="tag">Type Theory</span>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- OLYMPIADS -->
+        <div class="section-header">
+            <span class="section-icon">&#x1F3C6;</span>
+            <h2>Olympiad Collection</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="olympiad-grid">
+            <a href="olympiads/mathematics/" class="olympiad-card">
+                <span class="olym-icon">&#x221E;</span>
+                <span class="olym-name">Mathematics</span>
+                <span class="olym-count">IMO &bull; RMO &bull; INMO</span>
+            </a>
+            <a href="olympiads/physics/" class="olympiad-card">
+                <span class="olym-icon">&#x269B;</span>
+                <span class="olym-name">Physics</span>
+                <span class="olym-count">IPhO &bull; INPhO &bull; IOQP</span>
+            </a>
+            <a href="olympiads/chemistry/" class="olympiad-card">
+                <span class="olym-icon">&#x2697;</span>
+                <span class="olym-name">Chemistry</span>
+                <span class="olym-count">IChO &bull; INChO</span>
+            </a>
+            <a href="olympiads/biology/" class="olympiad-card">
+                <span class="olym-icon">&#x1F9EC;</span>
+                <span class="olym-name">Biology</span>
+                <span class="olym-count">IBO &bull; INBO</span>
+            </a>
+            <a href="olympiads/astronomy/" class="olympiad-card">
+                <span class="olym-icon">&#x1FA90;</span>
+                <span class="olym-name">Astronomy</span>
+                <span class="olym-count">IOAA &bull; INAO</span>
+            </a>
+            <a href="olympiads/informatics/" class="olympiad-card">
+                <span class="olym-icon">&#x1F4BB;</span>
+                <span class="olym-name">Informatics</span>
+                <span class="olym-count">IOI &bull; ZCO &bull; IOQJS</span>
+            </a>
+            <a href="olympiads/science_junior/" class="olympiad-card">
+                <span class="olym-icon">&#x1F52C;</span>
+                <span class="olym-name">Junior Science</span>
+                <span class="olym-count">KVJNV &bull; IJSO</span>
+            </a>
+            <a href="olympiads/entrance_exams/" class="olympiad-card">
+                <span class="olym-icon">&#x1F4C4;</span>
+                <span class="olym-name">Entrance Exams</span>
+                <span class="olym-count">CRMO &bull; Other</span>
+            </a>
+        </div>
+
+        <!-- REFERENCES -->
+        <div class="section-header">
+            <span class="section-icon">&#x1F4DA;</span>
+            <h2>References &amp; Notes</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="resources-grid">
+            <a href="graph_theory.pdf" class="ref-card" target="_blank">
+                <div class="ref-icon">&#x1F4D6;</div>
+                <div class="ref-title">Graph Theory Notes</div>
+                <div class="ref-desc">Lecture notes covering graph fundamentals, Konigsberg bridges, and discrete structures.</div>
+            </a>
+
+            <a href="graph_theory.md" class="ref-card" target="_blank">
+                <div class="ref-icon">&#x1F5C2;</div>
+                <div class="ref-title">Graph Theory (Markdown)</div>
+                <div class="ref-desc">Source notes in Markdown format — editable reference for graph theory concepts.</div>
+            </a>
+
+            <a href="README.md" class="ref-card" target="_blank">
+                <div class="ref-icon">&#x1F4CB;</div>
+                <div class="ref-title">Project README</div>
+                <div class="ref-desc">Overview of the Discrete Mathematics Lab project structure and how to run each game.</div>
+            </a>
+        </div>
+
+        <footer>
+            Discrete Mathematics Lab &mdash; Interactive explorations of computation, combinatorics, and game theory.
+        </footer>
+
+    </div>
+
+    <script src="shared/nav.js"></script>
+</body>
+</html>

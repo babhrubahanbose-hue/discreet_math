@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John von Neumann — The Universal Mind | Interactive Game</title>
+  <meta name="description" content="An interactive educational game exploring the life and extraordinary contributions of John von Neumann — mathematician, physicist, economist, and computer scientist." />
+
+  <!-- MathJax for mathematical notation -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        packages: {'[+]': ['ams']},
+        tags: 'none'
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        renderActions: {
+          addMenu: [0, '', '']
+        }
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Favicon (inline SVG as data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∞</text></svg>" />
+</head>
+<body>
+
+  <!-- ── HUD ──────────────────────────────────────────────────── -->
+  <header id="hud">
+    <div class="hud-brand">Von Neumann: The Game</div>
+    <div class="hud-stats">
+      <div class="hud-stat">
+        <span class="hud-stat-label">XP</span>
+        <span class="hud-stat-value" id="hud-xp">0</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-stat-label">Levels</span>
+        <span class="hud-stat-value" id="hud-level">0/9</span>
+      </div>
+      <div class="hud-progress-wrap" title="Overall progress">
+        <div class="hud-progress-bar" id="hud-progress" style="width:0%" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+    <a href="book.html" target="_blank" class="hud-book-link">📖 Open Book</a>
+  </header>
+
+  <!-- ── Game Root ─────────────────────────────────────────────── -->
+  <main id="game-root">
+    <!-- Content rendered by game.js -->
+    <div style="display:flex; align-items:center; justify-content:center; height:60vh; flex-direction:column; gap:16px; color:#5c6a8a;">
+      <div style="font-size:3rem;">∞</div>
+      <div>Loading game...</div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

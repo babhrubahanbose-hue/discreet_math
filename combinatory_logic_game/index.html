@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combinatory Logic — Interactive Educational Game</title>
+  <meta name="description" content="Learn combinatory logic from basics to advanced through interactive problems and detailed theory.">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Preconnect for font loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Loading screen */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #0d1117;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+    #loading-screen.fade-out { opacity: 0; pointer-events: none; }
+    .loading-logo {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, #58a6ff, #bc8cff);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 900; color: white;
+      margin-bottom: 20px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .loading-text { color: #8b949e; font-size: 0.9rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+
+<!-- Loading screen -->
+<div id="loading-screen">
+  <div class="loading-logo">CL</div>
+  <div class="loading-text">Loading Combinatory Logic...</div>
+</div>
+
+<!-- App shell -->
+<div id="app">
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a class="nav-brand" href="#" id="nav-home-btn">
+      <div class="logo">CL</div>
+      <span>Combinatory Logic</span>
+    </a>
+    <div class="nav-actions">
+      <div class="nav-xp">⚡ <span id="nav-xp">0</span> XP</div>
+      <button class="btn" id="nav-book-btn" onclick="window.open('book.html','_blank')">
+        📖 Textbook
+      </button>
+      <button class="btn" id="nav-reset-btn" title="Reset Progress">↺</button>
+    </div>
+  </nav>
+
+  <!-- Main content (populated by game.js) -->
+  <main id="main-content">
+    <div style="text-align:center; padding: 80px; color: #8b949e;">
+      Initializing...
+    </div>
+  </main>
+</div>
+
+<!-- Game script -->
+<script src="game.js"></script>
+
+<script>
+  // Remove loading screen once game is initialized
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const ls = document.getElementById('loading-screen');
+      if (ls) {
+        ls.classList.add('fade-out');
+        setTimeout(() => ls.remove(), 500);
+      }
+    }, 600);
+  });
+
+  // Nav home button
+  document.getElementById('nav-home-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (window.game && window.game.ui) {
+      window.game.ui.showLevelSelect();
+    }
+  });
+
+  // Reset button
+  document.getElementById('nav-reset-btn').addEventListener('click', () => {
+    if (confirm('Reset all progress? This cannot be undone.')) {
+      window.game.state.reset();
+      window.game.ui.showLevelSelect();
+    }
+  });
+
+  // Keep XP in nav updated
+  setInterval(() => {
+    if (window.game && window.game.state) {
+      document.getElementById('nav-xp').textContent = window.game.state.state.totalXP;
+    }
+  }, 500);
+</script>
+
+</body>
+</html>

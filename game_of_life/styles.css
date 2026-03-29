@@ -4,6 +4,29 @@
     box-sizing: border-box;
 }
 
+/* Back navigation */
+.back-nav {
+    margin-bottom: 1rem;
+}
+
+.back-nav a {
+    color: #4a9eff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.back-nav a:hover {
+    color: #3b82f6;
+}
+
+.back-nav a::before {
+    content: "\2190";
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);

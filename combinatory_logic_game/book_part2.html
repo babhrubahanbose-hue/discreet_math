@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combinatory Logic — Chapters 11–20</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2128;--border:#30363d;
+  --text:#e6edf3;--text2:#8b949e;--text3:#6e7681;
+  --blue:#58a6ff;--green:#3fb950;--yellow:#e3b341;--purple:#bc8cff;
+  --orange:#f0883e;--red:#f85149;--teal:#39d353;
+  --mono:'JetBrains Mono','Fira Code',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.75;font-size:16px;}
+a{color:var(--blue);text-decoration:none;}a:hover{text-decoration:underline;}
+#layout{display:flex;min-height:100vh;}
+#sidebar{width:280px;min-width:280px;background:var(--bg2);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 0;}
+#content{flex:1;max-width:860px;padding:48px 48px 80px;}
+@media(max-width:900px){#sidebar{display:none;}#content{padding:24px 20px;}}
+.sidebar-title{padding:0 20px 16px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);font-weight:600;border-bottom:1px solid var(--border);margin-bottom:8px;}
+.toc-entry{display:block;padding:5px 20px;font-size:.82rem;color:var(--text2);transition:color .15s,background .15s;}
+.toc-entry:hover{color:var(--text);background:var(--bg3);text-decoration:none;}
+.toc-entry.chapter{color:var(--text);font-weight:600;font-size:.85rem;padding:7px 20px 2px;margin-top:4px;}
+.toc-entry.section{padding-left:32px;color:var(--text3);font-size:.78rem;}
+.book-header{text-align:center;padding:40px 0 36px;border-bottom:1px solid var(--border);margin-bottom:40px;}
+.book-title{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.book-subtitle{font-size:1rem;color:var(--text2);}
+.chapter{margin-bottom:64px;padding-top:28px;border-top:2px solid var(--border);}
+.chapter-number{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);font-weight:600;margin-bottom:6px;}
+.chapter-title{font-size:1.8rem;font-weight:800;margin-bottom:6px;line-height:1.2;}
+.chapter-intro{font-size:.95rem;color:var(--text2);margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--border);font-style:italic;line-height:1.7;}
+h2{font-size:1.35rem;font-weight:700;margin:32px 0 12px;border-bottom:1px solid var(--border);padding-bottom:5px;}
+h3{font-size:1.1rem;font-weight:700;margin:24px 0 8px;color:var(--blue);}
+h4{font-size:.95rem;font-weight:700;margin:18px 0 6px;color:var(--text2);}
+p{margin-bottom:13px;}
+.math-block{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:6px;padding:14px 18px;margin:16px 0;overflow-x:auto;font-size:.93rem;}
+.thm,.defn,.prop,.lem,.cor,.proof,.example,.remark,.notation{margin:18px 0;padding:14px 18px;border-radius:8px;border:1px solid;}
+.thm{background:rgba(88,166,255,.06);border-color:rgba(88,166,255,.3);}
+.thm-title{font-weight:700;color:var(--blue);margin-bottom:7px;}
+.defn{background:rgba(63,185,80,.06);border-color:rgba(63,185,80,.3);}
+.defn-title{font-weight:700;color:var(--green);margin-bottom:7px;}
+.prop{background:rgba(188,140,255,.06);border-color:rgba(188,140,255,.3);}
+.prop-title{font-weight:700;color:var(--purple);margin-bottom:7px;}
+.lem{background:rgba(240,136,62,.06);border-color:rgba(240,136,62,.3);}
+.lem-title{font-weight:700;color:var(--orange);margin-bottom:7px;}
+.cor{background:rgba(57,211,83,.06);border-color:rgba(57,211,83,.3);}
+.cor-title{font-weight:700;color:var(--teal);margin-bottom:7px;}
+.proof{background:var(--bg2);border-color:var(--border);font-size:.91rem;}
+.proof-title{font-weight:700;color:var(--text2);margin-bottom:7px;font-style:italic;}
+.qed{float:right;color:var(--text3);}
+.example{background:rgba(227,179,65,.06);border-color:rgba(227,179,65,.3);}
+.example-title{font-weight:700;color:var(--yellow);margin-bottom:7px;}
+.remark{background:var(--bg3);border-color:var(--border);}
+.remark-title{font-weight:700;color:var(--text2);margin-bottom:7px;}
+code{font-family:var(--mono);background:rgba(240,136,62,.12);color:var(--orange);padding:1px 5px;border-radius:3px;font-size:.87em;}
+pre{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;overflow-x:auto;margin:14px 0;}
+pre code{background:none;color:var(--text);padding:0;font-size:.87rem;line-height:1.6;}
+.exercises{margin-top:36px;padding-top:20px;border-top:1px solid var(--border);}
+.exercises-title{font-size:1rem;font-weight:700;color:var(--yellow);margin-bottom:14px;}
+.exercise{padding:10px 14px;margin-bottom:9px;background:var(--bg2);border-radius:6px;border-left:3px solid var(--yellow);font-size:.88rem;}
+.ex-num{font-weight:700;color:var(--yellow);}
+.ex-hard{border-left-color:var(--red);}
+.ex-hard .ex-num{color:var(--red);}
+.ex-research{border-left-color:var(--purple);}
+.ex-research .ex-num{color:var(--purple);}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.86rem;}
+th{background:var(--bg2);border:1px solid var(--border);padding:7px 11px;text-align:left;font-weight:600;color:var(--text2);}
+td{border:1px solid var(--border);padding:7px 11px;}
+tr:hover td{background:var(--bg3);}
+.chapter-nav{display:flex;justify-content:space-between;margin-top:40px;padding-top:16px;border-top:1px solid var(--border);}
+.chapter-nav a{color:var(--blue);font-size:.88rem;}
+ul,ol{margin:10px 0 10px 24px;line-height:1.8;}
+</style>
+</head>
+<body>
+<div id="layout">
+<nav id="sidebar">
+  <div class="sidebar-title">Chapters 11–20</div>
+  <a class="toc-entry chapter" href="#ch11">11. Curry-Howard Isomorphism</a>
+  <a class="toc-entry section" href="#ch11-s1">11.1 Propositions as Types</a>
+  <a class="toc-entry section" href="#ch11-s2">11.2 Proofs as Programs</a>
+  <a class="toc-entry section" href="#ch11-s3">11.3 Normalization as Proof Reduction</a>
+  <a class="toc-entry chapter" href="#ch12">12. Advanced Combinators</a>
+  <a class="toc-entry section" href="#ch12-s1">12.1 The BCWK System</a>
+  <a class="toc-entry section" href="#ch12-s2">12.2 Linear Logic Perspective</a>
+  <a class="toc-entry section" href="#ch12-s3">12.3 Optimal Reduction</a>
+  <a class="toc-entry chapter" href="#ch13">13. Extensionality</a>
+  <a class="toc-entry section" href="#ch13-s1">13.1 Eta Expansion</a>
+  <a class="toc-entry section" href="#ch13-s2">13.2 Extensional CL</a>
+  <a class="toc-entry section" href="#ch13-s3">13.3 Böhm Trees</a>
+  <a class="toc-entry chapter" href="#ch14">14. Denotational Semantics</a>
+  <a class="toc-entry section" href="#ch14-s1">14.1 Domain Theory</a>
+  <a class="toc-entry section" href="#ch14-s2">14.2 The D∞ Model</a>
+  <a class="toc-entry section" href="#ch14-s3">14.3 Adequacy</a>
+  <a class="toc-entry chapter" href="#ch15">15. Undecidability</a>
+  <a class="toc-entry section" href="#ch15-s1">15.1 Halting Problem</a>
+  <a class="toc-entry section" href="#ch15-s2">15.2 Equality Undecidable</a>
+  <a class="toc-entry section" href="#ch15-s3">15.3 Scott's Theorem</a>
+  <a class="toc-entry chapter" href="#ch16">16. Type Theory Extensions</a>
+  <a class="toc-entry section" href="#ch16-s1">16.1 System F</a>
+  <a class="toc-entry section" href="#ch16-s2">16.2 Dependent Types</a>
+  <a class="toc-entry section" href="#ch16-s3">16.3 Calculus of Constructions</a>
+  <a class="toc-entry chapter" href="#ch17">17. Categorical Semantics</a>
+  <a class="toc-entry section" href="#ch17-s1">17.1 Cartesian Closed Categories</a>
+  <a class="toc-entry section" href="#ch17-s2">17.2 The Curry-Howard-Lambek Triangle</a>
+  <a class="toc-entry section" href="#ch17-s3">17.3 Functors and Natural Transformations</a>
+  <a class="toc-entry chapter" href="#ch18">18. Applications</a>
+  <a class="toc-entry section" href="#ch18-s1">18.1 Functional Programming</a>
+  <a class="toc-entry section" href="#ch18-s2">18.2 Proof Assistants</a>
+  <a class="toc-entry section" href="#ch18-s3">18.3 Quantum Combinators</a>
+  <a class="toc-entry chapter" href="#ch19">19. Church-Turing Thesis</a>
+  <a class="toc-entry section" href="#ch19-s1">19.1 Models of Computation</a>
+  <a class="toc-entry section" href="#ch19-s2">19.2 Gödel Incompleteness</a>
+  <a class="toc-entry section" href="#ch19-s3">19.3 Hypercomputation</a>
+  <a class="toc-entry chapter" href="#ch20">20. Open Problems</a>
+  <a class="toc-entry section" href="#ch20-s1">20.1 Optimal Abstraction</a>
+  <a class="toc-entry section" href="#ch20-s2">20.2 Higher-Order Problems</a>
+  <a class="toc-entry section" href="#ch20-s3">20.3 HoTT and Beyond</a>
+</nav>
+
+<main id="content">
+<div class="book-header">
+  <div class="book-title">Combinatory Logic</div>
+  <div class="book-subtitle">Chapters 11–20: Advanced Theory</div>
+</div>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch11">
+  <div class="chapter-number">Chapter 11</div>
+  <h1 class="chapter-title">The Curry–Howard Isomorphism</h1>
+  <p class="chapter-intro">The Curry–Howard isomorphism (also called the propositions-as-types correspondence) is one of the deepest discoveries in the foundations of mathematics: types in simply typed CL are in exact correspondence with propositions of intuitionistic implicational propositional logic, and terms (programs) correspond to proofs. We develop this correspondence fully and trace its modern extensions.</p>
+
+  <h2 id="ch11-s1">11.1 Propositions as Types</h2>
+  <p>The Hilbert-style axiom system for intuitionistic implicational logic (\(\mathbf{H}\)) uses two axiom schemas and modus ponens:</p>
+  <div class="math-block">
+    \[\mathbf{K}: A \supset (B \supset A)\]
+    \[\mathbf{S}: (A \supset B \supset C) \supset (A \supset B) \supset A \supset C\]
+    \[\mathbf{MP}: \text{From } A \text{ and } A \supset B, \text{ derive } B\]
+  </div>
+  <p>Compare with the typing rules of simply typed CL:</p>
+  <div class="math-block">
+    \[K : \alpha \to \beta \to \alpha \qquad S : (\alpha \to \beta \to \gamma) \to (\alpha \to \beta) \to \alpha \to \gamma\]
+    \[\text{If } M : \sigma \to \tau \text{ and } N : \sigma, \text{ then } M\,N : \tau\]
+  </div>
+  <p>The correspondence is exact:</p>
+  <table>
+    <tr><th>Logic</th><th>Type Theory</th></tr>
+    <tr><td>Proposition \(A\)</td><td>Type \(\alpha\)</td></tr>
+    <tr><td>Implication \(A \supset B\)</td><td>Function type \(\alpha \to \beta\)</td></tr>
+    <tr><td>Axiom K</td><td>Combinator K</td></tr>
+    <tr><td>Axiom S</td><td>Combinator S</td></tr>
+    <tr><td>Modus ponens</td><td>Application</td></tr>
+    <tr><td>Proof of A</td><td>Term of type A</td></tr>
+    <tr><td>Provable proposition</td><td>Inhabited type</td></tr>
+  </table>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 11.1 (Curry–Howard for Implication)</div>
+    <p>A proposition \(A\) is provable in \(\mathbf{H}\) if and only if there exists a closed combinatory term \(M\) with type \(A\) in STCL (viewing implication as function type).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    <p>(\(\Rightarrow\)) By induction on the proof. Axiom K gives the term K with the right type. Axiom S gives S. Modus ponens gives application: from proofs \(M : A \supset B\) and \(N : A\), form \(M\,N : B\).</p>
+    <p>(\(\Leftarrow\)) Given a typed term M, extract a proof by structural induction on the typing derivation. Each typing rule corresponds to exactly one logical rule. <span class="qed">□</span></p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">Example 11.2 (Proving Tautologies)</div>
+    <ul>
+      <li>\(A \supset A\) (identity): corresponds to \(I = S\,K\,K : \alpha \to \alpha\).</li>
+      <li>\(A \supset B \supset A\) (weakening): K.</li>
+      <li>\((A \supset B) \supset (C \supset A) \supset C \supset B\) (composition): B = S(KS)K.</li>
+      <li>\((A \supset B \supset C) \supset B \supset A \supset C\) (permutation): C.</li>
+    </ul>
+    <p>The tautology \(A \supset B\) (for arbitrary propositions \(A, B\)) is NOT provable, and correspondingly there is no term of type \(\alpha \to \beta\) in STCL with those as distinct base types.</p>
+  </div>
+
+  <h2 id="ch11-s2">11.2 Proofs as Programs</h2>
+  <p>Under Curry–Howard, writing a program of a given type IS writing a proof of the corresponding proposition. This insight has profound consequences:</p>
+  <ul>
+    <li><strong>Program verification:</strong> A dependently typed program carries a proof of its specification. If it type-checks, it is correct.</li>
+    <li><strong>Proof normalization = program execution:</strong> The normal form of a proof corresponds to the value of the program.</li>
+    <li><strong>Cut elimination = beta reduction:</strong> The logician's cut-elimination theorem in sequent calculus corresponds exactly to beta-reduction (simplifying applications of lambdas).</li>
+  </ul>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 11.3 (Cut Elimination = Beta Reduction)</div>
+    <p>Under the Curry–Howard correspondence, the cut rule in sequent calculus:</p>
+    <div class="math-block">
+      \[\frac{\Gamma \vdash A \quad A, \Delta \vdash B}{\Gamma, \Delta \vdash B} \text{ (Cut)}\]
+    </div>
+    <p>corresponds to beta-reduction: the cut \(\frac{f : A \to B \quad a : A}{f\,a : B}\) is "executed" by evaluating \(f\,a\), which reduces the redex \((\lambda x.M)\,N \to M[x:=N]\). The Gentzen cut-elimination theorem (every proof can be cut-eliminated) corresponds to the normalization theorem (every well-typed term has a normal form).</p>
+  </div>
+
+  <h2 id="ch11-s3">11.3 Extensions: Products, Sums, and Quantifiers</h2>
+  <p>The Curry–Howard correspondence extends to richer logics:</p>
+  <table>
+    <tr><th>Logic</th><th>Type System</th><th>Term</th></tr>
+    <tr><td>\(A \wedge B\)</td><td>Product type \(A \times B\)</td><td>Pairs \((a, b)\)</td></tr>
+    <tr><td>\(A \vee B\)</td><td>Sum type \(A + B\)</td><td>Injections \(\mathtt{inl}\,a\), \(\mathtt{inr}\,b\)</td></tr>
+    <tr><td>\(\bot\) (false)</td><td>Empty type \(0\)</td><td>(no terms)</td></tr>
+    <tr><td>\(\neg A = A \supset \bot\)</td><td>\(A \to 0\)</td><td>Functions into empty type</td></tr>
+    <tr><td>\(\forall x.\,P(x)\)</td><td>Dependent product \(\Pi x{:}A.\,B(x)\)</td><td>Dependent functions</td></tr>
+    <tr><td>\(\exists x.\,P(x)\)</td><td>Dependent sum \(\Sigma x{:}A.\,B(x)\)</td><td>Dependent pairs</td></tr>
+  </table>
+  <p>The full Curry–Howard correspondence for dependent types corresponds to Martin-Löf type theory, and for higher-dimensional types to homotopy type theory (HoTT, Chapter 20).</p>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 11</div>
+    <div class="exercise"><span class="ex-num">11.1</span> Under Curry-Howard, what proposition does the type \((\alpha \to \beta) \to (\beta \to \gamma) \to \alpha \to \gamma\) (the type of B) correspond to? Is it a tautology?</div>
+    <div class="exercise"><span class="ex-num">11.2</span> Find a combinator proving the tautology \((A \supset B \supset C) \supset (A \supset B) \supset A \supset C\). (This is just S.)</div>
+    <div class="exercise"><span class="ex-num">11.3</span> The law of excluded middle \(A \vee \neg A\) is not an intuitionistic tautology. Show there is no closed STCL term of type \(\alpha + (\alpha \to 0)\) for a fresh base type \(\alpha\).</div>
+    <div class="exercise"><span class="ex-num">11.4</span> Double negation elimination: \(\neg\neg A \supset A\) is classically valid but intuitionistically not. However, the Gödel-Gentzen translation maps classical proofs to intuitionistic proofs by double-negation. Describe this translation in terms of CL.</div>
+    <div class="exercise ex-hard"><span class="ex-num">11.5 (Hard)</span> Peirce's law: \(((A \supset B) \supset A) \supset A\) is classically valid. Show it is not intuitionistically valid. Show that adding a term of this type as an axiom gives the classical propositional calculus. (The term \(\mathrm{callcc} : ((A \to B) \to A) \to A\) is the call/cc (call-with-current-continuation) operator.)</div>
+    <div class="exercise ex-research"><span class="ex-num">11.6 (Research)</span> The continuation monad relates classical and intuitionistic logic. Show how adding \(\mathrm{callcc}\) corresponds to adding the excluded middle. Investigate the "double negation monad" and its role in translating classical proofs to constructive ones.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch12">
+  <div class="chapter-number">Chapter 12</div>
+  <h1 class="chapter-title">Advanced Combinators: BCWK and Beyond</h1>
+  <p class="chapter-intro">We study the BCWK basis, its connection to linear logic, and optimal reduction. The BCWK system offers a more natural basis than SK for many applications, with each combinator corresponding to a structural rule of logic.</p>
+
+  <h2 id="ch12-s1">12.1 The BCWK System</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 12.1 (BCWK Combinators)</div>
+    <div class="math-block">
+      \[B\,f\,g\,x = f\,(g\,x) \quad \text{(composition)}\]
+      \[C\,f\,x\,y = f\,y\,x \quad \text{(flip/exchange)}\]
+      \[W\,f\,x = f\,x\,x \quad \text{(contraction/duplication)}\]
+      \[K\,x\,y = x \quad \text{(weakening/constant)}\]
+    </div>
+    <p>In terms of SK: \(B = S\,(K\,S)\,K\), \(C = S\,(S\,(K\,(S\,(K\,S)\,K))\,S)\,(K\,K)\), \(W = S\,S\,(S\,K)\).</p>
+  </div>
+
+  <div class="prop">
+    <div class="prop-title">Proposition 12.2 (BCWK is a Complete Basis)</div>
+    <p>Every lambda term can be translated to a term using only B, C, W, K (and I). This follows because S = B (B W) (B B C).</p>
+  </div>
+
+  <h2 id="ch12-s2">12.2 Linear Logic Perspective</h2>
+  <p>Linear logic, introduced by Jean-Yves Girard in 1987, controls the <em>number of times</em> a hypothesis is used. It has two key structural rules that standard logic has for free:</p>
+  <ul>
+    <li><strong>Weakening</strong> (W\(_L\)): if you can prove \(B\) from \(\Gamma\), you can prove \(B\) from \(\Gamma, A\) (unused hypothesis). In CL: K.</li>
+    <li><strong>Contraction</strong> (C\(_L\)): if you can prove \(B\) from \(\Gamma, A, A\), you can prove it from \(\Gamma, A\) (used twice). In CL: W.</li>
+  </ul>
+  <p>B and C are "structural" combinators that rearrange arguments without using them more or fewer times. Linear CL uses only B and C (no K or W), corresponding to a multiplicative linear logic without explicit contraction or weakening.</p>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 12.3 (Linear Combinators and MLL)</div>
+    <p>Simply typed CL over {B, C, I} (without K and W) corresponds to the implicational fragment of multiplicative intuitionistic linear logic (MILL). Types inhabited by closed BC-terms are exactly the provable formulas of MILL.</p>
+  </div>
+
+  <h2 id="ch12-s3">12.3 Optimal Reduction</h2>
+  <p>Standard beta reduction may "duplicate work": in \((\lambda x.\,M)\,N\), if \(M\) uses \(x\) twice, \(N\) is copied and possibly reduced twice. Lévy (1978) introduced the notion of an <em>optimal reduction strategy</em> that never duplicates work: a redex is contracted at most once.</p>
+
+  <p>Optimal reduction uses <em>sharing graphs</em> (also called interaction nets or Lamping graphs). The key idea: represent the term as a graph where sharing is made explicit. Each redex is contracted exactly once in its shared form, avoiding duplication.</p>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 12.4 (Lévy Optimality)</div>
+    <p>There exists a reduction strategy for lambda calculus (and CL) that is <em>optimal</em>: it contracts each "family" of redexes (related by duplication) at most once, achieving the minimum number of beta-reductions over all reduction sequences to normal form.</p>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 12</div>
+    <div class="exercise"><span class="ex-num">12.1</span> Verify that \(S = B\,(B\,W)\,(B\,B\,C)\) by tracing the reduction \(B\,(B\,W)\,(B\,B\,C)\,x\,y\,z\).</div>
+    <div class="exercise"><span class="ex-num">12.2</span> Show that the simply typed BCKI system (B, C, K, I without W) is complete for the simply typed lambda calculus with the eta rule.</div>
+    <div class="exercise ex-hard"><span class="ex-num">12.3 (Hard)</span> In linear CL (only B and C, no K, W), characterize the set of typeable terms. Show that every typeable linear CL term corresponds to a permutation of its arguments.</div>
+    <div class="exercise ex-research"><span class="ex-num">12.4 (Research)</span> Study Lafont's interaction nets as a model for optimal reduction. How do interaction net rules correspond to beta reduction? Implement a simple interaction net evaluator for the CL combinators S, K, I.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch13">
+  <div class="chapter-number">Chapter 13</div>
+  <h1 class="chapter-title">Extensionality and Böhm Trees</h1>
+  <p class="chapter-intro">Two combinatory terms are intensionally equal if they have the same normal form; they are extensionally equal if they behave identically on all arguments. Böhm trees provide the definitive semantic account of CL terms, capturing exactly the observable behavior.</p>
+
+  <h2 id="ch13-s1">13.1 Eta Reduction and Extensionality</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 13.1 (Eta Reduction)</div>
+    <p>The eta rule is: \((\lambda x.\,M\,x) \to_\eta M\) when \(x \notin \mathrm{FV}(M)\). In CL terms, the eta optimization in bracket abstraction: \([x].(M\,x) = M\) when \(x \notin \mathrm{FV}(M)\).</p>
+  </div>
+
+  <div class="defn">
+    <div class="defn-title">Definition 13.2 (Extensional Equality)</div>
+    <p>Terms M and N are <em>extensionally equal</em>, written \(M =_\eta N\), if \(M\,P = N\,P\) for all terms P (i.e., they are equal under eta-expansion). Equivalently, \(=_\eta\) is the equality theory of CL plus the eta axiom.</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 13.3 (Church–Rosser for Beta-Eta)</div>
+    <p>The combined beta-eta reduction (\(\to_{\beta\eta}\)) is confluent.</p>
+  </div>
+
+  <h2 id="ch13-s2">13.2 Böhm Trees</h2>
+  <p>The <em>Böhm tree</em> of a lambda term (or CL term) is its "infinite normal form" — the tree you get by computing all head reductions and then recursively unfolding all subterms.</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 13.3 (Böhm Tree)</div>
+    <p>The Böhm tree \(\mathrm{BT}(M)\) is defined as follows:</p>
+    <ul>
+      <li>If \(M\) has a head normal form \(h\,M_1\cdots M_n\) (where \(h\) is a head variable or combinator), then \(\mathrm{BT}(M)\) is the tree rooted at \(h\) with children \(\mathrm{BT}(M_1), \ldots, \mathrm{BT}(M_n)\).</li>
+      <li>If \(M\) has no head normal form (it is "unsolvable"), \(\mathrm{BT}(M) = \bot\) (undefined).</li>
+    </ul>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 13.4 (Böhm's Theorem)</div>
+    <p>Two closed lambda terms (or CL terms) with distinct Böhm trees are <em>separable</em>: there exist terms \(M_1, \ldots, M_n\) such that \(M[M_1\cdots M_n] \to T\) and \(N[M_1\cdots M_n] \to F\) (or vice versa). Equivalently, the only equations that hold in all models are those that equate terms with the same Böhm tree.</p>
+  </div>
+
+  <h2 id="ch13-s3">13.3 Unsolvability and Observational Equivalence</h2>
+  <p>A term \(M\) is <em>unsolvable</em> if there is no argument list \(\vec{N}\) such that \(M\,\vec{N}\) has a head normal form. Unsolvable terms behave like \(\bot\) in any model.</p>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 13.5 (Characterization of Unsolvability)</div>
+    <p>A closed term \(M\) is unsolvable if and only if it is in the same observational equivalence class as \(\Omega = (\lambda x.\,x\,x)(\lambda x.\,x\,x)\). In the model \(D_\infty\), all unsolvable terms denote the same element \(\bot\).</p>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 13</div>
+    <div class="exercise"><span class="ex-num">13.1</span> Compute the Böhm tree of the Church numeral \(\overline{2} = \lambda f.\lambda x.\,f\,(f\,x)\).</div>
+    <div class="exercise"><span class="ex-num">13.2</span> Show that \(K\) and \(K\,I\) have distinct Böhm trees. Use Böhm's theorem to separate them explicitly.</div>
+    <div class="exercise ex-hard"><span class="ex-num">13.3 (Hard)</span> Prove that the beta-eta equality theory of CL is <em>not} the same as observational equivalence. Find two terms that are observationally equivalent but not eta-equal.</div>
+    <div class="exercise ex-research"><span class="ex-num">13.4 (Research)</span> Investigate the theory \(H^*\) (maximal consistent equational extension of lambda calculus). Show that \(H^*\) coincides with Böhm-tree equality, and that there are models of lambda calculus that realize \(H^*\).</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch14">
+  <div class="chapter-number">Chapter 14</div>
+  <h1 class="chapter-title">Denotational Semantics</h1>
+  <p class="chapter-intro">We construct a mathematical model of untyped CL: Scott's \(D_\infty\) domain. This requires domain theory — the study of partial orders with directed-completeness — and culminates in the construction of a model where every element is both a function and a value.</p>
+
+  <h2 id="ch14-s1">14.1 Domain Theory</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 14.1 (CPO)</div>
+    <p>A <em>complete partial order</em> (CPO) is a partial order \((D, \sqsubseteq)\) such that every directed subset \(A \subseteq D\) has a least upper bound \(\bigsqcup A\). A CPO with a least element \(\bot\) is called a <em>pointed CPO</em> (or \(\omega\)-CPO when we require completeness only for \(\omega\)-chains).</p>
+  </div>
+
+  <div class="defn">
+    <div class="defn-title">Definition 14.2 (Scott Continuity)</div>
+    <p>A function \(f: D \to E\) between CPOs is <em>Scott continuous</em> (or simply continuous) if it is monotone and preserves directed lubs: \(f(\bigsqcup A) = \bigsqcup f(A)\) for all directed \(A\).</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 14.3 (Tarski–Kleene Fixed-Point Theorem)</div>
+    <p>Every continuous function \(f: D \to D\) on a pointed CPO has a least fixed point \(\mathrm{lfp}(f) = \bigsqcup_{n \geq 0} f^n(\bot)\).</p>
+  </div>
+
+  <h2 id="ch14-s2">14.2 Scott's \(D_\infty\) Model</h2>
+  <p>For CL, we need a domain \(D\) where every element can be applied to every element: \(D \cong [D \to D]\) (D is isomorphic to the space of continuous functions from D to D).</p>
+
+  <p>This seems paradoxical by cardinality arguments: if \(|D| > 1\), then \(|[D \to D]| > |D|\). The resolution: we require only <em>continuous</em> functions, and endow D with a topology (the Scott topology) that has fewer open sets than the powerset.</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 14.4 (Construction of \(D_\infty\))</div>
+    <p>Define a sequence of domains \(D_0 \subseteq D_1 \subseteq \cdots\):</p>
+    <ul>
+      <li>\(D_0 = \{\bot\}\) (one-element domain)</li>
+      <li>\(D_{n+1} = [D_n \to D_n]\) (continuous functions from \(D_n\) to \(D_n\))</li>
+      <li>\(D_\infty = \varinjlim D_n\) (direct limit / colimit of the sequence)</li>
+    </ul>
+    <p>The direct limit is taken in the category of CPOs and embedding-projection pairs. Scott showed that \(D_\infty \cong [D_\infty \to D_\infty]\), giving the required self-referential domain.</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 14.5 (Scott's Model Theorem)</div>
+    <p>The domain \(D_\infty\) is a model of untyped lambda calculus (and hence of CL): all beta-eta equalities hold in \(D_\infty\).</p>
+  </div>
+
+  <h2 id="ch14-s3">14.3 Adequacy and Full Abstraction</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 14.6 (Adequacy)</div>
+    <p>A model \(\mathcal{M}\) is <em>adequate</em> for CL if: \(M \to^* N\) implies \(\llbracket M \rrbracket_\mathcal{M} = \llbracket N \rrbracket_\mathcal{M}\), and if \(\llbracket M \rrbracket_\mathcal{M} = \llbracket N \rrbracket_\mathcal{M}\) for all closed terms of a base type, then M and N are observationally equivalent.</p>
+  </div>
+
+  <p>\(D_\infty\) is adequate but not <em>fully abstract</em> for CL with the standard (sequential) operational semantics. Full abstraction means: two programs are denotationally equal iff they are observationally equivalent. Finding a fully abstract model for PCF (a typed functional language) was an open problem for 20 years, solved by Abramsky-Jagadeesan-Malacaria and Hyland-Ong in 1994–2000 using <em>game semantics</em>.</p>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 14</div>
+    <div class="exercise"><span class="ex-num">14.1</span> Show that the flat domain \(\mathbb{N}_\bot = \mathbb{N} \cup \{\bot\}\) (with \(\bot\) below all natural numbers) is a CPO. What is \(\bigsqcup\{0,1,2,\ldots\}\)?</div>
+    <div class="exercise"><span class="ex-num">14.2</span> Prove the Tarski–Kleene theorem: every continuous \(f: D \to D\) on a pointed CPO has a least fixed point \(\bigsqcup_n f^n(\bot)\).</div>
+    <div class="exercise ex-hard"><span class="ex-num">14.3 (Hard)</span> Show that the cardinality of \(D_1 = [D_0 \to D_0] = [\{\bot\} \to \{\bot\}]\) is 1, and \(D_2 = [D_1 \to D_1]\) has exactly 2 elements. Compute \(|D_n|\) for small \(n\).</div>
+    <div class="exercise ex-research"><span class="ex-num">14.4 (Research)</span> Investigate game semantics as a fully abstract model for PCF. What are "strategies" in a game model? How does composition of strategies correspond to function composition? Explain why game semantics achieves full abstraction while \(D_\infty\) does not.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch15">
+  <div class="chapter-number">Chapter 15</div>
+  <h1 class="chapter-title">Undecidability Results</h1>
+  <p class="chapter-intro">The equivalence problem for CL (are two terms equal?) is undecidable. We prove this rigorously using reductions from the halting problem, and study related undecidability results including Scott's theorem on the impossibility of deciding non-trivial properties of programs.</p>
+
+  <h2 id="ch15-s1">15.1 The Halting Problem for CL</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 15.1 (Halting Problem for CL)</div>
+    <p>The <em>halting problem</em> for CL is: given a closed CL term \(M\), does \(M\) have a normal form? We write \(M \downarrow\) if \(M\) has a normal form, \(M \uparrow\) otherwise.</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 15.2 (Halting Undecidable for CL)</div>
+    <p>The halting problem for CL is undecidable: there is no computable function that, given a CL term \(M\), decides whether \(M \downarrow\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    <p>Since CL is Turing-complete, every Turing machine \(T\) can be encoded as a CL term \(\lceil T \rceil\) such that \(T\) halts on input \(w\) iff \(\lceil T \rceil\,\lceil w \rceil \downarrow\). If the CL halting problem were decidable, so would be the Turing machine halting problem, which is known to be undecidable (Turing 1936). <span class="qed">□</span></p>
+  </div>
+
+  <h2 id="ch15-s2">15.2 Undecidability of CL Equality</h2>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 15.3 (Undecidability of CL Equality)</div>
+    <p>There is no algorithm that, given CL terms \(M\) and \(N\), decides whether \(M =_\beta N\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    <p>Reduce halting to equality. Given \(M\), we have \(M \downarrow\) iff \(M\) reduces to some normal form \(V\). If equality were decidable, then given M and any known normal form V (e.g. K), we could ask whether \(M =_\beta V\), detect whether M has a normal form. But this would decide halting. More carefully: define \(f(M) = K\,M\,K\). Then \(f(M) = K\) if \(M \downarrow\), and \(f(M) \uparrow\) otherwise. If equality were decidable, we could decide \(f(M) =_\beta K\), deciding halting. <span class="qed">□</span></p>
+  </div>
+
+  <h2 id="ch15-s3">15.3 Rice's Theorem / Scott's Theorem</h2>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 15.4 (Scott's Theorem for CL)</div>
+    <p>Every non-trivial extensional property of CL terms is undecidable. More precisely: a set \(\mathcal{P}\) of closed CL terms is <em>decidable</em> only if \(\mathcal{P} = \emptyset\) or \(\mathcal{P}\) contains all closed terms (trivial properties).</p>
+  </div>
+
+  <p>This is the CL analogue of Rice's theorem: for Turing machines, every non-trivial property of the <em>function computed</em> by a TM is undecidable. Extensional properties of CL terms (those depending only on the function they compute, not their syntax) are all undecidable.</p>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 15</div>
+    <div class="exercise"><span class="ex-num">15.1</span> Show that the problem "does \(M\) have a head normal form?" is undecidable for closed CL terms.</div>
+    <div class="exercise"><span class="ex-num">15.2</span> Prove that it is undecidable whether a CL term \(M\) represents a total function (i.e., \(M\,N \downarrow\) for all closed N).</div>
+    <div class="exercise ex-hard"><span class="ex-num">15.3 (Hard)</span> Prove Scott's theorem in detail. Identify precisely the class of "extensional" properties and show that the proof reduces to the halting problem.</div>
+    <div class="exercise ex-research"><span class="ex-num">15.4 (Research)</span> The problem of deciding type inhabitation in simply typed CL is decidable (PSPACE-complete). What changes between typed and untyped CL that makes this possible? Investigate the complexity bounds for inhabitation in System F.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch16">
+  <div class="chapter-number">Chapter 16</div>
+  <h1 class="chapter-title">Type Theory Extensions</h1>
+  <p class="chapter-intro">Simply typed CL is a starting point. We explore System F (polymorphic types), the Calculus of Constructions (dependent types), and their connections to proof theory and programming language design.</p>
+
+  <h2 id="ch16-s1">16.1 System F: Polymorphic Types</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 16.1 (System F / Girard–Reynolds)</div>
+    <p>System F extends simple types with universal quantification over types:</p>
+    <div class="math-block">
+      \[\tau ::= \alpha \mid \tau_1 \to \tau_2 \mid \forall\alpha.\,\tau\]
+    </div>
+    <p>Terms include type abstraction \(\Lambda\alpha.\,M\) (abstract over a type variable) and type application \(M[\tau]\) (instantiate a type). The reduction rule: \((\Lambda\alpha.\,M)[\tau] \to M[\alpha := \tau]\).</p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">Example 16.2 (Church Numerals in System F)</div>
+    <p>In System F, the type of Church numerals is \(\mathrm{Nat} = \forall\alpha.\,(\alpha \to \alpha) \to \alpha \to \alpha\). This is an actual type (not just a convention), and operations like ADD and MUL are typeable. Moreover, \(\mathtt{PRED}\) is typeable in System F, unlike in STCL where it required the Y combinator.</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 16.3 (Strong Normalization of System F)</div>
+    <p>System F is strongly normalizing: every well-typed term terminates. Proof: via Girard's reducibility candidates (a generalization of Tait's method).</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 16.4 (System F Expresses Primitive Recursive Functions)</div>
+    <p>Every function expressible in System F corresponds to a provably total function in second-order arithmetic (\(\mathrm{PA}_2\)). Conversely, all such functions are expressible. This is vastly more than STCL, which corresponds only to ELEMENTARY functions.</p>
+  </div>
+
+  <h2 id="ch16-s2">16.2 Dependent Types</h2>
+  <p>In dependent types, the type of a value may depend on another value. The key constructs are:</p>
+  <ul>
+    <li>\(\Pi x{:}A.\,B(x)\): the type of functions from \(A\) to \(B(x)\), where the output type depends on the input value. (Corresponds to \(\forall x{:}A.\,B(x)\) in logic.)</li>
+    <li>\(\Sigma x{:}A.\,B(x)\): the type of pairs \((a, b)\) where \(a:A\) and \(b:B(a)\). (Corresponds to \(\exists x{:}A.\,B(x)\).)</li>
+    <li>Identity type \(a =_A b\): the type of "proofs that a equals b."</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-title">Example 16.5 (Dependent Type for Sorted Lists)</div>
+    <p>A type like \(\mathrm{SortedList}(n)\) can encode "a sorted list of length n." The type of \(\mathtt{sort}\) is \(\Pi n{:}\mathbb{N}.\,\mathrm{List}(n) \to \mathrm{SortedList}(n)\). If this type-checks, the program is provably correct.</p>
+  </div>
+
+  <h2 id="ch16-s3">16.3 The Calculus of Constructions</h2>
+  <p>The Calculus of Constructions (CoC), due to Coquand and Huet (1988), is the most expressive type theory in the "lambda cube": it has both type-level and term-level polymorphism, and dependent types. It forms the basis of the Coq proof assistant.</p>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 16.6 (CoC is Strongly Normalizing)</div>
+    <p>The Calculus of Constructions is strongly normalizing. This was proved by Coquand and Huet using a semantic method (realizability). Strong normalization means CoC is not Turing-complete — consistent extensions must sacrifice full recursion.</p>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 16</div>
+    <div class="exercise"><span class="ex-num">16.1</span> Write the type of the polymorphic identity function in System F and exhibit its term.</div>
+    <div class="exercise"><span class="ex-num">16.2</span> In System F, define the type Bool = \(\forall\alpha.\,\alpha \to \alpha \to \alpha\). Exhibit terms of this type corresponding to T and F.</div>
+    <div class="exercise ex-hard"><span class="ex-num">16.3 (Hard)</span> Show that the type \(\forall\alpha.\,\alpha\) has no closed term in System F. This corresponds to the unprovability of \(\forall A.\,A\) (absurdity) in second-order logic.</div>
+    <div class="exercise ex-research"><span class="ex-num">16.4 (Research)</span> The Barendregt lambda cube organizes 8 type systems by which combinations of term-depends-on-term, type-depends-on-term, term-depends-on-type, type-depends-on-type are allowed. Describe all 8 systems and their proof-theoretic power.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch17">
+  <div class="chapter-number">Chapter 17</div>
+  <h1 class="chapter-title">Categorical Semantics</h1>
+  <p class="chapter-intro">Combinatory logic, intuitionistic propositional logic, and Cartesian Closed Categories form a triality (the Curry–Howard–Lambek correspondence). Categories provide the most abstract and unified setting for understanding the semantics of types and programs.</p>
+
+  <h2 id="ch17-s1">17.1 Cartesian Closed Categories</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 17.1 (Cartesian Closed Category)</div>
+    <p>A category \(\mathcal{C}\) is <em>Cartesian closed</em> (CCC) if it has:</p>
+    <ol>
+      <li>A terminal object \(1\)</li>
+      <li>Binary products \(A \times B\) for all objects \(A, B\), with projections \(\pi_1: A \times B \to A\) and \(\pi_2: A \times B \to B\)</li>
+      <li>Exponential objects \(B^A\) (also written \(A \Rightarrow B\)) for all \(A, B\), with an evaluation morphism \(\mathrm{eval}: (A \Rightarrow B) \times A \to B\) and currying: for any \(f: C \times A \to B\), a unique \(\Lambda f: C \to (A \Rightarrow B)\) such that \(\mathrm{eval} \circ (\Lambda f \times \mathrm{id}_A) = f\).</li>
+    </ol>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 17.2 (Curry–Howard–Lambek Correspondence)</div>
+    <p>The following are in precise correspondence:</p>
+    <table>
+      <tr><th>Logic</th><th>Type Theory (CL)</th><th>Category Theory</th></tr>
+      <tr><td>Proposition A</td><td>Type \(\alpha\)</td><td>Object A</td></tr>
+      <tr><td>Proof of A from B</td><td>Term M of type \(\alpha\) in context x:β</td><td>Morphism \(f: B \to A\)</td></tr>
+      <tr><td>Implication \(A \supset B\)</td><td>Function type \(\alpha \to \beta\)</td><td>Exponential \(B^A\)</td></tr>
+      <tr><td>Conjunction \(A \wedge B\)</td><td>Product type \(\alpha \times \beta\)</td><td>Product \(A \times B\)</td></tr>
+      <tr><td>True</td><td>Unit type \(\top\)</td><td>Terminal object 1</td></tr>
+      <tr><td>Modus ponens</td><td>Application</td><td>Evaluation morphism</td></tr>
+      <tr><td>Hypothesis</td><td>Variable</td><td>Identity morphism</td></tr>
+      <tr><td>Abstraction</td><td>Lambda/Bracket abstraction</td><td>Currying</td></tr>
+    </table>
+  </div>
+
+  <h2 id="ch17-s2">17.2 CL Combinators as CCC Morphisms</h2>
+  <p>In any CCC:</p>
+  <ul>
+    <li>\(K\) corresponds to the morphism \(\pi_1: A \times B \to A\) (or its curried form \(A \to (B \Rightarrow A)\)).</li>
+    <li>\(S\) corresponds to the Schönfinkel map \((A \Rightarrow B \Rightarrow C) \to (A \Rightarrow B) \Rightarrow A \Rightarrow C\).</li>
+    <li>\(B\) corresponds to composition of morphisms.</li>
+    <li>\(C\) corresponds to the swap morphism \((A \times B) \to (B \times A)\).</li>
+  </ul>
+  <p>A CCC provides a model of simply typed CL: interpret types as objects, terms as morphisms, and reduction as morphism equality.</p>
+
+  <h2 id="ch17-s3">17.3 Functors, Monads, and Computational Effects</h2>
+  <p>Monads, ubiquitous in functional programming, arise naturally from categorical semantics:</p>
+  <ul>
+    <li>A monad on a CCC \(\mathcal{C}\) is a functor \(T: \mathcal{C} \to \mathcal{C}\) with natural transformations \(\eta: \mathrm{Id} \to T\) (unit) and \(\mu: T^2 \to T\) (multiplication) satisfying coherence conditions.</li>
+    <li>Moggi (1991) showed that computational effects (state, exceptions, I/O, continuations) correspond to monads.</li>
+    <li>In Haskell, every monad corresponds to a mathematical monad, and programs using effects are morphisms in the Kleisli category of the monad.</li>
+  </ul>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 17</div>
+    <div class="exercise"><span class="ex-num">17.1</span> Show that the category Set (sets and functions) is Cartesian closed. Identify the terminal object, products, and exponentials.</div>
+    <div class="exercise"><span class="ex-num">17.2</span> Show that the category of CPOs and continuous functions is Cartesian closed.</div>
+    <div class="exercise ex-hard"><span class="ex-num">17.3 (Hard)</span> Prove that in any CCC, the internal hom functor \(\Hom(-,B): \mathcal{C}^{op} \to \mathcal{C}\) is right adjoint to the product functor \((-) \times A\). This is the categorical statement of currying.</div>
+    <div class="exercise ex-research"><span class="ex-num">17.4 (Research)</span> Investigate the relationship between the Kleisli category of the continuation monad and classical logic. Show that the Kleisli category of \(T = ((-) \Rightarrow \bot) \Rightarrow \bot\) models classical propositional logic.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch18">
+  <div class="chapter-number">Chapter 18</div>
+  <h1 class="chapter-title">Applications in Programming Languages and Logic</h1>
+  <p class="chapter-intro">Combinatory logic has inspired and informed the design of functional programming languages, proof assistants, and compilation techniques. This chapter surveys the most significant applications.</p>
+
+  <h2 id="ch18-s1">18.1 Functional Programming</h2>
+  <p>The connection between combinatory logic and functional programming is direct and deep:</p>
+
+  <h3>Point-Free Style</h3>
+  <p>"Point-free" (or "tacit") programming in Haskell, APL, and Forth avoids naming arguments, using combinators instead. The Haskell functions <code>(.)</code>, <code>const</code>, <code>flip</code>, <code>id</code> are B, K, C, I respectively. Any Haskell expression can in principle be rewritten point-free using these.</p>
+
+  <h3>Applicative Functors and Arrows</h3>
+  <p>Applicative functors (McBride–Paterson 2008) are abstractions with operators <code>pure</code> and <code>(<*>)</code>. These correspond to the S and K combinators lifted to a functor context: <code>pure f = K f</code>, <code>f <*> x = S f x</code> (in the function applicative). Arrows (Hughes 2000) generalize applicative functors and correspond to the SK system for computing in a more general categorical setting.</p>
+
+  <h3>Turner's Compiler</h3>
+  <p>David Turner's SASL/Miranda compiler (1979) compiled programs to SK combinator graphs, which were then reduced by a graph reduction machine. This was one of the first implementations of a lazy functional language. The combinator graphs are a direct implementation of normal-order CL reduction.</p>
+
+  <h2 id="ch18-s2">18.2 Proof Assistants</h2>
+  <p>Proof assistants such as Coq, Agda, and Lean are based on the Curry–Howard isomorphism instantiated for dependent type theory. Programming in these systems IS proving theorems:</p>
+  <ul>
+    <li>A Coq program of type <code>forall n : nat, n + 0 = n</code> is a proof that \(n + 0 = n\) for all natural numbers.</li>
+    <li>The proof assistant checks that the program type-checks, thereby certifying the proof.</li>
+    <li>Extraction: a verified program can be extracted to OCaml or Haskell for execution, guaranteeing correctness.</li>
+  </ul>
+
+  <h2 id="ch18-s3">18.3 Quantum Combinators</h2>
+  <p>Quantum computation can be formalized using a variant of combinatory logic where states are quantum superpositions. "Quantum lambda calculus" (van Tonder 2004, Selinger–Valiron 2006) has two parallel systems: a classical control structure (ordinary CL) and quantum data (qubits manipulated by quantum gates). The key constraint: quantum states cannot be duplicated (the no-cloning theorem of quantum mechanics). This corresponds precisely to the linear type discipline — the K combinator (which discards) and W combinator (which duplicates) are not permitted for quantum data. Only the B and C combinators (which rearrange without discarding or duplicating) are allowed for quantum values, mirroring linear logic.</p>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 18</div>
+    <div class="exercise"><span class="ex-num">18.1</span> Rewrite the Haskell function <code>f x y = (x + 1) * y</code> in point-free style using <code>(.)</code>, <code>flip</code>, and arithmetic combinators.</div>
+    <div class="exercise"><span class="ex-num">18.2</span> Show that the list type in Haskell is a monad. Identify the unit and multiplication morphisms and verify the monad laws.</div>
+    <div class="exercise ex-hard"><span class="ex-num">18.3 (Hard)</span> Implement a small SK reduction machine in Haskell (or any functional language): represent CL terms as data, write a reducer, and evaluate some Church-encoded examples.</div>
+    <div class="exercise ex-research"><span class="ex-num">18.4 (Research)</span> Study the quantum lambda calculus of Selinger and Valiron. How does the linear type system prevent cloning? What is the type of the quantum teleportation protocol in this system?</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch19">
+  <div class="chapter-number">Chapter 19</div>
+  <h1 class="chapter-title">The Church–Turing Thesis and Gödel's Theorems</h1>
+  <p class="chapter-intro">The Church–Turing thesis connects all models of computation. Gödel's incompleteness theorems, proved using the same fixed-point technique as the Y combinator, show the fundamental limits of formal systems. We develop both topics carefully.</p>
+
+  <h2 id="ch19-s1">19.1 Equivalence of Computation Models</h2>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 19.1 (Equivalence of CL, Lambda Calculus, and Turing Machines)</div>
+    <p>The following models compute the same class of (partial) functions from natural numbers to natural numbers (the partial recursive functions):</p>
+    <ol>
+      <li>Untyped combinatory logic (SK calculus)</li>
+      <li>Untyped lambda calculus (with Church encoding)</li>
+      <li>Turing machines</li>
+      <li>Register machines (RAM model)</li>
+      <li>Recursive functions (Kleene's formalization)</li>
+      <li>Any Turing-complete programming language</li>
+    </ol>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof sketch.</div>
+    <p>We establish a cycle of simulations:</p>
+    <ul>
+      <li>CL → lambda calculus: trivial (\(\lfloor K \rfloor = \lambda xy.x\), etc.)</li>
+      <li>Lambda calculus → CL: bracket abstraction (Chapter 5)</li>
+      <li>Lambda calculus → Turing machines: Church 1936, Kleene 1936</li>
+      <li>Turing machines → lambda calculus: encode TM states and tape as lambda terms</li>
+      <li>Recursive functions ↔ Turing machines: Kleene's equivalence theorem</li>
+    </ul>
+    <span class="qed">□</span>
+  </div>
+
+  <h2 id="ch19-s2">19.2 Gödel's Incompleteness Theorems</h2>
+  <p>The fixed-point property of Y combinator is the computational heart of Gödel's incompleteness theorems. Let \(\mathbf{T}\) be any consistent formal theory extending Peano arithmetic.</p>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 19.2 (Gödel's First Incompleteness Theorem, 1931)</div>
+    <p>There exists a sentence \(G\) such that: (1) \(G\) is true (under the standard interpretation), (2) \(\mathbf{T} \not\vdash G\), and (3) \(\mathbf{T} \not\vdash \neg G\). The sentence G is the "Gödel sentence": "I am not provable in T."</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof sketch (via diagonalization = fixed point).</div>
+    <p>Gödel numbered all formulas and proofs. The <em>provability predicate</em> \(\mathrm{Prov}(x)\) is an arithmetic formula saying "x is the Gödel number of a provable formula." By the <em>diagonal lemma</em> (Gödel's fixed-point lemma): for any formula \(\phi(x)\), there exists a sentence \(G\) with \(\mathbf{T} \vdash G \leftrightarrow \phi(\lceil G \rceil)\). Applying this to \(\phi(x) = \neg\mathrm{Prov}(x)\): there is a sentence \(G\) such that \(G \leftrightarrow \neg\mathrm{Prov}(\lceil G \rceil)\). This is exactly "I am not provable." If \(\mathbf{T} \vdash G\), then \(\mathrm{Prov}(\lceil G \rceil)\) holds, so \(G\) is false, contradicting \(\mathbf{T} \vdash G\) (which requires G to be true in \(\mathbf{T}\)'s standard model). So \(\mathbf{T} \not\vdash G\). Similarly \(\mathbf{T} \not\vdash \neg G\). <span class="qed">□</span></p>
+    <p><em>Connection to CL:</em> The diagonal lemma is exactly the fixed-point theorem! The provability predicate is a function \(f\), and the Gödel sentence is \(Y\,f\) — a fixed point of the negated provability predicate.</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 19.3 (Gödel's Second Incompleteness Theorem)</div>
+    <p>No consistent theory \(\mathbf{T}\) extending PA can prove its own consistency: \(\mathbf{T} \not\vdash \mathrm{Con}(\mathbf{T})\), where \(\mathrm{Con}(\mathbf{T})\) asserts "there is no proof of \(\bot\) in T."</p>
+  </div>
+
+  <h2 id="ch19-s3">19.3 The Halting Problem and Hypercomputation</h2>
+  <p>The halting problem encodes Gödel's incompleteness: any formal system that can reason about programs faces undecidable questions about termination. "Hypercomputation" proposals — oracle machines, analog computation, relativistic computation — claim to exceed Turing-computability. However:</p>
+  <ul>
+    <li>Oracle machines (Turing 1939): decidability relative to an oracle. But the oracle's language must be specified, and an oracle for the halting problem requires an oracle for the halting problem for oracle machines, leading to an infinite hierarchy (the arithmetical hierarchy).</li>
+    <li>Analog computation: physical systems with infinite precision. No physical system achieves infinite precision.</li>
+    <li>No proposed hypercomputational model has been shown to be physically realizable while genuinely exceeding Turing computability.</li>
+  </ul>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 19</div>
+    <div class="exercise"><span class="ex-num">19.1</span> State the Church–Turing thesis precisely. Why is it a "thesis" and not a "theorem"?</div>
+    <div class="exercise"><span class="ex-num">19.2</span> Prove the diagonal lemma (Gödel's fixed-point lemma) in detail. What is the connection with the fixed-point theorem of CL?</div>
+    <div class="exercise"><span class="ex-num">19.3</span> Show that Gödel's second incompleteness theorem follows from the first. (Hint: the consistency statement is the formal assertion that the Gödel sentence is true.)</div>
+    <div class="exercise ex-hard"><span class="ex-num">19.4 (Hard)</span> Construct an explicit Gödel sentence for a simple formal system (e.g., propositional logic with a provability predicate). Verify it satisfies the properties stated in Theorem 19.2.</div>
+    <div class="exercise ex-research"><span class="ex-num">19.5 (Research)</span> Investigate the arithmetical hierarchy \(\Sigma_n^0 / \Pi_n^0\). The halting problem is \(\Sigma_1^0\)-complete. Identify the complexity of the totality problem (does M halt on all inputs?), the equivalence problem, and the provability problem for a standard formal system.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch20">
+  <div class="chapter-number">Chapter 20</div>
+  <h1 class="chapter-title">Open Problems and Future Directions</h1>
+  <p class="chapter-intro">Combinatory logic continues to be an active research area. We survey the most significant open problems and emerging directions, from optimal bracket abstraction to homotopy type theory.</p>
+
+  <h2 id="ch20-s1">20.1 Optimal Bracket Abstraction</h2>
+  <p>The <strong>optimal bracket abstraction problem</strong>: given a lambda term \(M\) of size \(n\), what is the minimum size of its translation to SK? The naive translation gives exponential size. Turner's BCSK translation gives \(O(n^2)\). Kiselyov's (2010) linear-time algorithm achieves \(O(n)\) using a richer combinator basis. The open question:</p>
+
+  <div class="remark">
+    <div class="remark-title">Open Problem 20.1</div>
+    Is there a polynomial-time algorithm translating lambda terms of size \(n\) to SK terms of size \(O(n)\) (or any polynomial)? The problem is complicated by the need to balance the size of the translation against the ease of reduction.
+  </div>
+
+  <h2 id="ch20-s2">20.2 Complexity of Normalization</h2>
+
+  <div class="remark">
+    <div class="remark-title">Open Problem 20.2</div>
+    What is the precise relationship between the number of beta-reduction steps and the corresponding Turing machine computation time? It is known that beta-reduction is PSPACE-hard to simulate (Mairson 1992) and that there exist families of terms where normalization requires a non-elementary number of steps. The exact complexity class remains open for various sub-problems.
+  </div>
+
+  <h2 id="ch20-s3">20.3 Homotopy Type Theory and Combinators</h2>
+  <p>Homotopy Type Theory (HoTT, Voevodsky 2006–2013) extends Martin-Löf type theory with the <strong>univalence axiom</strong>: isomorphic types are equal. This connects type theory with abstract homotopy theory:</p>
+  <ul>
+    <li>Types = topological spaces (up to homotopy)</li>
+    <li>Terms = points in a space</li>
+    <li>Equality proofs = paths between points</li>
+    <li>Higher-dimensional equalities = higher homotopies</li>
+  </ul>
+
+  <div class="remark">
+    <div class="remark-title">Open Problem 20.3 (Cubical Combinators)</div>
+    The cubical type theory (Cohen et al. 2018) gives a computational interpretation of HoTT where paths have explicit reductions. What is the right notion of "cubical combinators" — a variable-free presentation of cubical type theory analogous to how CL is a variable-free presentation of lambda calculus?
+  </div>
+
+  <h3>Linear Combinators and Resource Sensitivity</h3>
+  <p>In linear CL (only B and C combinators), every function uses each argument exactly once. This models resource-sensitive computation, where duplication and discarding have explicit cost. Open questions:</p>
+  <ul>
+    <li>What is the complexity class of functions computable by linear CL terms of polynomial size?</li>
+    <li>Is there an optimal normalizer for linear CL terms?</li>
+    <li>How do linear combinators relate to light linear logic and polynomial-time computation?</li>
+  </ul>
+
+  <h3>Quantum and Probabilistic Combinators</h3>
+  <p>Extending CL to quantum computation requires combinators satisfying unitarity constraints. The open questions include:</p>
+  <ul>
+    <li>What is the right type system for quantum CL that enforces the no-cloning theorem and unit preservation?</li>
+    <li>Can quantum CL be made Turing-complete (for quantum Turing machines) with a finite basis?</li>
+  </ul>
+
+  <h3>Proof Mining and CL</h3>
+  <p>Proof mining (Kohlenbach) extracts computational content from non-constructive proofs. CL provides the language for expressing extracted programs. Open question: what classes of mathematical theorems have CL-expressible witnesses, and how does the complexity of the witness relate to the complexity of the proof?</p>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 20</div>
+    <div class="exercise"><span class="ex-num">20.1</span> Read Kiselyov's 2010 paper on linear-size CL translation and explain the key idea. How does it avoid the size blowup of naive bracket abstraction?</div>
+    <div class="exercise"><span class="ex-num">20.2</span> Describe the univalence axiom and give an example of two types that are isomorphic but were not equal in classical MLTT. How does univalence make them equal?</div>
+    <div class="exercise ex-hard"><span class="ex-num">20.3 (Hard)</span> Prove that the normalization of the CL term \(S^n K K (S^n K K)\) (where \(S^n = S\,S\cdots S\), \(n\) times) requires at least exponential time. This shows that CL normalization is not polynomial.</div>
+    <div class="exercise ex-research"><span class="ex-num">20.4 (Research)</span> Investigate Geometry of Interaction (GoI), Girard's semantics for linear logic. GoI interprets proofs as operators in a C*-algebra (or a traced monoidal category) and cut-elimination as composition of operators. Explain how GoI relates to optimal reduction and interaction nets.</div>
+    <div class="exercise ex-research"><span class="ex-num">20.5 (Research)</span> Study the "BCI system" (linear CL without K or W). Characterize the set of provable formulas in BCI. Show that BCI corresponds to "relevance logic" (where every hypothesis must be used at least once). How does adding W give you BCW, corresponding to "affine logic" (every hypothesis used at most once)?</div>
+    <div class="exercise ex-research"><span class="ex-num">20.6 (Research)</span> Combinatory logic in HoTT: In cubical type theory, there are "interval combinators" that manipulate path objects. Formulate a system of "path combinators" analogous to K and S for ordinary functions. What reduction rules should they satisfy? What logical system do they correspond to under Curry-Howard?</div>
+  </div>
+
+  <div style="margin-top:40px; padding:24px; background:var(--bg2); border:1px solid var(--border); border-radius:8px;">
+    <h3 style="color:var(--yellow);margin-bottom:12px;">Further Reading</h3>
+    <ul style="line-height:2.0;">
+      <li><strong>Curry, H.B. &amp; Feys, R.</strong> (1958). <em>Combinatory Logic, Volume I.</em> North-Holland.</li>
+      <li><strong>Curry, H.B., Hindley, J.R. &amp; Seldin, J.P.</strong> (1972). <em>Combinatory Logic, Volume II.</em> North-Holland.</li>
+      <li><strong>Barendregt, H.P.</strong> (1984). <em>The Lambda Calculus: Its Syntax and Semantics.</em> North-Holland. (The standard reference.)</li>
+      <li><strong>Hindley, J.R. &amp; Seldin, J.P.</strong> (2008). <em>Lambda-Calculus and Combinators: An Introduction.</em> Cambridge University Press.</li>
+      <li><strong>Girard, J.-Y., Lafont, Y. &amp; Taylor, P.</strong> (1989). <em>Proofs and Types.</em> Cambridge University Press.</li>
+      <li><strong>Turner, D.A.</strong> (1979). A new implementation technique for applicative languages. <em>Software: Practice and Experience</em>, 9(1):31–49.</li>
+      <li><strong>Kiselyov, O.</strong> (2010). Lambda to SKI, Semantically. <em>Journal of Functional Programming.</em></li>
+      <li><strong>Homotopy Type Theory Univalent Foundations Program.</strong> (2013). <em>Homotopy Type Theory: Univalent Foundations of Mathematics.</em></li>
+      <li><strong>Abramsky, S., Jagadeesan, R. &amp; Malacaria, P.</strong> (2000). Full Abstraction for PCF. <em>Information and Computation</em>, 163:409–470.</li>
+    </ul>
+  </div>
+</article>
+
+<div class="chapter-nav">
+  <a href="book_part1.html">← Chapters 1–10</a>
+  <a href="index.html">Back to Game</a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

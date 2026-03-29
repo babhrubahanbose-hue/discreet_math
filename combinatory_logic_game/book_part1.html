@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combinatory Logic: A Graduate Textbook</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --bg: #0d1117; --bg2: #161b22; --bg3: #1c2128;
+  --border: #30363d; --text: #e6edf3; --text2: #8b949e; --text3: #6e7681;
+  --blue: #58a6ff; --green: #3fb950; --yellow: #e3b341; --purple: #bc8cff;
+  --orange: #f0883e; --red: #f85149; --teal: #39d353;
+  --mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+#layout { display: flex; min-height: 100vh; }
+#sidebar {
+  width: 280px; min-width: 280px; background: var(--bg2);
+  border-right: 1px solid var(--border); position: sticky; top: 0;
+  height: 100vh; overflow-y: auto; padding: 20px 0;
+}
+#content { flex: 1; max-width: 860px; padding: 48px 48px 80px; }
+@media (max-width: 900px) {
+  #sidebar { display: none; }
+  #content { padding: 24px 20px; }
+}
+
+/* Sidebar */
+.sidebar-title { padding: 0 20px 16px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); font-weight: 600; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.toc-entry { display: block; padding: 5px 20px; font-size: 0.82rem; color: var(--text2); transition: color 0.15s, background 0.15s; }
+.toc-entry:hover { color: var(--text); background: var(--bg3); text-decoration: none; }
+.toc-entry.chapter { color: var(--text); font-weight: 600; font-size: 0.85rem; padding: 7px 20px 2px; margin-top: 4px; }
+.toc-entry.section { padding-left: 32px; color: var(--text3); font-size: 0.78rem; }
+
+/* Book header */
+.book-header { text-align: center; padding: 60px 0 48px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+.book-title { font-size: 2.6rem; font-weight: 800; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; line-height: 1.2; }
+.book-subtitle { font-size: 1.15rem; color: var(--text2); margin-bottom: 20px; }
+.book-meta { font-size: 0.85rem; color: var(--text3); }
+
+/* Chapters */
+.chapter { margin-bottom: 72px; padding-top: 32px; border-top: 2px solid var(--border); }
+.chapter:first-of-type { border-top: none; padding-top: 0; }
+.chapter-number { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); font-weight: 600; margin-bottom: 8px; }
+.chapter-title { font-size: 2rem; font-weight: 800; margin-bottom: 6px; line-height: 1.2; }
+.chapter-intro { font-size: 1rem; color: var(--text2); margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); font-style: italic; line-height: 1.7; }
+
+/* Sections */
+h2 { font-size: 1.45rem; font-weight: 700; margin: 36px 0 14px; color: var(--text); padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.15rem; font-weight: 700; margin: 28px 0 10px; color: var(--blue); }
+h4 { font-size: 1rem; font-weight: 700; margin: 20px 0 8px; color: var(--text2); }
+p { margin-bottom: 14px; }
+
+/* Math blocks */
+.math-block { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--blue); border-radius: 6px; padding: 16px 20px; margin: 18px 0; overflow-x: auto; font-size: 0.95rem; }
+
+/* Theorem-like environments */
+.thm, .defn, .prop, .lem, .cor, .proof, .example, .remark, .notation {
+  margin: 20px 0; padding: 16px 20px; border-radius: 8px; border: 1px solid;
+}
+.thm { background: rgba(88,166,255,0.06); border-color: rgba(88,166,255,0.3); }
+.thm-title { font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+.defn { background: rgba(63,185,80,0.06); border-color: rgba(63,185,80,0.3); }
+.defn-title { font-weight: 700; color: var(--green); margin-bottom: 8px; }
+.prop { background: rgba(188,140,255,0.06); border-color: rgba(188,140,255,0.3); }
+.prop-title { font-weight: 700; color: var(--purple); margin-bottom: 8px; }
+.lem { background: rgba(240,136,62,0.06); border-color: rgba(240,136,62,0.3); }
+.lem-title { font-weight: 700; color: var(--orange); margin-bottom: 8px; }
+.cor { background: rgba(57,211,83,0.06); border-color: rgba(57,211,83,0.3); }
+.cor-title { font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+.proof { background: var(--bg2); border-color: var(--border); font-size: 0.93rem; }
+.proof-title { font-weight: 700; color: var(--text2); margin-bottom: 8px; font-style: italic; }
+.qed { float: right; color: var(--text3); }
+.example { background: rgba(227,179,65,0.06); border-color: rgba(227,179,65,0.3); }
+.example-title { font-weight: 700; color: var(--yellow); margin-bottom: 8px; }
+.remark { background: var(--bg3); border-color: var(--border); }
+.remark-title { font-weight: 700; color: var(--text2); margin-bottom: 8px; }
+.notation { background: rgba(188,140,255,0.04); border-color: rgba(188,140,255,0.2); }
+.notation-title { font-weight: 700; color: var(--purple); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Code */
+code { font-family: var(--mono); background: rgba(240,136,62,0.12); color: var(--orange); padding: 1px 5px; border-radius: 3px; font-size: 0.88em; }
+pre { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; overflow-x: auto; margin: 16px 0; }
+pre code { background: none; color: var(--text); padding: 0; font-size: 0.88rem; line-height: 1.6; }
+
+/* Exercises */
+.exercises { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+.exercises-title { font-size: 1.1rem; font-weight: 700; color: var(--yellow); margin-bottom: 16px; }
+.exercise { padding: 12px 16px; margin-bottom: 10px; background: var(--bg2); border-radius: 6px; border-left: 3px solid var(--yellow); font-size: 0.9rem; }
+.ex-num { font-weight: 700; color: var(--yellow); }
+.ex-hard { border-left-color: var(--red); }
+.ex-hard .ex-num { color: var(--red); }
+.ex-research { border-left-color: var(--purple); }
+.ex-research .ex-num { color: var(--purple); }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
+th { background: var(--bg2); border: 1px solid var(--border); padding: 8px 12px; text-align: left; font-weight: 600; color: var(--text2); }
+td { border: 1px solid var(--border); padding: 8px 12px; }
+tr:hover td { background: var(--bg3); }
+
+/* Nav footer */
+.chapter-nav { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); }
+.chapter-nav a { color: var(--blue); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<div id="layout">
+
+<!-- Sidebar TOC -->
+<nav id="sidebar">
+  <div class="sidebar-title">Combinatory Logic</div>
+  <a class="toc-entry chapter" href="#ch1">1. Origins and Motivation</a>
+  <a class="toc-entry section" href="#ch1-s1">1.1 Schönfinkel's Vision</a>
+  <a class="toc-entry section" href="#ch1-s2">1.2 Eliminating Variables</a>
+  <a class="toc-entry section" href="#ch1-s3">1.3 Curry's Contributions</a>
+  <a class="toc-entry chapter" href="#ch2">2. Syntax and Terms</a>
+  <a class="toc-entry section" href="#ch2-s1">2.1 Combinatory Terms</a>
+  <a class="toc-entry section" href="#ch2-s2">2.2 Free Variables</a>
+  <a class="toc-entry section" href="#ch2-s3">2.3 Structural Induction</a>
+  <a class="toc-entry chapter" href="#ch3">3. Reduction Systems</a>
+  <a class="toc-entry section" href="#ch3-s1">3.1 Weak Reduction</a>
+  <a class="toc-entry section" href="#ch3-s2">3.2 Reduction Strategies</a>
+  <a class="toc-entry section" href="#ch3-s3">3.3 Normal Forms</a>
+  <a class="toc-entry chapter" href="#ch4">4. Church-Rosser Theorem</a>
+  <a class="toc-entry section" href="#ch4-s1">4.1 Confluence</a>
+  <a class="toc-entry section" href="#ch4-s2">4.2 The Diamond Lemma</a>
+  <a class="toc-entry section" href="#ch4-s3">4.3 Consequences</a>
+  <a class="toc-entry chapter" href="#ch5">5. Combinatorial Completeness</a>
+  <a class="toc-entry section" href="#ch5-s1">5.1 Bracket Abstraction</a>
+  <a class="toc-entry section" href="#ch5-s2">5.2 Completeness of SK</a>
+  <a class="toc-entry section" href="#ch5-s3">5.3 Iota and Minimality</a>
+  <a class="toc-entry chapter" href="#ch6">6. Lambda Calculus Connection</a>
+  <a class="toc-entry section" href="#ch6-s1">6.1 Lambda Calculus Review</a>
+  <a class="toc-entry section" href="#ch6-s2">6.2 Translation Theorem</a>
+  <a class="toc-entry section" href="#ch6-s3">6.3 Size Blowup</a>
+  <a class="toc-entry chapter" href="#ch7">7. Church Encodings</a>
+  <a class="toc-entry section" href="#ch7-s1">7.1 Booleans</a>
+  <a class="toc-entry section" href="#ch7-s2">7.2 Natural Numbers</a>
+  <a class="toc-entry section" href="#ch7-s3">7.3 Arithmetic</a>
+  <a class="toc-entry chapter" href="#ch8">8. Data Structures</a>
+  <a class="toc-entry section" href="#ch8-s1">8.1 Pairs and Products</a>
+  <a class="toc-entry section" href="#ch8-s2">8.2 Lists and Trees</a>
+  <a class="toc-entry section" href="#ch8-s3">8.3 Scott Encodings</a>
+  <a class="toc-entry chapter" href="#ch9">9. Fixed Points and Recursion</a>
+  <a class="toc-entry section" href="#ch9-s1">9.1 The Y Combinator</a>
+  <a class="toc-entry section" href="#ch9-s2">9.2 Turing's Θ</a>
+  <a class="toc-entry section" href="#ch9-s3">9.3 Recursive Definitions</a>
+  <a class="toc-entry chapter" href="#ch10">10. Simply Typed CL</a>
+  <a class="toc-entry section" href="#ch10-s1">10.1 Type System</a>
+  <a class="toc-entry section" href="#ch10-s2">10.2 Strong Normalization</a>
+  <a class="toc-entry section" href="#ch10-s3">10.3 Principal Types</a>
+</nav>
+
+<!-- Main content -->
+<main id="content">
+
+<div class="book-header">
+  <div class="book-title">Combinatory Logic</div>
+  <div class="book-subtitle">From Schönfinkel to the Curry–Howard Correspondence</div>
+  <div class="book-meta">A Graduate-Level Textbook &nbsp;·&nbsp; 20 Chapters &nbsp;·&nbsp; 300+ Exercises</div>
+</div>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch1">
+  <div class="chapter-number">Chapter 1</div>
+  <h1 class="chapter-title">Origins and Motivation</h1>
+  <p class="chapter-intro">Combinatory logic arose from a deep foundational question: can the logical notion of a variable be eliminated entirely from mathematics? This chapter traces the historical development from Schönfinkel's 1920 lecture to Curry's systematic theory, and explains precisely what problem they were trying to solve.</p>
+
+  <h2 id="ch1-s1">1.1 Schönfinkel's Vision</h2>
+  <p>In a lecture delivered to the Göttingen Mathematical Society on 7 December 1920, Moses Ilyich Schönfinkel presented a radical idea: every logical and mathematical concept can be expressed without any use of bound variables. The paper, "Über die Bausteine der mathematischen Logik" (On the Building Blocks of Mathematical Logic), was not published until 1924. In it, Schönfinkel observed that the apparent complexity of formal logic could be drastically reduced by working at the level of functions rather than propositions and variables.</p>
+
+  <p>Schönfinkel's starting point was the observation that a function of multiple arguments <em>f</em>(<em>x</em>, <em>y</em>) can always be replaced by a higher-order function that takes one argument at a time: first apply <em>f</em> to <em>x</em> to get a function <em>g</em> = <em>f</em>(<em>x</em>, ·), then apply <em>g</em> to <em>y</em>. This process, later named <strong>currying</strong> by Curry himself (who independently rediscovered it and attributed it to Schönfinkel), transforms every multi-argument function into a composition of single-argument functions. With currying in place, the only operation needed is function <strong>application</strong>: writing <em>f</em> next to its argument.</p>
+
+  <p>But currying alone does not eliminate variables. We still write <em>λx.f(x)</em> or <em>f</em>(<em>x</em>, <em>y</em>) = ... using bound variables. Schönfinkel's crucial insight was that all the structural "glue" needed to combine functions — the ways arguments are passed, ignored, or duplicated — can be captured by a finite set of higher-order functions, which he called <strong>combinators</strong>.</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 1.1 (Combinator)</div>
+    A <em>combinator</em> is a closed expression — one that contains no free variables. In lambda-calculus terms, a combinator is a lambda term \(M\) such that \(\mathrm{FV}(M) = \emptyset\).
+  </div>
+
+  <p>Schönfinkel identified two combinators as sufficient for all of logic: what he called <strong>C</strong> (Konstanzfunktion, the constancy function) and <strong>S</strong> (Verschmelzungsfunktion, the amalgamation function). These correspond to what Curry later renamed <strong>K</strong> and <strong>S</strong>, notation that has become universal.</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 1.2 (K and S)</div>
+    <p>The combinators K and S are defined by the following reduction rules:</p>
+    <div class="math-block">
+      \[K\,x\,y \;\longrightarrow\; x\]
+      \[S\,x\,y\,z \;\longrightarrow\; x\,z\,(y\,z)\]
+    </div>
+    <p>Here <em>x</em>, <em>y</em>, <em>z</em> range over arbitrary combinatory terms. Application associates to the left: \(M\,N\,P = ((M\,N)\,P)\).</p>
+  </div>
+
+  <p>The K combinator is a "constant function maker": \(K\,x\) is the function that ignores its argument and returns \(x\). The S combinator is an "applicator with sharing": it applies \(x\) to \(z\), and then applies the result to \(y\) applied to \(z\). The crucial feature is that \(z\) is <em>shared</em> between \(x\,z\) and \(y\,z\).</p>
+
+  <h2 id="ch1-s2">1.2 Eliminating Variables: The Core Problem</h2>
+  <p>To understand why Schönfinkel's work was revolutionary, we must appreciate the problem it solved. In standard mathematical notation and logic, variables serve two quite different purposes:</p>
+  <ol style="margin: 12px 0 12px 24px; line-height: 1.8;">
+    <li><strong>Free variables</strong> in an expression like \(x + y\) indicate parameters whose values are supplied by the context.</li>
+    <li><strong>Bound variables</strong> in expressions like \(\sum_{n=0}^{\infty} a_n\), \(\forall x.\,P(x)\), or \(\lambda x.\,x+1\) indicate placeholder names that are purely internal to the expression.</li>
+  </ol>
+
+  <p>Bound variables create the phenomenon of <strong>capture-avoidance</strong>: when substituting a term \(N\) for a free variable \(x\) in \(\lambda y.\,M\), we must ensure that free variables of \(N\) are not captured by the binder \(\lambda y\). This requires renaming (α-conversion) and careful bookkeeping. Bound variables are, in Frege's phrase, "dummy names" — the expressions \(\lambda x.\,x\) and \(\lambda y.\,y\) are the same function, differing only in the name of the bound variable. Schönfinkel asked whether these dummy names could be done away with entirely.</p>
+
+  <p>The answer, as Schönfinkel showed, is yes. Given any expression that uses a variable \(x\), we can systematically replace all occurrences of the variable with uses of K and S. This process, called <strong>bracket abstraction</strong>, converts any lambda term to a combinator. After applying bracket abstraction to every abstraction in a term, no bound variables remain — we have a purely equational, variable-free algebraic system.</p>
+
+  <h2 id="ch1-s3">1.3 Curry's Contributions and Historical Development</h2>
+  <p>Haskell Brooks Curry encountered Schönfinkel's ideas in the late 1920s and began an independent, systematic development. Where Schönfinkel had given an existence proof, Curry developed a rigorous theory: he carefully defined the syntax of combinatory terms, formalized the reduction rules, studied normal forms, and connected the system to formal logic.</p>
+
+  <p>Curry's key contributions include:</p>
+  <ul style="margin: 12px 0 12px 24px; line-height: 1.8;">
+    <li>The identification of combinatory logic as a formal system with precise reduction rules.</li>
+    <li>The study of the <strong>combinatorial completeness</strong> of K and S (every computable function is expressible).</li>
+    <li>The discovery of typed combinatory logic and the connection to formal logic.</li>
+    <li>The Curry–Howard correspondence (partially; Howard completed the formal statement in 1969).</li>
+    <li>The naming and study of many useful derived combinators: B, C, W, and others.</li>
+  </ul>
+
+  <p>Independently, Alonzo Church developed <strong>lambda calculus</strong> in the 1930s, arriving at a closely related system from a different direction. Church's formalism uses explicit variable abstraction (\(\lambda x.\,M\)) and proved equally foundational. The deep connection between the two systems — that every lambda term translates to a combinator and vice versa — was established by Curry and later made precise by many researchers.</p>
+
+  <p>Alan Turing, in 1937, proved the equivalence of lambda calculus and Turing machines, completing the triangle: Turing machines ≡ lambda calculus ≡ combinatory logic. This equivalence is one of the deepest facts in the foundations of mathematics and computer science.</p>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 1</div>
+    <div class="exercise"><span class="ex-num">1.1</span> Verify the reduction \(K\,x\,y \to x\) by writing out the spine of the application. Which sub-expression is the redex?</div>
+    <div class="exercise"><span class="ex-num">1.2</span> Write out the full reduction sequence of \(S\,K\,K\,x\) step by step, naming the rule used at each step.</div>
+    <div class="exercise"><span class="ex-num">1.3</span> Show that \(K\,I\,x\,y \to y\) where \(I = S\,K\,K\). Conclude that \(K\,I\) behaves as a "second argument selector."</div>
+    <div class="exercise"><span class="ex-num">1.4</span> Explain in your own words why "currying" (replacing \(f(x,y)\) with \(f\,x\,y\) where application is left-associative) does not by itself eliminate bound variables.</div>
+    <div class="exercise"><span class="ex-num">1.5</span> The combinator \(I = S\,K\,K\) satisfies \(I\,x \to x\). Is \(S\,K\,S\) also an identity combinator? Prove or disprove.</div>
+    <div class="exercise"><span class="ex-num">1.6</span> Give an informal argument for why K and S together can express any function of functions. (We will make this precise in Chapter 5.)</div>
+    <div class="exercise"><span class="ex-num">1.7</span> Schönfinkel named his combinators differently from Curry. Look up the original 1924 paper and list Schönfinkel's names and notation, comparing with Curry's. What combinators did Schönfinkel identify beyond K and S?</div>
+    <div class="exercise"><span class="ex-num">1.8 (Hard)</span> Show that every combinator with no free variables defines a total function on the set of combinatory terms (under the assumption that all reductions terminate, which we prove for typed CL in Chapter 10).</div>
+    <div class="exercise ex-research"><span class="ex-num">1.9 (Research)</span> Curry-Howard-Lambek triangle: Combinatory logic, intuitionistic propositional logic, and Cartesian Closed Categories are "the same thing" via three different correspondences. Identify all three vertices and all three edges of this triangle. What corresponds to K and S in the categorical setting?</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch2">
+  <div class="chapter-number">Chapter 2</div>
+  <h1 class="chapter-title">Syntax and Terms</h1>
+  <p class="chapter-intro">We define the formal language of combinatory logic precisely: its alphabet, the grammar of terms, the notion of sub-term and context, and structural induction. This foundation is essential for stating and proving theorems rigorously.</p>
+
+  <h2 id="ch2-s1">2.1 The Grammar of Combinatory Terms</h2>
+  <p>Combinatory logic is defined over a signature — a set of atomic symbols called <strong>combinators</strong> or <strong>atoms</strong>. In the pure SK system, the signature is \(\{S, K\}\). We often augment this with derived combinators \(\{I, B, C, W, Y, \ldots\}\) as abbreviations, and with free variables from a countably infinite set \(\mathcal{V} = \{x, y, z, x_1, x_2, \ldots\}\).</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 2.1 (Combinatory Terms)</div>
+    <p>The set \(\Lambda_{\mathrm{CL}}\) of <em>combinatory terms</em> over a signature \(\Sigma\) and variable set \(\mathcal{V}\) is the smallest set satisfying:</p>
+    <ol style="margin: 8px 0 8px 20px; line-height: 1.9;">
+      <li>If \(c \in \Sigma\), then \(c \in \Lambda_{\mathrm{CL}}\).</li>
+      <li>If \(x \in \mathcal{V}\), then \(x \in \Lambda_{\mathrm{CL}}\).</li>
+      <li>If \(M, N \in \Lambda_{\mathrm{CL}}\), then \((M\,N) \in \Lambda_{\mathrm{CL}}\).</li>
+    </ol>
+    <p>Terms built by rules (1) and (2) are called <em>atoms</em>; terms built by rule (3) are called <em>applications</em>.</p>
+  </div>
+
+  <p>We adopt the following notational conventions throughout:</p>
+  <ul style="margin: 12px 0 12px 24px; line-height: 1.8;">
+    <li><strong>Left associativity:</strong> \(M\,N\,P\) means \((M\,N)\,P\), not \(M\,(N\,P)\).</li>
+    <li><strong>Parentheses for grouping:</strong> We write \(M\,(N\,P)\) when right-grouping is intended.</li>
+    <li><strong>Omitted outer parentheses:</strong> We write \(M\,N\) rather than \((M\,N)\).</li>
+    <li><strong>Abbreviations:</strong> \(I = S\,K\,K\), \(B = S\,(K\,S)\,K\), \(C = S\,(S\,(K\,(S\,(K\,S)\,K))\,S)\,(K\,K)\), etc.</li>
+  </ul>
+
+  <div class="defn">
+    <div class="defn-title">Definition 2.2 (Subterms)</div>
+    <p>The set of <em>subterms</em> of a combinatory term \(M\), written \(\mathrm{Sub}(M)\), is defined by:</p>
+    <div class="math-block">
+      \[\mathrm{Sub}(a) = \{a\} \quad \text{for atoms } a\]
+      \[\mathrm{Sub}(M\,N) = \{M\,N\} \cup \mathrm{Sub}(M) \cup \mathrm{Sub}(N)\]
+    </div>
+  </div>
+
+  <h2 id="ch2-s2">2.2 Free Variables</h2>
+  <p>Unlike lambda calculus, combinatory logic has <em>no binding</em> construct. All variables that appear in a term are therefore <em>free</em>. This is precisely the point: combinatory logic has no bound variables.</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 2.3 (Free Variables)</div>
+    <p>The set of <em>free variables</em> \(\mathrm{FV}(M)\) is defined by:</p>
+    <div class="math-block">
+      \[\mathrm{FV}(x) = \{x\} \quad \text{for } x \in \mathcal{V}\]
+      \[\mathrm{FV}(c) = \emptyset \quad \text{for combinators } c \in \Sigma\]
+      \[\mathrm{FV}(M\,N) = \mathrm{FV}(M) \cup \mathrm{FV}(N)\]
+    </div>
+    <p>A term \(M\) is <em>closed</em> (a combinator in the strict sense) if \(\mathrm{FV}(M) = \emptyset\).</p>
+  </div>
+
+  <p>Note that K and S are closed terms (no free variables). Every application \(K\,x\) has \(\mathrm{FV}(K\,x) = \{x\}\), so it is not closed. However, once we bracket-abstract the variable \(x\) (Chapter 5), we obtain a closed combinator expressing the same functionality.</p>
+
+  <h2 id="ch2-s3">2.3 Structural Induction on Terms</h2>
+  <p>Since \(\Lambda_{\mathrm{CL}}\) is defined inductively, we may prove properties of all terms by <strong>structural induction</strong>: to prove that \(P(M)\) holds for all terms \(M\), it suffices to show:</p>
+  <ul style="margin: 12px 0 12px 24px; line-height: 1.8;">
+    <li><strong>Base cases:</strong> \(P(c)\) holds for all atoms \(c \in \Sigma\), and \(P(x)\) holds for all variables \(x \in \mathcal{V}\).</li>
+    <li><strong>Inductive step:</strong> If \(P(M)\) and \(P(N)\) hold, then \(P(M\,N)\) holds.</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-title">Example 2.4 (Size of a Term)</div>
+    <p>Define the <em>size</em> \(|M|\) of a term:</p>
+    <div class="math-block">
+      \[|a| = 1 \text{ for atoms}, \quad |M\,N| = |M| + |N|\]
+    </div>
+    <p>This is well-defined by structural induction. The term \(S\,K\,K\) has size \(|S\,K\,K| = |(S\,K)\,K| = |S\,K| + |K| = (|S| + |K|) + |K| = 1 + 1 + 1 = 3\).</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 2.5 (Unique Decomposition)</div>
+    <p>Every combinatory term \(M \in \Lambda_{\mathrm{CL}}\) is either an atom or uniquely an application \(M_1\,M_2\). That is, the grammar is unambiguous.</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    By structural induction. Atoms are not applications by definition. For \(M = (P\,Q)\): if also \(M = (P'\,Q')\), then by the inductive definition of terms, the parenthesized structure uniquely determines \(P = P'\) and \(Q = Q'\). <span class="qed">□</span>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 2</div>
+    <div class="exercise"><span class="ex-num">2.1</span> List all subterms of the term \(S\,(K\,S)\,K\).</div>
+    <div class="exercise"><span class="ex-num">2.2</span> Show that \(|\mathrm{Sub}(M)| \leq 2|M| - 1\) for any term \(M\). (Hint: induction.)</div>
+    <div class="exercise"><span class="ex-num">2.3</span> Define the <em>depth</em> (height of the parse tree) of a term and compute the depth of \(S\,(K\,(S\,I))\,(S\,(K\,K)\,I)\).</div>
+    <div class="exercise"><span class="ex-num">2.4</span> Two terms \(M\) and \(N\) are <em>structurally identical</em> (\(M \equiv N\)) if they have the same parse tree. Show that structural identity is an equivalence relation.</div>
+    <div class="exercise"><span class="ex-num">2.5</span> Define a <em>context</em> \(C[\,]\) as a term with a single "hole." Formally define contexts and the operation \(C[M]\) of filling the hole with term \(M\). State and prove a congruence lemma: if \(M \equiv N\), then \(C[M] \equiv C[N]\).</div>
+    <div class="exercise"><span class="ex-num">2.6</span> How many distinct terms of size exactly 5 are there over the signature \(\{S, K\}\)?</div>
+    <div class="exercise ex-hard"><span class="ex-num">2.7 (Hard)</span> Prove that the number of terms of size \(n\) over a 2-atom signature satisfies the recurrence \(T(n) = 2\delta_{n,1} + \sum_{k=1}^{n-1} T(k)\,T(n-k)\). Solve this recurrence.</div>
+    <div class="exercise ex-research"><span class="ex-num">2.8 (Research)</span> Define a graph representation of combinatory terms where shared subterms are represented by shared nodes. What is the relationship between the graph representation (with sharing) and the usual tree representation? How does this relate to optimal reduction (Lamping graphs)?</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch3">
+  <div class="chapter-number">Chapter 3</div>
+  <h1 class="chapter-title">Reduction Systems</h1>
+  <p class="chapter-intro">We define the rewriting rules of combinatory logic precisely, introduce the notion of a redex, and study reduction strategies. The core results are the definitions of normal form and head normal form, and the basic properties of the reduction relation.</p>
+
+  <h2 id="ch3-s1">3.1 One-Step Reduction</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 3.1 (Redex and Contractum)</div>
+    <p>A <em>K-redex</em> is any subterm of the form \(K\,M\,N\) for arbitrary terms \(M, N\). Its <em>contractum</em> is \(M\).</p>
+    <p>An <em>S-redex</em> is any subterm of the form \(S\,M\,N\,P\). Its contractum is \(M\,P\,(N\,P)\).</p>
+    <p>A term that contains no redexes is in <em>normal form</em>.</p>
+  </div>
+
+  <div class="defn">
+    <div class="defn-title">Definition 3.2 (One-Step Reduction \(\to\))</div>
+    <p>The one-step reduction relation \(M \to N\) holds if \(N\) is obtained from \(M\) by contracting exactly one redex. Formally, \(M \to N\) if there is a context \(C[\,]\) such that \(M = C[R]\) and \(N = C[S]\) where \(R\) is a redex and \(S\) its contractum.</p>
+  </div>
+
+  <div class="defn">
+    <div class="defn-title">Definition 3.3 (Multi-Step Reduction \(\to^*\))</div>
+    <p>The multi-step reduction \(M \to^* N\) is the reflexive–transitive closure of \(\to\): there exist \(M = M_0 \to M_1 \to \cdots \to M_k = N\) for some \(k \geq 0\). We write \(M =_\beta N\) (or \(M = N\) when context is clear) for the equivalence closure of \(\to\).</p>
+  </div>
+
+  <h2 id="ch3-s2">3.2 Reduction Strategies</h2>
+  <p>When multiple redexes coexist, a <em>reduction strategy</em> specifies which redex to contract. The main strategies are:</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 3.4 (Normal Order / Outermost-Leftmost)</div>
+    <p>Normal order reduction always contracts the <em>outermost leftmost</em> redex: the redex whose position in the term is leftmost and not contained in any other redex. Outermost means not inside another redex; leftmost refers to the textual position of the function symbol (K or S) of the redex.</p>
+  </div>
+
+  <div class="defn">
+    <div class="defn-title">Definition 3.5 (Applicative Order / Innermost-Leftmost)</div>
+    <p>Applicative order reduction contracts the <em>innermost leftmost</em> redex: one not containing any other redex. This corresponds to eager (call-by-value) evaluation in programming languages.</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 3.6 (Standardization)</div>
+    <p>If \(M\) has a normal form \(N\), then the <em>standard reduction sequence</em> (which is essentially normal order) from \(M\) reaches \(N\). Normal order is a <em>normalizing strategy</em>: it always finds the normal form if one exists.</p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">Example 3.7 (Strategy Dependence)</div>
+    <p>Let \(\Omega = S\,I\,I\,(S\,I\,I)\) where \(I = S\,K\,K\). Then \(\Omega \to \Omega\) (it reduces to itself). Consider \(K\,I\,\Omega\):</p>
+    <ul style="margin: 8px 0 8px 20px; line-height: 1.8;">
+      <li><strong>Normal order:</strong> Contract the outermost redex \(K\,I\,\Omega \to I\). Done in 1 step.</li>
+      <li><strong>Applicative order:</strong> First reduce \(\Omega \to \Omega \to \Omega \to \cdots\) forever. Never terminates.</li>
+    </ul>
+    <p>This shows that applicative order may diverge on terms that have a normal form, while normal order always finds it.</p>
+  </div>
+
+  <h2 id="ch3-s3">3.3 Normal Forms and Divergence</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 3.8 (Normal Form, Head Normal Form)</div>
+    <p>A term \(M\) is in <em>normal form</em> (NF) if \(M \not\to\). It is in <em>head normal form</em> (HNF) if it is not a head redex: \(M = c\,M_1 \cdots M_n\) where \(c\) is an atom (combinator or variable) and if \(c = K\) then \(n < 2\), if \(c = S\) then \(n < 3\). It is in <em>weak head normal form</em> (WHNF) if the outermost constructor is not a redex: either \(M\) is an atom or \(M = F\,\vec{M}\) where \(F\) is an atom with fewer arguments than needed to fire.</p>
+  </div>
+
+  <p>The classic diverging term in combinatory logic is built using self-application:</p>
+  <div class="math-block">
+    \[\omega \;=\; S\,I\,I \qquad \text{then} \quad \omega\,\omega \to I\,\omega\,(I\,\omega) \to \omega\,(I\,\omega) \to \omega\,\omega \to \cdots\]
+  </div>
+  <p>This term loops forever, never reaching a normal form. It corresponds to the diverging lambda term \((\lambda x.x\,x)(\lambda x.x\,x)\).</p>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 3</div>
+    <div class="exercise"><span class="ex-num">3.1</span> Identify all redexes in \(S\,K\,(K\,I)\,x\) and write the result of contracting each one.</div>
+    <div class="exercise"><span class="ex-num">3.2</span> Reduce \(S\,(K\,S)\,K\,f\,g\,x\) to normal form step by step. This term is the B combinator applied to \(f,g,x\). What is the result?</div>
+    <div class="exercise"><span class="ex-num">3.3</span> Show that \(K\,(S\,K\,K)\,\Omega\) has a normal form and find it. Then show that applicative-order reduction diverges on this term.</div>
+    <div class="exercise"><span class="ex-num">3.4</span> Define precisely what it means for a reduction sequence to be <em>standard</em> (following normal order). Prove that every non-standard reduction sequence can be "standardized."</div>
+    <div class="exercise"><span class="ex-num">3.5</span> A term \(M\) is <em>weakly normalizing</em> (WN) if it has a normal form; it is <em>strongly normalizing</em> (SN) if every reduction sequence from \(M\) terminates. Give an example of a WN term that is not SN.</div>
+    <div class="exercise ex-hard"><span class="ex-num">3.6 (Hard)</span> Prove that if \(M\) is strongly normalizing and \(M \to N\), then \(N\) is also strongly normalizing. (Strong normalization is preserved by reduction.)</div>
+    <div class="exercise ex-research"><span class="ex-num">3.7 (Research)</span> Investigate the complexity of normalization. If a term has a normal form reachable in \(n\) steps, what is the worst-case number of steps that normal-order reduction may take? Show that the answer can be non-elementary (a tower of exponentials in \(n\)) for suitable families of terms.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch4">
+  <div class="chapter-number">Chapter 4</div>
+  <h1 class="chapter-title">The Church–Rosser Theorem</h1>
+  <p class="chapter-intro">The Church–Rosser theorem — also called the <em>confluence</em> theorem or the <em>diamond property</em> — is the central structural theorem of combinatory logic and lambda calculus. It ensures that the result of computation is deterministic: different orders of reduction lead to the same answer. This chapter gives a complete proof.</p>
+
+  <h2 id="ch4-s1">4.1 Confluence and the Diamond Property</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 4.1 (Confluence / Church–Rosser)</div>
+    <p>A reduction relation \(\to\) is <em>confluent</em> (or <em>Church–Rosser</em>, CR) if: whenever \(M \to^* N_1\) and \(M \to^* N_2\), there exists a term \(N_3\) with \(N_1 \to^* N_3\) and \(N_2 \to^* N_3\). Pictorially:</p>
+    <div class="math-block">
+      \[\begin{array}{ccccc}
+      & & M & & \\
+      & \swarrow & & \searrow & \\
+      N_1 & & & & N_2 \\
+      & \searrow & & \swarrow & \\
+      & & N_3 & &
+      \end{array}\]
+    </div>
+  </div>
+
+  <div class="defn">
+    <div class="defn-title">Definition 4.2 (Diamond Property)</div>
+    <p>A relation \(\to\) has the <em>diamond property</em> (\(\diamond\)) if: whenever \(M \to N_1\) and \(M \to N_2\) (one step each), there exists \(N_3\) with \(N_1 \to N_3\) and \(N_2 \to N_3\).</p>
+  </div>
+
+  <p>Note carefully: the one-step reduction \(\to\) of CL does <em>not</em> have the diamond property directly (a counterexample exists with overlapping redexes). However, we can define a "parallel reduction" \(\Rightarrow\) that does satisfy the diamond property, and whose transitive closure equals \(\to^*\).</p>
+
+  <h2 id="ch4-s2">4.2 Proof via Parallel Reduction</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 4.3 (Parallel Reduction \(\Rightarrow\))</div>
+    <p>Define \(M \Rightarrow N\) (read "M parallel-reduces to N") inductively:</p>
+    <ol style="margin: 8px 0 8px 20px; line-height: 1.9;">
+      <li>\(M \Rightarrow M\) (reflexivity)</li>
+      <li>If \(M_1 \Rightarrow N_1\) and \(M_2 \Rightarrow N_2\), then \(M_1\,M_2 \Rightarrow N_1\,N_2\) (application)</li>
+      <li>If \(M \Rightarrow M'\) and \(N \Rightarrow N'\), then \(K\,M\,N \Rightarrow M'\) (K-contraction)</li>
+      <li>If \(M \Rightarrow M'\), \(N \Rightarrow N'\), \(P \Rightarrow P'\), then \(S\,M\,N\,P \Rightarrow M'\,P'\,(N'\,P')\) (S-contraction)</li>
+    </ol>
+  </div>
+
+  <div class="lem">
+    <div class="lem-title">Lemma 4.4 (\(\Rightarrow\) agrees with \(\to^*\))</div>
+    <p>\(M \to^* N\) if and only if \(M \Rightarrow^* N\), where \(\Rightarrow^*\) is the reflexive-transitive closure of \(\Rightarrow\). (In fact, \(\to\; \subseteq\; \Rightarrow\; \subseteq\; \to^*\).)</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    The inclusion \(\to\; \subseteq\; \Rightarrow\) follows because contracting a single redex is a special case of parallel reduction (contract exactly one redex, reduce all other subterms reflexively). The inclusion \(\Rightarrow\; \subseteq\; \to^*\) follows by induction on the derivation of \(M \Rightarrow N\). <span class="qed">□</span>
+  </div>
+
+  <div class="lem">
+    <div class="lem-title">Lemma 4.5 (Diamond Property for \(\Rightarrow\))</div>
+    <p>If \(M \Rightarrow N_1\) and \(M \Rightarrow N_2\), then there exists \(N_3\) with \(N_1 \Rightarrow N_3\) and \(N_2 \Rightarrow N_3\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    <p>Define the <em>complete parallel reduct</em> \(M^*\) of \(M\) by contracting all redexes simultaneously:</p>
+    <div class="math-block">
+      \[x^* = x \quad c^* = c \quad (K\,M\,N)^* = M^* \quad (S\,M\,N\,P)^* = M^*P^*(N^*P^*) \quad (M\,N)^* = M^*N^* \text{ (otherwise)}\]
+    </div>
+    <p>We claim: if \(M \Rightarrow N\), then \(N \Rightarrow M^*\). We prove this by induction on the derivation of \(M \Rightarrow N\).</p>
+    <ul style="margin: 8px 0 8px 20px; line-height: 1.8;">
+      <li>Reflexivity: \(M \Rightarrow M\), need \(M \Rightarrow M^*\). By induction on structure of \(M\); the key cases are when \(M\) is a redex, where \(M^*\) contracts all redexes.</li>
+      <li>Application: If \(M_1 \Rightarrow N_1\) and \(M_2 \Rightarrow N_2\), by IH \(N_1 \Rightarrow M_1^*\) and \(N_2 \Rightarrow M_2^*\), so \(N_1N_2 \Rightarrow M_1^*M_2^*\).</li>
+      <li>K-contraction: \(K\,M\,N \Rightarrow M'\) where \(M \Rightarrow M'\), \(N \Rightarrow N'\). Then \((K\,M\,N)^* = M^*\). By IH \(M' \Rightarrow M^*\). Done.</li>
+      <li>S-contraction: Similar.</li>
+    </ul>
+    <p>Given \(M \Rightarrow N_1\) and \(M \Rightarrow N_2\), we have \(N_1 \Rightarrow M^*\) and \(N_2 \Rightarrow M^*\). Take \(N_3 = M^*\). <span class="qed">□</span></p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 4.6 (Church–Rosser / Confluence of CL)</div>
+    <p>The reduction relation \(\to^*\) of combinatory logic is confluent: if \(M \to^* N_1\) and \(M \to^* N_2\), there exists \(N_3\) with \(N_1 \to^* N_3\) and \(N_2 \to^* N_3\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    By Lemma 4.4, \(M \Rightarrow^* N_i\). By Lemma 4.5, \(\Rightarrow\) has the diamond property, so \(\Rightarrow^*\) is confluent (standard lemma: if a relation has the diamond property, its transitive closure is confluent). Apply this to get \(N_3\) with \(N_1 \Rightarrow^* N_3\) and \(N_2 \Rightarrow^* N_3\). By Lemma 4.4 again, \(N_i \to^* N_3\). <span class="qed">□</span>
+  </div>
+
+  <h2 id="ch4-s3">4.3 Consequences of Confluence</h2>
+
+  <div class="cor">
+    <div class="cor-title">Corollary 4.7 (Uniqueness of Normal Forms)</div>
+    <p>If \(M\) has a normal form, it is unique. That is, if \(M \to^* N_1\) and \(M \to^* N_2\) and both \(N_1, N_2\) are in normal form, then \(N_1 \equiv N_2\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    By Church–Rosser, there exists \(N_3\) with \(N_1 \to^* N_3\) and \(N_2 \to^* N_3\). Since \(N_1\) is in normal form and \(N_1 \to^* N_3\), we have \(N_1 = N_3\). Similarly \(N_2 = N_3\). So \(N_1 = N_2\). <span class="qed">□</span>
+  </div>
+
+  <div class="cor">
+    <div class="cor-title">Corollary 4.8 (Consistency)</div>
+    <p>Not all combinatory terms are equal. In particular, \(K \neq S\) (they are distinct normal forms, so there is no term \(M\) with \(M \to^* K\) and \(M \to^* S\) unless \(K = S\) syntactically, which they are not).</p>
+  </div>
+
+  <div class="remark">
+    <div class="remark-title">Remark 4.9</div>
+    Confluence does NOT imply termination. The reduction relation can be confluent while still having diverging terms (like \(\omega\,\omega\)). What confluence ensures is that the result, if it exists, is unique. Termination (strong normalization) requires separate arguments, and indeed does not hold in general for untyped CL (Chapter 9), but does hold for simply typed CL (Chapter 10).
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 4</div>
+    <div class="exercise"><span class="ex-num">4.1</span> Show by example that one-step reduction \(\to\) does not have the diamond property. (Hint: find a term with two redexes whose contractions give terms that cannot be joined in one more step.)</div>
+    <div class="exercise"><span class="ex-num">4.2</span> Compute \((S\,K\,K\,x)^*\) (the complete parallel reduct) as defined in the proof of Lemma 4.5.</div>
+    <div class="exercise"><span class="ex-num">4.3</span> Prove the standard lemma: if a relation \(R\) has the diamond property, then its transitive closure \(R^+\) is confluent.</div>
+    <div class="exercise"><span class="ex-num">4.4</span> Suppose we add a new reduction rule \(I\,M \to M\) to CL (where \(I\) is now a primitive atom, not the abbreviation \(S\,K\,K\)). Is the resulting system still confluent? Prove it.</div>
+    <div class="exercise"><span class="ex-num">4.5</span> Define the <em>equality theory</em> of CL: \(M =_{\mathrm{CL}} N\) if there is a term \(P\) with \(M \to^* P\) and \(N \to^* P\). Show this is an equivalence relation. Show it is a congruence: if \(M_1 =_{\mathrm{CL}} M_2\) then \(M_1\,N =_{\mathrm{CL}} M_2\,N\) and \(N\,M_1 =_{\mathrm{CL}} N\,M_2\).</div>
+    <div class="exercise ex-hard"><span class="ex-num">4.6 (Hard)</span> Prove the <em>standardization theorem</em>: if \(M \to^* N\) then there is a standard reduction sequence from \(M\) to \(N\) (one that follows leftmost-outermost order at each step). (This is a non-trivial theorem; consult Barendregt's book for guidance.)</div>
+    <div class="exercise ex-research"><span class="ex-num">4.7 (Research)</span> Consider CL extended with a "parallel if" combinator PIF satisfying \(\mathrm{PIF}\,T\,M\,N \to M\), \(\mathrm{PIF}\,F\,M\,N \to N\), and \(\mathrm{PIF}\,B\,M\,M \to M\) (the third rule fires when both branches are equal). Is the extended system confluent? Discuss the role of parallel rules in confluence.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch5">
+  <div class="chapter-number">Chapter 5</div>
+  <h1 class="chapter-title">Combinatorial Completeness</h1>
+  <p class="chapter-intro">We prove the central result of combinatory logic: every computable function can be expressed using only S and K. The proof is constructive, via bracket abstraction. We also study the minimal basis: the single-combinator iota calculus.</p>
+
+  <h2 id="ch5-s1">5.1 Bracket Abstraction</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 5.1 (Bracket Abstraction \([x].M\))</div>
+    <p>For a variable \(x\) and term \(M\), define \([x].M\) inductively on the structure of \(M\):</p>
+    <div class="math-block">
+      \[[x].x = I\]
+      \[[x].y = K\,y \quad (y \neq x)\]
+      \[[x].c = K\,c \quad (c \text{ a combinator atom})\]
+      \[[x].(M\,N) = S\,([x].M)\,([x].N)\]
+    </div>
+    <p>where \(I = S\,K\,K\) (can replace with just \(S\,K\,K\) to stay in pure SK).</p>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 5.2 (Correctness of Bracket Abstraction)</div>
+    <p>For any term \(M\) and any term \(N\): \(([x].M)\,N \to^* M[x := N]\), where \(M[x:=N]\) denotes the result of substituting \(N\) for all free occurrences of \(x\) in \(M\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    By structural induction on \(M\).
+    <ul style="margin: 8px 0 8px 20px; line-height: 1.8;">
+      <li><strong>Case \(M = x\):</strong> \([x].x = I\). Then \(I\,N = S\,K\,K\,N \to K\,N\,(K\,N) \to N = x[x:=N]\). ✓</li>
+      <li><strong>Case \(M = y\) (\(y \neq x\)):</strong> \([x].y = K\,y\). Then \((K\,y)\,N \to y = y[x:=N]\). ✓</li>
+      <li><strong>Case \(M = c\):</strong> Same as previous case. ✓</li>
+      <li><strong>Case \(M = M_1\,M_2\):</strong> \([x].(M_1\,M_2) = S\,([x].M_1)\,([x].M_2)\). Then:
+        \[(S\,([x].M_1)\,([x].M_2))\,N \to ([x].M_1)\,N\,(([x].M_2)\,N)\]
+        By IH, \(([x].M_i)\,N \to^* M_i[x:=N]\). So the whole reduces to \(M_1[x:=N]\;M_2[x:=N] = (M_1\,M_2)[x:=N]\). ✓
+      </li>
+    </ul>
+    <span class="qed">□</span>
+  </div>
+
+  <div class="cor">
+    <div class="cor-title">Corollary 5.3 (Multiple Abstraction)</div>
+    <p>For any term \(M\) with free variables \(x_1, \ldots, x_n\), we can form \([x_1].[x_2].\cdots[x_n].M\), a closed combinator \(C\) such that \(C\,N_1\,N_2\cdots N_n \to^* M[x_1:=N_1, \ldots, x_n:=N_n]\).</p>
+  </div>
+
+  <h2 id="ch5-s2">5.2 Completeness of SK</h2>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 5.4 (Schönfinkel–Curry Completeness)</div>
+    <p>Every lambda term can be translated to a combinatory term using only S and K. More precisely, there is a function \(\lceil \cdot \rceil: \Lambda \to \Lambda_{\mathrm{CL}}\) such that if \(M \to_\beta N\) (beta-reduction in lambda calculus), then \(\lceil M \rceil \to^* \lceil N \rceil\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    Define the translation inductively:
+    <div class="math-block">
+      \[\lceil x \rceil = x, \quad \lceil M\,N \rceil = \lceil M \rceil\,\lceil N \rceil, \quad \lceil \lambda x.M \rceil = [x].\lceil M \rceil\]
+    </div>
+    where \([x].\cdot\) is bracket abstraction (Definition 5.1). By Theorem 5.2, if \((\lambda x.M)\,N \to_\beta M[x:=N]\), then:
+    \[\lceil (\lambda x.M)\,N \rceil = ([x].\lceil M \rceil)\,\lceil N \rceil \to^* \lceil M \rceil[x:=\lceil N \rceil] = \lceil M[x:=N] \rceil\]
+    The last equality holds because the translation commutes with substitution (provable by induction). <span class="qed">□</span>
+  </div>
+
+  <h2 id="ch5-s3">5.3 The Iota Combinator: Minimality</h2>
+  <p>Can we do better than two combinators? Yes. A <em>single</em> combinator suffices.</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 5.5 (Iota)</div>
+    <p>Define \(\iota = \lambda f.\,f\,S\,K\). Its reduction rule is:</p>
+    <div class="math-block">
+      \[\iota\,x \;\longrightarrow\; x\,S\,K\]
+    </div>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 5.6 (Iota is a Complete Basis)</div>
+    <p>S and K are definable in the iota calculus:</p>
+    <div class="math-block">
+      \[I = \iota\,\iota, \quad K = \iota\,(\iota\,(\iota\,\iota)), \quad S = \iota\,(\iota\,(\iota\,(\iota\,\iota)))\]
+    </div>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof sketch.</div>
+    \(I\): \(\iota\,\iota \to \iota\,S\,K\). Then \(\iota\,S\,K \to S\,S\,K\,K \to \ldots\) We need to verify these reduce to S and K respectively; the calculations are straightforward but lengthy (see Exercise 5.7). <span class="qed">□</span>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 5</div>
+    <div class="exercise"><span class="ex-num">5.1</span> Compute \([x].(x\,x)\) and verify it equals \(S\,I\,I\). Reduce \(S\,I\,I\,a\) and confirm you get \(a\,a\).</div>
+    <div class="exercise"><span class="ex-num">5.2</span> Compute \([x].[y].x\) (the K combinator, encoded). Show the result reduces to K when applied to two arguments.</div>
+    <div class="exercise"><span class="ex-num">5.3</span> Compute \([x].[y].[z].(x\,z\,(y\,z))\) (the S combinator). This should give a term extensionally equal to S.</div>
+    <div class="exercise"><span class="ex-num">5.4</span> Translate the lambda term \(\lambda x.\lambda y.\lambda z.\,x\,z\,(y\,z)\) using bracket abstraction and show the resulting SK term is extensionally equal to S.</div>
+    <div class="exercise"><span class="ex-num">5.5</span> Show that the size of \([x].M\) can be as large as \(O(|M|^2)\) in the worst case. Give a family of terms where this bound is achieved.</div>
+    <div class="exercise ex-hard"><span class="ex-num">5.6 (Hard)</span> Define the <em>optimized bracket abstraction</em> using B, C, S, K following Turner (1979): use B when only the right argument mentions \(x\), C when only the left does, S when both do, and K when neither does. Show that this reduces the size blowup from quadratic to linear in many practical cases.</div>
+    <div class="exercise ex-hard"><span class="ex-num">5.7 (Hard)</span> Verify that \(\iota\,(\iota\,(\iota\,\iota)) \to^* K\) and \(\iota\,(\iota\,(\iota\,(\iota\,\iota))) \to^* S\) in the iota calculus. Write out each step.</div>
+    <div class="exercise ex-research"><span class="ex-num">5.8 (Research)</span> Kiselyov (2010) showed a linear-size translation of lambda terms to SK combinators. Study this translation and explain the key idea. What role does sharing play?</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch6">
+  <div class="chapter-number">Chapter 6</div>
+  <h1 class="chapter-title">The Lambda Calculus Connection</h1>
+  <p class="chapter-intro">Lambda calculus and combinatory logic are not merely analogous but mathematically equivalent. We formalize this equivalence: every lambda term translates to a combinator (Chapter 5), and every combinator is trivially a lambda term. We study the size blowup of bracket abstraction and Turner's optimized translation.</p>
+
+  <h2 id="ch6-s1">6.1 Lambda Calculus Review</h2>
+  <p>The untyped lambda calculus has three kinds of terms:</p>
+  <div class="math-block">
+    \[M ::= x \mid \lambda x.M \mid M\,N\]
+  </div>
+  <p>with the fundamental rule of beta-reduction:</p>
+  <div class="math-block">
+    \[(\lambda x.M)\,N \;\to_\beta\; M[x := N]\]
+  </div>
+  <p>and alpha-equivalence (renaming bound variables): \(\lambda x.M =_\alpha \lambda y.M[x:=y]\) when \(y \notin \mathrm{FV}(M)\). The key notions are Church-Rosser (proved similarly to CL's), beta-normal form, eta-expansion \(\lambda x.M\,x =_\eta M\), and the rich encoding theory (Church numerals, booleans, etc.).</p>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 6.1 (Equivalence of CL and Lambda Calculus)</div>
+    <p>There exist mutually inverse translations \(\lceil\cdot\rceil: \Lambda \to \Lambda_{\mathrm{CL}}\) and \(\lfloor\cdot\rfloor: \Lambda_{\mathrm{CL}} \to \Lambda\) such that:</p>
+    <ol style="margin: 8px 0 8px 20px; line-height: 1.9;">
+      <li>\(M =_\beta N \implies \lceil M \rceil =_{\mathrm{CL}} \lceil N \rceil\)</li>
+      <li>\(M =_{\mathrm{CL}} N \implies \lfloor M \rfloor =_\beta \lfloor N \rfloor\)</li>
+    </ol>
+  </div>
+
+  <h2 id="ch6-s2">6.2 The Translation Theorem</h2>
+  <p>The translation \(\lfloor\cdot\rfloor\) from CL to lambda calculus is simple:</p>
+  <div class="math-block">
+    \[\lfloor K \rfloor = \lambda x.\lambda y.\,x \qquad \lfloor S \rfloor = \lambda x.\lambda y.\lambda z.\,x\,z\,(y\,z)\]
+    \[\lfloor M\,N \rfloor = \lfloor M \rfloor\,\lfloor N \rfloor \qquad \lfloor x \rfloor = x\]
+  </div>
+
+  <p>Correctness is immediate: \(\lfloor K\,M\,N \rfloor = (\lambda x.\lambda y.\,x)\,\lfloor M \rfloor\,\lfloor N \rfloor \to_\beta \lfloor M \rfloor\). The translation preserves and reflects equality.</p>
+
+  <h2 id="ch6-s3">6.3 Size Blowup and Optimized Translation</h2>
+  <p>The naive bracket abstraction has exponential size blowup in the worst case. Consider translating a lambda term \(\lambda x_1.\lambda x_2.\cdots\lambda x_n.\,M\). Each abstraction \([x_i]\) can multiply the term size by a constant factor for each occurrence of \(x_i\), leading to a chain of multiplications. The B, C, S, K translation (Turner 1979) reduces the worst case to \(O(n^2 |M|)\). Kiselyov's 2010 translation achieves \(O(|M|)\) but uses more complex combinators.</p>
+
+  <div class="example">
+    <div class="example-title">Example 6.2 (Turner's BCSK Translation)</div>
+    <p>Given \([x].(M\,N)\):</p>
+    <ul style="margin: 8px 0 8px 20px; line-height: 1.8;">
+      <li>If \(x \notin \mathrm{FV}(M)\) and \(x \notin \mathrm{FV}(N)\): return \(K\,(M\,N)\)</li>
+      <li>If \(x \notin \mathrm{FV}(M)\) and \(x \in \mathrm{FV}(N)\): return \(B\,M\,([x].N)\)</li>
+      <li>If \(x \in \mathrm{FV}(M)\) and \(x \notin \mathrm{FV}(N)\): return \(C\,([x].M)\,N\)</li>
+      <li>If \(x \in \mathrm{FV}(M)\) and \(x \in \mathrm{FV}(N)\): return \(S\,([x].M)\,([x].N)\)</li>
+    </ul>
+    <p>Combined with B, C in the basis, this avoids duplicating the term in the first three cases.</p>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 6</div>
+    <div class="exercise"><span class="ex-num">6.1</span> Translate the lambda term \(\lambda f.\lambda x.\,f\,(f\,x)\) (Church numeral 2) to a combinator using bracket abstraction.</div>
+    <div class="exercise"><span class="ex-num">6.2</span> Translate the Y combinator \(\lambda f.(\lambda x.\,f\,(x\,x))(\lambda x.\,f\,(x\,x))\) to combinators. How large is the result?</div>
+    <div class="exercise"><span class="ex-num">6.3</span> Show that the round trip \(\lfloor\lceil M \rceil\rfloor =_\beta M\) is an eta-expansion of \(M\).</div>
+    <div class="exercise ex-hard"><span class="ex-num">6.4 (Hard)</span> Implement Turner's BCSK translation and measure the size of the output for the Church numerals 0 through 10 and their predecessor function. Compare with naive SK translation.</div>
+    <div class="exercise ex-research"><span class="ex-num">6.5 (Research)</span> Investigate the "supercombinator" approach used in the Haskell STG machine. How does lambda lifting transform a lambda program into a set of closed supercombinators? What are the performance advantages over direct SK translation?</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch7">
+  <div class="chapter-number">Chapter 7</div>
+  <h1 class="chapter-title">Church Encodings</h1>
+  <p class="chapter-intro">Alonzo Church showed how to represent booleans, natural numbers, and other data types as pure functions (combinators). These encodings, known as Church encodings, demonstrate that data and computation are fundamentally the same thing in combinatory logic.</p>
+
+  <h2 id="ch7-s1">7.1 Church Booleans</h2>
+  <p>The Church encoding of booleans identifies a boolean with its own conditional: TRUE selects the first of two alternatives, FALSE selects the second.</p>
+
+  <div class="defn">
+    <div class="defn-title">Definition 7.1 (Church Booleans)</div>
+    <div class="math-block">
+      \[T \;=\; K \;=\; \lambda x.\lambda y.\,x\]
+      \[F \;=\; K\,I \;=\; \lambda x.\lambda y.\,y\]
+    </div>
+    <p>The conditional is simply application: \(\mathtt{IF}\;b\;\mathtt{THEN}\;M\;\mathtt{ELSE}\;N \;=\; b\,M\,N\).</p>
+  </div>
+
+  <div class="prop">
+    <div class="prop-title">Proposition 7.2 (Boolean Operations)</div>
+    <div class="math-block">
+      \[\mathtt{NOT} \;=\; \lambda p.\,p\,F\,T \qquad \mathtt{AND} \;=\; \lambda p.\lambda q.\,p\,q\,F\]
+      \[\mathtt{OR} \;=\; \lambda p.\lambda q.\,p\,T\,q \qquad \mathtt{XOR} \;=\; \lambda p.\lambda q.\,p\,(\mathtt{NOT}\,q)\,q\]
+    </div>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Verification.</div>
+    We check AND: \(\mathtt{AND}\,T\,T = T\,T\,F = T\), \(\mathtt{AND}\,T\,F = T\,F\,F = F\), \(\mathtt{AND}\,F\,q = F\,q\,F = F\). We check NOT: \(\mathtt{NOT}\,T = T\,F\,T = F\), \(\mathtt{NOT}\,F = F\,F\,T = T\). The others are similar. <span class="qed">□</span>
+  </div>
+
+  <h2 id="ch7-s2">7.2 Church Numerals</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 7.3 (Church Numerals)</div>
+    <p>The Church numeral for \(n \in \mathbb{N}\) is:</p>
+    <div class="math-block">
+      \[\overline{n} \;=\; \lambda f.\lambda x.\,f^n(x)\]
+    </div>
+    <p>where \(f^0(x) = x\) and \(f^{n+1}(x) = f(f^n(x))\). Explicitly:</p>
+    <div class="math-block">
+      \[\overline{0} = K\,I, \quad \overline{1} = I, \quad \overline{2} = S\,(S\,(K\,S)\,K)\,I, \quad \overline{n+1} = S\,(S\,(K\,S)\,K)\,\overline{n}\]
+    </div>
+  </div>
+
+  <div class="prop">
+    <div class="prop-title">Proposition 7.4 (Successor)</div>
+    <p>Define \(\mathtt{SUCC} = \lambda n.\lambda f.\lambda x.\,f\,(n\,f\,x)\). Then \(\mathtt{SUCC}\,\overline{n} =_\beta \overline{n+1}\) for all \(n\).</p>
+  </div>
+
+  <div class="prop">
+    <div class="prop-title">Proposition 7.5 (ISZERO)</div>
+    <p>Define \(\mathtt{ISZERO} = \lambda n.\,n\,(K\,F)\,T\). Then:</p>
+    <div class="math-block">
+      \[\mathtt{ISZERO}\,\overline{0} =_\beta T \qquad \mathtt{ISZERO}\,\overline{n+1} =_\beta F\]
+    </div>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    \(\mathtt{ISZERO}\,\overline{0} = \overline{0}\,(K\,F)\,T = K\,I\,(K\,F)\,T = I\,T = T\). For \(n+1\): \(\mathtt{ISZERO}\,\overline{n+1} = \overline{n+1}\,(K\,F)\,T = (K\,F)^{n+1}(T) = K\,F\,(\ldots) = F\). <span class="qed">□</span>
+  </div>
+
+  <h2 id="ch7-s3">7.3 Arithmetic</h2>
+
+  <div class="prop">
+    <div class="prop-title">Proposition 7.6 (Arithmetic Operations)</div>
+    <div class="math-block">
+      \[\mathtt{ADD} \;=\; \lambda m.\lambda n.\,m\,\mathtt{SUCC}\,n\]
+      \[\mathtt{MUL} \;=\; \lambda m.\lambda n.\lambda f.\,m\,(n\,f) \;=\; B \text{ (the composition combinator!)}\]
+      \[\mathtt{EXP} \;=\; \lambda m.\lambda n.\,n\,m\]
+      \[\mathtt{PRED} \;=\; \lambda n.\lambda f.\lambda x.\,n\,(\lambda g.\lambda h.\,h\,(g\,f))\,(\lambda u.\,x)\,I\]
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-title">Example 7.7 (EXP is argument reversal)</div>
+    <p>\(\mathtt{EXP}\,m\,n = n\,m\). Why? The Church numeral \(n\) applied to \(m\) means "apply \(m\) \(n\) times." Applying the multiplication-by-\(m\) function \(n\) times starting from the identity gives \(m^n\). Concretely:</p>
+    <div class="math-block">
+      \[\mathtt{EXP}\,\overline{2}\,\overline{3} = \overline{3}\,\overline{2} = \overline{2}^3 = \overline{8}\]
+    </div>
+    <p>(Here \(\overline{2}^3\) means apply \(\overline{2}\) three times, i.e., \(\overline{2}\,(\overline{2}\,(\overline{2}\,f)) = \overline{2}\,(\overline{2}\,(f\,f)) = \overline{2}\,(f\,f\,f\,f) = f^8\).)</p>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 7</div>
+    <div class="exercise"><span class="ex-num">7.1</span> Verify that \(\mathtt{OR}\,F\,F = F\) using Church encodings.</div>
+    <div class="exercise"><span class="ex-num">7.2</span> Prove \(\mathtt{ADD}\,\overline{m}\,\overline{n} =_\beta \overline{m+n}\) by induction on \(m\).</div>
+    <div class="exercise"><span class="ex-num">7.3</span> Prove \(\mathtt{MUL}\,\overline{m}\,\overline{n} =_\beta \overline{mn}\).</div>
+    <div class="exercise"><span class="ex-num">7.4</span> Verify the predecessor formula: \(\mathtt{PRED}\,\overline{n+1} =_\beta \overline{n}\). (Hint: trace what happens when you apply the "pair shifting" function \(n+1\) times.)</div>
+    <div class="exercise"><span class="ex-num">7.5</span> Define monus (truncated subtraction) \(\mathtt{MONUS}\,m\,n = \max(0, m-n)\) using PRED.</div>
+    <div class="exercise ex-hard"><span class="ex-num">7.6 (Hard)</span> Define the <em>divmod</em> function: given Church numerals \(m, n\) with \(n > 0\), compute the pair \((q, r)\) where \(m = qn + r\) and \(0 \leq r < n\). Note this requires the Y combinator (Chapter 9).</div>
+    <div class="exercise ex-research"><span class="ex-num">7.7 (Research)</span> Compare Church numerals, Scott numerals, Parigot numerals, and Mogensen-Scott numerals. For each, analyze the computational complexity of the predecessor function and arithmetic operations.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch8">
+  <div class="chapter-number">Chapter 8</div>
+  <h1 class="chapter-title">Data Structures in Combinatory Logic</h1>
+  <p class="chapter-intro">We extend Church encodings to products, sums, and general inductive types. The key insight — that encoded data IS its own eliminator — leads to the Böhm-Berarducci encoding and deep connections to type theory.</p>
+
+  <h2 id="ch8-s1">8.1 Pairs and Products</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 8.1 (Church Pair)</div>
+    <div class="math-block">
+      \[\mathtt{PAIR}\;a\;b \;=\; \lambda s.\,s\,a\,b\]
+      \[\mathtt{FST}\;p \;=\; p\,K, \quad \mathtt{SND}\;p \;=\; p\,(K\,I)\]
+    </div>
+  </div>
+
+  <div class="prop">
+    <div class="prop-title">Proposition 8.2</div>
+    <p>\(\mathtt{FST}\,(\mathtt{PAIR}\,a\,b) =_\beta a\) and \(\mathtt{SND}\,(\mathtt{PAIR}\,a\,b) =_\beta b\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    \(\mathtt{FST}\,(\mathtt{PAIR}\,a\,b) = (\lambda s.\,s\,a\,b)\,K = K\,a\,b = a\). \(\mathtt{SND}\,(\mathtt{PAIR}\,a\,b) = (\lambda s.\,s\,a\,b)\,(K\,I) = K\,I\,a\,b = I\,b = b\). <span class="qed">□</span>
+  </div>
+
+  <h2 id="ch8-s2">8.2 Lists</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 8.3 (Scott-Encoded Lists)</div>
+    <div class="math-block">
+      \[\mathtt{NIL} \;=\; \lambda n.\lambda c.\,n\]
+      \[\mathtt{CONS}\;h\;t \;=\; \lambda n.\lambda c.\,c\,h\,t\]
+      \[\mathtt{HEAD} \;=\; \lambda l.\,l\,\bot\,(\lambda h.\lambda t.\,h)\]
+      \[\mathtt{TAIL} \;=\; \lambda l.\,l\,\bot\,(\lambda h.\lambda t.\,t)\]
+      \[\mathtt{ISNULL} \;=\; \lambda l.\,l\,T\,(\lambda h.\lambda t.\,F)\]
+    </div>
+  </div>
+
+  <h2 id="ch8-s3">8.3 Scott Encodings and Böhm-Berarducci</h2>
+  <p>The <strong>Scott encoding</strong> represents a value by its elimination function. For an inductive type with constructors \(c_1, \ldots, c_k\), a value built by \(c_i\,\vec{a}\) is represented as:</p>
+  <div class="math-block">
+    \[\lambda x_1.\cdots\lambda x_k.\,x_i\,\vec{a}\]
+  </div>
+  <p>The <strong>Böhm-Berarducci encoding</strong> (also called Church encoding for ADTs) represents recursive values by their fold (catamorphism), enabling processing without needing the Y combinator in typed settings.</p>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 8</div>
+    <div class="exercise"><span class="ex-num">8.1</span> Implement \(\mathtt{MAP}\;f\;\mathtt{NIL} = \mathtt{NIL}\) and \(\mathtt{MAP}\;f\;(\mathtt{CONS}\;h\;t) = \mathtt{CONS}\;(f\;h)\;(\mathtt{MAP}\;f\;t)\) using Scott-encoded lists and the Y combinator.</div>
+    <div class="exercise"><span class="ex-num">8.2</span> Define binary trees and a fold function over them in CL.</div>
+    <div class="exercise ex-hard"><span class="ex-num">8.3 (Hard)</span> Compare Scott encoding and Böhm-Berarducci encoding for natural numbers. Show that the BB encoding of \(\mathtt{PRED}\) is inefficient compared to Scott's. Why?</div>
+    <div class="exercise ex-research"><span class="ex-num">8.4 (Research)</span> The Mogensen encoding represents lambda terms as data structures inside lambda calculus itself. Define this encoding and show how it can be used to implement a CL interpreter in CL.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch9">
+  <div class="chapter-number">Chapter 9</div>
+  <h1 class="chapter-title">Fixed Points and Recursion</h1>
+  <p class="chapter-intro">Every function in untyped combinatory logic has a fixed point. This remarkable theorem, proved via the Y combinator, is the foundation of recursive programming in CL. We prove the fixed-point theorem, study multiple fixed-point combinators, and implement recursive functions.</p>
+
+  <h2 id="ch9-s1">9.1 The Y Combinator</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 9.1 (Y Combinator)</div>
+    <div class="math-block">
+      \[Y \;=\; \lambda f.\,(\lambda x.\,f\,(x\,x))\,(\lambda x.\,f\,(x\,x))\]
+    </div>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 9.2 (Fixed-Point Property of Y)</div>
+    <p>For every term \(f\): \(Y\,f =_\beta f\,(Y\,f)\).</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof.</div>
+    Let \(A = \lambda x.\,f\,(x\,x)\). Then \(Y\,f = A\,A\). Reduce:
+    \[A\,A = (\lambda x.\,f\,(x\,x))\,A = f\,(A\,A) = f\,(Y\,f)\]
+    <span class="qed">□</span>
+  </div>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 9.3 (Universal Fixed-Point Theorem)</div>
+    <p>In untyped CL, every term \(f\) has a fixed point: there exists \(X\) such that \(f\,X =_\beta X\). Consequently, for every \(f\), the term \(Y\,f\) is a fixed point of \(f\).</p>
+  </div>
+
+  <h2 id="ch9-s2">9.2 Turing's Θ Combinator</h2>
+  <div class="defn">
+    <div class="defn-title">Definition 9.4 (Turing's Θ)</div>
+    <div class="math-block">
+      \[\Theta \;=\; A\,A \quad \text{where} \quad A = \lambda x.\lambda y.\,y\,(x\,x\,y)\]
+    </div>
+    Property: \(\Theta\,f =_\beta f\,(\Theta\,f)\).
+  </div>
+
+  <h2 id="ch9-s3">9.3 Recursive Definitions</h2>
+  <p>To define a recursive function \(f\), write a "proto-function" \(F\) that takes \(f\) as a self-reference parameter, then set \(f = Y\,F\).</p>
+
+  <div class="example">
+    <div class="example-title">Example 9.5 (Factorial)</div>
+    <div class="math-block">
+      \[F_{\mathrm{fact}} = \lambda\mathrm{self}.\lambda n.\;\mathtt{IF}\;(\mathtt{ISZERO}\;n)\;\overline{1}\;(\mathtt{MUL}\;n\;(\mathrm{self}\;(\mathtt{PRED}\;n)))\]
+      \[\mathrm{fact} = Y\,F_{\mathrm{fact}}\]
+    </div>
+    <p>Then \(\mathrm{fact}\,\overline{n} =_\beta \overline{n!}\) for all \(n \geq 0\).</p>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 9</div>
+    <div class="exercise"><span class="ex-num">9.1</span> Prove \(\Theta\,f =_\beta f\,(\Theta\,f)\). Compare the reduction sequences of \(Y\,f\) and \(\Theta\,f\) under normal order.</div>
+    <div class="exercise"><span class="ex-num">9.2</span> Implement the Fibonacci function using Y.</div>
+    <div class="exercise"><span class="ex-num">9.3</span> Prove that every term in untyped CL has a fixed point by a different method: use the combinator \(W = \lambda x.\,x\,x\) to construct a fixed-point combinator directly.</div>
+    <div class="exercise ex-hard"><span class="ex-num">9.4 (Hard)</span> The Z combinator \(Z = \lambda f.(\lambda x.\,f\,(\lambda v.\,x\,x\,v))(\lambda x.\,f\,(\lambda v.\,x\,x\,v))\) is a "call-by-value" fixed-point combinator. Explain why Y diverges under applicative order but Z does not. Prove \(Z\,f =_\beta f\,(\lambda v.\,Z\,f\,v)\).</div>
+    <div class="exercise ex-research"><span class="ex-num">9.5 (Research)</span> Characterize all fixed-point combinators: a term \(F\) is a fixed-point combinator iff \(F\,f =_\beta f\,(F\,f)\) for all \(f\). How many distinct fixed-point combinators are there (up to beta-equivalence)? Investigate Statman's result on the set of fixed-point combinators.</div>
+  </div>
+</article>
+
+<!-- ============================================================ -->
+<article class="chapter" id="ch10">
+  <div class="chapter-number">Chapter 10</div>
+  <h1 class="chapter-title">Simply Typed Combinatory Logic</h1>
+  <p class="chapter-intro">We introduce types into combinatory logic. The resulting system, simply typed CL (STCL), is strongly normalizing — every well-typed term reduces to a normal form — but no longer Turing-complete. The Curry-Howard correspondence reveals that STCL is the proof theory of intuitionistic implicational propositional logic.</p>
+
+  <h2 id="ch10-s1">10.1 Simple Types</h2>
+
+  <div class="defn">
+    <div class="defn-title">Definition 10.1 (Simple Types)</div>
+    <p>Simple types over a set of base types \(B = \{\alpha, \beta, \gamma, \ldots\}\) are defined by:</p>
+    <div class="math-block">
+      \[\tau ::= \alpha \mid \tau_1 \to \tau_2\]
+    </div>
+    <p>Function types \(\tau_1 \to \tau_2\) associate to the right: \(\tau_1 \to \tau_2 \to \tau_3 = \tau_1 \to (\tau_2 \to \tau_3)\).</p>
+  </div>
+
+  <div class="defn">
+    <div class="defn-title">Definition 10.2 (Typing Rules for STCL)</div>
+    <p>Typing judgments \(\Gamma \vdash M : \tau\) (M has type \(\tau\) in context \(\Gamma\)):</p>
+    <div class="math-block">
+      \[\frac{}{\Gamma \vdash K : \alpha \to \beta \to \alpha} \quad \frac{}{\Gamma \vdash S : (\alpha \to \beta \to \gamma) \to (\alpha \to \beta) \to \alpha \to \gamma}\]
+      \[\frac{x:\tau \in \Gamma}{\Gamma \vdash x : \tau} \quad \frac{\Gamma \vdash M : \sigma \to \tau \quad \Gamma \vdash N : \sigma}{\Gamma \vdash M\,N : \tau}\]
+    </div>
+  </div>
+
+  <h2 id="ch10-s2">10.2 Strong Normalization</h2>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 10.3 (Strong Normalization of STCL)</div>
+    <p>Every well-typed term in simply typed CL is strongly normalizing: every reduction sequence terminates.</p>
+  </div>
+  <div class="proof">
+    <div class="proof-title">Proof (Reducibility Method / Tait's Method).</div>
+    <p>We define a semantic notion of <em>reducibility</em> for each type \(\tau\), written \(\mathcal{R}_\tau\), by induction on the structure of \(\tau\):</p>
+    <ul style="margin: 8px 0 8px 20px; line-height: 1.8;">
+      <li>\(\mathcal{R}_\alpha = \{M \mid M \text{ is strongly normalizing}\}\) for base types \(\alpha\).</li>
+      <li>\(\mathcal{R}_{\sigma \to \tau} = \{M \mid \forall N \in \mathcal{R}_\sigma.\;M\,N \in \mathcal{R}_\tau\}\).</li>
+    </ul>
+    <p>One proves three key properties of each \(\mathcal{R}_\tau\): (CR1) every element is SN, (CR2) if \(M \in \mathcal{R}_\tau\) and \(M \to M'\) then \(M' \in \mathcal{R}_\tau\), (CR3) if \(M\) is neutral (not a redex, e.g. a variable) and every one-step reduct is in \(\mathcal{R}_\tau\), then \(M \in \mathcal{R}_\tau\). These properties follow by induction on type structure.</p>
+    <p>Then one proves that \(K \in \mathcal{R}_{\alpha \to \beta \to \alpha}\) and \(S \in \mathcal{R}_{(\alpha \to \beta \to \gamma) \to (\alpha \to \beta) \to \alpha \to \gamma}\), and that if \(M \in \mathcal{R}_{\sigma \to \tau}\) and \(N \in \mathcal{R}_\sigma\) then \(M\,N \in \mathcal{R}_\tau\). By (CR1), every term in any \(\mathcal{R}_\tau\) is SN. Since well-typed terms are reducible by an induction on typing derivations, they are all SN. <span class="qed">□</span></p>
+  </div>
+
+  <h2 id="ch10-s3">10.3 Principal Types and Type Inference</h2>
+
+  <div class="thm">
+    <div class="thm-title">Theorem 10.4 (Principal Type Theorem)</div>
+    <p>Every typeable combinatory term \(M\) has a <em>principal type</em> \(\tau_M\): a type such that all other types of \(M\) are instances of \(\tau_M\) (obtained by substituting types for type variables).</p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">Example 10.5 (Type of I = SKK)</div>
+    <p>S has type \((\alpha \to \beta \to \gamma) \to (\alpha \to \beta) \to \alpha \to \gamma\). With \(\alpha = \delta \to \delta\), \(\beta = \delta\), \(\gamma = \delta\), we get \(S : (\delta \to \delta \to \delta) \to (\delta \to \delta) \to \delta \to \delta\). Applying to \(K : \delta \to \delta \to \delta\) and \(K : \delta \to \delta\): \(S\,K : (\delta \to \delta) \to \delta \to \delta\). Applying to \(K : \delta \to \delta\): \(S\,K\,K : \delta \to \delta\). So \(I = S\,K\,K\) has principal type \(\delta \to \delta\), corresponding to the logical tautology \(A \to A\).</p>
+  </div>
+
+  <div class="exercises">
+    <div class="exercises-title">Exercises — Chapter 10</div>
+    <div class="exercise"><span class="ex-num">10.1</span> Find the principal type of B = S(KS)K.</div>
+    <div class="exercise"><span class="ex-num">10.2</span> Show that the Y combinator has no type in STCL. (Hint: assume \(Y : \tau\) for some \(\tau\) and derive a contradiction.)</div>
+    <div class="exercise"><span class="ex-num">10.3</span> Under the Curry-Howard correspondence, the type \((\alpha \to \beta) \to (\beta \to \gamma) \to \alpha \to \gamma\) corresponds to which logical formula? Exhibit a combinator of this type.</div>
+    <div class="exercise ex-hard"><span class="ex-num">10.4 (Hard)</span> Prove the Subject Reduction theorem for STCL: if \(\Gamma \vdash M : \tau\) and \(M \to N\), then \(\Gamma \vdash N : \tau\).</div>
+    <div class="exercise ex-research"><span class="ex-num">10.5 (Research)</span> Investigate System F (polymorphic lambda calculus). How does adding universal quantification over types extend the expressible Church numerals? Show that Peano arithmetic is representable in System F in a way it is not in STCL.</div>
+  </div>
+</article>
+
+<div class="chapter-nav">
+  <span></span>
+  <a href="book.html">Full Book (all 20 chapters) →</a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

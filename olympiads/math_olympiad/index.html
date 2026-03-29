@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematical Olympiad Preparation Hub</title>
+<script>MathJax = { tex: { inlineMath: [['$','$']] } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: linear-gradient(135deg, #0f1117 0%, #161b27 60%, #1a2035 100%); color: #e2e8f0; font-family: 'Georgia', 'Times New Roman', serif; min-height: 100vh; }
+a { color: #4a9eff; text-decoration: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+
+/* Header */
+.hero { text-align: center; margin-bottom: 3.5rem; }
+.hero h1 { font-size: 2.8rem; color: #fbbf24; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+.hero .subtitle { color: #94a3b8; font-size: 1.15rem; max-width: 650px; margin: 0 auto; line-height: 1.6; }
+.hero .badge-row { margin-top: 1.2rem; display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+.badge { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+.badge-rmo { background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+.badge-inmo { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+.badge-imotc { background: rgba(249,115,22,0.15); color: #f97316; border: 1px solid rgba(249,115,22,0.3); }
+.badge-imo { background: rgba(248,113,113,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+
+/* Section Headers */
+.section-header { font-size: 1.5rem; color: #4a9eff; margin: 2.5rem 0 1.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(74,158,255,0.2); display: flex; align-items: center; gap: 0.7rem; }
+.section-header .icon { font-size: 1.3rem; }
+
+/* Card Grid */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 1.5rem; transition: all 0.25s; display: flex; flex-direction: column; }
+.card:hover { background: rgba(255,255,255,0.07); border-color: rgba(74,158,255,0.3); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+.card h3 { font-size: 1.15rem; color: #e2e8f0; margin-bottom: 0.5rem; }
+.card .desc { color: #94a3b8; font-size: 0.9rem; line-height: 1.5; flex: 1; }
+.card .meta { margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; }
+.card .meta .chapters { color: #64748b; font-size: 0.8rem; }
+.card .btn { display: inline-block; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; background: linear-gradient(135deg, #4a9eff, #2563eb); color: #fff; transition: all 0.2s; }
+.card .btn:hover { opacity: 0.9; }
+
+/* Mock Papers Section */
+.mock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.mock-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 1.2rem; transition: all 0.2s; }
+.mock-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(251,191,36,0.3); }
+.mock-card h4 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.mock-card .info { color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.8rem; }
+.mock-card .btn-sm { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 5px; font-size: 0.8rem; font-weight: 600; background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); transition: all 0.2s; }
+.mock-card .btn-sm:hover { background: rgba(251,191,36,0.25); }
+
+/* Progression Path */
+.path { display: flex; align-items: center; justify-content: center; gap: 0; margin: 2rem 0; flex-wrap: wrap; }
+.path-node { text-align: center; padding: 0.8rem 1.5rem; border-radius: 10px; font-weight: 600; font-size: 0.95rem; }
+.path-arrow { color: #64748b; font-size: 1.5rem; margin: 0 0.3rem; }
+.path-rmo { background: rgba(74,222,128,0.1); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+.path-inmo { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+.path-imotc { background: rgba(249,115,22,0.1); color: #f97316; border: 1px solid rgba(249,115,22,0.25); }
+.path-imo { background: rgba(248,113,113,0.1); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+
+/* Footer */
+.footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.09); text-align: center; color: #64748b; font-size: 0.85rem; }
+
+/* Back nav */
+.back-nav { margin-bottom: 2rem; }
+.back-nav a { color: #94a3b8; font-size: 0.9rem; transition: color 0.2s; }
+.back-nav a:hover { color: #e2e8f0; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="back-nav">
+  <a href="../../index.html">&larr; Back to Discrete Math Lab</a>
+</div>
+
+<div class="hero">
+  <h1>Mathematical Olympiad</h1>
+  <p class="subtitle">
+    A complete preparation system for mathematical olympiads — from regional qualifiers to the International Mathematical Olympiad. Four comprehensive textbooks, chapter-wise exercises with full solutions, and mock papers at every level.
+  </p>
+  <div class="badge-row">
+    <span class="badge badge-rmo">RMO</span>
+    <span class="badge badge-inmo">INMO</span>
+    <span class="badge badge-imotc">IMOTC</span>
+    <span class="badge badge-imo">IMO</span>
+  </div>
+</div>
+
+<!-- Progression Path -->
+<div class="path">
+  <div class="path-node path-rmo">RMO<br><small>Regional</small></div>
+  <span class="path-arrow">&rarr;</span>
+  <div class="path-node path-inmo">INMO<br><small>National</small></div>
+  <span class="path-arrow">&rarr;</span>
+  <div class="path-node path-imotc">IMOTC<br><small>Training Camp</small></div>
+  <span class="path-arrow">&rarr;</span>
+  <div class="path-node path-imo">IMO<br><small>International</small></div>
+</div>
+
+<!-- Books Section -->
+<h2 class="section-header"><span class="icon">&#128218;</span> Textbooks</h2>
+
+<div class="card-grid">
+  <a href="books/algebra.html" class="card" style="text-decoration:none;">
+    <h3 style="color:#4ade80;">Algebra</h3>
+    <div class="desc">Identities, inequalities (AM-GM, Cauchy-Schwarz, Schur, SOS), polynomials, functional equations, sequences, complex numbers.</div>
+    <div class="meta">
+      <span class="chapters">10 chapters &middot; 150+ exercises</span>
+      <span class="btn">Read &rarr;</span>
+    </div>
+  </a>
+
+  <a href="books/number_theory.html" class="card" style="text-decoration:none;">
+    <h3 style="color:#38bdf8;">Number Theory</h3>
+    <div class="desc">Divisibility, modular arithmetic, Fermat-Euler-Wilson, Diophantine equations, quadratic residues, p-adic valuations, LTE.</div>
+    <div class="meta">
+      <span class="chapters">10 chapters &middot; 150+ exercises</span>
+      <span class="btn">Read &rarr;</span>
+    </div>
+  </a>
+
+  <a href="books/combinatorics.html" class="card" style="text-decoration:none;">
+    <h3 style="color:#fbbf24;">Combinatorics</h3>
+    <div class="desc">Counting, pigeonhole, graph theory, Ramsey theory, invariants, extremal principle, probabilistic method, algebraic methods.</div>
+    <div class="meta">
+      <span class="chapters">10 chapters &middot; 150+ exercises</span>
+      <span class="btn">Read &rarr;</span>
+    </div>
+  </a>
+
+  <a href="books/geometry.html" class="card" style="text-decoration:none;">
+    <h3 style="color:#f97316;">Geometry</h3>
+    <div class="desc">Triangle centers, circles, Ceva/Menelaus, trigonometric methods, transformations, inversion, projective geometry.</div>
+    <div class="meta">
+      <span class="chapters">10 chapters &middot; 150+ exercises</span>
+      <span class="btn">Read &rarr;</span>
+    </div>
+  </a>
+</div>
+
+<!-- Mock Papers Section -->
+<h2 class="section-header"><span class="icon">&#128221;</span> Mock Papers</h2>
+
+<div class="mock-grid">
+  <div class="mock-card">
+    <h4 style="color:#4ade80;">RMO Mocks</h4>
+    <div class="info">5 papers &middot; 6 problems each &middot; 3 hours<br>Regional level &middot; Full solutions</div>
+    <a href="mock_papers/rmo_mocks.html" class="btn-sm">Open Papers &rarr;</a>
+  </div>
+
+  <div class="mock-card">
+    <h4 style="color:#fbbf24;">INMO Mocks</h4>
+    <div class="info">5 papers &middot; 6 problems each &middot; 4 hours<br>National level &middot; Full solutions</div>
+    <a href="mock_papers/inmo_mocks.html" class="btn-sm">Open Papers &rarr;</a>
+  </div>
+
+  <div class="mock-card">
+    <h4 style="color:#f97316;">IMOTC / TST Mocks</h4>
+    <div class="info">3 papers &middot; 3 problems each &middot; 4.5 hours<br>Selection level &middot; Full solutions</div>
+    <a href="mock_papers/imotc_mocks.html" class="btn-sm">Open Papers &rarr;</a>
+  </div>
+
+  <div class="mock-card">
+    <h4 style="color:#f87171;">IMO Mocks</h4>
+    <div class="info">3 papers &middot; 6 problems (2 days) &middot; 4.5h/day<br>International level &middot; Full solutions</div>
+    <a href="mock_papers/imo_mocks.html" class="btn-sm">Open Papers &rarr;</a>
+  </div>
+</div>
+
+<!-- Reference PDFs -->
+<h2 class="section-header"><span class="icon">&#128196;</span> Reference Papers (PDFs)</h2>
+
+<div class="mock-grid">
+  <div class="mock-card">
+    <h4>IMO Archives</h4>
+    <div class="info">Past IMO papers</div>
+    <a href="../mathematics/imo/" class="btn-sm">Browse &rarr;</a>
+  </div>
+  <div class="mock-card">
+    <h4>INMO Papers</h4>
+    <div class="info">Past INMO papers &amp; solutions</div>
+    <a href="../mathematics/inmo/" class="btn-sm">Browse &rarr;</a>
+  </div>
+  <div class="mock-card">
+    <h4>RMO / CRMO Papers</h4>
+    <div class="info">Regional papers</div>
+    <a href="../mathematics/rmo_crmo/" class="btn-sm">Browse &rarr;</a>
+  </div>
+</div>
+
+<!-- Study Guide -->
+<h2 class="section-header"><span class="icon">&#128161;</span> Study Guide</h2>
+
+<div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 1.5rem; line-height: 1.8;">
+  <h3 style="color: #fbbf24; margin-bottom: 1rem;">Recommended Preparation Path</h3>
+
+  <p><strong style="color:#4ade80;">For RMO (6-12 months):</strong> Start with Chapters 1-4 of each book. Focus on classical inequalities, basic number theory (divisibility, modular arithmetic), counting principles, and triangle geometry. Solve all [RMO]-tagged exercises.</p>
+
+  <p><strong style="color:#fbbf24;">For INMO (12-18 months):</strong> Complete Chapters 1-7 of each book. Master functional equations, Diophantine equations, graph theory, and circle theorems. All [INMO]-tagged exercises. Take all 5 INMO mocks under timed conditions.</p>
+
+  <p><strong style="color:#f97316;">For IMOTC (18-24 months):</strong> Complete all 10 chapters. Focus on Chapters 8-10 (advanced topics). Master projective geometry, probabilistic method, p-adic valuations. All [IMOTC]-tagged exercises + TST mocks.</p>
+
+  <p><strong style="color:#f87171;">For IMO (24+ months):</strong> Deep mastery of all material. Focus on problem-solving speed and combining techniques from different areas. Take IMO mocks under strict 4.5-hour per day conditions. Study past ISL problems.</p>
+</div>
+
+<div class="footer">
+  Mathematical Olympiad Preparation Hub — Part of the Discrete Mathematics Lab<br>
+  4 Textbooks &middot; 600+ Exercises &middot; 16 Mock Papers &middot; Complete Solutions
+</div>
+
+</div><!-- .container -->
+
+</body>
+</html>

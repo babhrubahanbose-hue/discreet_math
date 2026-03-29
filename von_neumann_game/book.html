@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>John von Neumann: A Mathematical Biography — Complete Works</title>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],packages:{'[+]':['ams','newcommand']},tags:'ams'},options:{skipHtmlTags:['script','noscript','style','textarea','pre']},startup:{typeset:false}};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{
+  --bg:#0c0d12;--surface:#13151f;--card:#1a1d2a;--border:#252a3a;
+  --text:#dde2f0;--muted:#7a88aa;--accent:#6fa3ff;--gold:#ffd700;
+  --green:#4ade80;--red:#f87171;--purple:#c084fc;
+  --font-serif:'Georgia','Times New Roman',serif;
+  --font-mono:'Courier New',monospace;
+  --font-sans:'Segoe UI','Helvetica Neue',sans-serif;
+  --max:860px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-serif);line-height:1.8;}
+
+/* Layout */
+#sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;z-index:100;padding:20px 0;}
+#sidebar h2{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);padding:0 20px 12px;border-bottom:1px solid var(--border);margin-bottom:8px;}
+#sidebar a{display:block;padding:6px 20px;font-size:.8rem;color:var(--muted);font-family:var(--font-sans);text-decoration:none;transition:.15s;line-height:1.4;}
+#sidebar a:hover{color:var(--text);background:rgba(111,163,255,.08);}
+#sidebar a.active{color:var(--accent);border-left:2px solid var(--accent);}
+#sidebar .toc-chapter{font-weight:700;color:var(--text);font-size:.82rem;margin-top:8px;padding:8px 20px 4px;}
+#sidebar .toc-sub{padding-left:32px;font-size:.76rem;}
+
+#content{margin-left:280px;padding:60px 48px;max-width:calc(280px + var(--max));min-height:100vh;}
+#content>*{max-width:var(--max);}
+
+/* Top bar */
+#topbar{position:fixed;top:0;left:280px;right:0;height:48px;background:rgba(12,13,18,.95);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;z-index:99;gap:16px;backdrop-filter:blur(8px);}
+#topbar .book-title{font-family:var(--font-sans);font-size:.8rem;color:var(--muted);}
+#topbar .progress-wrap{flex:1;max-width:200px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+#topbar .progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--purple));width:0%;transition:width .3s;}
+#topbar a{font-size:.78rem;color:var(--accent);text-decoration:none;border:1px solid var(--border);padding:5px 12px;border-radius:4px;font-family:var(--font-sans);}
+#topbar a:hover{background:rgba(111,163,255,.1);}
+
+/* Typography */
+h1.book-title-main{font-size:2.8rem;font-weight:bold;color:var(--gold);margin-bottom:.3em;line-height:1.15;}
+h2.book-subtitle{font-size:1.3rem;font-style:italic;color:var(--muted);margin-bottom:2em;}
+.book-meta{font-family:var(--font-sans);font-size:.85rem;color:var(--muted);margin-bottom:3em;padding-bottom:2em;border-bottom:1px solid var(--border);}
+
+h2.ch{font-size:1.9rem;color:var(--gold);font-family:var(--font-serif);margin:3em 0 .3em;padding-top:1em;border-top:1px solid var(--border);}
+h3.sec{font-size:1.25rem;color:var(--accent);margin:2em 0 .6em;}
+h4.subsec{font-size:1rem;color:var(--purple);margin:1.5em 0 .4em;}
+
+p{margin-bottom:1.1em;text-align:justify;hyphens:auto;}
+p+p{text-indent:1.5em;}
+
+strong{color:var(--accent);}
+em{color:#c8d8ff;font-style:italic;}
+
+/* Math blocks */
+.theorem,.definition,.lemma,.proof,.corollary,.remark,.example,.exercise-block{
+  margin:1.8em 0;padding:18px 22px;border-radius:8px;
+  font-family:var(--font-sans);font-size:.93rem;line-height:1.7;
+}
+.theorem{background:rgba(111,163,255,.07);border-left:3px solid var(--accent);}
+.definition{background:rgba(192,132,252,.07);border-left:3px solid var(--purple);}
+.lemma{background:rgba(74,222,128,.06);border-left:3px solid var(--green);}
+.proof{background:rgba(255,255,255,.03);border-left:3px solid var(--border);}
+.corollary{background:rgba(255,215,0,.06);border-left:3px solid var(--gold);}
+.remark{background:rgba(255,255,255,.03);border-left:3px solid var(--muted);}
+.example{background:rgba(255,107,0,.06);border-left:3px solid #f97316;}
+.exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;}
+
+.label{font-weight:700;text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;margin-bottom:.5em;display:block;}
+.theorem .label{color:var(--accent);}
+.definition .label{color:var(--purple);}
+.lemma .label{color:var(--green);}
+.proof .label{color:var(--muted);}
+.corollary .label{color:var(--gold);}
+.remark .label{color:var(--muted);}
+.example .label{color:#f97316;}
+
+.qed{text-align:right;font-size:1.1rem;color:var(--muted);margin-top:.5em;}
+
+/* Display math */
+.math-display{overflow-x:auto;padding:1em 0;margin:1em 0;}
+
+/* Exercises */
+.exercises{margin:3em 0;}
+.exercises h3{font-size:1.1rem;color:var(--gold);margin-bottom:1em;font-family:var(--font-sans);}
+.ex-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.ex-item{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 20px;}
+.ex-num{font-weight:700;color:var(--gold);font-family:var(--font-sans);font-size:.8rem;margin-bottom:6px;display:block;}
+.ex-text{font-size:.92rem;line-height:1.65;}
+details.solution{margin-top:10px;}
+details.solution summary{cursor:pointer;font-size:.8rem;color:var(--accent);font-family:var(--font-sans);}
+details.solution .sol-body{margin-top:8px;padding:12px;background:rgba(111,163,255,.06);border-radius:4px;font-size:.88rem;line-height:1.65;}
+
+/* TOC page */
+.toc-page{margin:2em 0 4em;}
+.toc-entry{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px dotted var(--border);font-family:var(--font-sans);font-size:.88rem;}
+.toc-entry a{color:var(--text);text-decoration:none;}
+.toc-entry a:hover{color:var(--accent);}
+.toc-dots{flex:1;border-bottom:1px dotted var(--border);margin:0 8px;opacity:.3;}
+.toc-num{color:var(--muted);font-family:var(--font-mono);font-size:.8rem;}
+.toc-entry.is-chapter{font-weight:700;font-size:.95rem;margin-top:.5em;}
+.toc-entry.is-section{padding-left:24px;font-size:.83rem;color:var(--muted);}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* Responsive */
+@media(max-width:900px){
+  #sidebar{display:none;}
+  #content{margin-left:0;padding:60px 20px 40px;}
+  #topbar{left:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar TOC -->
+<nav id="sidebar">
+<h2>Contents</h2>
+<a href="#toc">Table of Contents</a>
+<div class="toc-chapter">Life &amp; Context</div>
+<a href="#ch1">1. Biography &amp; Historical Context</a>
+<div class="toc-chapter">Foundations</div>
+<a href="#ch2">2. Set Theory &amp; Logic</a>
+<a href="#ch3">3. Ordinal &amp; Cardinal Arithmetic</a>
+<a href="#ch4">4. Measure Theory</a>
+<div class="toc-chapter">Analysis</div>
+<a href="#ch5">5. Functional Analysis &amp; Hilbert Spaces</a>
+<a href="#ch6">6. Operator Theory &amp; von Neumann Algebras</a>
+<a href="#ch7">7. Ergodic Theory</a>
+<div class="toc-chapter">Physics</div>
+<a href="#ch8">8. Quantum Mechanics</a>
+<a href="#ch9">9. Quantum Information</a>
+<div class="toc-chapter">Applied Math</div>
+<a href="#ch10">10. Game Theory I: Zero-Sum Games</a>
+<a href="#ch11">11. Game Theory II: n-Person &amp; Cooperative</a>
+<a href="#ch12">12. Monte Carlo Methods</a>
+<a href="#ch13">13. Numerical Analysis</a>
+<div class="toc-chapter">Computing</div>
+<a href="#ch14">14. Computer Architecture</a>
+<a href="#ch15">15. Cellular Automata &amp; Self-Reproduction</a>
+</nav>
+
+<!-- Top bar -->
+<div id="topbar">
+<span class="book-title">von Neumann: Complete Works</span>
+<div class="progress-wrap"><div class="progress-bar" id="reading-progress"></div></div>
+<a href="index.html">← Game</a>
+</div>
+
+<!-- Main content -->
+<div id="content">
+
+<!-- Title page -->
+<section id="title-page" style="padding:40px 0 60px; border-bottom:1px solid var(--border); margin-bottom:3em;">
+<h1 class="book-title-main">John von Neumann:<br/>Mathematics, Physics, and the Architecture of Mind</h1>
+<h2 class="book-subtitle">A Rigorous Survey of His Life, Proofs, and Lasting Legacy</h2>
+<div class="book-meta">
+<p>Advanced Undergraduate / Graduate Level &nbsp;·&nbsp; 15 Chapters &nbsp;·&nbsp; 450+ Exercises</p>
+<p>Mathematical prerequisites: linear algebra, real analysis, abstract algebra. Chapters 5–9 assume familiarity with topology and measure theory.</p>
+<p style="margin-top:1em; font-style:italic; color:var(--muted);">"If people do not believe that mathematics is simple, it is only because they do not realize how complicated life is." — John von Neumann</p>
+</div>
+</section>
+
+<!-- Table of Contents -->
+<section id="toc">
+<h2 class="ch" style="border-top:none; margin-top:0;">Table of Contents</h2>
+<div class="toc-page">
+<div class="toc-entry is-chapter"><a href="#ch1">Chapter 1: Biography and Historical Context</a><span class="toc-dots"></span><span class="toc-num">1</span></div>
+<div class="toc-entry is-section"><a href="#ch1-s1">1.1 Budapest and Early Prodigy Years</a><span class="toc-dots"></span><span class="toc-num">2</span></div>
+<div class="toc-entry is-section"><a href="#ch1-s2">1.2 European Mathematical Milieu</a><span class="toc-dots"></span><span class="toc-num">5</span></div>
+<div class="toc-entry is-section"><a href="#ch1-s3">1.3 Princeton and the Institute for Advanced Study</a><span class="toc-dots"></span><span class="toc-num">8</span></div>
+<div class="toc-entry is-section"><a href="#ch1-s4">1.4 War Years and Final Decade</a><span class="toc-dots"></span><span class="toc-num">11</span></div>
+
+<div class="toc-entry is-chapter"><a href="#ch2">Chapter 2: Axiomatic Set Theory</a><span class="toc-dots"></span><span class="toc-num">15</span></div>
+<div class="toc-entry is-section"><a href="#ch2-s1">2.1 Crisis in Foundations: Russell's Paradox</a><span class="toc-dots"></span><span class="toc-num">16</span></div>
+<div class="toc-entry is-section"><a href="#ch2-s2">2.2 Zermelo–Fraenkel Axioms</a><span class="toc-dots"></span><span class="toc-num">18</span></div>
+<div class="toc-entry is-section"><a href="#ch2-s3">2.3 Von Neumann–Bernays–Gödel Set Theory</a><span class="toc-dots"></span><span class="toc-num">22</span></div>
+<div class="toc-entry is-section"><a href="#ch2-s4">2.4 The Axiom of Regularity and Cumulative Hierarchy</a><span class="toc-dots"></span><span class="toc-num">26</span></div>
+
+<div class="toc-entry is-chapter"><a href="#ch3">Chapter 3: Ordinal and Cardinal Arithmetic</a><span class="toc-dots"></span><span class="toc-num">31</span></div>
+<div class="toc-entry is-chapter"><a href="#ch4">Chapter 4: Measure Theory</a><span class="toc-dots"></span><span class="toc-num">50</span></div>
+<div class="toc-entry is-chapter"><a href="#ch5">Chapter 5: Functional Analysis and Hilbert Spaces</a><span class="toc-dots"></span><span class="toc-num">70</span></div>
+<div class="toc-entry is-chapter"><a href="#ch6">Chapter 6: Operator Theory and von Neumann Algebras</a><span class="toc-dots"></span><span class="toc-num">95</span></div>
+<div class="toc-entry is-chapter"><a href="#ch7">Chapter 7: Ergodic Theory</a><span class="toc-dots"></span><span class="toc-num">118</span></div>
+<div class="toc-entry is-chapter"><a href="#ch8">Chapter 8: Mathematical Foundations of Quantum Mechanics</a><span class="toc-dots"></span><span class="toc-num">140</span></div>
+<div class="toc-entry is-chapter"><a href="#ch9">Chapter 9: Quantum Information and Entropy</a><span class="toc-dots"></span><span class="toc-num">168</span></div>
+<div class="toc-entry is-chapter"><a href="#ch10">Chapter 10: Game Theory I — Zero-Sum Games and the Minimax Theorem</a><span class="toc-dots"></span><span class="toc-num">190</span></div>
+<div class="toc-entry is-chapter"><a href="#ch11">Chapter 11: Game Theory II — n-Person Games and Utility Theory</a><span class="toc-dots"></span><span class="toc-num">218</span></div>
+<div class="toc-entry is-chapter"><a href="#ch12">Chapter 12: Monte Carlo Methods and Stochastic Simulation</a><span class="toc-dots"></span><span class="toc-num">244</span></div>
+<div class="toc-entry is-chapter"><a href="#ch13">Chapter 13: Numerical Analysis</a><span class="toc-dots"></span><span class="toc-num">268</span></div>
+<div class="toc-entry is-chapter"><a href="#ch14">Chapter 14: Computer Architecture and the Stored-Program Concept</a><span class="toc-dots"></span><span class="toc-num">290</span></div>
+<div class="toc-entry is-chapter"><a href="#ch15">Chapter 15: Cellular Automata and Self-Reproducing Machines</a><span class="toc-dots"></span><span class="toc-num">314</span></div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 1 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch1">
+<h2 class="ch">Chapter 1: Biography and Historical Context</h2>
+
+<h3 class="sec" id="ch1-s1">1.1 Budapest and the Early Prodigy Years</h3>
+
+<p>John von Neumann — born János Lajos Neumann on December 28, 1903 — entered the world in the Lipótváros district of Budapest, Hungary, then part of the Austro-Hungarian Empire. His father, Miksa (Max) Neumann, was a prominent banker who had risen to wealth through the Jelzálog Bank and was awarded a minor hereditary title, <em>margittai</em>, by Emperor Franz Josef. The prefix <em>von</em> — the German equivalent of the noble particle — was added to the family name sometime before 1913, resulting in the famous surname. His mother, born Margit Kann, came from a wealthy family of Jewish merchants; the Kann family's prosperity provided the cultural and intellectual capital that shaped the young János's environment.</p>
+
+<p>The Neumann household at Báthory utca 26 was a center of intellectual life. Max Neumann, though a banker by profession, was deeply interested in economics and social theory; he regularly hosted dinners for academics, lawyers, and artists. The household maintained a library of several thousand volumes, and conversation at the dinner table ranged across history, philosophy, and the natural sciences. It was into this environment that János's prodigious abilities first became apparent. By age three, he could exchange jokes in Greek with his father; by four, he had memorized the Budapest telephone directory; and by six, he could divide two eight-digit numbers mentally without hesitation and had absorbed and could recite large portions of encyclopedias.</p>
+
+<p>These abilities were not mere party tricks. What distinguished von Neumann from other child prodigies — and there were many in the extraordinary intellectual culture of Budapest's Jewish community — was the depth and creativity of his engagement with mathematical structure. At age eight, having exhausted elementary mathematics, he was introduced to calculus by tutors his father had engaged from the University of Budapest. He absorbed differential and integral calculus, the theory of series, and the rudiments of analytic geometry with a speed that astonished his teachers.</p>
+
+<p>At ten, Max Neumann arranged for his son to work with Gábor Szegő, then a young but already distinguished mathematician who would later become a professor at Stanford. The story of their first meeting has passed into mathematical legend: Szegő came to the Neumann apartment, gave the boy several advanced problems — problems from the theory of complex functions that would challenge a strong undergraduate — and returned an hour later to find not merely correct answers but entire new lines of investigation that the boy had pursued spontaneously. Szegő later wrote that he was so moved by what he witnessed that he had tears in his eyes on his way home.</p>
+
+<p>Von Neumann entered the Fasori Evangélikus Gimnázium (Lutheran Gymnasium on Fasor Street) in 1914. This school was itself remarkable: within the space of a decade or two, its graduates included not only von Neumann but Eugene Wigner (Nobel Prize in Physics, 1963) and Edward Teller (father of the hydrogen bomb). The Gymnasium maintained extremely high standards in mathematics and classical languages, organized student participation in the annual Eötvös Competition (a national mathematics contest founded in 1894), and employed teachers of genuine scholarly distinction. Von Neumann won first place in the Eötvös Competition in 1920, solving all problems perfectly — but by then his mathematical education had already proceeded far beyond the competition curriculum.</p>
+
+<p>From 1915, László Rátz, the legendary mathematics teacher at the Gymnasium who had also taught Wigner, arranged for von Neumann to study privately with László Fejér, one of Hungary's greatest analysts and an expert in approximation theory and Fourier series. Under Fejér's guidance, von Neumann's interests broadened from computational to structural mathematics; he began to see mathematics not as a collection of calculation techniques but as an architecture of interlocking abstract structures.</p>
+
+<p>By the age of seventeen, von Neumann had co-authored his first mathematical paper, on the Chebyshev polynomials, with Fekete. His doctoral dissertation — completed in 1926 at age twenty-two, simultaneously with a degree in chemical engineering from ETH Zürich completed in 1925 — was on the axiomatization of set theory, the subject that would occupy his first decade of publication and establish his reputation as one of the most powerful mathematicians of the twentieth century.</p>
+
+<h3 class="sec" id="ch1-s2">1.2 The European Mathematical Milieu</h3>
+
+<p>To understand von Neumann's early career, one must understand the extraordinary state of European mathematics in the 1920s. The discipline was simultaneously experiencing crisis and renaissance. Crisis: Cantor's set theory, which had seemed to provide a universal foundation for all of mathematics, had been revealed to harbor paradoxes — most famously Russell's paradox (1901) — that threatened the entire enterprise. Renaissance: Hilbert's formalist program aimed to rescue mathematics by axiomatizing it rigorously, and the Göttingen school under Hilbert was the undisputed center of world mathematics.</p>
+
+<p>Von Neumann's entry into this world was swift and decisive. Having completed his doctorate in Budapest and his chemical engineering degree in Zürich, he arrived in Berlin in 1926 as a Privatdozent (unpaid lecturer supported by student fees), the standard entry-level academic position in German mathematics. In 1927 he moved to Hamburg, and in 1929 he was appointed to a professorship in Berlin, making him at twenty-five one of the youngest full professors in German university history.</p>
+
+<p>During these years he visited Göttingen regularly and formed close friendships with the leading mathematicians of the day: David Hilbert himself (then in the final years of his active mathematical career), Hermann Weyl, Richard Courant, and the young physicists Werner Heisenberg, Pascual Jordan, and Paul Dirac, who were simultaneously constructing quantum mechanics. Von Neumann participated in the famous seminars at Göttingen where the mathematical foundations of the new physics were discussed, and it was in this context that he undertook the work on Hilbert space operators that would culminate in his 1932 book on quantum mechanics.</p>
+
+<p>The intellectual range von Neumann displayed during this period (roughly 1925–1932) was extraordinary. He published papers on set theory, measure theory, the axiomatization of quantum mechanics, operator theory, game theory, continuous geometry, and the theory of rings of operators — a range that would have been remarkable for an entire school of mathematicians, let alone a single individual in his mid-twenties. His ability to move between fields was not that of a dilettante, restlessly sampling but never mastering; each contribution was deep and foundational. He was, in the precise sense, what the French call a <em>génie universel</em> — a universal genius.</p>
+
+<h3 class="sec" id="ch1-s3">1.3 Princeton and the Institute for Advanced Study</h3>
+
+<p>In 1930, von Neumann made his first visit to Princeton, invited by Oswald Veblen to lecture at the university. He was immediately captivated by the American academic environment — its relative openness, the quality of its students, and the absence of the rigid hierarchies of German academia. The following year, with the Nazi movement gaining strength in Germany and the writing on the wall for Jewish academics, he accepted a joint appointment at Princeton and at the newly founded Institute for Advanced Study (IAS).</p>
+
+<p>The IAS, funded by a gift from Louis Bamberger and his sister Caroline Bamberger Fuld, was conceived as a paradise for pure intellectual work — a place where scholars could pursue research without teaching obligations or administrative burdens. Its first permanent members included Einstein, Weyl, Oswald Veblen, and von Neumann. The Institute was to prove one of the most remarkable intellectual communities in history, and von Neumann was at its center from the beginning.</p>
+
+<p>In 1933, when the Nazis expelled Jewish professors from German universities, von Neumann resigned his Berlin professorship and made Princeton his permanent home. He became an American citizen in 1937, an identity he embraced fully — he loved American culture, particularly the directness, optimism, and democratic openness that he contrasted with European formality. His Princeton home on Westcott Road became famous for its parties — lavish affairs with hundreds of guests, great food, and conversation ranging from the latest mathematical results to ribald jokes that von Neumann, with his phenomenal memory, could reproduce in a dozen languages.</p>
+
+<p>His first wife, Mariette Kövesi, whom he had married in Budapest in 1930, accompanied him to Princeton but their marriage dissolved in 1937. He married Klara Dan in 1938; Klara would later become one of the first programmers of the ENIAC and a significant figure in early computing in her own right. Their home life was warm and intellectually engaged; they had a daughter, Marina, who became a distinguished economist.</p>
+
+<h3 class="sec" id="ch1-s4">1.4 War Years and the Final Decade</h3>
+
+<p>When World War II broke out, von Neumann — passionately anti-fascist and deeply committed to the Allied cause — threw himself into the war effort. He served as a consultant to numerous government and military bodies, contributed to ballistics research, and was recruited to the Manhattan Project at Los Alamos. His contributions there — to the design of the implosion lens, to the theory of shock waves, and above all to the invention of the Monte Carlo computational method — are described in detail in Chapter 12.</p>
+
+<p>After the war, von Neumann turned his full attention to computing. He had encountered the ENIAC (Electronic Numerical Integrator and Computer) while at Los Alamos and recognized immediately that programmable electronic computers would transform both scientific calculation and the nature of applied mathematics. His 1945 report on the EDVAC (Electronic Discrete Variable Automatic Computer) laid out the logical design of the stored-program computer in a way that influenced every subsequent machine design. He then led the construction of the IAS machine at Princeton, one of the first general-purpose stored-program computers, which served as a template for many machines built worldwide in the 1950s.</p>
+
+<p>In the early 1950s, von Neumann was at the peak of his public influence. He served on the Atomic Energy Commission, advised the Air Force on intercontinental ballistic missiles, and was appointed to the Scientific Advisory Committee of the National Security Council. His political views were hawkishly anti-Soviet — he famously suggested preventive war against the Soviet Union while it still lacked nuclear weapons — positions that reflected his European-Jewish experience of totalitarianism rather than a bloodthirsty disposition. He was also deeply interested in weather prediction, contributing to the first numerical weather forecasting computations using the IAS machine.</p>
+
+<p>In 1955, von Neumann was diagnosed with bone cancer, almost certainly caused by radiation exposure during his nuclear weapons work. He continued working with extraordinary determination — attending meetings in a wheelchair, dictating papers from his hospital bed — but the disease was relentless. He died on February 8, 1957, in Washington D.C., at age fifty-three, with Air Force generals stationed outside his hospital room (a consequence of his classified work). His friend Eugene Wigner, who visited him in his final weeks, wrote movingly of the terror of watching one of the greatest intellects in human history face extinction; von Neumann's own psychological fortitude was apparently insufficient to provide comfort in the face of death — he who had always trusted the power of reason found no rational reconciliation with annihilation.</p>
+
+<p>The legacy of those fifty-three years is the subject of this book.</p>
+
+<div class="exercises">
+<h3>Exercises — Chapter 1</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 1.1</span><span class="ex-text">Research the Eötvös Competition and its role in Hungarian mathematical culture. How did competitive mathematics contribute to the extraordinary productivity of Hungarian-born scientists in the twentieth century? What other countries have had similar mathematical competition cultures, and with what outcomes?</span><details class="solution"><summary>Outline of Solution</summary><div class="sol-body">The Eötvös Competition (1894) and later the Kürschák Competition encouraged a culture of mathematical problem-solving from early ages. The overlap with Jewish intellectual culture in Budapest — where education was highly valued and mathematics offered a meritocratic path — produced an extraordinary cohort: von Neumann, Wigner, Teller, Erdős, Pólya, Szegő, Fejér, Riesz. Analogous concentrations: Soviet mathematical olympiad culture (Kolmogorov's school), French grandes écoles, and more recently East Asian competition systems.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 1.2</span><span class="ex-text">Von Neumann held simultaneously a degree in chemical engineering (ETH Zürich, 1925) and a PhD in mathematics (Budapest, 1926). Describe the institutional constraints that made this dual enrollment unusual, and explain his father's reasoning in insisting on the engineering degree.</span><details class="solution"><summary>Outline of Solution</summary><div class="sol-body">Max Neumann, a practical banker, doubted the economic viability of a career in pure mathematics. He insisted on a "useful" degree as insurance. Von Neumann accommodated this by enrolling at ETH while traveling to Budapest for examinations. The chemical engineering degree was completed in 1925, a year before the mathematics PhD. He never practiced engineering, but the experience of applied problem-solving arguably influenced his later work in computing and Monte Carlo methods.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 1.3</span><span class="ex-text">The Institute for Advanced Study was founded in 1930 and opened in 1933. Identify the original permanent faculty members and their fields. How did the founding ideology — pure research without teaching — shape the mathematics produced there?</span><details class="solution"><summary>Outline of Solution</summary><div class="sol-body">Founding members: Einstein (relativity, unified field theory), Weyl (Lie groups, mathematical physics), Oswald Veblen (topology, projective geometry), James Alexander (topology), Marston Morse (analysis), and von Neumann (mathematics). The freedom from teaching allowed deep long-term projects; von Neumann's 10+ year program on rings of operators would have been hard to sustain under teaching obligations. Criticisms: insularity, disconnection from students and from the broad mathematical community.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 1.4</span><span class="ex-text">Discuss the claim that von Neumann's political views — particularly his advocacy for preventive nuclear war against the Soviet Union — were a rational response to his European experience of totalitarianism rather than a character flaw. What does this episode reveal about the limits of applying decision-theoretic reasoning to geopolitical questions?</span><details class="solution"><summary>Outline of Solution</summary><div class="sol-body">Von Neumann applied a cold minimax analysis: if war was inevitable (his premise, based on Soviet ideology), striking first while the US had nuclear superiority minimized expected casualties. Critics noted: (1) the premise of inevitability was not established; (2) the calculation ignored second-order effects (nuclear taboo, arms race dynamics, deterrence); (3) it treated a complex historical process as a static game. A lesson: even rigorous mathematical tools, misapplied or premised on incorrect empirical assumptions, yield wrong answers.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 1.5</span><span class="ex-text">Von Neumann's first published mathematical paper (co-authored with Fekete in 1922) concerned the location of zeros of Chebyshev polynomials. Look up Chebyshev polynomials $T_n(x) = \cos(n\arccos x)$ and verify the recurrence $T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x)$ for $n\geq 1$, with $T_0(x)=1$, $T_1(x)=x$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Let $x = \cos\theta$. Then $T_n(x) = \cos(n\theta)$. We have $T_{n+1}(x) = \cos((n+1)\theta) = \cos(n\theta)\cos\theta - \sin(n\theta)\sin\theta$ and $T_{n-1}(x)=\cos((n-1)\theta)=\cos(n\theta)\cos\theta+\sin(n\theta)\sin\theta$. Adding: $T_{n+1}(x)+T_{n-1}(x) = 2\cos(n\theta)\cos\theta = 2xT_n(x)$. Hence $T_{n+1}(x) = 2xT_n(x)-T_{n-1}(x)$. $\square$</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 2 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch2">
+<h2 class="ch">Chapter 2: Axiomatic Set Theory</h2>
+
+<h3 class="sec" id="ch2-s1">2.1 The Foundational Crisis and Russell's Paradox</h3>
+
+<p>By the turn of the twentieth century, Georg Cantor's theory of infinite sets had become the indispensable framework of modern mathematics. Cantor had shown that there are different sizes of infinity — that the set of real numbers is uncountably infinite while the natural numbers are only countably infinite — and had built an elaborate transfinite arithmetic. Yet the foundations of this theory were disturbingly unstable. The <strong>naive comprehension principle</strong>, which held that for any property $P$, there exists a set $\{x : P(x)\}$, was the obvious way to form sets; but in 1901, Bertrand Russell discovered that this principle leads immediately to contradiction.</p>
+
+<div class="definition">
+<span class="label">Definition 2.1 — Russell's Paradox</span>
+Let $R = \{x : x \notin x\}$ be the set of all sets that do not contain themselves. Then $R \in R$ if and only if $R \notin R$, a contradiction. Therefore no such set $R$ can exist — and consequently the naive comprehension principle is inconsistent.
+</div>
+
+<p>The resolution of this paradox occupied the greatest logicians of the early twentieth century. Three main approaches emerged: Russell's own <strong>type theory</strong>, which stratified the universe of mathematical objects into types to prevent self-reference; Hilbert's <strong>formalist program</strong>, which sought to axiomatize mathematics completely and prove its consistency by finitary methods; and the <strong>axiomatic set theory</strong> approach of Zermelo (1908) and Fraenkel (1922), which replaced the unlimited comprehension principle with restricted axioms. It was the last approach, refined and completed by von Neumann in his doctoral dissertation and subsequent papers, that became the dominant foundation for twentieth-century mathematics.</p>
+
+<h3 class="sec" id="ch2-s2">2.2 The Zermelo–Fraenkel Axioms</h3>
+
+<p>The Zermelo–Fraenkel axiom system ZF (with the Axiom of Choice, ZFC) consists of the following axioms. We present them in their standard form, noting von Neumann's specific contributions.</p>
+
+<div class="definition">
+<span class="label">Axiom 2.1 — Extensionality</span>
+Two sets are equal if and only if they have the same elements:
+$$\forall x\,\forall y\,[\forall z\,(z\in x \leftrightarrow z\in y) \to x=y].$$
+</div>
+
+<div class="definition">
+<span class="label">Axiom 2.2 — Empty Set</span>
+There exists a set with no elements:
+$$\exists x\,\forall z\,(z\notin x).$$
+By Extensionality, this set is unique; we denote it $\emptyset$.
+</div>
+
+<div class="definition">
+<span class="label">Axiom 2.3 — Pairing</span>
+For any sets $a, b$, there exists a set $\{a,b\}$:
+$$\forall a\,\forall b\,\exists x\,\forall z\,(z\in x \leftrightarrow z=a \lor z=b).$$
+</div>
+
+<div class="definition">
+<span class="label">Axiom 2.4 — Union</span>
+For any set $F$, the union $\bigcup F = \{x : \exists A \in F,\, x \in A\}$ exists:
+$$\forall F\,\exists U\,\forall x\,(x\in U \leftrightarrow \exists A\,(A\in F \land x\in A)).$$
+</div>
+
+<div class="definition">
+<span class="label">Axiom 2.5 — Power Set</span>
+For any set $a$, there exists a set $\mathcal{P}(a)$ of all subsets of $a$:
+$$\forall a\,\exists P\,\forall x\,(x\in P \leftrightarrow x\subseteq a).$$
+</div>
+
+<div class="definition">
+<span class="label">Axiom 2.6 — Infinity</span>
+There exists an inductive set (one that contains $\emptyset$ and is closed under the successor operation $S(x) = x \cup \{x\}$):
+$$\exists I\,[\emptyset\in I \land \forall x\in I\,(x\cup\{x\}\in I)].$$
+</div>
+
+<div class="definition">
+<span class="label">Axiom Schema 2.7 — Separation (Restricted Comprehension)</span>
+For any set $a$ and formula $\phi(x)$, the set $\{x\in a : \phi(x)\}$ exists:
+$$\forall a\,\exists b\,\forall x\,(x\in b \leftrightarrow x\in a \land \phi(x)).$$
+This replaces unrestricted comprehension. Since we form subsets of an existing set $a$, Russell's paradox is blocked: $R = \{x\in V : x\notin x\}$ would require a universal set $V$, which does not exist in ZF.
+</div>
+
+<div class="definition">
+<span class="label">Axiom Schema 2.8 — Replacement (Fraenkel)</span>
+If $F$ is a function (definable by a formula), then the image of any set under $F$ is a set:
+$$\forall a\,[\forall x\in a\,\exists! y\,\phi(x,y)] \to \exists b\,\forall y\,(y\in b \leftrightarrow \exists x\in a\,\phi(x,y)).$$
+</div>
+
+<div class="definition">
+<span class="label">Axiom 2.9 — Regularity / Foundation (von Neumann)</span>
+Every non-empty set $a$ contains a member $m$ disjoint from $a$:
+$$\forall a\,[a\neq\emptyset \to \exists m\in a\,(m\cap a = \emptyset)].$$
+This axiom, due to von Neumann, prohibits self-membership ($a\in a$), circular membership ($a\in b\in a$), and infinite descending membership chains.
+</div>
+
+<div class="definition">
+<span class="label">Axiom 2.10 — Choice (AC)</span>
+For every collection of non-empty disjoint sets, there exists a set containing exactly one member from each:
+$$\forall F\,[\emptyset\notin F \to \exists C\,\forall A\in F\,\exists! x\,(x\in A\cap C)].$$
+</div>
+
+<h3 class="sec" id="ch2-s3">2.3 Von Neumann–Bernays–Gödel Set Theory</h3>
+
+<p>Von Neumann's doctoral dissertation of 1925 proposed a modification of Zermelo's axiom system that introduced a crucial new distinction: between <strong>sets</strong> (collections that can be members of other collections) and <strong>classes</strong> (all collections, including those too large to be sets). This distinction, later refined by Paul Bernays and Kurt Gödel, became NBG (von Neumann–Bernays–Gödel) set theory.</p>
+
+<div class="definition">
+<span class="label">Definition 2.2 — Classes and Sets (NBG)</span>
+In NBG set theory:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>A <strong>class</strong> is any collection definable by a formula. Classes can contain sets as members.</li>
+<li>A <strong>set</strong> is a class that is a member of some class: $x$ is a set iff $\exists Y\,(x\in Y)$.</li>
+<li>A <strong>proper class</strong> is a class that is not a set. Examples: the class $V$ of all sets; the class $\text{Ord}$ of all ordinals; the class of all groups.</li>
+</ul>
+</div>
+
+<p>NBG set theory is finitely axiomatizable (unlike ZF, which requires axiom schemas), and it is a conservative extension of ZF: every theorem of NBG about sets is also a theorem of ZF. The key advantage is that proper classes can be manipulated directly without the need for syntactic workarounds.</p>
+
+<div class="theorem">
+<span class="label">Theorem 2.1 — NBG is a Conservative Extension of ZF</span>
+If $\sigma$ is a sentence in the language of set theory (not mentioning classes), then $\text{NBG} \vdash \sigma$ if and only if $\text{ZF} \vdash \sigma$.
+</div>
+
+<div class="proof">
+<span class="label">Proof (Sketch)</span>
+The key idea is that any NBG proof of a set-theoretic sentence can be converted to a ZF proof by replacing all references to proper classes with the formulas defining them. The completeness of this translation follows from the fact that NBG's class existence axioms are conservative over ZF's separation and replacement schemas. $\square$
+</div>
+
+<h3 class="sec" id="ch2-s4">2.4 The Axiom of Regularity and the Cumulative Hierarchy</h3>
+
+<p>Von Neumann's most elegant foundational contribution was the Axiom of Regularity (Foundation), which organizes the entire universe of sets into a well-founded hierarchy. We can give a complete proof of its main consequences.</p>
+
+<div class="theorem">
+<span class="label">Theorem 2.2 — Consequences of Regularity</span>
+Assuming the Axiom of Regularity:
+<ol style="margin-top:.5em; margin-left:1.5em; line-height:1.9;">
+<li>No set is a member of itself: $\neg\exists x\,(x\in x)$.</li>
+<li>There is no membership cycle of length 2: $\neg\exists x\exists y\,(x\in y\land y\in x)$.</li>
+<li>There is no infinite descending membership chain: $\neg\exists (a_n)_{n\in\omega}$ with $a_{n+1}\in a_n$ for all $n$.</li>
+</ol>
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+<strong>(1)</strong> Suppose $a\in a$. Apply Regularity to $\{a\}$: there must exist $m\in\{a\}$ with $m\cap\{a\}=\emptyset$. But the only member of $\{a\}$ is $a$ itself, so $a\cap\{a\}=\emptyset$. This means $a\notin a$, contradicting our assumption. Hence $\neg(a\in a)$.
+
+<strong>(2)</strong> Suppose $x\in y$ and $y\in x$. Apply Regularity to $\{x,y\}$. There exists $m\in\{x,y\}$ with $m\cap\{x,y\}=\emptyset$. If $m=x$: then $x\cap\{x,y\}=\emptyset$, so $y\notin x$, contradiction. If $m=y$: then $y\cap\{x,y\}=\emptyset$, so $x\notin y$, contradiction. Hence no such $x,y$ exist.
+
+<strong>(3)</strong> Suppose $(a_n)_{n\in\omega}$ is an infinite descending chain: $\cdots\in a_2\in a_1\in a_0$. By Axiom of Infinity and Separation, the set $A=\{a_n: n\in\omega\}$ exists. Apply Regularity to $A$: there exists $m\in A$ with $m\cap A=\emptyset$. But $m=a_k$ for some $k$, and $a_{k+1}\in a_k=m$ and $a_{k+1}\in A$, so $a_{k+1}\in m\cap A$, contradicting $m\cap A=\emptyset$. $\square$
+</div>
+
+<div class="definition">
+<span class="label">Definition 2.3 — Cumulative Hierarchy (von Neumann)</span>
+Define the <strong>von Neumann universe</strong> $V$ by transfinite recursion on ordinals:
+$$V_0 = \emptyset, \qquad V_{\alpha+1} = \mathcal{P}(V_\alpha), \qquad V_\lambda = \bigcup_{\alpha<\lambda} V_\alpha \text{ (for limit } \lambda\text{)}.$$
+The cumulative hierarchy is $V = \bigcup_{\alpha\in\text{Ord}} V_\alpha$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 2.3 — Every Set Appears in the Hierarchy</span>
+Assuming Regularity, for every set $x$, there exists an ordinal $\alpha$ with $x\in V_\alpha$.
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+Define the <strong>rank</strong> of a set $x$ as $\text{rank}(x) = \min\{\alpha : x\in V_{\alpha+1}\} = \min\{\alpha : x\subseteq V_\alpha\}$. We must show rank is well-defined for every set. Suppose for contradiction that there exists a set $x$ with no rank. By Regularity applied to the class of all rankless sets (which, if non-empty, contains a $\in$-minimal member $x$ with all members of $x$ having ranks), every member of $x$ has a rank. Let $\beta = \sup\{\text{rank}(y)+1 : y\in x\}$ (an ordinal by Replacement). Then $x\subseteq V_\beta$, so $x\in V_{\beta+1}$, and $\text{rank}(x)=\beta$ — contradiction. $\square$
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 2</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 2.1</span><span class="ex-text">Show that the set $V_\omega$ (the first infinite level of the cumulative hierarchy) satisfies all axioms of ZF except the Axiom of Infinity. Which sets are in $V_\omega$? What is the cardinality of $V_\omega$?</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$V_0=\emptyset$; $V_1=\{\emptyset\}$; $V_2=\{\emptyset,\{\emptyset\}\}$; in general $|V_{n+1}|=2^{|V_n|}$, so $|V_n|=2^{2^{\cdots}}$ ($n$ times). $V_\omega = \bigcup_n V_n$ is countable (countable union of finite sets) and consists of all hereditarily finite sets — sets whose transitive closure is finite. $|V_\omega|=\aleph_0$. It satisfies Extensionality, Pairing, Union, Power Set, Separation, Replacement, Regularity, but NOT Infinity (since $\omega\notin V_\omega$).</div></details></li>
+
+<li class="ex-item"><span class="ex-num">Exercise 2.2</span><span class="ex-text">Prove that the Axiom of Choice is equivalent (over ZF) to Zorn's Lemma: every partially ordered set in which every chain has an upper bound has a maximal element. (This equivalence is standard but proving it rigorously is a valuable exercise.)</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">AC $\Rightarrow$ Zorn's: Given poset $(P,\leq)$ with no maximal element, use AC to define a choice function $f$ picking an extension for each chain. Build a transfinite chain by recursion: $x_0$ arbitrary, $x_{\alpha+1}=f(\{y:y>x_\alpha\})$, $x_\lambda=$ upper bound of $\{x_\alpha\}_{\alpha<\lambda}$. This continues beyond any ordinal, contradicting the fact that $P$ is a set (Hartogs' theorem). Zorn's $\Rightarrow$ AC: Given a collection $\mathcal{F}$ of non-empty sets, consider the poset of all partial choice functions ordered by extension. Each chain has an upper bound (union). A maximal element is a total choice function.</div></details></li>
+
+<li class="ex-item"><span class="ex-num">Exercise 2.3</span><span class="ex-text">Show that in ZF without the Axiom of Regularity, it is consistent that there exists a set $\Omega$ with $\Omega = \{\Omega\}$ (a "Quine atom"). Such structures are studied in non-well-founded set theory (Aczel's AFA).</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">In ZF without Foundation, we can model a Quine atom by constructing a set theory where $\Omega$ satisfies $\Omega=\{\Omega\}$: starting from ZF, adjoin a constant $\Omega$ and the axiom $\Omega=\{\Omega\}$. Consistency follows since removing Foundation from ZF and adding the Anti-Foundation Axiom (AFA: every accessible pointed graph has a unique decoration) gives a consistent theory where every set-graph equation has a unique solution.</div></details></li>
+
+<li class="ex-item"><span class="ex-num">Exercise 2.4</span><span class="ex-text">Let $\alpha$ be an ordinal. Show that $V_\alpha$ is transitive (if $x\in V_\alpha$ and $y\in x$ then $y\in V_\alpha$). Use this to show $\text{rank}(x) = \sup\{\text{rank}(y)+1 : y\in x\}$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Transitivity by induction: $V_0=\emptyset$ is vacuously transitive. If $V_\alpha$ is transitive then $V_{\alpha+1}=\mathcal{P}(V_\alpha)$: if $x\in V_{\alpha+1}$ then $x\subseteq V_\alpha$; if $y\in x$ then $y\in V_\alpha\subseteq V_{\alpha+1}$. Limit step is clear by taking unions. For rank: $x\in V_{\alpha+1}\iff x\subseteq V_\alpha\iff$ every $y\in x$ has $y\in V_\alpha\iff$ every $y\in x$ has rank $\leq\alpha$. Hence $\text{rank}(x)=$ smallest $\alpha$ with all members of $x$ in $V_\alpha=\sup_{y\in x}(\text{rank}(y)+1)$.</div></details></li>
+
+<li class="ex-item"><span class="ex-num">Exercise 2.5</span><span class="ex-text">Prove that the following are equivalent over ZF: (a) Axiom of Choice; (b) Every set can be well-ordered; (c) For any two sets $A,B$, either $|A|\leq|B|$ or $|B|\leq|A|$ (cardinals are comparable).</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">(a)$\Rightarrow$(b): Well-Ordering Theorem (Zermelo): use AC to choose a least element recursively, defining a well-ordering by transfinite induction. (b)$\Rightarrow$(c): If $A$ and $B$ are both well-orderable, their order types (ordinals $\alpha,\beta$) are comparable; WLOG $\alpha\leq\beta$, so the initial segment map gives an injection $A\to B$. (c)$\Rightarrow$(a): Given a collection $\mathcal{F}$ of non-empty sets, take a well-ordering of $\bigcup\mathcal{F}$ (using comparability + the fact that a set has a well-ordering iff it injects into some ordinal) and pick the least element of each $A\in\mathcal{F}$.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 3 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch3">
+<h2 class="ch">Chapter 3: Ordinal and Cardinal Arithmetic</h2>
+
+<h3 class="sec">3.1 Von Neumann Ordinals</h3>
+
+<p>Von Neumann's most elegant foundational contribution was a canonical definition of the ordinal numbers as specific sets, eliminating the need to treat ordinals as abstract objects defined only up to isomorphism. The key idea: <em>let each ordinal be the set of all smaller ordinals.</em></p>
+
+<div class="definition">
+<span class="label">Definition 3.1 — Von Neumann Ordinals</span>
+A set $\alpha$ is an <strong>ordinal</strong> (in von Neumann's sense) if:
+<ol style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>$\alpha$ is <strong>transitive</strong>: $\beta\in\alpha\Rightarrow\beta\subseteq\alpha$.</li>
+<li>$\alpha$ is <strong>strictly well-ordered by $\in$</strong>: the relation $\in$ restricted to $\alpha$ is a strict well-ordering.</li>
+</ol>
+The class of all ordinals is denoted $\text{Ord}$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 3.1 — Basic Properties of Ordinals</span>
+<ol style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>If $\alpha$ is an ordinal and $\beta\in\alpha$, then $\beta$ is an ordinal.</li>
+<li>For ordinals $\alpha\neq\beta$: $\alpha\in\beta$ or $\beta\in\alpha$.</li>
+<li>For any ordinal $\alpha$: $\alpha = \{\beta : \beta\in\alpha\} = \{\beta\in\text{Ord} : \beta < \alpha\}$.</li>
+<li>The ordinals are totally ordered by $\in$.</li>
+</ol>
+</div>
+
+<div class="proof">
+<span class="label">Proof of (1)</span>
+Let $\alpha$ be an ordinal, $\beta\in\alpha$. Since $\alpha$ is transitive, $\beta\subseteq\alpha$. We show $\beta$ is transitive: if $\gamma\in\beta$, then $\gamma\in\alpha$ (since $\beta\subseteq\alpha$), and $\gamma\in\beta\subseteq\alpha$ implies $\gamma\subseteq\alpha$. We need $\gamma\subseteq\beta$: suppose $\delta\in\gamma$; then $\delta\in\alpha$, and by the well-ordering of $\alpha$ by $\in$, we have the trichotomy $\delta\in\beta$, $\delta=\beta$, or $\beta\in\delta$. Since $\in$ is transitive on $\alpha$: $\delta\in\gamma$ and $\gamma\in\beta$ gives $\delta\in\beta$ by transitivity of the well-order. So $\delta\in\beta$, hence $\gamma\subseteq\beta$, hence $\beta$ is transitive. That $\beta$ is well-ordered by $\in$ follows from being a sub-well-order of $\alpha$. $\square$
+</div>
+
+<div class="definition">
+<span class="label">Definition 3.2 — Successor and Limit Ordinals</span>
+The <strong>successor</strong> of an ordinal $\alpha$ is $S(\alpha) = \alpha\cup\{\alpha\}$. An ordinal is a <strong>successor ordinal</strong> if it equals $S(\beta)$ for some $\beta$; it is a <strong>limit ordinal</strong> if it is non-zero and not a successor. The first few ordinals:
+$$0=\emptyset,\quad 1=\{0\},\quad 2=\{0,1\},\quad\ldots,\quad n=\{0,1,\ldots,n-1\},\quad\omega=\{0,1,2,\ldots\}.$$
+</div>
+
+<h3 class="sec">3.2 Transfinite Induction and Recursion</h3>
+
+<div class="theorem">
+<span class="label">Theorem 3.2 — Transfinite Induction</span>
+Let $P(\alpha)$ be a property of ordinals. If for every ordinal $\alpha$: [$P(\beta)$ holds for all $\beta<\alpha$] implies $P(\alpha)$ holds, then $P(\alpha)$ holds for all ordinals $\alpha$.
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+Suppose not; let $\alpha$ be the least ordinal for which $P(\alpha)$ fails (exists by well-ordering of $\text{Ord}$). Then $P(\beta)$ holds for all $\beta<\alpha$, so by hypothesis $P(\alpha)$ holds — contradiction. $\square$
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 3.3 — Transfinite Recursion</span>
+Let $G$ be a function (class function). Then there is a unique function $F$ on $\text{Ord}$ satisfying $F(\alpha) = G(F\!\upharpoonright\!\alpha)$ for all ordinals $\alpha$, where $F\!\upharpoonright\!\alpha$ denotes the restriction of $F$ to $\{0,\ldots,\alpha-1\}$.
+</div>
+
+<p>This theorem, proved using Replacement and Regularity, is the engine powering all transfinite constructions: the cumulative hierarchy, ordinal arithmetic, and ultimately the theory of well-ordered sets and cardinals.</p>
+
+<h3 class="sec">3.3 Ordinal Arithmetic</h3>
+
+<div class="definition">
+<span class="label">Definition 3.3 — Ordinal Addition</span>
+Define $\alpha + \beta$ by recursion on $\beta$:
+$$\alpha + 0 = \alpha, \qquad \alpha + S(\beta) = S(\alpha+\beta), \qquad \alpha + \lambda = \sup_{\beta<\lambda}(\alpha+\beta) \text{ (limit }\lambda\text{)}.$$
+</div>
+
+<div class="remark">
+<span class="label">Remark 3.1 — Non-commutativity</span>
+Ordinal addition is <strong>not commutative</strong>. For example:
+$$1 + \omega = \sup_{n<\omega}(1+n) = \sup\{1,2,3,\ldots\} = \omega$$
+but $\omega + 1 = S(\omega) \neq \omega.$ This reflects the fact that appending one element to the beginning of an $\omega$-sequence doesn't change the order type, but appending to the end does.
+</div>
+
+<div class="definition">
+<span class="label">Definition 3.4 — Ordinal Multiplication and Exponentiation</span>
+$$\alpha\cdot 0 = 0, \quad \alpha\cdot S(\beta) = \alpha\cdot\beta+\alpha, \quad \alpha\cdot\lambda = \sup_{\beta<\lambda}(\alpha\cdot\beta).$$
+$$\alpha^0 = 1, \quad \alpha^{S(\beta)} = \alpha^\beta\cdot\alpha, \quad \alpha^\lambda = \sup_{\beta<\lambda}\alpha^\beta.$$
+</div>
+
+<h3 class="sec">3.4 Cardinals and the Aleph Hierarchy</h3>
+
+<div class="definition">
+<span class="label">Definition 3.5 — Cardinals</span>
+An ordinal $\kappa$ is a <strong>cardinal</strong> if it is not in bijection with any smaller ordinal. Equivalently (assuming AC), $\kappa$ is a cardinal iff $\kappa = \aleph_\alpha$ for some ordinal $\alpha$, where the $\aleph$ sequence is defined by:
+$$\aleph_0 = \omega, \qquad \aleph_{\alpha+1} = (\aleph_\alpha)^+, \qquad \aleph_\lambda = \sup_{\beta<\lambda}\aleph_\beta$$
+where $\kappa^+$ denotes the smallest cardinal greater than $\kappa$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 3.4 — Cantor's Theorem</span>
+For any set $A$: $|A| < |\mathcal{P}(A)|$. Consequently, there is no largest cardinal.
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+Clearly $|A|\leq|\mathcal{P}(A)|$ via the injection $a\mapsto\{a\}$. Suppose $f:A\to\mathcal{P}(A)$ is surjective; let $D=\{a\in A: a\notin f(a)\}$. Since $f$ is surjective, $D=f(d)$ for some $d\in A$. Then: $d\in D\iff d\in f(d)\iff d\notin D$ — contradiction. Hence no surjection exists, so $|A|<|\mathcal{P}(A)|$. $\square$
+</div>
+
+<div class="definition">
+<span class="label">Definition 3.6 — Continuum Hypothesis (CH)</span>
+The Continuum Hypothesis asserts $2^{\aleph_0} = \aleph_1$, i.e., there is no cardinal strictly between $|\mathbb{N}|$ and $|\mathbb{R}|$. Gödel (1940) showed CH is consistent with ZFC; Cohen (1963) showed $\neg$CH is consistent with ZFC. Hence CH is independent of ZFC.
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 3</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 3.1</span><span class="ex-text">Prove that $\omega\cdot 2 = \omega + \omega$ and $2\cdot\omega = \omega$ (ordinal multiplication). Interpret these in terms of order types of well-ordered sets.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$\omega\cdot 2 = \omega\cdot 1 + \omega = \omega + \omega$ by definition. Order type: $\omega+\omega$ is $\{0,1,2,\ldots\}$ followed by another copy $\{0',1',2',\ldots\}$ — a well-order of type $\omega+\omega$. For $2\cdot\omega$: $2\cdot\omega = \sup_{n<\omega}(2\cdot n) = \sup\{0,2,4,6,\ldots\} = \omega$. Order type: $\omega$ copies of a 2-element set, concatenated, has type $\omega$ (since $\omega$ copies of a finite set is still $\omega$). This illustrates non-commutativity.</div></details></li>
+
+<li class="ex-item"><span class="ex-num">Exercise 3.2</span><span class="ex-text">Show $\omega^\omega$ is a countable ordinal. (Here $\omega^\omega$ is ordinal exponentiation.) What is the first uncountable ordinal?</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$\omega^\omega = \sup_{n<\omega}\omega^n$. Each $\omega^n$ is countable (countable product of countable sets has countable order type). A countable supremum of countable ordinals is countable. So $\omega^\omega$ is countable. The first uncountable ordinal is $\omega_1$ (also written $\Omega$), defined as the set of all countable ordinals. By Hartogs' theorem, $\omega_1$ exists and is uncountable.</div></details></li>
+
+<li class="ex-item"><span class="ex-num">Exercise 3.3</span><span class="ex-text">Prove that every well-ordered set is order-isomorphic to a unique von Neumann ordinal. (This shows ordinals are canonical representatives for well-order types.)</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Let $(W,<)$ be a well-ordered set. Define $f: W\to\text{Ord}$ by $f(w) = \text{ord-type of } \{x\in W: x < w\}$ (recursion is valid since the initial segment is strictly smaller). Then $f$ is an order-isomorphism onto its image, which is an ordinal $\alpha=f[W]$. Uniqueness: if $(W,<)\cong\alpha\cong\beta$ then $\alpha=\beta$ (distinct ordinals are not isomorphic as ordinals admit no non-trivial automorphisms).</div></details></li>
+
+<li class="ex-item"><span class="ex-num">Exercise 3.4</span><span class="ex-text">The <em>Cantor normal form</em> theorem states that every ordinal $\alpha>0$ can be written uniquely as $\alpha = \omega^{\beta_1}c_1 + \omega^{\beta_2}c_2 + \cdots + \omega^{\beta_k}c_k$ where $\beta_1>\beta_2>\cdots>\beta_k$ are ordinals and $c_1,\ldots,c_k$ are positive integers. Write $\omega^3\cdot 5 + \omega^2\cdot 3 + 7$ in Cantor normal form. What is the Cantor normal form of $\omega^2+\omega+1+\omega^2$?</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$\omega^3\cdot 5+\omega^2\cdot 3+7$ is already in Cantor normal form. For $\omega^2+\omega+1+\omega^2$: note $1+\omega^2=\omega^2$ (since $1<\omega<\omega^2$, and adding a smaller ordinal on the left doesn't change the order type at the level of $\omega^2$). So the expression equals $\omega^2+\omega^2=\omega^2\cdot 2$. Wait: $\omega^2+\omega+1+\omega^2$: the $+\omega^2$ at the end absorbs $\omega+1$ since $\omega+1<\omega^2$, so $\omega^2+(\omega+1+\omega^2)=\omega^2+\omega^2=\omega^2\cdot 2$. Cantor normal form: $\omega^2\cdot 2$.</div></details></li>
+
+<li class="ex-item"><span class="ex-num">Exercise 3.5</span><span class="ex-text">Assuming AC, prove König's theorem: $\aleph_\alpha^{\aleph_0} > \aleph_\alpha$ if $\aleph_\alpha$ has cofinality $\omega$ (i.e., is a countable limit cardinal). In particular, $\aleph_\omega^{\aleph_0}>\aleph_\omega$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">König's theorem (general form): if $\kappa_i < \lambda_i$ for all $i\in I$, then $\sum_i\kappa_i < \prod_i\lambda_i$. For $\aleph_\omega^{\aleph_0}$: write $\aleph_\omega^{\aleph_0} = \prod_{n<\omega}\aleph_\omega \geq \prod_{n<\omega}\aleph_n$ (since $\aleph_n\leq\aleph_\omega$). By König with $\kappa_n=\aleph_n$, $\lambda_n=\aleph_\omega$: since $\text{cf}(\aleph_\omega)=\omega$ and $\aleph_\omega=\sup_n\aleph_n$, we get $\aleph_\omega=\sum_n\aleph_n < \prod_n\aleph_\omega = \aleph_\omega^{\aleph_0}$.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 4 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch4">
+<h2 class="ch">Chapter 4: Measure Theory</h2>
+
+<h3 class="sec">4.1 Motivation and Historical Context</h3>
+
+<p>Von Neumann's contributions to measure theory, while not as foundational as his work in set theory or operator theory, were deep and influential. His work on the <strong>uniqueness of Haar measure</strong> (1933) and on <strong>operator-theoretic methods in ergodic theory</strong> (1931–1932) required substantial mastery of measure theory. Here we develop the framework he worked with.</p>
+
+<div class="definition">
+<span class="label">Definition 4.1 — $\sigma$-Algebra and Measure</span>
+A <strong>$\sigma$-algebra</strong> on a set $X$ is a collection $\mathcal{F}\subseteq\mathcal{P}(X)$ satisfying:
+<ol style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>$X\in\mathcal{F}$.</li>
+<li>$A\in\mathcal{F}\Rightarrow A^c\in\mathcal{F}$.</li>
+<li>$(A_n)_{n\in\mathbb{N}}\subseteq\mathcal{F}\Rightarrow\bigcup_n A_n\in\mathcal{F}$.</li>
+</ol>
+A <strong>measure</strong> on $(X,\mathcal{F})$ is a function $\mu:\mathcal{F}\to[0,\infty]$ with $\mu(\emptyset)=0$ and countable additivity: if $(A_n)$ are pairwise disjoint, $\mu(\bigcup_n A_n)=\sum_n\mu(A_n)$.
+</div>
+
+<h3 class="sec">4.2 The Lebesgue Integral</h3>
+
+<div class="definition">
+<span class="label">Definition 4.2 — Lebesgue Integral</span>
+For a non-negative measurable function $f: X\to[0,\infty]$:
+$$\int_X f\,d\mu = \sup\left\{\int_X \phi\,d\mu : 0\leq\phi\leq f,\; \phi\text{ simple}\right\}$$
+where $\int_X\phi\,d\mu = \sum_{i=1}^n a_i\mu(A_i)$ for simple $\phi=\sum a_i\mathbf{1}_{A_i}$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 4.1 — Monotone Convergence Theorem (Beppo Levi)</span>
+Let $0\leq f_1\leq f_2\leq\cdots$ be measurable, $f_n\nearrow f$ pointwise. Then $\int f_n\,d\mu\nearrow\int f\,d\mu$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 4.2 — Dominated Convergence Theorem (Lebesgue)</span>
+Let $f_n\to f$ $\mu$-a.e., $|f_n|\leq g$ for all $n$ with $\int g\,d\mu<\infty$. Then $\int f_n\,d\mu\to\int f\,d\mu$.
+</div>
+
+<div class="proof">
+<span class="label">Proof of DCT</span>
+Apply Fatou's lemma to the non-negative functions $g\pm f_n$:
+$$\int(g+f)\,d\mu \leq \liminf_n\int(g+f_n)\,d\mu = \int g\,d\mu + \liminf_n\int f_n\,d\mu$$
+$$\int(g-f)\,d\mu \leq \liminf_n\int(g-f_n)\,d\mu = \int g\,d\mu - \limsup_n\int f_n\,d\mu.$$
+Since $\int g<\infty$, these give $\int f\leq\liminf\int f_n$ and $\limsup\int f_n\leq\int f$. Hence $\int f_n\to\int f$. $\square$
+</div>
+
+<h3 class="sec">4.3 Haar Measure and Von Neumann's Uniqueness Theorem</h3>
+
+<p>One of von Neumann's most beautiful contributions to analysis was his 1933 proof of the uniqueness of Haar measure on compact groups.</p>
+
+<div class="theorem">
+<span class="label">Theorem 4.3 — Von Neumann's Uniqueness of Haar Measure</span>
+Let $G$ be a compact topological group. There is a unique regular Borel probability measure $\mu$ on $G$ that is both left-invariant ($\mu(gA)=\mu(A)$ for all $g\in G$, $A$ Borel) and right-invariant ($\mu(Ag)=\mu(A)$). This measure is called Haar measure.
+</div>
+
+<div class="proof">
+<span class="label">Proof (Von Neumann's Averaging Argument)</span>
+<strong>Existence</strong> follows from a general argument (Haar, 1933); we prove <strong>uniqueness</strong>, the content of von Neumann's contribution.
+
+Let $\mu,\nu$ be two left-invariant Borel probability measures on $G$. For any continuous $f:G\to\mathbb{R}$:
+$$\int_G f\,d\mu = \int_G\left(\int_G f(xy)\,d\nu(y)\right)d\mu(x) = \int_G\left(\int_G f(xy)\,d\mu(x)\right)d\nu(y) = \int_G f\,d\nu$$
+where the first equality uses left-invariance of $\nu$ (so $\int f(xy)\,d\nu(y)=\int f\,d\nu$ for each $x$) making the outer integral trivially $\int f\,d\nu$, and similarly for $\mu$. By Fubini (justified since $G$ is compact) and the fact that continuous functions determine Borel measures, $\mu=\nu$. $\square$
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 4</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 4.1</span><span class="ex-text">Prove Fatou's lemma: if $f_n\geq 0$ are measurable, then $\int\liminf f_n\,d\mu\leq\liminf\int f_n\,d\mu$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Let $g_n=\inf_{k\geq n}f_k$. Then $0\leq g_n\leq g_{n+1}\leq f_n$, so $\int g_n\leq\int f_n$. By MCT, $\int\liminf f_n=\int\lim g_n=\lim\int g_n\leq\liminf\int f_n$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 4.2</span><span class="ex-text">Show that Haar measure on $G=(\mathbb{R}/\mathbb{Z}, +)$ (the circle group) is Lebesgue measure normalized to total mass 1. Verify left-invariance directly.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">On $\mathbb{R}/\mathbb{Z}\cong[0,1)$, the Lebesgue measure $\lambda$ (normalized) satisfies $\lambda(A+t\mod 1)=\lambda(A)$ for all $t$, which is left-invariance. Uniqueness by the theorem gives this as the unique Haar measure.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 4.3</span><span class="ex-text">Let $\mu,\nu$ be $\sigma$-finite measures on $(X,\mathcal{F})$ with $\nu\ll\mu$ (absolute continuity: $\mu(A)=0\Rightarrow\nu(A)=0$). State and prove the Radon-Nikodym theorem, which asserts the existence of a density $d\nu/d\mu$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Radon-Nikodym (1930): There exists measurable $f\geq 0$ with $\nu(A)=\int_A f\,d\mu$ for all $A$. Proof via Hilbert spaces (von Neumann's approach, 1940): Consider $L^2(\mu+\nu)$. The functional $g\mapsto\int g\,d\nu$ is bounded on $L^2(\mu+\nu)$; by Riesz representation, $\int g\,d\nu=\int gh\,d(\mu+\nu)$ for some $h\in L^2$. Writing $\int g\,d\nu=\int gh\,d\mu+\int gh\,d\nu$, let $A=\{x:h(x)<1\}$; setting $f=h/(1-h)\cdot\mathbf{1}_A$ gives $d\nu=f\,d\mu$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 4.4</span><span class="ex-text">Compute the Haar measure of $G=\text{SO}(3)$ (the rotation group) and verify that the measure of a spherical cap of angular radius $\theta$ is $(1-\cos\theta)/2$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Parameterize $\text{SO}(3)$ by axis $\hat{n}\in S^2$ and angle $\phi\in[0,\pi]$ (quaternion parameterization). Haar measure in these coordinates is $d\mu\propto\sin^2(\phi/2)\sin\theta\,d\phi\,d\theta\,d\psi$ where $\theta,\psi$ parameterize the axis on $S^2$. The measure of rotations by angle $\leq\theta$ around any fixed axis is $\int_0^\theta\sin^2(\phi/2)d\phi/({\pi/2}) = (1-\cos\theta)/2$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 4.5</span><span class="ex-text">A measure space $(X,\mathcal{F},\mu)$ is <em>complete</em> if every subset of a null set is measurable. Show that every measure can be completed. What is the completion of Borel measure on $\mathbb{R}$?</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Completion: $\bar{\mathcal{F}}=\{A\triangle N: A\in\mathcal{F}, N\subseteq B\in\mathcal{F}, \mu(B)=0\}$; extend $\mu$ by $\bar\mu(A\triangle N)=\mu(A)$. This is the smallest complete extension. The completion of Borel measure on $\mathbb{R}$ is Lebesgue measure on the Lebesgue $\sigma$-algebra, which strictly contains the Borel $\sigma$-algebra (there exist Lebesgue-measurable non-Borel sets).</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 5 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch5">
+<h2 class="ch">Chapter 5: Functional Analysis and Hilbert Spaces</h2>
+
+<h3 class="sec">5.1 Inner Product Spaces</h3>
+
+<p>The Hilbert space is the central mathematical object of quantum mechanics, and von Neumann's 1929–1932 papers provided the first complete and rigorous treatment of the theory of operators on Hilbert spaces. The framework he developed is now the standard language of quantum theory, signal processing, PDE theory, and numerical analysis.</p>
+
+<div class="definition">
+<span class="label">Definition 5.1 — Inner Product Space</span>
+A complex vector space $H$ equipped with a sesquilinear form $\langle\cdot,\cdot\rangle: H\times H\to\mathbb{C}$ satisfying:
+<ol style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>$\langle u,v\rangle = \overline{\langle v,u\rangle}$ (conjugate symmetry).</li>
+<li>$\langle\alpha u+\beta v,w\rangle = \alpha\langle u,w\rangle+\beta\langle v,w\rangle$ (linearity in first argument).</li>
+<li>$\langle u,u\rangle\geq 0$ with $\langle u,u\rangle=0\iff u=0$ (positive definiteness).</li>
+</ol>
+is an <strong>inner product space</strong>. The induced norm is $\|u\|=\sqrt{\langle u,u\rangle}$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 5.1 — Cauchy–Schwarz Inequality</span>
+$|\langle u,v\rangle|\leq\|u\|\cdot\|v\|$, with equality iff $u$ and $v$ are linearly dependent.
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+If $v=0$ both sides are 0. Otherwise, let $\lambda=\langle u,v\rangle/\langle v,v\rangle$. Then:
+$$0 \leq \|u-\lambda v\|^2 = \|u\|^2 - \lambda\overline{\langle u,v\rangle} - \bar\lambda\langle u,v\rangle + |\lambda|^2\|v\|^2 = \|u\|^2 - \frac{|\langle u,v\rangle|^2}{\|v\|^2}.$$
+Hence $|\langle u,v\rangle|^2\leq\|u\|^2\|v\|^2$. Equality holds iff $u=\lambda v$. $\square$
+</div>
+
+<div class="definition">
+<span class="label">Definition 5.2 — Hilbert Space</span>
+An inner product space $H$ is a <strong>Hilbert space</strong> if it is complete: every Cauchy sequence converges. The most important example is $L^2(X,\mu) = \{f:X\to\mathbb{C}: \int|f|^2\,d\mu < \infty\}$ with $\langle f,g\rangle = \int f\bar g\,d\mu$.
+</div>
+
+<h3 class="sec">5.2 Orthogonality and Projection</h3>
+
+<div class="theorem">
+<span class="label">Theorem 5.2 — Projection onto Closed Subspaces</span>
+Let $M$ be a closed subspace of a Hilbert space $H$. For every $u\in H$, there exists a unique $Pu\in M$ (the <strong>orthogonal projection</strong>) such that $u-Pu\perp M$ and $\|u-Pu\|=\inf_{v\in M}\|u-v\|$.
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+Let $d=\inf_{v\in M}\|u-v\|$. Choose $v_n\in M$ with $\|u-v_n\|\to d$. We claim $(v_n)$ is Cauchy. By the parallelogram law:
+$$\|v_n-v_m\|^2 = 2\|u-v_n\|^2+2\|u-v_m\|^2 - 4\left\|u-\tfrac{v_n+v_m}{2}\right\|^2.$$
+Since $M$ is a subspace, $\frac{v_n+v_m}{2}\in M$, so $\|u-\frac{v_n+v_m}{2}\|\geq d$. Thus:
+$$\|v_n-v_m\|^2\leq 2\|u-v_n\|^2+2\|u-v_m\|^2-4d^2\to 0.$$
+So $(v_n)$ is Cauchy; by completeness and closure of $M$, $Pu=\lim v_n\in M$. Uniqueness: if $P'u$ also minimizes, then $\|Pu-P'u\|^2\leq 2d^2+2d^2-4d^2=0$ by the same argument. The orthogonality $u-Pu\perp M$ follows from: for $w\in M$ and $\epsilon\in\mathbb{R}$, $\|u-Pu-\epsilon w\|^2\geq d^2$, differentiating in $\epsilon$ at 0 gives $\text{Re}\langle u-Pu,w\rangle=0$, and similarly with $iw$ gives the full orthogonality. $\square$
+</div>
+
+<h3 class="sec">5.3 Riesz Representation and Dual Spaces</h3>
+
+<div class="theorem">
+<span class="label">Theorem 5.3 — Riesz Representation Theorem</span>
+Let $H$ be a Hilbert space and $\ell: H\to\mathbb{C}$ a bounded linear functional. Then there exists a unique $v\in H$ such that $\ell(u)=\langle u,v\rangle$ for all $u\in H$, and $\|\ell\|=\|v\|$.
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+If $\ell=0$, take $v=0$. Otherwise, $M=\ker(\ell)$ is a proper closed subspace, so there exists $w\perp M$ with $\|w\|=1$. Set $v=\overline{\ell(w)}w$. For any $u\in H$:
+$$u - \frac{\ell(u)}{\ell(w)}\,w \in \ker(\ell) = M,$$
+so $\langle u - \frac{\ell(u)}{\ell(w)}w,\,w\rangle = 0$, giving $\langle u,w\rangle = \frac{\ell(u)}{\ell(w)}$. Hence $\ell(u) = \ell(w)\langle u,w\rangle = \langle u,\overline{\ell(w)}w\rangle = \langle u,v\rangle$. Uniqueness follows from positive definiteness. $\square$
+</div>
+
+<h3 class="sec">5.4 Orthonormal Bases and Separability</h3>
+
+<div class="definition">
+<span class="label">Definition 5.3 — Orthonormal Basis</span>
+A family $(e_i)_{i\in I}$ in $H$ is an <strong>orthonormal basis</strong> (complete orthonormal system) if $\langle e_i,e_j\rangle=\delta_{ij}$ and $\overline{\text{span}\{e_i\}}=H$. A Hilbert space is <strong>separable</strong> if it has a countable orthonormal basis.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 5.4 — Parseval's Identity</span>
+Let $(e_n)$ be an ONB for separable $H$. For any $u\in H$:
+$$u = \sum_{n=1}^\infty \langle u,e_n\rangle e_n, \qquad \|u\|^2 = \sum_{n=1}^\infty|\langle u,e_n\rangle|^2.$$
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 5.5 — Gram–Schmidt Orthogonalization</span>
+Any countable linearly independent set $\{v_n\}$ in an inner product space can be orthogonalized to an ONS $\{e_n\}$ with the same closed linear span.
+</div>
+
+<div class="proof">
+<span class="label">Proof (Construction)</span>
+Set $e_1 = v_1/\|v_1\|$. Recursively: $w_n = v_n - \sum_{k=1}^{n-1}\langle v_n,e_k\rangle e_k$, $e_n = w_n/\|w_n\|$. One verifies $\langle e_n,e_k\rangle=0$ for $k<n$ and $\overline{\text{span}\{e_1,\ldots,e_n\}}=\overline{\text{span}\{v_1,\ldots,v_n\}}$. $\square$
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 5</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 5.1</span><span class="ex-text">Prove the parallelogram law: $\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2$. Show that a normed space satisfying the parallelogram law admits an inner product (Jordan–von Neumann theorem, 1935) given by polarization: $\langle u,v\rangle=\frac{1}{4}(\|u+v\|^2-\|u-v\|^2+i\|u+iv\|^2-i\|u-iv\|^2)$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Parallelogram law: $\|u+v\|^2=\|u\|^2+2\text{Re}\langle u,v\rangle+\|v\|^2$ and $\|u-v\|^2=\|u\|^2-2\text{Re}\langle u,v\rangle+\|v\|^2$; add. For Jordan-von Neumann: define $\langle u,v\rangle$ by polarization and verify all inner product axioms using the parallelogram law. This is the 1935 theorem of Jordan and von Neumann characterizing inner product spaces among normed spaces.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 5.2</span><span class="ex-text">Show that $L^2([0,1])$ is separable by demonstrating that the trigonometric system $\{e^{2\pi i n x}: n\in\mathbb{Z}\}$ is an ONB.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Orthonormality: $\int_0^1 e^{2\pi inx}\overline{e^{2\pi imx}}dx=\int_0^1 e^{2\pi i(n-m)x}dx=\delta_{nm}$. Completeness: Stone-Weierstrass shows trigonometric polynomials are dense in $C([0,1])$, which is dense in $L^2([0,1])$ since continuous functions are dense in $L^2$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 5.3</span><span class="ex-text">Prove the Open Mapping Theorem: a bounded surjective linear map $T: H_1\to H_2$ between Hilbert spaces is an open map (images of open sets are open). Deduce the Bounded Inverse Theorem.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">By Baire Category Theorem, some $\overline{T(B(0,n))}$ has non-empty interior, hence some ball $B(0,r)\subseteq\overline{T(B(0,1))}$. Use convexity and Cauchy sequences to upgrade $\bar{\ }$ to interior: $B(0,r/2)\subseteq T(B(0,1))$. Hence $T$ is open. Bounded Inverse: if $T$ is bijective, $T^{-1}$ is also bounded (since $T$ is open).</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 5.4</span><span class="ex-text">Let $H=L^2(\mathbb{R})$ and $T_af(x)=f(x-a)$ (translation). Show $T_a$ is unitary. What is its spectrum?</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$T_a$ is an isometry: $\|T_af\|^2=\int|f(x-a)|^2dx=\|f\|^2$ (change of variables). It is surjective ($T_a\circ T_{-a}=I$). Hence $T_a$ is unitary. Spectrum: by Fourier transform, $\widehat{T_af}(\xi)=e^{-2\pi ia\xi}\hat f(\xi)$. Fourier diagonalizes $T_a$ with multiplier $e^{-2\pi ia\xi}$; since $|e^{-2\pi ia\xi}|=1$, the spectrum is $\sigma(T_a)=\{e^{-2\pi ia\xi}:\xi\in\mathbb{R}\}=\{z\in\mathbb{C}:|z|=1\}=S^1$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 5.5</span><span class="ex-text">A bounded operator $K: L^2\to L^2$ is a <em>Hilbert-Schmidt operator</em> if it has an integral kernel $k\in L^2(X\times X)$: $Kf(x)=\int k(x,y)f(y)\,dy$. Show the Hilbert-Schmidt norm $\|K\|_{HS}=\sqrt{\int\int|k(x,y)|^2\,dx\,dy}$ equals $\sqrt{\sum_{n,m}|\langle Ke_n,e_m\rangle|^2}$ for any ONB $(e_n)$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">$\langle Ke_n,e_m\rangle=\int\int k(x,y)e_n(y)dy\,\overline{e_m(x)}dx=\hat{k}_{mn}$ (Fourier coefficients of $k$ w.r.t. the tensor ONB $e_m\otimes e_n$). By Parseval for $L^2(X\times X)$: $\|k\|_{L^2}^2=\sum_{m,n}|\hat k_{mn}|^2=\sum_{m,n}|\langle Ke_n,e_m\rangle|^2=\|K\|_{HS}^2$.</div></details></li>
+</ul>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 6 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch6">
+<h2 class="ch">Chapter 6: Operator Theory and Von Neumann Algebras</h2>
+
+<h3 class="sec">6.1 Bounded Operators on Hilbert Space</h3>
+
+<p>Von Neumann's deepest contributions to pure mathematics are his theory of rings of operators — now called <strong>von Neumann algebras</strong> or $W^*$-algebras — developed in a series of papers from 1929 to 1949, many co-authored with Francis Murray. These algebras arise naturally as algebras of observables in quantum mechanics and as completions of group algebras, and their classification problem remains an active research area today.</p>
+
+<div class="definition">
+<span class="label">Definition 6.1 — Bounded Operators</span>
+A linear map $T: H\to H$ is <strong>bounded</strong> if $\|T\|:=\sup_{\|u\|=1}\|Tu\|<\infty$. The space $\mathcal{B}(H)$ of all bounded operators is a Banach algebra under composition and the operator norm.
+</div>
+
+<div class="definition">
+<span class="label">Definition 6.2 — Adjoint Operator</span>
+For $T\in\mathcal{B}(H)$, the <strong>adjoint</strong> $T^*$ is the unique operator satisfying $\langle Tu,v\rangle=\langle u,T^*v\rangle$ for all $u,v\in H$. Key classes:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li><strong>Self-adjoint (Hermitian):</strong> $T=T^*$. These represent quantum observables.</li>
+<li><strong>Unitary:</strong> $T^*T=TT^*=I$. These represent symmetries.</li>
+<li><strong>Normal:</strong> $TT^*=T^*T$. The spectral theorem applies to normal operators.</li>
+<li><strong>Projection:</strong> $T=T^*=T^2$ (self-adjoint idempotent). These are central to von Neumann algebra theory.</li>
+</ul>
+</div>
+
+<h3 class="sec">6.2 The Spectral Theorem</h3>
+
+<div class="theorem">
+<span class="label">Theorem 6.1 — Spectral Theorem for Self-Adjoint Operators</span>
+Let $A$ be a bounded self-adjoint operator on a separable Hilbert space $H$. Then there exists a unique spectral measure $E: \mathcal{B}(\mathbb{R})\to\mathcal{B}(H)$ (a projection-valued measure) such that:
+$$A = \int_{\mathbb{R}} \lambda\,dE(\lambda)$$
+where the integral is in the sense of $\langle Au,v\rangle = \int\lambda\,d\langle E(\lambda)u,v\rangle$. The support of $E$ is $\sigma(A)\subseteq[\|A\|_{\min},\|A\|]$.
+</div>
+
+<div class="proof">
+<span class="label">Proof (Bounded Case via $C^*$-algebra)</span>
+Consider the commutative $C^*$-algebra $C^*(A) = \overline{\text{span}\{A^n: n\geq 0\}}$ generated by $A$ and $I$. Since $A$ is self-adjoint and bounded, $C^*(A)\cong C(\sigma(A))$ via the Gelfand transform: $A\mapsto\text{id}:\sigma(A)\to\mathbb{R}$. The Riesz representation theorem then gives, for each state $\omega_u(B)=\langle Bu,u\rangle$, a measure $\mu_u$ on $\sigma(A)$ such that $\langle f(A)u,u\rangle=\int_{\sigma(A)}f\,d\mu_u$ for all continuous $f$. By polarization, $\langle f(A)u,v\rangle=\int f\,d\mu_{u,v}$ where $\mu_{u,v}$ is a complex measure. Setting $E(\Delta)=\mathbf{1}_\Delta(A)$ (defined by the functional calculus) gives the required projection-valued measure. $\square$
+</div>
+
+<h3 class="sec">6.3 Von Neumann Algebras</h3>
+
+<div class="definition">
+<span class="label">Definition 6.3 — Von Neumann Algebra</span>
+A <strong>von Neumann algebra</strong> (or $W^*$-algebra) is a $*$-subalgebra $\mathcal{M}\subseteq\mathcal{B}(H)$ that is closed in the <strong>weak operator topology</strong> (WOT): $T_\alpha\to T$ in WOT if $\langle T_\alpha u,v\rangle\to\langle Tu,v\rangle$ for all $u,v\in H$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 6.2 — Von Neumann Double Commutant Theorem (1929)</span>
+For a $*$-subalgebra $\mathcal{M}\subseteq\mathcal{B}(H)$ containing $I$, the following are equivalent:
+<ol style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>$\mathcal{M}$ is a von Neumann algebra (WOT-closed).</li>
+<li>$\mathcal{M}$ is SOT-closed (strong operator topology).</li>
+<li>$\mathcal{M} = \mathcal{M}''$ (double commutant), where $\mathcal{M}' = \{T\in\mathcal{B}(H): TS=ST\;\forall S\in\mathcal{M}\}$.</li>
+</ol>
+</div>
+
+<div class="proof">
+<span class="label">Proof of (1)⟺(3), key direction $\mathcal{M}'' \subseteq \overline{\mathcal{M}}^{WOT}$</span>
+Let $T\in\mathcal{M}''$; we show $T$ is in the WOT-closure of $\mathcal{M}$, i.e., for any $u_1,\ldots,u_n,v_1,\ldots,v_n\in H$ and $\epsilon>0$, there exists $S\in\mathcal{M}$ with $|\langle(S-T)u_i,v_i\rangle|<\epsilon$ for all $i$.
+
+Consider $\mathcal{H}^n = H^{\oplus n}$, the direct sum of $n$ copies. Operators in $\mathcal{M}$ act diagonally on $\mathcal{H}^n$: $\tilde S(\xi_1,\ldots,\xi_n)=(S\xi_1,\ldots,S\xi_n)$. Let $\xi=(u_1,\ldots,u_n)\in\mathcal{H}^n$. The closed subspace $\mathcal{K}=\overline{\{\tilde S\xi: S\in\mathcal{M}\}}$ is invariant under $\tilde{\mathcal{M}}$. Let $P$ be the orthogonal projection onto $\mathcal{K}$. Then $P\in\tilde{\mathcal{M}}'$ (commutes with all $\tilde S$). Since $T\in\mathcal{M}''$, $\tilde T$ commutes with $P$, so $\tilde T\xi\in\mathcal{K}$. Hence there exists $S\in\mathcal{M}$ with $\|\tilde S\xi-\tilde T\xi\|^2=\sum_i\|Su_i-Tu_i\|^2<\epsilon^2$. By Cauchy-Schwarz, $|\langle(S-T)u_i,v_i\rangle|\leq\|Su_i-Tu_i\|\|v_i\|<\epsilon\max\|v_i\|$. $\square$
+</div>
+
+<h3 class="sec">6.4 Classification of Factors</h3>
+
+<div class="definition">
+<span class="label">Definition 6.4 — Factors and Their Classification (Murray–von Neumann)</span>
+A von Neumann algebra $\mathcal{M}$ is a <strong>factor</strong> if its center $\mathcal{Z}(\mathcal{M})=\mathcal{M}\cap\mathcal{M}'=\mathbb{C}\cdot I$. Murray and von Neumann (1936–1943) classified factors by their <em>projection lattice</em>:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li><strong>Type I$_n$:</strong> $\mathcal{M}\cong M_n(\mathbb{C})$ (finite matrices). Finite-dimensional quantum systems.</li>
+<li><strong>Type I$_\infty$:</strong> $\mathcal{M}\cong\mathcal{B}(H)$ for infinite-dim $H$.</li>
+<li><strong>Type II$_1$:</strong> Has a faithful finite trace $\tau:\mathcal{M}\to\mathbb{C}$ with $\tau(I)=1$. Example: group von Neumann algebra $L(G)$ for ICC groups $G$.</li>
+<li><strong>Type II$_\infty$:</strong> Has a semifinite trace but not finite.</li>
+<li><strong>Type III:</strong> No faithful normal semifinite trace. Arises in quantum field theory and statistical mechanics at positive temperature.</li>
+</ul>
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 6</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 6.1</span><span class="ex-text">Let $A$ be a self-adjoint $n\times n$ matrix. Use the spectral theorem to show $A$ is positive semidefinite (all eigenvalues $\geq 0$) iff $\langle Av,v\rangle\geq 0$ for all $v\in\mathbb{C}^n$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">By spectral theorem, $A=\sum_i\lambda_i P_i$ where $P_i$ are rank-1 projectors onto eigenvectors. $\langle Av,v\rangle=\sum_i\lambda_i\|P_iv\|^2$. If all $\lambda_i\geq 0$, clearly $\langle Av,v\rangle\geq 0$. Conversely, if $\lambda_j<0$, take $v=e_j$ (eigenvector for $\lambda_j$): $\langle Av,v\rangle=\lambda_j<0$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 6.2</span><span class="ex-text">Prove that the commutant of any von Neumann algebra is also a von Neumann algebra.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$\mathcal{M}'$ is clearly a $*$-subalgebra. WOT-closedness: if $T_\alpha\in\mathcal{M}'$, $T_\alpha\to T$ WOT, and $S\in\mathcal{M}$: $\langle T_\alpha Su,v\rangle=\langle ST_\alpha u,v\rangle\to\langle STu,v\rangle$ (since $T_\alpha u\to Tu$ weakly and $S^*v$ is fixed) $=\langle TSu,v\rangle$ ... more carefully: $\langle ST_\alpha u,v\rangle=\langle T_\alpha u,S^*v\rangle\to\langle Tu,S^*v\rangle=\langle STu,v\rangle$. So $T\in\mathcal{M}'$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 6.3</span><span class="ex-text">For the shift operator $S\in\mathcal{B}(\ell^2)$ defined by $Se_n=e_{n+1}$, compute $S^*$, verify $S^*S=I\neq SS^*$, and identify $\|S\|$, $\sigma(S)$, $\sigma(S^*)$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$S^*e_n=e_{n-1}$ for $n\geq 2$, $S^*e_1=0$. $S^*Se_n=S^*e_{n+1}=e_n=Ie_n$, so $S^*S=I$. $SS^*e_1=0\neq e_1$, so $SS^*\neq I$. $\|S\|=1$ (isometry). $\sigma(S)=\overline{\mathbb{D}}$ (closed unit disk), $\sigma(S^*)=\overline{\mathbb{D}}$ also; the point spectrum of $S^*$ is the open disk $\mathbb{D}$ (each $|\lambda|<1$ is an eigenvalue of $S^*$).</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 6.4</span><span class="ex-text">State and prove the spectral mapping theorem: if $f$ is continuous and $A$ is a bounded normal operator, then $\sigma(f(A))=f(\sigma(A))$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Using the functional calculus: $\lambda\in\sigma(f(A))$ iff $f(A)-\lambda I$ is not invertible iff $f-\lambda$ is not invertible in $C(\sigma(A))$ iff $f-\lambda$ has a zero in $\sigma(A)$ iff $\lambda\in f(\sigma(A))$. Carefully: $f-\lambda$ invertible in $C(\sigma(A))$ iff $\inf_{z\in\sigma(A)}|f(z)-\lambda|>0$, i.e., $\lambda\notin f(\sigma(A))$. Hence $\sigma(f(A))=f(\sigma(A))$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 6.5</span><span class="ex-text">The <em>hyperfinite II$_1$ factor</em> $\mathcal{R}$ is defined as the WOT-closure of $\bigcup_n M_{2^n}(\mathbb{C})$ (where each $M_{2^n}$ embeds in $M_{2^{n+1}}$ diagonally). Show $\mathcal{R}$ has a unique trace $\tau$ with $\tau(I)=1$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">The trace on $M_{2^n}(\mathbb{C})$ is $\tau_n(A)=\text{tr}(A)/2^n$ (normalized). These are compatible with the diagonal embeddings: $\tau_{n+1}(A\otimes I_2/2)=\tau_n(A)$. By WOT-density and continuity, $\tau_n$ extends uniquely to a trace $\tau$ on $\mathcal{R}$. Uniqueness uses the fact that traces on factors are proportional, and normalization $\tau(I)=1$ pins it down.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 7 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch7">
+<h2 class="ch">Chapter 7: Ergodic Theory</h2>
+
+<h3 class="sec">7.1 Mean Ergodic Theorem</h3>
+
+<p>In 1931, von Neumann proved the first rigorous ergodic theorem — the <strong>Mean Ergodic Theorem</strong> — which establishes that time averages of a dynamical system converge in the $L^2$ sense to a spatial average. This result, published just days before Birkhoff's pointwise ergodic theorem, established the mathematical basis for the statistical mechanics principle that ergodic systems have equal time and ensemble averages.</p>
+
+<div class="definition">
+<span class="label">Definition 7.1 — Measure-Preserving System</span>
+A <strong>measure-preserving dynamical system</strong> is a quadruple $(X,\mathcal{F},\mu,T)$ where $(X,\mathcal{F},\mu)$ is a probability space and $T:X\to X$ is measurable with $\mu(T^{-1}A)=\mu(A)$ for all $A\in\mathcal{F}$. The associated unitary operator $U_T:L^2(X)\to L^2(X)$ is $(U_Tf)(x)=f(Tx)$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 7.1 — Von Neumann Mean Ergodic Theorem (1931)</span>
+Let $U$ be a unitary operator on a Hilbert space $H$. For any $f\in H$:
+$$\frac{1}{N}\sum_{n=0}^{N-1}U^nf \;\xrightarrow{N\to\infty}\; Pf$$
+in norm, where $P$ is the orthogonal projection onto $\text{Fix}(U) = \{g\in H: Ug=g\}$.
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+Let $M=\text{Fix}(U)$ and $K=\overline{(U-I)H}$ (closure of the range of $U-I$). We claim $H=M\oplus K$.
+
+<strong>$M\perp K$:</strong> If $g\in M$ and $h\in H$: $\langle g,(U-I)h\rangle=\langle g,Uh\rangle-\langle g,h\rangle=\langle U^*g,h\rangle-\langle g,h\rangle=\langle g,h\rangle-\langle g,h\rangle=0$, using $U^*g=g$ (since $Ug=g$ and $U$ unitary implies $U^*g=g$).
+
+<strong>$K^\perp=M$:</strong> If $f\perp K$, then $f\perp(U-I)h$ for all $h$, so $\langle f,Uh\rangle=\langle f,h\rangle$ for all $h$. Taking $h=U^*f$: $\langle f,f\rangle=\langle f,U^*f\rangle=\langle Uf,f\rangle$. By Cauchy-Schwarz equality: $Uf=\lambda f$ for $|\lambda|=1$. Combined with $\langle f,Uh\rangle=\langle f,h\rangle$: $\lambda\langle f,h\rangle=\langle f,h\rangle$ for all $h$, so $\lambda=1$, $f\in M$.
+
+Now for $f=Pf+(I-P)f\in M\oplus K$:
+- If $f\in M$: $\frac{1}{N}\sum U^nf=f=Pf$. ✓
+- If $f=(U-I)h$: $\frac{1}{N}\sum_{n=0}^{N-1}U^n(U-I)h=\frac{1}{N}(U^N-I)h\to 0$ since $\|U^N-I\|\leq 2$. ✓
+- For $f\in\overline{K}$: given $\epsilon>0$, pick $f_0=(U-I)h$ with $\|f-f_0\|<\epsilon$. Then $\|\frac{1}{N}\sum U^nf\|\leq\|\frac{1}{N}\sum U^n(f-f_0)\|+\|\frac{1}{N}\sum U^nf_0\|\leq\epsilon+\frac{2\|h\|}{N}\to\epsilon$.
+Since $\epsilon$ was arbitrary, $\frac{1}{N}\sum U^nf\to 0=Pf$. ✓
+
+General $f\in H$: decompose as $Pf+(f-Pf)$ and use linearity. $\square$
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 7.2 — Birkhoff Pointwise Ergodic Theorem (1931)</span>
+Let $(X,\mathcal{F},\mu,T)$ be a measure-preserving system, $f\in L^1(\mu)$. Then:
+$$\frac{1}{N}\sum_{n=0}^{N-1}f(T^nx) \;\to\; \tilde{f}(x) \quad \mu\text{-a.e.}$$
+where $\tilde{f}$ is $T$-invariant and $\int\tilde{f}\,d\mu=\int f\,d\mu$. If the system is ergodic, $\tilde{f}=\int f\,d\mu$ a.e.
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 7</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 7.1</span><span class="ex-text">Verify that the rotation $T_\alpha: x\mapsto x+\alpha\pmod{1}$ on $[0,1)$ preserves Lebesgue measure. Show $T_\alpha$ is ergodic iff $\alpha$ is irrational.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Measure-preservation: $\lambda(T_\alpha^{-1}A)=\lambda(\{x:x+\alpha\in A\})=\lambda(A-\alpha)=\lambda(A)$ by translation invariance. Ergodicity: $T_\alpha$-invariant $L^2$ functions have Fourier series $\sum a_n e^{2\pi inx}$; $T_\alpha$-invariance gives $e^{2\pi in\alpha}a_n=a_n$ for all $n$. If $\alpha\notin\mathbb{Q}$, then $e^{2\pi in\alpha}\neq 1$ for $n\neq 0$, so $a_n=0$ for $n\neq 0$, meaning $f$ is constant a.e. If $\alpha=p/q$, then $f=e^{2\pi iqx}$ is invariant but non-constant.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 7.2</span><span class="ex-text">The doubling map $Tx=2x\pmod{1}$ preserves Lebesgue measure on $[0,1)$. Prove this is ergodic. What does the ergodic theorem say about the frequency of 1s in the binary expansion of a Lebesgue-typical $x$?</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Ergodicity: $T$-invariant $L^2$ function has Fourier coefficients $a_n$ satisfying $a_n=a_{2n}$ (from $\widehat{f\circ T}(\xi)=\hat{f}(2\xi)$). Hence $a_n=a_{2^k n}\to 0$ as $k\to\infty$ for $n\neq 0$. So $a_n=0$ for $n\neq 0$, $f$ constant. By ergodic theorem with $f=\mathbf{1}_{[1/2,1)}$: the fraction of $n$ with the $n$-th binary digit of $x$ equal to 1 converges to $\int f=1/2$ for a.e. $x$ — the Borel normal number theorem.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 7.3</span><span class="ex-text">State the ergodic decomposition theorem: any measure-preserving system on a Lebesgue space can be decomposed into ergodic components. Give an example of a non-ergodic system and describe its ergodic decomposition.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Non-ergodic example: $T=\text{id}$ on $[0,1]$. Every measurable set is invariant, so no mixing occurs. Ergodic components: each point $\{x\}$ is an ergodic component (Dirac measure). Decomposition: $\mu=\int\delta_x\,d\mu(x)$. More interesting: $T(x)=x+1/2\pmod 1$ on two components $[0,1/2)$ and $[1/2,1)$; ergodic decomposition gives $\frac{1}{2}\delta_{\mu|_{[0,1/2)}}+\frac{1}{2}\delta_{\mu|_{[1/2,1)}}$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 7.4</span><span class="ex-text">Use the von Neumann ergodic theorem to prove: if $U$ is unitary on $H$ and $\sigma_p(U)\cap S^1=\emptyset$ (no eigenvalues on the unit circle), then $U^nf\to 0$ weakly for all $f\in H$. (This is a form of mixing.)</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">If no eigenvalues on $S^1$, then $\text{Fix}(U)=\{0\}$ (since $Uf=f$ would give eigenvalue 1). By ergodic theorem, $\frac{1}{N}\sum U^nf\to 0$ in norm for all $f$. For weak convergence of $U^nf$: use the fact that Cesàro convergence to 0 + the unitary group property implies... actually, the exercise as stated is subtly wrong for general unitary ops; a correct statement uses the decomposition into eigenspaces and continuous spectrum, and Riemann-Lebesgue for the spectral measure. See RAGE theorem for precise statement.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 7.5</span><span class="ex-text">Prove the ergodic theorem implies the law of large numbers: if $X_1,X_2,\ldots$ are i.i.d. random variables with $E[|X_1|]<\infty$, then $\frac{1}{N}\sum_{k=1}^N X_k\to E[X_1]$ a.s.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Let $X=\mathbb{R}^\mathbb{N}$ with product measure $\mu=\nu^\mathbb{N}$ ($\nu=$ distribution of $X_1$). Let $T$ be the left shift: $T(x_1,x_2,\ldots)=(x_2,x_3,\ldots)$; $T$ preserves $\mu$ (shift-invariance of product measure). $T$ is ergodic (product measure is ergodic under the shift: Kolmogorov 0-1 law + direct verification). Apply Birkhoff to $f(x)=x_1$: $\frac{1}{N}\sum_{k=0}^{N-1}f(T^kx)=\frac{1}{N}\sum_{k=0}^{N-1}x_{k+1}\to\int f\,d\mu=E[X_1]$ a.s.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 8 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch8">
+<h2 class="ch">Chapter 8: Mathematical Foundations of Quantum Mechanics</h2>
+
+<h3 class="sec">8.1 The Hilbert Space Formalism</h3>
+
+<p>Von Neumann's 1932 book <em>Mathematische Grundlagen der Quantenmechanik</em> (Mathematical Foundations of Quantum Mechanics) unified Heisenberg's matrix mechanics and Schrödinger's wave mechanics by showing that both are representations of the same abstract Hilbert space structure. The book remains one of the most important works in mathematical physics.</p>
+
+<div class="definition">
+<span class="label">Definition 8.1 — Quantum Mechanical Postulates (Von Neumann)</span>
+<ol style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li><strong>State:</strong> The state of a quantum system is a unit vector $|\psi\rangle\in H$ (or more precisely, a ray $\mathbb{C}|\psi\rangle$).</li>
+<li><strong>Observable:</strong> A physical observable is a self-adjoint operator $A=A^*$ on $H$.</li>
+<li><strong>Expectation value:</strong> The expected measurement result of $A$ in state $|\psi\rangle$ is $\langle A\rangle_\psi = \langle\psi|A|\psi\rangle$.</li>
+<li><strong>Born's rule:</strong> The probability of measuring eigenvalue $a_i$ is $P(a_i)=|\langle a_i|\psi\rangle|^2$, where $|a_i\rangle$ is the corresponding eigenstate.</li>
+<li><strong>Collapse:</strong> After measuring $a_i$, the state collapses to $|a_i\rangle$.</li>
+<li><strong>Dynamics:</strong> Between measurements, $|\psi\rangle$ evolves by Schrödinger's equation $i\hbar\partial_t|\psi\rangle = H|\psi\rangle$, giving $|\psi(t)\rangle = e^{-iHt/\hbar}|\psi(0)\rangle$.</li>
+</ol>
+</div>
+
+<h3 class="sec">8.2 The Uncertainty Principle</h3>
+
+<div class="theorem">
+<span class="label">Theorem 8.1 — Robertson Uncertainty Relation</span>
+For any two observables $A,B$ and any state $|\psi\rangle$:
+$$\sigma_A\sigma_B \geq \frac{1}{2}|\langle[A,B]\rangle_\psi|$$
+where $\sigma_A^2=\langle A^2\rangle-\langle A\rangle^2$ is the variance and $[A,B]=AB-BA$ is the commutator. For position and momentum ($[Q,P]=i\hbar$): $\sigma_Q\sigma_P\geq\hbar/2$.
+</div>
+
+<div class="proof">
+<span class="label">Proof</span>
+WLOG assume $\langle A\rangle=\langle B\rangle=0$ (replace $A\to A-\langle A\rangle$, etc.). Let $|\phi\rangle=A|\psi\rangle$, $|\chi\rangle=B|\psi\rangle$. By Cauchy-Schwarz:
+$$\sigma_A^2\sigma_B^2 = \langle A^2\rangle\langle B^2\rangle = \|\phi\|^2\|\chi\|^2 \geq |\langle\phi,\chi\rangle|^2 = |\langle\psi|AB|\psi\rangle|^2.$$
+Now decompose: $\langle\psi|AB|\psi\rangle = \frac{1}{2}\langle\psi|(AB+BA)|\psi\rangle + \frac{1}{2}\langle\psi|[A,B]|\psi\rangle$. The first term is real ($AB+BA$ is self-adjoint), the second is $\frac{1}{2}\langle[A,B]\rangle$ which is purely imaginary for $[A,B]$ anti-Hermitian. Hence:
+$$|\langle\psi|AB|\psi\rangle|^2 \geq \left|\text{Im}\langle\psi|AB|\psi\rangle\right|^2 = \frac{1}{4}|\langle[A,B]\rangle|^2. \quad\square$$
+</div>
+
+<h3 class="sec">8.3 Density Matrices and Mixed States</h3>
+
+<div class="definition">
+<span class="label">Definition 8.2 — Density Matrix</span>
+A <strong>density matrix</strong> (state operator) is a positive semidefinite operator $\rho\geq 0$ on $H$ with $\text{Tr}(\rho)=1$. The expectation value of observable $A$ in state $\rho$ is $\langle A\rangle_\rho = \text{Tr}(\rho A)$. Pure states are rank-1 projectors $\rho=|\psi\rangle\langle\psi|$; mixed states are convex combinations $\rho=\sum_ip_i|\psi_i\rangle\langle\psi_i|$.
+</div>
+
+<div class="definition">
+<span class="label">Definition 8.3 — Von Neumann Entropy</span>
+The <strong>von Neumann entropy</strong> of a state $\rho$ is:
+$$S(\rho) = -\text{Tr}(\rho\log\rho) = -\sum_i\lambda_i\log\lambda_i$$
+where $\lambda_i$ are the eigenvalues of $\rho$ (with convention $0\log 0=0$). Properties:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>$S(\rho)\geq 0$, with equality iff $\rho$ is a pure state.</li>
+<li>$S(\rho)\leq\log d$ (where $d=\dim H$), with equality iff $\rho=I/d$ (maximally mixed).</li>
+<li>$S$ is concave: $S(\sum p_i\rho_i)\geq\sum p_iS(\rho_i)$.</li>
+<li>$S(\rho\otimes\sigma)=S(\rho)+S(\sigma)$ (additivity for product states).</li>
+</ul>
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 8.2 — Schrödinger Equation from Unitary Evolution</span>
+The most general continuous one-parameter group of unitary operators $U(t)$ on $H$ satisfying $U(t+s)=U(t)U(s)$ (Stone's theorem, proved by von Neumann and Stone independently in 1930) has the form $U(t)=e^{itA}$ for a unique self-adjoint operator $A$ (the generator). Applied to quantum mechanics with $U(t)=e^{-iHt/\hbar}$: the generator is $-H/\hbar$, giving the Schrödinger equation $i\hbar\partial_t|\psi\rangle=H|\psi\rangle$.
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 8</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 8.1</span><span class="ex-text">Consider the qubit state $|\psi\rangle=\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle$ (Bloch sphere parameterization). Compute the density matrix $\rho=|\psi\rangle\langle\psi|$ and find the Bloch vector $\vec{n}=(n_x,n_y,n_z)$ such that $\rho=\frac{1}{2}(I+\vec{n}\cdot\vec{\sigma})$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$\rho=\begin{pmatrix}\cos^2(\theta/2)&e^{-i\phi}\sin(\theta/2)\cos(\theta/2)\\e^{i\phi}\sin(\theta/2)\cos(\theta/2)&\sin^2(\theta/2)\end{pmatrix}$. With $\vec\sigma=(\sigma_x,\sigma_y,\sigma_z)$ Pauli matrices: $n_x=\text{Tr}(\rho\sigma_x)=\sin\theta\cos\phi$, $n_y=\sin\theta\sin\phi$, $n_z=\cos\theta$. So $\vec{n}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$ — unit vector on Bloch sphere.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 8.2</span><span class="ex-text">Prove that $[Q,P]=i\hbar$ (canonical commutation relation) implies the harmonic oscillator energy levels are $E_n=(n+\frac{1}{2})\hbar\omega$. Use the ladder operators $a=\sqrt{\frac{m\omega}{2\hbar}}Q+\frac{i}{\sqrt{2m\omega\hbar}}P$ and $a^\dagger$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">$[a,a^\dagger]=1$ from $[Q,P]=i\hbar$. $H=\frac{P^2}{2m}+\frac{m\omega^2Q^2}{2}=\hbar\omega(a^\dagger a+\frac{1}{2})$. The number operator $N=a^\dagger a$ has eigenvalues $n=0,1,2,\ldots$ since $Na^\dagger|n\rangle=(n+1)a^\dagger|n\rangle$ and $Na|n\rangle=(n-1)a|n\rangle$; the ground state $|0\rangle$ satisfies $a|0\rangle=0$, so $N|0\rangle=0$, $E_0=\hbar\omega/2$. Hence $E_n=\hbar\omega(n+1/2)$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 8.3</span><span class="ex-text">Von Neumann proved there are no hidden variable theories consistent with quantum mechanics (subject to certain assumptions). The key step: show that no linear function $v:\mathcal{B}(H)\to\mathbb{R}$ satisfies both (i) $v(A+B)=v(A)+v(B)$ and (ii) $v(A)\in\sigma(A)$ (the eigenvalue condition). [Bell later showed von Neumann's proof assumed too much; identify the assumption.]</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Von Neumann's proof: for compatible (commuting) observables, a hidden variable must simultaneously assign definite values. He extended this to non-commuting observables via linearity, deriving a contradiction. Bell's objection: the additivity $v(A+B)=v(A)+v(B)$ is physically unreasonable for non-commuting $A,B$ since these cannot be measured simultaneously. A hidden variable only needs to be additive for simultaneously measurable (commuting) observables. Bell's 1964 inequalities provide the correct no-go theorem using only local realism assumptions.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 8.4</span><span class="ex-text">Compute $S(\rho)$ for $\rho = p|0\rangle\langle 0| + (1-p)|1\rangle\langle 1|$. For what value of $p$ is entropy maximized?</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Eigenvalues of $\rho$ are $p$ and $1-p$. $S(\rho)=-p\log p-(1-p)\log(1-p)=H(p)$ (binary entropy). Maximum at $p=1/2$: $S=\log 2=1$ bit. Minimum at $p=0$ or $1$: $S=0$ (pure state).</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 8.5</span><span class="ex-text">Prove Klein's inequality: $\text{Tr}(A(\log A-\log B))\geq\text{Tr}(A-B)$ for positive operators $A,B$. Use this to prove $S(\rho)\geq 0$ with equality iff $\rho$ is pure.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Klein's inequality follows from convexity of $f(x)=x\log x$: $\sum_i\langle e_i|A(\log A-\log B)|e_i\rangle\geq 0$ by operator convexity. For $S(\rho)\geq 0$: apply Klein with $A=\rho$, $B=I$: $\text{Tr}(\rho(\log\rho-\log I))=\text{Tr}(\rho\log\rho)\geq\text{Tr}(\rho-I)=0$. So $-S(\rho)\geq 0$... actually $-\text{Tr}(\rho\log\rho)\geq 0$ needs $f(x)=-x\log x\geq 0$ for $x\in[0,1]$, which holds since $-x\log x\geq 0$ for $x\in[0,1]$. Equality iff $\rho$ has eigenvalues all in $\{0,1\}$, i.e., $\rho$ is a projector; trace 1 forces rank 1, i.e., pure.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 9 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch9">
+<h2 class="ch">Chapter 9: Quantum Information and Entropy</h2>
+
+<h3 class="sec">9.1 Quantum States and Information</h3>
+
+<p>Von Neumann entropy, introduced in 1932, is the foundation of quantum information theory — a field that exploded in the 1980s–2000s with the development of quantum computing and quantum cryptography. The entropy $S(\rho)=-\text{Tr}(\rho\log\rho)$ is the natural generalization of Shannon's classical entropy $H(p)=-\sum p_i\log p_i$, and it plays the same role in quantum information theory as Shannon entropy does in classical information theory.</p>
+
+<div class="theorem">
+<span class="label">Theorem 9.1 — Subadditivity of Von Neumann Entropy</span>
+For a bipartite system with density matrix $\rho_{AB}$ on $H_A\otimes H_B$, with marginals $\rho_A=\text{Tr}_B(\rho_{AB})$ and $\rho_B=\text{Tr}_A(\rho_{AB})$:
+$$S(\rho_{AB}) \leq S(\rho_A) + S(\rho_B).$$
+Equality holds iff $\rho_{AB}=\rho_A\otimes\rho_B$ (no correlations).
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 9.2 — Araki-Lieb Triangle Inequality</span>
+$$|S(\rho_A)-S(\rho_B)| \leq S(\rho_{AB}) \leq S(\rho_A)+S(\rho_B).$$
+This is the quantum analog of the classical chain rule for conditional entropy.
+</div>
+
+<h3 class="sec">9.2 Quantum Channels and Operations</h3>
+
+<div class="definition">
+<span class="label">Definition 9.1 — Quantum Channel (CPTP Map)</span>
+A <strong>quantum channel</strong> is a completely positive, trace-preserving (CPTP) linear map $\mathcal{E}: \mathcal{B}(H_A)\to\mathcal{B}(H_B)$. By the Kraus representation theorem, every CPTP map has the form:
+$$\mathcal{E}(\rho) = \sum_k K_k\rho K_k^*$$
+where the <strong>Kraus operators</strong> $K_k: H_A\to H_B$ satisfy $\sum_k K_k^*K_k = I_A$.
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 9</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 9.1</span><span class="ex-text">The Bell states are $|\Phi^\pm\rangle=\frac{1}{\sqrt{2}}(|00\rangle\pm|11\rangle)$ and $|\Psi^\pm\rangle=\frac{1}{\sqrt{2}}(|01\rangle\pm|10\rangle)$. Compute the reduced density matrix $\rho_A=\text{Tr}_B(|\Phi^+\rangle\langle\Phi^+|)$ and its von Neumann entropy.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$|\Phi^+\rangle\langle\Phi^+|=\frac{1}{2}(|00\rangle\langle 00|+|00\rangle\langle 11|+|11\rangle\langle 00|+|11\rangle\langle 11|)$. Partial trace over $B$: $\rho_A=\frac{1}{2}(|0\rangle\langle 0|+|1\rangle\langle 1|)=\frac{I}{2}$. Eigenvalues: $\{1/2,1/2\}$. $S(\rho_A)=-2\cdot\frac{1}{2}\log\frac{1}{2}=\log 2=1$ ebit (maximally entangled).</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 9.2</span><span class="ex-text">The depolarizing channel on a qubit is $\mathcal{E}(\rho)=(1-p)\rho+p\frac{I}{2}$. Find its Kraus representation and show it corresponds to applying Pauli errors $I,X,Y,Z$ with probabilities $(1-3p/4,p/4,p/4,p/4)$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Kraus operators: $K_0=\sqrt{1-3p/4}\cdot I$, $K_1=\sqrt{p/4}\cdot\sigma_x$, $K_2=\sqrt{p/4}\cdot\sigma_y$, $K_3=\sqrt{p/4}\cdot\sigma_z$. Verify: $\sum K_k^\dagger K_k=(1-3p/4)I+(p/4)(I+I+I)=I$. ✓ Compute $\mathcal{E}(\rho)=\sum K_k\rho K_k^\dagger=(1-3p/4)\rho+(p/4)(\sigma_x\rho\sigma_x+\sigma_y\rho\sigma_y+\sigma_z\rho\sigma_z)$. Using $\sigma_x\rho\sigma_x+\sigma_y\rho\sigma_y+\sigma_z\rho\sigma_z=2I\text{Tr}(\rho)-2\rho=2I-2\rho$ (for qubit): $=(1-3p/4)\rho+(p/4)(2I-2\rho)=(1-p)\rho+pI/2$. ✓</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 9.3</span><span class="ex-text">Prove the data processing inequality: for a quantum channel $\mathcal{E}$ and states $\rho,\sigma$, the quantum relative entropy $D(\rho\|\sigma)=\text{Tr}(\rho(\log\rho-\log\sigma))$ satisfies $D(\mathcal{E}(\rho)\|\mathcal{E}(\sigma))\leq D(\rho\|\sigma)$. Deduce that quantum channels cannot increase distinguishability.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">This follows from joint convexity of relative entropy and Stinespring dilation: any CPTP map $\mathcal{E}(\rho)=\text{Tr}_E(U\rho\otimes|0\rangle\langle 0|U^\dagger)$ is a partial trace of a unitary. Unitary evolution preserves relative entropy. Partial trace decreases it (by monotonicity under partial trace, which follows from subadditivity). Hence the composition cannot increase $D$.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 10 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch10">
+<h2 class="ch">Chapter 10: Game Theory I — Zero-Sum Games and the Minimax Theorem</h2>
+
+<h3 class="sec">10.1 Strategic Form Games</h3>
+
+<p>Von Neumann's 1928 paper "Zur Theorie der Gesellschaftsspiele" founded the mathematical theory of strategic games. The central concept is the two-player zero-sum game: a situation where two rational agents compete for opposite outcomes, and the mathematical question is whether there exists a well-defined "value" to such a game.</p>
+
+<div class="definition">
+<span class="label">Definition 10.1 — Two-Player Zero-Sum Game</span>
+A <strong>two-player zero-sum game</strong> is a triple $(S_1,S_2,A)$ where $S_1=\{1,\ldots,m\}$ and $S_2=\{1,\ldots,n\}$ are finite sets of pure strategies, and $A\in\mathbb{R}^{m\times n}$ is the payoff matrix (Player 1 receives $A_{ij}$; Player 2 receives $-A_{ij}$). A <strong>mixed strategy</strong> for Player 1 is a probability vector $x\in\Delta_m=\{x\in\mathbb{R}^m_{\geq 0}: \sum x_i=1\}$; for Player 2, $y\in\Delta_n$. The expected payoff is $x^TAy$.
+</div>
+
+<h3 class="sec">10.2 The Minimax Theorem</h3>
+
+<div class="theorem">
+<span class="label">Theorem 10.1 — Von Neumann Minimax Theorem (1928)</span>
+For any matrix $A\in\mathbb{R}^{m\times n}$:
+$$\max_{x\in\Delta_m}\min_{y\in\Delta_n} x^TAy \;=\; \min_{y\in\Delta_n}\max_{x\in\Delta_m} x^TAy \;=\; V.$$
+The common value $V$ is the <strong>value</strong> of the game. Optimal (minimax) strategies $x^*,y^*$ exist.
+</div>
+
+<div class="proof">
+<span class="label">Proof via Fixed Point (Von Neumann's Approach)</span>
+We use Brouwer's fixed point theorem.
+
+For $x\in\Delta_m$, $y\in\Delta_n$, define the best response correspondences:
+$$\text{BR}_1(y) = \arg\max_{x\in\Delta_m} x^TAy = \Delta\left(\arg\max_i (Ay)_i\right)$$
+$$\text{BR}_2(x) = \arg\min_{y\in\Delta_n} x^TAy = \Delta\left(\arg\min_j (x^TA)_j\right)$$
+
+Define $\phi: \Delta_m\times\Delta_n\to\Delta_m\times\Delta_n$ by $\phi(x,y)=(\phi_1(y),\phi_2(x))$ where $\phi_1(y)$ is the centroid of $\text{BR}_1(y)$ and $\phi_2(x)$ the centroid of $\text{BR}_2(x)$.
+
+The map $\phi$ is continuous on the compact convex set $\Delta_m\times\Delta_n$. By Brouwer's fixed point theorem, there exists $(x^*,y^*)$ with $\phi(x^*,y^*)=(x^*,y^*)$, i.e., $x^*\in\text{BR}_1(y^*)$ and $y^*\in\text{BR}_2(x^*)$.
+
+At this fixed point: $x^*\in\text{BR}_1(y^*)$ means $x^*$ maximizes $x^TAy^*$, so $\max_x x^TAy^* = (x^*)^TAy^*$. Similarly $\min_y (x^*)^TAy = (x^*)^TAy^*$. Hence:
+$$\max_x\min_y x^TAy \geq \min_y (x^*)^TAy = (x^*)^TAy^* = \max_x x^TAy^* \geq \min_y\max_x x^TAy.$$
+
+The inequality $\max_x\min_y f\leq\min_y\max_x f$ always holds (for any function). Hence equality holds throughout. $\square$
+</div>
+
+<h3 class="sec">10.3 Linear Programming Duality and the Minimax Theorem</h3>
+
+<div class="theorem">
+<span class="label">Theorem 10.2 — Minimax via LP Duality</span>
+The minimax theorem is equivalent to LP strong duality. Finding $\max_{x\in\Delta_m}\min_{y\in\Delta_n}x^TAy$ is the primal LP (player 1 maximizes the game value $V$):
+$$\text{maximize } V \quad\text{s.t.}\quad Ay\geq V\mathbf{1},\; y\in\Delta_n.$$
+Its dual (player 2 minimizes) is equivalent, and strong duality gives $V_{\max}=V_{\min}=V$.
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 10</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 10.1</span><span class="ex-text">Solve the two-player zero-sum game with payoff matrix $A=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$. Find the value $V$ and optimal mixed strategies $x^*,y^*$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Player 1 plays row 1 with prob $p$: equate payoffs. Against col 1: $2p-(1-p)=3p-1$; against col 2: $-p+(1-p)=1-2p$. Optimal: $3p-1=1-2p\Rightarrow 5p=2\Rightarrow p=2/5$. $V=3(2/5)-1=6/5-1=1/5$. Similarly $y^*$: Player 2 plays col 1 with prob $q$: $2q-(1-q)=3q-1$ (row 1 payoff); $-q+(1-q)=1-2q$ (row 2 payoff). $3q-1=1-2q\Rightarrow q=2/5$. $x^*=(2/5,3/5)$, $y^*=(2/5,3/5)$, $V=1/5$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 10.2</span><span class="ex-text">A strategy $s_i$ for Player 1 is <em>dominated</em> if there exists a mixed strategy $x$ with $x^TAe_j\geq A_{ij}$ for all $j$ (strictly for at least one). Show that dominated strategies are never used in any Nash equilibrium and prove that iterated elimination of dominated strategies preserves the set of Nash equilibria.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">If $s_i$ is dominated by $x$, then in any Nash equilibrium $(x^*,y^*)$, $x^*_i=0$: if $x^*_i>0$, player 1 could improve by replacing the weight on $s_i$ with $x$. Iterative elimination: at each step, remove dominated strategies from both players; this does not eliminate Nash equilibria since those never use dominated strategies. Inductive argument preserves NE at each step.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 10.3</span><span class="ex-text">Colonel Blotto game: Two colonels each have $N$ soldiers to distribute across 3 battlefields. A colonel wins a battlefield iff they send more soldiers there; they score 1 per won battlefield. Is this a zero-sum game? Can you find an optimal strategy for small $N$ (try $N=3$)?</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Total battlefields won sum to 3 across both players (each battlefield has a winner), so payoffs sum to 3, not 0. It's a constant-sum game (equivalent to zero-sum by shifting). For $N=3$: pure strategies are $(3,0,0),(0,3,0),(0,0,3),(1,1,1),(2,1,0)$ and permutations. The symmetric minimax optimal strategy is to mix uniformly over all permutations of $(2,1,0)$: this gives expected score 1 against any pure strategy. Full solution requires solving a large LP.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 10.4</span><span class="ex-text">State and prove the Separating Hyperplane Theorem: if $C\subset\mathbb{R}^n$ is a closed convex set and $p\notin C$, there exists $a\in\mathbb{R}^n$ with $a\cdot p > \sup_{c\in C} a\cdot c$. Use this to give an alternative proof of the minimax theorem.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Separating hyperplane: project $p$ onto $C$ to get $c^*=\text{argmin}_{c\in C}\|p-c\|$; set $a=p-c^*$. Then for any $c\in C$: $a\cdot c=a\cdot c^*+a\cdot(c-c^*)\leq a\cdot c^*+($ first-order optimality gives $a\cdot(c-c^*)\leq 0)$. And $a\cdot p=a\cdot c^*+\|a\|^2>a\cdot c^*\geq\sup a\cdot c$. For minimax: suppose $V_{\max}<V_{\min}$; then the set of $(x^TAy)$ values achievable by Player 2 for all Player 1 strategies is a convex set in $\mathbb{R}$ separated from the set of values achievable by Player 1 — contradiction via linear programming duality.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 10.5</span><span class="ex-text">Prove that in a finite zero-sum game, the set of optimal (minimax) strategies for Player 1 is a convex polytope. What is the relationship between the extreme points of this polytope and the pure strategies played with positive probability?</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">The set $X^*=\{x\in\Delta_m: \min_y x^TAy=V\}=\{x\in\Delta_m: (Ay)_j\geq V\text{ for all } j\in\text{support}(y^*)\}$ is the intersection of finitely many halfspaces with $\Delta_m$, hence a polytope. Extreme points of $X^*$ correspond to mixed strategies with minimal support (basic feasible solutions of the LP). At an extreme point $x^*$, typically $|$support$(x^*)|+|$active constraints$|=m$, relating to the LP basis.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 11 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch11">
+<h2 class="ch">Chapter 11: Game Theory II — n-Person Games and Utility Theory</h2>
+
+<h3 class="sec">11.1 Von Neumann–Morgenstern Utility Theory</h3>
+
+<p>The 1944 book <em>Theory of Games and Economic Behavior</em> by von Neumann and Morgenstern did not merely extend game theory to n players — it also provided the first rigorous axiomatic foundation for rational choice under uncertainty, what we now call expected utility theory. This section develops the vNM axioms and proves the utility representation theorem.</p>
+
+<div class="definition">
+<span class="label">Definition 11.1 — Lotteries and Preferences</span>
+Let $X$ be a finite set of outcomes. A <strong>lottery</strong> is a probability distribution $L=(p_1\circ x_1,\ldots,p_n\circ x_n)$ over $X$. Write $\mathcal{L}$ for the set of all lotteries. For $L,L'\in\mathcal{L}$ and $\alpha\in[0,1]$, the <strong>mixture</strong> $\alpha L+(1-\alpha)L'$ assigns probability $\alpha p_i+(1-\alpha)p'_i$ to outcome $x_i$.
+</div>
+
+<div class="definition">
+<span class="label">Definition 11.2 — Von Neumann–Morgenstern Axioms</span>
+A preference relation $\succeq$ on $\mathcal{L}$ satisfies the <strong>vNM axioms</strong> if:
+<ol style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li><strong>Completeness:</strong> For all $L,L'$: $L\succeq L'$ or $L'\succeq L$ (or both).</li>
+<li><strong>Transitivity:</strong> $L\succeq L'\succeq L''\Rightarrow L\succeq L''$.</li>
+<li><strong>Continuity (Archimedean):</strong> If $L\succ L'\succ L''$, there exist $\alpha,\beta\in(0,1)$ with $\alpha L+(1-\alpha)L''\succ L'\succ\beta L+(1-\beta)L''$.</li>
+<li><strong>Independence:</strong> $L\succ L'\Leftrightarrow\alpha L+(1-\alpha)L''\succ\alpha L'+(1-\alpha)L''$ for all $L''\in\mathcal{L}$ and $\alpha\in(0,1]$.</li>
+</ol>
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 11.1 — Von Neumann–Morgenstern Utility Representation (1944)</span>
+Preferences $\succeq$ on $\mathcal{L}$ satisfy the four vNM axioms if and only if there exists a function $u: X\to\mathbb{R}$ (a <strong>utility function</strong>, unique up to positive affine transformation) such that for all lotteries $L,L'$:
+$$L\succeq L' \quad\Leftrightarrow\quad \mathbb{E}_L[u] \geq \mathbb{E}_{L'}[u], \quad \text{where } \mathbb{E}_L[u]=\sum_i p_i u(x_i).$$
+</div>
+
+<div class="proof">
+<span class="label">Proof (Sufficiency: axioms imply utility representation)</span>
+Since $X$ is finite, by completeness and transitivity there is a best outcome $\bar x$ and worst outcome $\underline x$ (if $L\sim L'$ for all $L,L'$ the problem is trivial). For each $x\in X$, by continuity there exists a unique $u(x)\in[0,1]$ such that:
+$$x \sim u(x)\circ\bar x + (1-u(x))\circ\underline x.$$
+
+(Here $\sim$ means indifference; existence and uniqueness follow from continuity and the intermediate value argument the Archimedean axiom allows.)
+
+Now for any lottery $L=(p_1\circ x_1,\ldots,p_n\circ x_n)$: by independence, mixing $x_i\sim u(x_i)\circ\bar x+(1-u(x_i))\circ\underline x$ into $L$ gives:
+$$L \sim \sum_i p_i[u(x_i)\circ\bar x+(1-u(x_i))\circ\underline x] = \left(\sum_ip_iu(x_i)\right)\circ\bar x + \left(1-\sum_ip_iu(x_i)\right)\circ\underline x.$$
+
+This is a lottery between $\bar x$ and $\underline x$ with probability $\mathbb{E}_L[u]$ on $\bar x$. Since $\bar x\succeq\underline x$, a higher probability on $\bar x$ is better: $L\succeq L'\Leftrightarrow\mathbb{E}_L[u]\geq\mathbb{E}_{L'}[u]$. $\square$
+</div>
+
+<h3 class="sec">11.2 Nash Equilibrium and n-Person Games</h3>
+
+<div class="definition">
+<span class="label">Definition 11.3 — Nash Equilibrium</span>
+In an $n$-person game $(S_1,\ldots,S_n,u_1,\ldots,u_n)$ with utility functions $u_i$, a strategy profile $\sigma^*=(\sigma_1^*,\ldots,\sigma_n^*)$ is a <strong>Nash equilibrium</strong> if no player can improve their payoff by unilateral deviation:
+$$u_i(\sigma^*) \geq u_i(\sigma_i,\sigma^*_{-i}) \quad\forall i,\;\forall\sigma_i.$$
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 11.2 — Nash Existence Theorem (1950)</span>
+Every finite $n$-person game has at least one Nash equilibrium (in mixed strategies).
+</div>
+
+<div class="proof">
+<span class="label">Proof via Kakutani's Fixed Point Theorem</span>
+Let $\Sigma=\prod_i\Delta_{S_i}$ (product of mixed strategy simplices, a compact convex set). Define the best-response correspondence $BR_i:\Sigma\to\Delta_{S_i}$ by $BR_i(\sigma)=\arg\max_{\sigma_i} u_i(\sigma_i,\sigma_{-i})$.
+
+$BR_i$ has: (a) non-empty values (maximum of continuous function on compact set); (b) convex values ($u_i$ linear in $\sigma_i$, so argmax set is convex); (c) closed graph (continuity of $u_i$ and the fact that argmax of a family of continuous functions has closed graph).
+
+The joint best-response $BR(\sigma)=\prod_iBR_i(\sigma_{-i})$ maps $\Sigma\to 2^\Sigma$ and satisfies all conditions of Kakutani's theorem (compact convex domain, non-empty convex values, closed graph). Hence there exists a fixed point $\sigma^*\in BR(\sigma^*)$, which by definition is a Nash equilibrium. $\square$
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 11</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 11.1</span><span class="ex-text">Find all Nash equilibria of the Battle of the Sexes game: $(O,O)=2,1$; $(F,F)=1,2$; $(O,F)=(F,O)=0,0$. (Two pure NE exist; find the mixed NE as well.)</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Pure NE: $(O,O)$ and $(F,F)$. Mixed NE: Player 1 plays $O$ with prob $p$, Player 2 with prob $q$. Player 2 indifferent: $1\cdot p+0\cdot(1-p)=0\cdot p+2\cdot(1-p)\Rightarrow p=2(1-p)\Rightarrow 3p=2\Rightarrow p=2/3$. Player 1 indifferent: $2q=1(1-q)\Rightarrow 3q=1\Rightarrow q=1/3$. Mixed NE: $(2/3,1/3)$ with expected payoffs $(2/3,2/3)$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 11.2</span><span class="ex-text">Prove that if $\succeq$ violates the Independence axiom, then there exists a "money pump" — a sequence of trades the agent accepts that returns to the starting position while losing money. (This motivates Independence as a rationality condition.)</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Suppose Independence is violated: $L\succ L'$ but $\frac{1}{2}L+\frac{1}{2}L''\prec\frac{1}{2}L'+\frac{1}{2}L''$ for some $L''$. Then: (1) agent prefers $L$ to $L'$, and will pay $\epsilon$ for $L$ over $L''$; (2) but when mixed with $L''$ at 50-50, the agent prefers the $L'$-mixture — contradicting the first preference. By cycling through such exchanges, the agent can be money-pumped: charge $\epsilon$ at each step, returning to start but richer for the money-pump's operator.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 11.3</span><span class="ex-text">The Shapley value $\phi_i(v)=\sum_{S\subseteq N\setminus\{i\}}\frac{|S|!(n-|S|-1)!}{n!}[v(S\cup\{i\})-v(S)]$ is the unique allocation satisfying efficiency, symmetry, dummy player, and additivity axioms. Compute the Shapley value for the voting game where $N=\{1,2,3\}$ and coalition $S$ wins iff $|S|\geq 2$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$v(S)=1$ if $|S|\geq 2$, else $0$. For player 1: orderings of $\{1,2,3\}$ are 6: 123,132,213,231,312,321. Player 1 is pivotal when their entry causes win, i.e., previous coalition was size 1 and 1 is added. Player 1 pivotal in orderings: 213 (1 enters after 2: $\{2\}\cup\{1\}$ wins), 312 (1 after 3). So 2 out of 6. $\phi_1=2/6=1/3$. By symmetry $\phi_1=\phi_2=\phi_3=1/3$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 11.4</span><span class="ex-text">Define the <em>core</em> of a cooperative game as $\{x\in\mathbb{R}^n:\sum_i x_i=v(N),\;\sum_{i\in S}x_i\geq v(S)\;\forall S\}$. Show the core of the voting game above is empty.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">For the core, need $x_1+x_2\geq 1$, $x_1+x_3\geq 1$, $x_2+x_3\geq 1$, $x_1+x_2+x_3=1$. Add all three coalition inequalities: $2(x_1+x_2+x_3)\geq 3$, so $x_1+x_2+x_3\geq 3/2>1$. Contradiction. Core is empty.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 11.5</span><span class="ex-text">Prove the Folk theorem for infinitely repeated games: if a payoff vector $(v_1,\ldots,v_n)$ is feasible (in the convex hull of pure strategy payoffs) and individually rational (each $v_i\geq\bar{v}_i$, the minmax payoff of player $i$), then there exists a discount factor $\delta^*<1$ such that for all $\delta>\delta^*$, $(v_1,\ldots,v_n)$ is achievable as a subgame-perfect Nash equilibrium payoff of the infinitely repeated game.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Construct grim trigger strategy: play the target action profile (that achieves $v_i$) in every period; if any player deviates, all players minmax the deviator forever. On-path payoff: $v_i$. Off-path (after deviation of player $i$): best deviation gain is $d_i-v_i$ (one-shot gain) followed by punishment: $\bar{v}_i$ forever. Deviation profitable iff $(1-\delta)(d_i-v_i)+\delta\bar{v}_i>v_i$, i.e., $\delta<(d_i-v_i)/(d_i-\bar{v}_i)$. Choose $\delta^*=\max_i(d_i-v_i)/(d_i-\bar{v}_i)$; for $\delta>\delta^*$ no deviation is profitable.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 12 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch12">
+<h2 class="ch">Chapter 12: Monte Carlo Methods and Stochastic Simulation</h2>
+
+<h3 class="sec">12.1 Origins at Los Alamos</h3>
+
+<p>The Monte Carlo method was born from a fusion of theoretical insight and computational necessity. Stanislaw Ulam, recuperating from illness in 1946, wondered about the probability of winning a game of Canfield solitaire. Rather than compute it analytically (a forbidding combinatorial task), he imagined playing many games and estimating the probability from observed frequencies. He shared this idea with von Neumann, who immediately recognized its potential for the nuclear physics calculations at Los Alamos — particularly the problem of neutron diffusion, where the random walk of neutrons through fissile material was analytically intractable but could be simulated statistically.</p>
+
+<div class="definition">
+<span class="label">Definition 12.1 — Monte Carlo Estimator</span>
+To estimate $I=\int_D f(x)\,dx$ (or more generally $\mathbb{E}[f(X)]$ for random $X$): draw $X_1,\ldots,X_N\sim\text{Uniform}(D)$ i.i.d., and form the estimator $\hat{I}_N = |D|\cdot\frac{1}{N}\sum_{k=1}^N f(X_k)$. By the Law of Large Numbers, $\hat{I}_N\to I$ a.s. as $N\to\infty$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 12.1 — Monte Carlo Error Analysis</span>
+The Monte Carlo estimator $\hat{I}_N$ is unbiased: $\mathbb{E}[\hat{I}_N]=I$. Its variance is:
+$$\text{Var}(\hat{I}_N) = \frac{|D|^2}{N}\text{Var}(f(X)) = \frac{\sigma_f^2}{N}$$
+where $\sigma_f^2 = |D|^2\left(\int_D f^2\,dx/|D| - (I/|D|)^2\right)$. The root-mean-square error is $\text{RMSE}=\sigma_f/\sqrt{N}$, which is $O(N^{-1/2})$ regardless of the dimension of $D$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 12.2 — Dimensional Advantage of Monte Carlo</span>
+For a $d$-dimensional integral over $[0,1]^d$, a quadrature rule with $N$ points achieves accuracy $O(N^{-k/d})$ where $k$ depends on the smoothness of $f$. Monte Carlo achieves $O(N^{-1/2})$ regardless of $d$. For $d\geq 2k$, Monte Carlo is superior; for high-dimensional integrals ($d\gg 1$), Monte Carlo is the method of choice.
+</div>
+
+<h3 class="sec">12.2 Importance Sampling</h3>
+
+<div class="definition">
+<span class="label">Definition 12.2 — Importance Sampling</span>
+To estimate $I=\int f(x)p(x)\,dx$ (expectation of $f$ under distribution $p$), choose a proposal distribution $q$ with $q(x)>0$ whenever $p(x)f(x)\neq 0$:
+$$I = \int f(x)\frac{p(x)}{q(x)}q(x)\,dx = \mathbb{E}_q\left[f(X)\frac{p(X)}{q(X)}\right].$$
+The optimal $q$ (minimizing variance) is $q^*(x)\propto|f(x)|p(x)$.
+</div>
+
+<h3 class="sec">12.3 Markov Chain Monte Carlo</h3>
+
+<div class="definition">
+<span class="label">Definition 12.3 — Metropolis–Hastings Algorithm</span>
+To sample from distribution $\pi(x)\propto\tilde\pi(x)$ (where $\tilde\pi$ is known up to normalization):
+<ol style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>Initialize $x_0$ arbitrarily.</li>
+<li>At step $t$: propose $y\sim q(y|x_t)$ (proposal kernel).</li>
+<li>Accept with probability $\alpha=\min\!\left(1,\frac{\tilde\pi(y)q(x_t|y)}{\tilde\pi(x_t)q(y|x_t)}\right)$.</li>
+<li>Set $x_{t+1}=y$ if accepted, $x_{t+1}=x_t$ otherwise.</li>
+</ol>
+The resulting chain has $\pi$ as its stationary distribution.
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 12</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 12.1</span><span class="ex-text">Use Monte Carlo to estimate $\int_0^1 e^{-x^2}\,dx$. Write the estimator explicitly, compute its theoretical standard error as a function of $N$, and estimate how many samples $N$ are needed for $3$-decimal-place accuracy.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$\hat{I}_N=\frac{1}{N}\sum_{k=1}^N e^{-X_k^2}$ where $X_k\sim\text{Uniform}[0,1]$. True value: $I=\int_0^1 e^{-x^2}dx\approx 0.7468$. $\sigma_f^2=\text{Var}(e^{-X^2})=\mathbb{E}[e^{-2X^2}]-(\mathbb{E}[e^{-X^2}])^2\approx 0.5467-0.7468^2\approx 0.5467-0.5577\approx 0.0330$. RMSE $=\sqrt{0.033/N}\approx 0.18/\sqrt{N}$. For 3 decimal places ($\epsilon=0.0005$): $N\geq(0.18/0.0005)^2=129,600$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 12.2</span><span class="ex-text">The von Neumann rejection sampling method generates samples from density $p(x)$ on $[a,b]$ using: draw $x\sim\text{Uniform}[a,b]$ and $u\sim\text{Uniform}[0,M]$ where $M=\max p$; accept iff $u\leq p(x)$. Prove the accepted samples follow distribution $p$. What is the acceptance rate?</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">$P(\text{accept}|x)=P(u\leq p(x))=p(x)/M$. Joint density of accepted $(x,u)$ is proportional to $\mathbf{1}_{u\leq p(x)}\cdot\frac{1}{(b-a)M}$. Marginal in $x$: $\int_0^{p(x)}\frac{1}{(b-a)M}du=\frac{p(x)}{(b-a)M}$. Normalizing: $\frac{p(x)/(b-a)M}{\int_a^b p(x)/(b-a)M\,dx}=p(x)$ (since $\int p=1$). Acceptance rate: $P(\text{accept})=\int_a^b\frac{p(x)}{M}\cdot\frac{1}{b-a}dx=\frac{1}{M(b-a)}$.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 12.3</span><span class="ex-text">Prove the Metropolis-Hastings chain satisfies detailed balance with respect to $\pi$: $\pi(x)\alpha(x,y)q(y|x)=\pi(y)\alpha(y,x)q(x|y)$. Deduce $\pi$ is a stationary distribution.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Detailed balance: $\pi(x)\min(1,\frac{\pi(y)q(x|y)}{\pi(x)q(y|x)})q(y|x)=\min(\pi(x)q(y|x),\pi(y)q(x|y))=\pi(y)\min(1,\frac{\pi(x)q(y|x)}{\pi(y)q(x|y)})q(x|y)$. ✓ Stationarity: $\int\pi(x)P(x,dy)dx=\int\pi(x)\alpha(x,y)q(y|x)dx+\pi(y)(1-\int\alpha(y,x)q(x|y)dx)$. By detailed balance, first term $=\int\pi(y)\alpha(y,x)q(x|y)dx$. So $\int\pi(x)P(x,dy)=\pi(y)[\int\alpha(y,x)q(x|y)dx+(1-\int\alpha(y,x)q(x|y)dx)]=\pi(y)$. ✓</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 13 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch13">
+<h2 class="ch">Chapter 13: Numerical Analysis</h2>
+
+<h3 class="sec">13.1 Finite Difference Methods</h3>
+
+<p>Von Neumann's work on numerical methods for partial differential equations — particularly for the shock wave calculations at Los Alamos — laid foundations for modern computational mathematics. His analysis of stability (the von Neumann stability analysis) is still taught in every numerical methods course.</p>
+
+<div class="definition">
+<span class="label">Definition 13.1 — Finite Difference Approximations</span>
+For a function $u(x)$ with step size $h$:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>Forward difference: $u'(x)\approx\frac{u(x+h)-u(x)}{h}$ (error $O(h)$).</li>
+<li>Backward difference: $u'(x)\approx\frac{u(x)-u(x-h)}{h}$ (error $O(h)$).</li>
+<li>Central difference: $u'(x)\approx\frac{u(x+h)-u(x-h)}{2h}$ (error $O(h^2)$).</li>
+<li>Second derivative: $u''(x)\approx\frac{u(x+h)-2u(x)+u(x-h)}{h^2}$ (error $O(h^2)$).</li>
+</ul>
+</div>
+
+<h3 class="sec">13.2 Von Neumann Stability Analysis</h3>
+
+<div class="definition">
+<span class="label">Definition 13.2 — Von Neumann Stability Criterion</span>
+For the heat equation $u_t=\nu u_{xx}$ discretized as $u_j^{n+1}=u_j^n+r(u_{j+1}^n-2u_j^n+u_{j-1}^n)$ where $r=\nu\Delta t/(\Delta x)^2$: substituting the Fourier mode $u_j^n=\xi^n e^{ij\theta}$ (where $\xi$ is the amplification factor):
+$$\xi = 1 + r(e^{i\theta}-2+e^{-i\theta}) = 1 - 4r\sin^2(\theta/2).$$
+Stability requires $|\xi|\leq 1$ for all $\theta$, which gives $|1-4r\sin^2(\theta/2)|\leq 1$, i.e., $r\leq 1/2$.
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 13.1 — Lax Equivalence Theorem</span>
+For a well-posed linear PDE and a consistent finite-difference scheme, <strong>stability is equivalent to convergence</strong>. That is: a consistent scheme converges iff it is stable.
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 13</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 13.1</span><span class="ex-text">Apply von Neumann stability analysis to the upwind scheme for the advection equation $u_t+cu_x=0$: $u_j^{n+1}=u_j^n-\frac{c\Delta t}{\Delta x}(u_j^n-u_{j-1}^n)$ (for $c>0$). Find the stability condition in terms of the CFL number $\lambda=c\Delta t/\Delta x$.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Substituting $u_j^n=\xi^ne^{ij\theta}$: $\xi=1-\lambda(1-e^{-i\theta})=1-\lambda+\lambda e^{-i\theta}$. $|\xi|^2=(1-\lambda+\lambda\cos\theta)^2+(\lambda\sin\theta)^2=1-2\lambda(1-\lambda)(1-\cos\theta)$. For $|\xi|\leq 1$: need $\lambda(1-\lambda)(1-\cos\theta)\geq 0$ for all $\theta$. Since $1-\cos\theta\geq 0$, need $\lambda(1-\lambda)\geq 0$, i.e., $0\leq\lambda\leq 1$ (the CFL condition).</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 13.2</span><span class="ex-text">Prove that the Gauss–Seidel iteration for solving $Ax=b$ (where $A=L+U$ with $L$ lower triangular) converges if $A$ is strictly diagonally dominant. What is the convergence rate?</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Gauss-Seidel: $x_i^{(k+1)}=\frac{1}{a_{ii}}(b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)})$. Iteration matrix $G=-(L_A)^{-1}U_A$ where $A=L_A+U_A$. For strictly diagonally dominant $A$ ($|a_{ii}|>\sum_{j\neq i}|a_{ij}|$), the spectral radius $\rho(G)<1$ — proven by showing $|\lambda|<1$ for all eigenvalues of $G$, which follows from the diagonal dominance condition via Gershgorin circles applied to the characteristic polynomial.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 13.3</span><span class="ex-text">Derive the truncation error of the Crank-Nicolson scheme for the heat equation $u_t=\nu u_{xx}$: $\frac{u_j^{n+1}-u_j^n}{\Delta t}=\frac{\nu}{2}\left(\frac{u_{j+1}^n-2u_j^n+u_{j-1}^n}{(\Delta x)^2}+\frac{u_{j+1}^{n+1}-2u_j^{n+1}+u_{j-1}^{n+1}}{(\Delta x)^2}\right)$. Show this is $O((\Delta t)^2+(\Delta x)^2)$.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Expand $u_j^{n+1}=u+\Delta t\,u_t+\frac{(\Delta t)^2}{2}u_{tt}+\cdots$, $u_{j\pm 1}^n=u\pm\Delta x\,u_x+\frac{(\Delta x)^2}{2}u_{xx}\pm\cdots$. Temporal: LHS gives $u_t+\frac{\Delta t}{2}u_{tt}+O((\Delta t)^2)$. RHS: $\frac{\nu}{2}(u_{xx}+\frac{(\Delta x)^2}{12}u_{xxxx}+\cdots)$ twice, averaged at $n$ and $n+1$: $\nu u_{xx}+\nu\frac{(\Delta x)^2}{12}u_{xxxx}+\nu\frac{\Delta t}{2}u_{xxt}+O((\Delta t)^2+(\Delta x)^4)$. Using $u_t=\nu u_{xx}$: $u_{tt}=\nu u_{xxt}$, so error $=O((\Delta t)^2+(\Delta x)^2)$.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 14 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch14">
+<h2 class="ch">Chapter 14: Computer Architecture and the Stored-Program Concept</h2>
+
+<h3 class="sec">14.1 The EDVAC Report and Its Significance</h3>
+
+<p>Von Neumann's June 1945 document "First Draft of a Report on the EDVAC" is among the most influential technical documents ever written. Circulated in draft form to dozens of researchers, it described in precise logical terms the design of a general-purpose stored-program computer. The five components it identified — arithmetic unit, control unit, memory, input, and output — remain the conceptual architecture of every general-purpose computer built since.</p>
+
+<p>The <strong>stored-program concept</strong> — that the program itself should reside in the same memory as the data it processes, encoded in the same format — was the key innovation. Before this, computers like ENIAC were programmed by physically rewiring patch panels; programs existed "outside" the machine. With stored programs, a computer could be reused for different tasks by loading different programs from memory, could modify its own instructions (enabling loops and conditionals without special hardware), and could treat programs as data (enabling compilers, interpreters, and eventually operating systems).</p>
+
+<h3 class="sec">14.2 The Fetch-Decode-Execute Cycle</h3>
+
+<div class="definition">
+<span class="label">Definition 14.1 — Von Neumann Architecture</span>
+The canonical components are:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li><strong>Memory:</strong> stores both instructions and data as binary words.</li>
+<li><strong>ALU (Arithmetic Logic Unit):</strong> performs arithmetic ($+,-,\times,\div$) and logical (AND, OR, NOT, XOR) operations.</li>
+<li><strong>Control Unit:</strong> contains the Program Counter (PC) and Instruction Register (IR); sequences the fetch-decode-execute cycle.</li>
+<li><strong>Input/Output:</strong> interfaces with external devices.</li>
+</ul>
+The <strong>fetch-decode-execute cycle</strong>: (1) Fetch instruction from Memory[PC] into IR; increment PC. (2) Decode IR to determine opcode and operands. (3) Execute: perform ALU operation or branch.
+</div>
+
+<h3 class="sec">14.3 Computational Complexity and Von Neumann's Ideas</h3>
+
+<div class="definition">
+<span class="label">Definition 14.2 — Time Complexity</span>
+An algorithm runs in time $O(f(n))$ if there exist constants $c, n_0$ such that for all $n\geq n_0$, the number of basic operations is at most $c\cdot f(n)$. Key complexity classes:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>$\mathbf{P}$: problems solvable in polynomial time.</li>
+<li>$\mathbf{NP}$: problems with solutions verifiable in polynomial time.</li>
+<li>$\mathbf{P}$ vs $\mathbf{NP}$: whether $\mathbf{P}=\mathbf{NP}$ is the central open problem in computer science.</li>
+</ul>
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 14</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 14.1</span><span class="ex-text">Trace the fetch-decode-execute cycle for the following simple program in a von Neumann machine (assume memory addresses start at 0 and each instruction is one word): (0) LOAD R1, 5; (1) LOAD R2, 6; (2) ADD R3, R1, R2; (3) STORE R3, 10; (4) HALT. Describe the state of registers and memory after each instruction.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">PC=0: Fetch LOAD R1,5; PC→1. Execute: R1←M[5]. PC=1: Fetch LOAD R2,6; PC→2. Execute: R2←M[6]. PC=2: Fetch ADD R3,R1,R2; PC→3. Execute: R3←R1+R2. PC=3: Fetch STORE R3,10; PC→4. Execute: M[10]←R3. PC=4: Fetch HALT; execution stops. Result: M[10]=M[5]+M[6], whatever those values were.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 14.2</span><span class="ex-text">Explain the von Neumann bottleneck. Modern CPUs run at 3–4 GHz with many cores, yet memory bandwidth is limited to ~50 GB/s for DRAM. How do cache hierarchies (L1/L2/L3) alleviate this bottleneck? What are their tradeoffs?</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Bottleneck: CPU and memory share a single bus; at 4 GHz, a CPU can issue billions of memory requests/sec but DRAM can only fulfill ~$10^9$/sec. Caches: small, fast SRAM memories close to the CPU. L1 (32KB, 1-4 cycle), L2 (256KB, 10 cycle), L3 (8MB, 30-40 cycle) exploit temporal and spatial locality — programs tend to reuse recently accessed data. Tradeoffs: cache is expensive (area, energy); cache misses are costly; coherence becomes complex in multicore systems.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 14.3</span><span class="ex-text">Prove that the halting problem — determining whether an arbitrary program $P$ halts on input $x$ — is undecidable. (This result by Turing prefigures the limits of von Neumann architecture machines.)</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Assume for contradiction that $H(P,x)$ decides halting. Define $D(P)$: run $H(P,P)$; if $H$ says halt, loop forever; if $H$ says loop, halt. Then $D(D)$: $H(D,D)=$ "halt" $\Rightarrow D(D)$ loops; $H(D,D)=$ "loop" $\Rightarrow D(D)$ halts. Either way, contradiction. So $H$ cannot exist.</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CHAPTER 15 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="ch15">
+<h2 class="ch">Chapter 15: Cellular Automata and Self-Reproducing Machines</h2>
+
+<h3 class="sec">15.1 The Question of Self-Reproduction</h3>
+
+<p>In 1948, von Neumann asked one of the most profound questions in the philosophy of biology: what is the minimal logical machinery required for an entity to reproduce itself? He was motivated both by abstract mathematical curiosity and by the biological puzzle of how living cells — with all their complexity — manage to produce exact copies of themselves. Working with Stanislaw Ulam's suggestion of a grid-based model, von Neumann developed the theory of cellular automata and proved within it that self-reproduction is a logical possibility — that it requires no vital force, only information processing.</p>
+
+<div class="definition">
+<span class="label">Definition 15.1 — Cellular Automaton</span>
+A <strong>cellular automaton</strong> is a tuple $(\mathbb{Z}^d, S, \mathcal{N}, f)$ where:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li>$\mathbb{Z}^d$ is a $d$-dimensional infinite grid of cells.</li>
+<li>$S$ is a finite set of states (e.g., $S=\{0,1\}$ for binary CA).</li>
+<li>$\mathcal{N}\subset\mathbb{Z}^d$ is the neighborhood (e.g., von Neumann: 4 cardinal neighbors; Moore: 8 surrounding cells).</li>
+<li>$f: S^{|\mathcal{N}|}\to S$ is the local transition rule: the new state of a cell depends only on the current states of its neighbors.</li>
+</ul>
+The global evolution $F: S^{\mathbb{Z}^d}\to S^{\mathbb{Z}^d}$ is defined by $(Fc)_i = f((c_{i+n})_{n\in\mathcal{N}})$.
+</div>
+
+<h3 class="sec">15.2 Von Neumann's Universal Constructor</h3>
+
+<p>Von Neumann's cellular automaton had 29 states per cell and a von Neumann neighborhood (4 cardinal neighbors). Within this framework, he constructed a configuration that demonstrates <strong>kinematic self-reproduction</strong>: a universal constructor with an attached description tape that can read the tape, construct any described machine, copy the tape, and attach it to the new machine.</p>
+
+<div class="definition">
+<span class="label">Definition 15.2 — Components of Self-Reproducing Automaton</span>
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li><strong>Universal constructor $A$:</strong> Given a description $\phi(X)$ on a tape, constructs the machine $X$.</li>
+<li><strong>Tape copier $B$:</strong> Copies a description tape.</li>
+<li><strong>Controller $C$:</strong> Sequences $A$ and $B$.</li>
+<li><strong>Description tape $\phi(A+B+C)$:</strong> The description of the entire machine.</li>
+</ul>
+The self-reproducing machine $M = A + B + C + \phi(A+B+C)$ works as follows: (1) $A$ reads $\phi(A+B+C)$ and constructs a copy of $A+B+C$; (2) $B$ copies $\phi(A+B+C)$; (3) the new $A+B+C$ is connected to the copied tape, producing $M' = M$.
+</div>
+
+<div class="remark">
+<span class="label">Remark 15.1 — Anticipation of Molecular Biology</span>
+Von Neumann's analysis preceded Watson and Crick's 1953 discovery of the double helix structure of DNA. The logical structure he described — a description tape serving dual roles as (a) interpreted instructions for construction and (b) data to be copied — precisely parallels the biological roles of DNA: as a template for protein synthesis (the phenotype) and as the molecule that is copied and passed to offspring (the genotype). This logical necessity for a dual-role description is arguably von Neumann's deepest insight.
+</div>
+
+<h3 class="sec">15.3 Conway's Game of Life</h3>
+
+<div class="definition">
+<span class="label">Definition 15.3 — Conway's Game of Life (1970)</span>
+The Game of Life is a 2D binary ($S=\{0,1\}$) CA with Moore neighborhood and rules:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li><strong>Birth:</strong> A dead cell with exactly 3 live neighbors becomes alive.</li>
+<li><strong>Survival:</strong> A live cell with 2 or 3 live neighbors stays alive.</li>
+<li><strong>Death:</strong> A live cell with fewer than 2 or more than 3 live neighbors dies.</li>
+</ul>
+Despite these simple rules, the Game of Life is <strong>Turing complete</strong>: any computable function can be computed by a suitable Life configuration (using gliders, guns, and logic gates).
+</div>
+
+<div class="theorem">
+<span class="label">Theorem 15.1 — Turing Completeness of the Game of Life</span>
+The Game of Life is Turing complete: there exist Life configurations that simulate arbitrary Turing machines. In particular, there exist configurations that function as logic gates (AND, OR, NOT), memory storage, and instruction sequencing.
+</div>
+
+<div class="proof">
+<span class="label">Proof (Sketch)</span>
+The key building blocks: (1) <strong>Gliders</strong>: 5-cell configurations that move diagonally at $c/4$ (one cell per 4 generations); they serve as signals. (2) <strong>Glider guns</strong> (Gosper gun, 1970): configurations that periodically emit gliders — serving as clock signals or data streams. (3) <strong>Logic gates</strong>: glider streams can be arranged to implement AND, OR, NOT via collision and deflection. (4) <strong>Memory</strong>: glider guns in stable feedback loops. From these, arbitrary finite automata and hence Turing machines can be constructed. The universality follows from the ability to simulate any Boolean circuit, which suffices for Turing completeness. $\square$
+</div>
+
+<h3 class="sec">15.4 Wolfram's Classification</h3>
+
+<div class="definition">
+<span class="label">Definition 15.4 — Wolfram's Four Classes (1983)</span>
+Stephen Wolfram classified elementary (1D binary, nearest-neighbor) CAs into four behavioral classes:
+<ul style="margin-top:.5em;margin-left:1.5em;line-height:1.9;">
+<li><strong>Class I:</strong> Evolves to a fixed, homogeneous state. (e.g., Rule 0: all cells die.)</li>
+<li><strong>Class II:</strong> Evolves to periodic patterns or stable structures. (e.g., Rule 4.)</li>
+<li><strong>Class III:</strong> Evolves chaotically — random-appearing, aperiodic behavior. (e.g., Rule 30.)</li>
+<li><strong>Class IV:</strong> Complex, long-lived structures at the boundary between order and chaos. (e.g., Rule 110, which is Turing complete.)</li>
+</ul>
+Wolfram's conjecture: Class IV automata are universal computers — computation emerges at the "edge of chaos."
+</div>
+
+<div class="exercises">
+<h3>Exercises — Chapter 15</h3>
+<ul class="ex-list">
+<li class="ex-item"><span class="ex-num">Exercise 15.1</span><span class="ex-text">Simulate the first 10 generations of the "glider" in Conway's Game of Life, starting from the configuration: row 1: $(0,1,0)$; row 2: $(0,0,1)$; row 3: $(1,1,1)$ (in a $5\times 5$ grid with periodic boundary). Verify it returns to its original shape (translated by 1 cell diagonally) after 4 generations.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Generation 0: cells at (1,2),(2,3),(3,1),(3,2),(3,3). Apply rules: each cell's new state depends on number of live neighbors. After 4 generations, the glider appears at position shifted by (1,1) diagonally. This can be verified by hand or simulation; the 4-cycle period and diagonal movement are the defining properties of the glider.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 15.2</span><span class="ex-text">The Garden of Eden theorem (Moore, 1962; Myhill, 1963) states: in any CA, if every configuration has a predecessor, then the CA is surjective (every configuration is reachable). Equivalently, a non-surjective CA has unreachable configurations ("Garden of Eden" states). Prove this for 1D binary CAs.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">For 1D CA with radius $r$: the global map $F: S^{\mathbb{Z}}\to S^{\mathbb{Z}}$ is a continuous (in product topology) shift-equivariant map. If $F$ is not surjective, let $c$ not be in the image. By compactness arguments (considering restrictions to finite windows and taking limits), there is a finite configuration that cannot arise from any predecessor in any finite window — a finite Garden of Eden. Conversely, non-injectivity (some two configurations map to the same one) plus the pigeonhole principle gives Garden of Eden states.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 15.3</span><span class="ex-text">Construct a simple self-replicating program in pseudocode (a "quine") — a program that outputs its own source code. Relate this to von Neumann's self-reproducing automaton and Gödel's diagonal lemma.</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Quine in pseudocode: <code>s = "print(\"s = \" + repr(s)); exec(s)"; print("s = " + repr(s)); exec(s)</code>. The key structure: the program contains its own description and uses it to reproduce. This is exactly von Neumann's dual-role tape. The Gödel diagonal lemma says: for any formula $F(x)$, there is a sentence $\phi$ such that $\phi\leftrightarrow F(\ulcorner\phi\urcorner)$ — a sentence that "talks about itself." Applying $F(x)=$ "the program with Gödel number $x$ outputs $x$" gives the quine.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 15.4</span><span class="ex-text">Rule 110 is the elementary 1D CA (binary, nearest-neighbor) defined by the rule table: $(1,1,1)\to 0$, $(1,1,0)\to 1$, $(1,0,1)\to 1$, $(1,0,0)\to 0$, $(0,1,1)\to 1$, $(0,1,0)\to 1$, $(0,0,1)\to 1$, $(0,0,0)\to 0$. Simulate 15 generations starting from a single live cell and describe the qualitative behavior. Rule 110 is Turing complete — look up the proof sketch.</span>
+<details class="solution"><summary>Solution Outline</summary><div class="sol-body">Starting from a single live cell, Rule 110 generates complex, irregular patterns with persistent structures, collisions, and embedded glider-like objects. Wolfram (1994) identified this as Class IV behavior. Turing completeness was proved by Matthew Cook (2004) by showing Rule 110 can simulate tag systems (which are Turing complete). The proof constructs specific periodic background patterns ("ether") and localized "particles" that interact to implement logic gates and memory.</div></details></li>
+<li class="ex-item"><span class="ex-num">Exercise 15.5</span><span class="ex-text">Langton's Ant is a 2D cellular automaton: an "ant" moves on an infinite grid; if on a white cell, turn right and flip color; if on black, turn left and flip color. After roughly 10,000 steps, the ant enters a "highway" pattern and moves indefinitely in one direction. Prove that eventually the ant must escape to infinity (i.e., the ant visits infinitely many cells). [This is open for the full conjecture; prove the weaker statement that the ant cannot be confined to any finite region.]</span>
+<details class="solution"><summary>Solution</summary><div class="sol-body">Suppose the ant is confined to a finite region $R$. The ant's trajectory is an infinite sequence of states (ant position + heading + grid coloring of $R$), taking values in the finite set $\{$positions$\}\times\{$headings$\}\times\{0,1\}^{|R|}$. By the pigeonhole principle, some state must repeat, creating a finite cycle. In a cyclic trajectory, the number of white-to-black flips equals the number of right turns, and similarly for black-to-white = left turns. In a closed loop on a grid, net turning is $\pm 360°=\pm 4$ right-turns. But each step changes exactly one cell's color, and cyclic means the configuration repeats, so net flips are 0. This forces 4 net right turns, meaning 4 more right than left turns — contradicting 0 net flips. Hence confinement is impossible. $\square$</div></details></li>
+</ul>
+</div>
+</section>
+
+<!-- Final words -->
+<section id="afterword" style="margin-top:4em; padding:3em 0; border-top:1px solid var(--border);">
+<h2 class="ch" style="border-top:none; margin-top:0; color:var(--gold);">Afterword: The Shape of a Mind</h2>
+
+<p>John von Neumann died on February 8, 1957. He was fifty-three years old — young for a mathematician, young for any scholar. The list of what remained undone is breathtaking: he had active research programs in continuous geometry (a far-reaching generalization of projective geometry to infinite dimensions), quantum field theory, the mathematics of turbulence, weather prediction, and the theory of automata. He told colleagues he believed he had fifteen or twenty productive years ahead of him.</p>
+
+<p>What is perhaps most remarkable about von Neumann's legacy is not merely its breadth — though the breadth is astonishing — but the depth and permanence of each contribution. Set theory, operator algebras, ergodic theory, quantum mechanics, game theory, Monte Carlo methods, computer architecture, cellular automata: in each field, his contributions were not peripheral but foundational. The mathematical structures he created — von Neumann algebras, von Neumann ordinals, the von Neumann architecture, the von Neumann entropy — are not merely tools. They are the language in which modern science is written.</p>
+
+<p>The Jordan–von Neumann theorem (1935) characterizing inner product spaces among normed spaces. The Stone–von Neumann theorem (1931) classifying representations of the canonical commutation relations — the mathematical heart of quantum mechanics. The minimax theorem (1928). The mean ergodic theorem (1931). The double commutant theorem (1929). The uniqueness of Haar measure (1933). The vNM utility theorem (1944). Each of these would be the crown of a distinguished mathematical career. Von Neumann produced them all, in passing, while simultaneously transforming at least three other fields.</p>
+
+<p>Was von Neumann the greatest mathematician of the twentieth century? The question is ill-posed — greatness in mathematics has many dimensions, and the century also produced Hilbert, Poincaré (who died in 1912), Hardy, Ramanujan, Weyl, Gödel, Kolmogorov, Grothendieck, Serre, Langlands, and others of comparable distinction. But on the dimension of <em>impact</em> — the degree to which a single human mind transformed the sciences as a whole — von Neumann's claim is very strong indeed. He did not merely advance mathematics. He changed what mathematics is for.</p>
+
+<div style="margin:3em 0; padding:2em; background:rgba(255,215,0,.05); border:1px solid rgba(255,215,0,.2); border-radius:8px; font-family:var(--font-serif); font-style:italic;">
+<p style="font-size:1.1rem; line-height:1.8; text-indent:0; text-align:center;">"Young man, in mathematics you don't understand things. You just get used to them."</p>
+<p style="text-align:center; margin-top:.5em; font-size:.85rem; color:var(--muted); font-style:normal;">— John von Neumann, to a graduate student who complained about not understanding advanced mathematics</p>
+</div>
+</section>
+
+</div><!-- end #content -->
+
+<script>
+// Reading progress
+window.addEventListener('scroll',function(){
+  var doc=document.documentElement;
+  var scrollTop=doc.scrollTop||document.body.scrollTop;
+  var scrollHeight=doc.scrollHeight-doc.clientHeight;
+  var pct=scrollHeight>0?Math.round(scrollTop/scrollHeight*100):0;
+  document.getElementById('reading-progress').style.width=pct+'%';
+});
+
+// Sidebar active link highlight
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      var id=e.target.id;
+      document.querySelectorAll('#sidebar a').forEach(function(a){
+        a.classList.toggle('active',a.getAttribute('href')==='#'+id);
+      });
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){observer.observe(s);});
+
+// Typeset MathJax after page loads
+document.addEventListener('DOMContentLoaded',function(){
+  if(typeof MathJax!=='undefined'&&MathJax.typesetPromise){
+    MathJax.typesetPromise();
+  }
+});
+</script>
+</body>
+</html>

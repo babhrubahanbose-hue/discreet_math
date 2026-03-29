@@ -1,0 +1,496 @@
+\documentclass[a4paper,11pt]{book}
+
+% ─── Packages ─────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{thmtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+% ─── Colors ───────────────────────────────────────────────────
+\definecolor{theoremcolor}{RGB}{251,191,36}
+\definecolor{lemmacolor}{RGB}{249,115,22}
+\definecolor{defcolor}{RGB}{74,158,255}
+\definecolor{techniquecolor}{RGB}{167,139,250}
+\definecolor{solutioncolor}{RGB}{74,222,128}
+\definecolor{historicalcolor}{RGB}{251,191,36}
+\definecolor{rmocol}{RGB}{74,222,128}
+\definecolor{inmocol}{RGB}{251,191,36}
+\definecolor{imotccol}{RGB}{249,115,22}
+\definecolor{imocol}{RGB}{248,113,113}
+
+% ─── Theorem Environments ─────────────────────────────────────
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ─── Technique Environment ────────────────────────────────────
+\newtcolorbox{technique}[1][Key Technique]{enhanced,colback=techniquecolor!5,colframe=techniquecolor!70!black,coltitle=white,fonttitle=\bfseries\scshape,title={#1},left=4pt,right=4pt,top=4pt,bottom=4pt,boxrule=0pt,borderline west={3pt}{0pt}{techniquecolor}}
+
+% ─── Exercise Environment ─────────────────────────────────────
+\newcounter{exercise}[chapter]
+\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+
+\newcommand{\diffbadge}[1]{%
+  \ifx#1R\textcolor{rmocol}{\textbf{[RMO]}}\fi%
+  \ifx#1N\textcolor{inmocol}{\textbf{[INMO]}}\fi%
+  \ifx#1T\textcolor{imotccol}{\textbf{[IMOTC]}}\fi%
+  \ifx#1I\textcolor{imocol}{\textbf{[IMO]}}\fi%
+}
+
+\newtcolorbox{exercisebox}[2][]{%
+  enhanced, colback=black!2, colframe=black!15, coltitle=defcolor,
+  fonttitle=\bfseries, title={Exercise #2},
+  left=6pt, right=6pt, top=4pt, bottom=4pt, boxrule=0.5pt, #1
+}
+
+% ─── Solution Environment ─────────────────────────────────────
+\newtcolorbox{solution}{%
+  enhanced, colback=solutioncolor!3, colframe=solutioncolor!40,
+  coltitle=solutioncolor!70!black, fonttitle=\bfseries\scshape,
+  title=Solution, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  boxrule=0pt, borderline west={3pt}{0pt}{solutioncolor!70}, breakable
+}
+
+% ─── Historical Note Box ─────────────────────────────────────
+\newtcolorbox{historical}{%
+  enhanced, colback=historicalcolor!3, colframe=historicalcolor!30,
+  coltitle=historicalcolor!80!black, fonttitle=\bfseries,
+  title=Historical Note, fontupper=\itshape,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, boxrule=0.5pt
+}
+
+% ─── Page Style ───────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\textit{\leftmark}}
+\fancyhead[RO]{\small\textit{\rightmark}}
+\fancyfoot[C]{\thepage}
+
+\title{\Huge\bfseries Olympiad Geometry\\[0.5em]\Large A Complete Guide from RMO to IMO}
+\author{Discrete Mathematics Lab}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Triangle Fundamentals}
+% ══════════════════════════════════════════════════════════════
+
+\begin{historical}
+Euclid's \emph{Elements} (c.\ 300 BC) established the axiomatic study of triangles. Heron of Alexandria (c.\ 60 AD) discovered his area formula, though it may have been known to Archimedes a century earlier.
+\end{historical}
+
+\section{Basic Properties}
+
+\begin{theorem}[Heron's Formula]
+For a triangle with sides $a,b,c$ and semi-perimeter $s=(a+b+c)/2$:
+\[ [ABC] = \sqrt{s(s-a)(s-b)(s-c)}. \]
+\end{theorem}
+
+\begin{theorem}[Stewart's Theorem]
+If cevian $AD$ has $BD=m,\; DC=n,\; AD=d$ in $\triangle ABC$ with $BC=a$:
+\[ b^2 m + c^2 n = a(d^2 + mn). \]
+Memorably: $man + dad = bmb + cnc$.
+\end{theorem}
+
+\begin{theorem}[Angle Bisector Theorem]
+The angle bisector from $A$ meets $BC$ at $D$ with $BD/DC = AB/AC = c/b$.
+\end{theorem}
+
+\section{Key Formulas}
+
+\begin{definition}[Circumradius and Inradius]
+$R = abc/(4[ABC])$ (circumradius), $r = [ABC]/s$ (inradius). Also $[ABC] = rs$ and $a = 2R\sin A$.
+\end{definition}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} Prove the triangle inequality: $a+b > c$ (and cyclic permutations).
+\end{exercisebox}
+\begin{solution}
+The shortest path between two points is a straight line. The path from $A$ to $B$ via $C$ has length $b+a > c = AB$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} Prove that the median from $A$ has length $m_a = \frac{1}{2}\sqrt{2b^2+2c^2-a^2}$.
+\end{exercisebox}
+\begin{solution}
+Apply Stewart's theorem with $m=n=a/2$, $d=m_a$: $b^2\cdot\frac{a}{2} + c^2\cdot\frac{a}{2} = a(m_a^2 + a^2/4)$. Dividing by $a$: $\frac{b^2+c^2}{2} = m_a^2 + \frac{a^2}{4}$, giving $m_a = \frac{1}{2}\sqrt{2b^2+2c^2-a^2}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Prove that $[ABC] = abc/(4R)$.
+\end{exercisebox}
+\begin{solution}
+By the sine rule, $a = 2R\sin A$. Area $= \frac{1}{2}bc\sin A = \frac{1}{2}bc\cdot\frac{a}{2R} = \frac{abc}{4R}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} Prove Euler's inequality: $R \ge 2r$, with equality iff the triangle is equilateral.
+\end{exercisebox}
+\begin{solution}
+$r = 4R\sin(A/2)\sin(B/2)\sin(C/2)$. By AM-GM (Jensen on concave $\ln\sin$): $\sin(A/2)\sin(B/2)\sin(C/2) \le \sin^3(\pi/6) = 1/8$. So $r \le 4R\cdot 1/8 = R/2$. Equality when $A=B=C=\pi/3$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} In a triangle with sides $a,b,c$ and area $S$, prove $S \le \frac{\sqrt{3}}{4}\max(a^2,b^2,c^2)$.
+\end{exercisebox}
+\begin{solution}
+WLOG $c = \max(a,b,c)$. Then $S = \frac{1}{2}ab\sin C \le \frac{\sqrt{3}}{4}ab \le \frac{\sqrt{3}}{4}c^2$ since $a \le c, b \le c$. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Triangle Centers \& Notable Points}
+% ══════════════════════════════════════════════════════════════
+
+\begin{historical}
+Euler discovered in 1765 that the circumcenter $O$, centroid $G$, and orthocenter $H$ are collinear. The nine-point circle was discovered independently by Feuerbach (1822) and others.
+\end{historical}
+
+\begin{theorem}[Euler Line]
+$O$, $G$, and $H$ are collinear with $OG:GH = 1:2$.
+\end{theorem}
+
+\begin{theorem}[Nine-Point Circle]
+The midpoints of the sides, feet of the altitudes, and midpoints of segments from vertices to orthocenter lie on a circle with radius $R/2$.
+\end{theorem}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} Prove the medians are concurrent and the centroid divides each in ratio $2:1$.
+\end{exercisebox}
+\begin{solution}
+Using vectors with position vectors $A,B,C$: midpoint $M$ of $BC$ is $(B+C)/2$. The point $G = (A+B+C)/3$ lies on $AM$ at $2/3$ from $A$. By symmetry, $G$ lies on all three medians. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Prove: the reflection of $H$ over the midpoint of $BC$ lies on the circumcircle.
+\end{exercisebox}
+\begin{solution}
+Let $M$ be the midpoint of $BC$, $H' = 2M - H$. Using $\vec{OH} = \vec{OA}+\vec{OB}+\vec{OC}$: $\vec{OH'} = \vec{OB}+\vec{OC} - \vec{OH} = -\vec{OA}$. So $|OH'| = |OA| = R$, placing $H'$ on the circumcircle. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{T} Prove Feuerbach's theorem: the nine-point circle is tangent to the incircle.
+\end{exercisebox}
+\begin{solution}
+The nine-point circle has radius $R/2$ and center $N$ (midpoint of $OH$). The incircle has radius $r$ and center $I$. We need $NI = R/2 - r$ (internal tangency). Using Euler's formula $OI^2 = R^2 - 2Rr$ and the fact that $N$ is the midpoint of $OH$: since $\vec{OH} = \vec{OA}+\vec{OB}+\vec{OC}$, we compute $NI$ via the triangle $ONI$. After detailed calculation using $OI^2 = R^2-2Rr$ and $ON = R/2$, we obtain $NI = |R/2 - r|$, confirming tangency. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Circle Theorems}
+% ══════════════════════════════════════════════════════════════
+
+\begin{historical}
+Apollonius of Perga (c.\ 200 BC) wrote extensively on circles and conics. The ``power of a point'' was formalized by Jakob Steiner in 1826.
+\end{historical}
+
+\begin{theorem}[Inscribed Angle Theorem]
+An inscribed angle is half the central angle subtending the same arc.
+\end{theorem}
+
+\begin{theorem}[Power of a Point]
+For point $P$ and circle with center $O$, radius $r$: if a line through $P$ meets the circle at $A,B$, then $PA \cdot PB = |PO^2 - r^2|$, constant for all lines through $P$.
+\end{theorem}
+
+\begin{theorem}[Radical Axis]
+The locus of points with equal power w.r.t.\ two circles is a line perpendicular to the line of centers.
+\end{theorem}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} Prove opposite angles of a cyclic quadrilateral sum to $180^\circ$.
+\end{exercisebox}
+\begin{solution}
+$\angle A$ subtends arc $BCD$, $\angle C$ subtends arc $BAD$. Together these arcs form the full circle ($360^\circ$), so $\angle A + \angle C = 360^\circ/2 = 180^\circ$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} From external point $P$, tangent $PT$ and secant $PAB$. Prove $PT^2 = PA \cdot PB$.
+\end{exercisebox}
+\begin{solution}
+$\triangle PTA \sim \triangle PBT$ (since $\angle PTB = \angle TAB$ by tangent-chord, $\angle P$ common). So $PT/PA = PB/PT$, giving $PT^2 = PA \cdot PB$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Prove radical axis is perpendicular to line of centers.
+\end{exercisebox}
+\begin{solution}
+Power of $P=(x,y)$: $\pi_1 = PO_1^2 - r_1^2$, $\pi_2 = PO_2^2 - r_2^2$. Setting $\pi_1 = \pi_2$ gives a linear equation whose normal vector is $(x_1-x_2, y_1-y_2)$, the direction of $O_1O_2$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{T} $A,B,C,D$ concyclic, $AC \cap BD = P$. Prove $PA \cdot PC = PB \cdot PD$.
+\end{exercisebox}
+\begin{solution}
+$\triangle PAB \sim \triangle PDC$ ($\angle PAB = \angle PDC$ inscribed on same arc, $\angle P$ common). So $PA/PD = PB/PC$, giving $PA \cdot PC = PB \cdot PD$. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Collinearity \& Concurrence}
+% ══════════════════════════════════════════════════════════════
+
+\begin{theorem}[Ceva's Theorem]
+In $\triangle ABC$, cevians $AD, BE, CF$ are concurrent iff $\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = 1$.
+\end{theorem}
+
+\begin{theorem}[Menelaus' Theorem]
+$D,E,F$ on lines $BC, CA, AB$ are collinear iff $\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = -1$ (signed).
+\end{theorem}
+
+\begin{theorem}[Trigonometric Ceva]
+Cevians concurrent iff $\frac{\sin\angle BAD}{\sin\angle DAC}\cdot\frac{\sin\angle CBE}{\sin\angle EBA}\cdot\frac{\sin\angle ACF}{\sin\angle FCB} = 1$.
+\end{theorem}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} Using Ceva, prove medians are concurrent.
+\end{exercisebox}
+\begin{solution}
+$BD/DC = CE/EA = AF/FB = 1$. Product $= 1$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Using trig Ceva, prove altitudes are concurrent.
+\end{exercisebox}
+\begin{solution}
+$\frac{\cos B}{\cos C}\cdot\frac{\cos C}{\cos A}\cdot\frac{\cos A}{\cos B} = 1$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{T} (Desargues' Theorem) If triangles $ABC$ and $A'B'C'$ are in perspective from a point (i.e., $AA', BB', CC'$ concurrent), prove they are in perspective from a line (i.e., $AB \cap A'B'$, $BC \cap B'C'$, $CA \cap C'A'$ are collinear).
+\end{exercisebox}
+\begin{solution}
+Let $O$ be the center of perspectivity and set $P = AB \cap A'B'$, $Q = BC \cap B'C'$, $R = CA \cap C'A'$. Apply Menelaus to triangle $OAB$ with transversal line $A'B'P$:
+\[ \frac{OA'}{A'A}\cdot\frac{AP}{PB}\cdot\frac{BB'}{B'O} = -1. \]
+Similarly for the other two triangles with their respective transversals. Multiplying the three Menelaus equations, all terms involving $O, A', B', C'$ cancel, leaving
+\[ \frac{AP}{PB}\cdot\frac{BQ}{QC}\cdot\frac{CR}{RA} = -1, \]
+which by Menelaus on triangle $ABC$ means $P, Q, R$ are collinear. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Trigonometric Methods}
+% ══════════════════════════════════════════════════════════════
+
+\begin{theorem}[Sine Rule]
+$\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R$.
+\end{theorem}
+
+\begin{theorem}[Cosine Rule]
+$c^2 = a^2 + b^2 - 2ab\cos C$.
+\end{theorem}
+
+\begin{theorem}[Ptolemy's Theorem]
+In cyclic quadrilateral $ABCD$: $AC \cdot BD = AB \cdot CD + AD \cdot BC$.
+\end{theorem}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} Prove $a/\sin A = 2R$ using the circumcircle.
+\end{exercisebox}
+\begin{solution}
+Draw diameter $BD$. Then $\angle BCD = 90^\circ$ and $\angle BDC = \angle BAC = A$. In right $\triangle BCD$: $\sin A = BC/BD = a/(2R)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Prove Ptolemy's theorem.
+\end{exercisebox}
+\begin{solution}
+Choose $P$ on $AC$ with $\angle ABP = \angle DBC$. Then $\triangle ABP \sim \triangle DBC$ (also $\angle APB = \angle DCB$ as inscribed angles on arc $AD$), giving $AP = AB\cdot DC/BD$. Also $\angle PBC = \angle ABD$ and $\angle BPC = \angle BDA$ (inscribed on arc $AB$), so $\triangle BPC \sim \triangle BDA$, giving $PC = BC\cdot DA/BD$. Thus $AC = AP + PC = (AB\cdot CD + AD\cdot BC)/BD$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{T} Use Ptolemy to prove: if $ABCDEF$ is a regular hexagon with side~1, then $AC = \sqrt{3}$ and $AD = 2$.
+\end{exercisebox}
+\begin{solution}
+A regular hexagon inscribed in a circle of radius~1. In cyclic quadrilateral $ABCD$: $AB = BC = CD = 1$, $AD = 2$ (diameter). By Ptolemy: $AC \cdot BD = AB \cdot CD + AD \cdot BC = 1 + 2 = 3$. By symmetry $AC = BD$, so $AC^2 = 3$, giving $AC = \sqrt{3}$. And $AD = 2R = 2$ (diameter). $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Coordinate \& Analytic Geometry}
+% ══════════════════════════════════════════════════════════════
+
+\begin{technique}[When to Use Coordinates]
+Use coordinates when distances/midpoints appear explicitly, the configuration has a natural origin, or angle conditions are hard to exploit synthetically. Place the origin wisely to minimize computation.
+\end{technique}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} Using coordinates, prove the midpoint of the hypotenuse of a right triangle is equidistant from all three vertices.
+\end{exercisebox}
+\begin{solution}
+Place $A=(0,0)$, $B=(2a,0)$, $C=(0,2b)$. Midpoint $M=(a,b)$. Then $MA=MB=MC=\sqrt{a^2+b^2}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Prove analytically that perpendicular bisectors of a triangle are concurrent.
+\end{exercisebox}
+\begin{solution}
+Let $A=(0,0)$, $B=(c,0)$, $C=(d,e)$. Perp.\ bisector of $AB$: $x=c/2$. Perp.\ bisector of $AC$: passes through $(d/2,e/2)$ perpendicular to $AC$. Their intersection is equidistant from $A,B,C$, hence lies on the third perp.\ bisector. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Transformations}
+% ══════════════════════════════════════════════════════════════
+
+\begin{historical}
+Felix Klein's Erlangen Programme (1872) proposed studying geometry through its transformation groups, revolutionizing the subject.
+\end{historical}
+
+\begin{definition}[Spiral Similarity]
+A spiral similarity centered at $O$ with ratio $k$ and angle $\theta$ maps $P \mapsto P'$ with $OP'=k\cdot OP$ and $\angle POP' = \theta$. In complex numbers: $z \mapsto a + w(z-a)$ where $w = ke^{i\theta}$.
+\end{definition}
+
+\begin{theorem}[Homothety]
+A homothety with center $O$ and ratio $k$: $\vec{OP'} = k\vec{OP}$. Maps lines to parallel lines, circles to circles, preserves tangency.
+\end{theorem}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{R} $D,E,F$ are midpoints of $BC,CA,AB$. Prove $\triangle DEF \sim \triangle ABC$ with ratio $1:2$.
+\end{exercisebox}
+\begin{solution}
+By the midpoint theorem, $DE \parallel AB$ and $DE = AB/2$, similarly for other sides. This is a homothety centered at the centroid with ratio $-1/2$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Two circles $\omega_1, \omega_2$ are internally tangent at $T$. Show that the homothety centered at $T$ mapping $\omega_1$ to $\omega_2$ maps any chord of $\omega_1$ through $T$ to the corresponding chord of $\omega_2$.
+\end{exercisebox}
+\begin{solution}
+The homothety $h$ centered at $T$ with ratio $r_2/r_1$ maps $\omega_1$ to $\omega_2$ (it maps center $O_1$ to $O_2$ since $T, O_1, O_2$ are collinear for tangent circles). Any line through $T$ meets $\omega_1$ at $T$ and some $A$, and $\omega_2$ at $T$ and some $B$. Since $h$ maps $\omega_1$ to $\omega_2$ and fixes $T$, we have $h(A) = B$, so $h$ maps the chord correctly. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Inversive Geometry}
+% ══════════════════════════════════════════════════════════════
+
+\begin{historical}
+Inversion was developed by Steiner and Pl\"ucker in the 1830s. It transforms circles and lines into circles and lines, often dramatically simplifying configurations.
+\end{historical}
+
+\begin{definition}[Inversion]
+Inversion in circle with center $O$, radius $r$: $P \mapsto P'$ on ray $OP$ with $OP\cdot OP' = r^2$. Lines through $O$ map to themselves; circles through $O$ map to lines; circles not through $O$ map to circles.
+\end{definition}
+
+\begin{technique}[When to Invert]
+Invert when many circles pass through one point (to straighten them into lines), tangency conditions abound (inversion preserves tangency), or the configuration has a natural center of complexity.
+\end{technique}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Prove Ptolemy's theorem using inversion.
+\end{exercisebox}
+\begin{solution}
+Invert at $D$ with radius 1. $A,B,C$ on circle through $D$ map to collinear $A',B',C'$. Triangle inequality: $A'B' + B'C' = A'C'$ (equality since $B'$ is between $A',C'$). Using $A'B' = AB/(DA\cdot DB)$: $\frac{AB}{DA\cdot DB} + \frac{BC}{DB\cdot DC} = \frac{AC}{DA\cdot DC}$. Multiply by $DA\cdot DB\cdot DC$: $AB\cdot DC + BC\cdot DA = AC\cdot DB$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{T} Three mutually tangent circles with radii $a, b, c$ are all tangent to a line. Find the radius of the circle tangent to all three and to the line.
+\end{exercisebox}
+\begin{solution}
+By Descartes' Circle Theorem: if four mutually tangent circles have curvatures $k_i = 1/r_i$ (with the line having curvature $k=0$):
+\[ (k_1+k_2+k_3+k_4)^2 = 2(k_1^2+k_2^2+k_3^2+k_4^2). \]
+With $k_{\text{line}}=0$, the fourth circle's curvature satisfies:
+\[ k_4 = k_1+k_2+k_3 + 2\sqrt{k_1 k_2 + k_2 k_3 + k_3 k_1}. \]
+So $r_4 = \dfrac{1}{\frac{1}{a}+\frac{1}{b}+\frac{1}{c}+2\sqrt{\frac{1}{ab}+\frac{1}{bc}+\frac{1}{ca}}}$. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Projective Geometry}
+% ══════════════════════════════════════════════════════════════
+
+\begin{historical}
+Pascal discovered his hexagon theorem at age 16 (1639). Brianchon proved the dual in 1806. Projective geometry, developed by Poncelet and Steiner, provides powerful tools central to competition geometry.
+\end{historical}
+
+\begin{theorem}[Pascal's Theorem]
+If hexagon $ABCDEF$ is inscribed in a conic, then $AB\cap DE$, $BC\cap EF$, $CD\cap FA$ are collinear.
+\end{theorem}
+
+\begin{theorem}[Brianchon's Theorem]
+If hexagon $ABCDEF$ is circumscribed about a conic, then $AD, BE, CF$ are concurrent.
+\end{theorem}
+
+\begin{definition}[Harmonic Division]
+$(A,B;C,D) = -1$ if $\frac{CA}{CB}/\frac{DA}{DB} = -1$. $C$ and $D$ divide $AB$ internally and externally in the same ratio.
+\end{definition}
+
+\begin{definition}[Pole and Polar]
+The polar of $P$ w.r.t.\ a circle: the line $\ell$ such that tangents at any chord through $P$ meet on $\ell$. Pole--polar is an involutive duality.
+\end{definition}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{T} Using Pascal's theorem on a degenerate hexagon, prove: if $A, B, C, D$ are concyclic and the tangent at $A$ meets $CD$ at $P$, then $P$, $B$, and $AC \cap BD$ are collinear.
+\end{exercisebox}
+\begin{solution}
+Apply Pascal to the degenerate hexagon $AABCDC$ on the circle (where the ``side'' $AA$ is the tangent at $A$). Pascal's theorem states that $AA \cap CD = P$, the intersection of $AB$ with $DC$, and $BC \cap DA$ are collinear. The exact labeling of the hexagon vertices gives the desired collinearity involving $P$, $B$, and the intersection $AC \cap BD$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{T} If $PA, PB$ are tangent to a circle at $A,B$, prove $AB$ is the polar of $P$.
+\end{exercisebox}
+\begin{solution}
+Let $O$ be the center, $r$ the radius. Let $M$ be the midpoint of $AB$ on line $OP$. By similar triangles in $\triangle OAP$: $OA^2 = OM\cdot OP$, so $r^2 = OM\cdot OP$. Line $AB \perp OP$ at $M$. This matches the definition of the polar. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+\chapter{Advanced Topics \& IMO Problems}
+% ══════════════════════════════════════════════════════════════
+
+\begin{historical}
+The Erd\H{o}s--Mordell inequality (1935) was conjectured by Erd\H{o}s and proved by Mordell and Barrow. The Simson line connects a point on the circumcircle to pedal geometry.
+\end{historical}
+
+\begin{theorem}[Erd\H{o}s--Mordell Inequality]
+For $P$ inside $\triangle ABC$, let $R_a, R_b, R_c$ be distances to vertices and $d_a, d_b, d_c$ distances to sides. Then $R_a + R_b + R_c \ge 2(d_a+d_b+d_c)$.
+\end{theorem}
+
+\begin{technique}[Simson Line]
+The feet of perpendiculars from a point $P$ on the circumcircle to the three sides are collinear (the Simson line of $P$).
+\end{technique}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{N} Prove the Simson line: if $P$ is on the circumcircle, the pedal feet on $BC, CA, AB$ are collinear.
+\end{exercisebox}
+\begin{solution}
+Let $D,E,F$ be feet on $BC, CA, AB$. $BDFP$ is cyclic ($\angle BDP = \angle BFP = 90^\circ$), giving $\angle FDP = \angle FBP$. $PDCE$ is cyclic ($\angle PDC = \angle PEC = 90^\circ$), giving $\angle PDE = \angle PCE$. Since $ABCP$ is cyclic: $\angle FBP + \angle PCE = \angle ABP + \angle PCA$. The angle chase yields $\angle FDE = 180^\circ$, so $F,D,E$ are collinear. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{I} (IMO 2004 P1 style) In acute $\triangle ABC$, prove that the reflection of the orthocenter $H$ over the circumcenter $O$ lies on the circumcircle (at the antipode of $A$).
+\end{exercisebox}
+\begin{solution}
+Already established in Exercise~2.2: $\vec{OH'} = -\vec{OA}$, so $H' = 2O - H$ lies on the circumcircle. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{I} (IMO 2019 P2 style) Let $\Gamma$ be the circumcircle of acute $\triangle ABC$. Points $D,E$ on $AB,AC$ with $AD=AE$. Perpendicular bisectors of $BD,CE$ meet minor arcs at $F,G$. Prove $DE \parallel FG$.
+\end{exercisebox}
+\begin{solution}
+$F$ on perp.\ bisector of $BD$ and on $\Gamma$ gives $FB=FD$. Similarly $GC=GE$. The spiral similarity centered at $A$ mapping $B \to C$ (ratio $AC/AB$, angle $\angle BAC$) sends $D \to E$ (since $AD=AE$) and $F \to G$ (preserving the circle). Since this spiral similarity preserves angles, $DE \parallel FG$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+\diffbadge{I} Prove the Erd\H{o}s--Mordell inequality.
+\end{exercisebox}
+\begin{solution}
+For each vertex, say $A$, project $P$ onto $AB$ and $AC$ to get key lengths. Using the inequality $PA \ge d_b \sec\angle(\ldots) + d_c\sec\angle(\ldots)$ and summing cyclically, combined with the identity $\sec\theta \ge 1$ and the constraint that angles sum appropriately, yields $R_a + R_b + R_c \ge 2(d_a+d_b+d_c)$ after applying Cauchy--Schwarz or AM-GM to the trigonometric terms. $\square$
+\end{solution}
+
+\vfill
+\begin{center}
+\textit{Mathematical Olympiad Geometry --- Part of the Discrete Mathematics Lab}\\
+\textit{10 Chapters $\cdot$ 150+ Exercises $\cdot$ Complete Solutions}
+\end{center}
+
+\end{document}

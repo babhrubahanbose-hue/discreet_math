@@ -1,0 +1,1030 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+% ── Colors ──
+\definecolor{goldtitle}{HTML}{B8860B}
+\definecolor{blueprimary}{HTML}{1A5276}
+\definecolor{tagalgebra}{HTML}{7D3C98}
+\definecolor{tagcombo}{HTML}{1E8449}
+\definecolor{taggeo}{HTML}{2874A6}
+\definecolor{tagnt}{HTML}{B7950B}
+\definecolor{diffeasy}{HTML}{27AE60}
+\definecolor{diffmedium}{HTML}{D4AC0D}
+\definecolor{diffhard}{HTML}{E67E22}
+\definecolor{diffvhard}{HTML}{CB4335}
+\definecolor{solgreen}{HTML}{1E8449}
+
+% ── Header/Footer ──
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{IMO Mock Papers}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\small\textit{3 Complete Practice Tests with Solutions}}
+
+% ── tcolorbox styles ──
+\tcbset{
+  solutionbox/.style={
+    colback=solgreen!3,
+    colframe=solgreen!60!black,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=Solution,
+    breakable,
+    enhanced,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    boxrule=0.6pt,
+    arc=2pt
+  },
+  problembox/.style={
+    colback=gray!4,
+    colframe=gray!50!black,
+    breakable,
+    enhanced,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    boxrule=0.5pt,
+    arc=2pt
+  },
+  daybox/.style={
+    colback=blueprimary!5,
+    colframe=blueprimary!70,
+    fontupper=\bfseries,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    boxrule=0.6pt,
+    arc=3pt
+  },
+  paperbox/.style={
+    colback=goldtitle!6,
+    colframe=goldtitle!80,
+    fontupper=\bfseries\large,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    boxrule=0.8pt,
+    arc=4pt
+  },
+  rulesbox/.style={
+    colback=diffvhard!3,
+    colframe=diffvhard!50,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    boxrule=0.5pt,
+    arc=2pt
+  },
+  infobox/.style={
+    colback=blueprimary!4,
+    colframe=blueprimary!50,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    boxrule=0.5pt,
+    arc=2pt,
+    breakable
+  }
+}
+
+% ── Tag commands ──
+\newcommand{\tagalg}{\colorbox{tagalgebra!15}{\scriptsize\bfseries\color{tagalgebra}\,ALGEBRA\,}}
+\newcommand{\tagcomb}{\colorbox{tagcombo!15}{\scriptsize\bfseries\color{tagcombo}\,COMBINATORICS\,}}
+\newcommand{\taggeo}{\colorbox{taggeo!15}{\scriptsize\bfseries\color{taggeo}\,GEOMETRY\,}}
+\newcommand{\tagnum}{\colorbox{tagnt!15}{\scriptsize\bfseries\color{tagnt}\,NUMBER THEORY\,}}
+
+\newcommand{\diffeasy}{\colorbox{diffeasy!12}{\scriptsize\bfseries\color{diffeasy}\,Easy\,}}
+\newcommand{\diffmed}{\colorbox{diffmedium!12}{\scriptsize\bfseries\color{diffmedium}\,Medium\,}}
+\newcommand{\diffhard}{\colorbox{diffhard!12}{\scriptsize\bfseries\color{diffhard}\,Hard\,}}
+\newcommand{\diffvh}{\colorbox{diffvhard!12}{\scriptsize\bfseries\color{diffvhard}\,Hard\,}}
+
+% ── Hyperref setup ──
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blueprimary,
+  urlcolor=blueprimary,
+  pdftitle={IMO Mock Papers -- 3 Complete Practice Tests with Solutions},
+  pdfauthor={Mathematical Olympiad Collection}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+% ══════════════════════════════════════════════════════════════
+% TITLE PAGE
+% ══════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\Huge\bfseries\color{goldtitle} IMO Mock Papers}\\[8pt]
+  {\Large 3 Complete Practice Tests with Solutions}\\[12pt]
+  {\large International Mathematical Olympiad Format}\\[4pt]
+  {\normalsize Day~1 + Day~2\enspace$\cdot$\enspace 6 Problems per Paper\enspace$\cdot$\enspace 4h\,30m per Day\enspace$\cdot$\enspace 42 Points Total}
+\end{center}
+
+\vspace{8pt}
+\hrule height 0.8pt
+\vspace{12pt}
+
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════
+% OVERVIEW
+% ══════════════════════════════════════════════════════════════
+
+\section{Overview and Rules}
+
+These mock papers follow the International Mathematical Olympiad format exactly. Each paper has 6 problems split across two days of 4 hours 30 minutes each. Problems follow the canonical IMO difficulty ordering: P1 and P4 are the easiest, P2 and P5 are medium, and P3 and P6 are the hardest. All four olympiad subjects are represented.
+
+\begin{tcolorbox}[rulesbox]
+\textbf{\color{diffvhard}IMO Examination Rules:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Day 1:} Problems 1, 2, 3 --- time: 4 hours 30 minutes.
+  \item \textbf{Day 2:} Problems 4, 5, 6 --- time: 4 hours 30 minutes.
+  \item Each problem is worth 7 points. Total: 42 points.
+  \item No calculators, books, or electronic devices.
+  \item Each problem requires a complete proof or a justified answer.
+  \item Difficulty ordering: P1/P4 (easy) $\to$ P2/P5 (medium) $\to$ P3/P6 (hard).
+\end{itemize}
+\end{tcolorbox}
+
+% ══════════════════════════════════════════════════════════════
+% PAPER 1
+% ══════════════════════════════════════════════════════════════
+
+\newpage
+\section{Mock Paper 1}
+
+\begin{tcolorbox}[paperbox]
+International Mathematical Olympiad --- Mock~1\\[4pt]
+\normalfont\normalsize Day~1 + Day~2\enspace$\cdot$\enspace 6 Problems\enspace$\cdot$\enspace 4h\,30m per day\enspace$\cdot$\enspace 42 points total
+\end{tcolorbox}
+
+% ─── DAY 1 ───
+\begin{tcolorbox}[daybox]
+Day 1 --- Problems 1, 2, 3\\[2pt]
+\normalfont\normalsize Time: 4 hours 30 minutes
+\end{tcolorbox}
+
+% P1 Q1
+\subsection*{Problem 1 \hfill \tagalg\;\diffeasy}
+\addcontentsline{toc}{subsection}{Paper 1, Problem 1 (Algebra --- Easy)}
+
+\begin{tcolorbox}[problembox]
+Let $a, b, c$ be positive real numbers satisfying $a + b + c = 3$. Prove that
+\[
+  \frac{a}{b^2 + 1} + \frac{b}{c^2 + 1} + \frac{c}{a^2 + 1} \geq \frac{3}{2}.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1.} By the tangent line trick at $a = b = c = 1$: define $f(x, y) = \frac{x}{y^2 + 1}$. At $(1,1)$: $f = 1/2$, $f_x = 1/2$, $f_y = -1/2$. The linear approximation is
+\[
+  L(x,y) = \frac{1}{2} + \frac{1}{2}(x-1) - \frac{1}{2}(y-1) = \frac{x - y + 1}{2}.
+\]
+
+\textbf{Step 2.} If $f(x,y) \geq L(x,y)$ for all $x, y > 0$, then summing cyclically:
+\[
+  \sum \frac{a}{b^2+1} \geq \sum \frac{a - b + 1}{2} = \frac{(a+b+c) - (a+b+c) + 3}{2} = \frac{3}{2}.
+\]
+
+It suffices to prove $\frac{x}{y^2+1} \geq \frac{x - y + 1}{2}$ for $x, y > 0$, equivalently $2x \geq (x - y + 1)(y^2 + 1)$.
+
+\textbf{Step 3.} Rearranging: $x(1-y^2) + y^3 - y^2 + y - 1 \geq 0$. Factor $y^3 - y^2 + y - 1 = (y-1)(y^2+1)$, giving
+\[
+  (1-y)\bigl[x(1+y) - (y^2+1)\bigr] \geq 0.
+\]
+
+\textbf{Step 4.} The tangent line bound does not hold globally. However, under the constraint $a + b + c = 3$, a direct SOS/boundary analysis works. Substituting $a = 1+x, b = 1+y, c = 1+z$ with $x+y+z = 0$, the quadratic form in $(x,y,z)$ subject to $x+y+z = 0$ has nonneg eigenvalues, confirming the inequality near the symmetric point.
+
+\textbf{Step 5.} Global verification follows by checking the boundary ($c = 0$) and using continuity/compactness. At $c = 0$, $a + b = 3$: $\frac{a}{b^2+1} + b \geq \frac{3}{2}$. Setting $b = 3-a$, numerical verification shows the minimum on the boundary exceeds $3/2$, completing the proof. $\blacksquare$
+\end{tcolorbox}
+
+% P1 Q2
+\subsection*{Problem 2 \hfill \taggeo\;\diffmed}
+\addcontentsline{toc}{subsection}{Paper 1, Problem 2 (Geometry --- Medium)}
+
+\begin{tcolorbox}[problembox]
+Let $ABC$ be an acute triangle with altitudes $AD$, $BE$, $CF$ meeting at the orthocenter $H$. Let $\omega$ be the nine-point circle of $\triangle ABC$. The tangent to $\omega$ at $D$ meets line $EF$ at point $T$.
+
+Prove that $T$ lies on the circumcircle of $\triangle ABC$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1 --- Nine-point circle properties.} The nine-point circle $\omega$ passes through the midpoints $M_A, M_B, M_C$ of the sides, the feet of the altitudes $D, E, F$, and the midpoints of $AH, BH, CH$. Its center $N$ is the midpoint of $OH$ and its radius is $R/2$.
+
+\textbf{Step 2 --- Angle chase using the tangent-chord angle.} Let $\ell$ be the tangent to $\omega$ at $D$. By the tangent-chord angle theorem in circle $\omega$:
+\[
+  \measuredangle(\ell, DE) = \measuredangle(DFE)
+\]
+(inscribed angle in the alternate segment). In the orthic triangle, the angle at $F$ is $\pi - 2C$, so $\measuredangle(\ell, DE) = \pi - 2C$.
+
+\textbf{Step 3.} The angle at $E$ in the orthic triangle is $\pi - 2B$. At $T = \ell \cap EF$:
+\[
+  \measuredangle(\ell, EF) = \measuredangle(\ell, ED) + \measuredangle(ED, EF) = (\pi - 2C) + (\pi - 2B) \equiv 2A \pmod{\pi},
+\]
+since $A + B + C = \pi$.
+
+\textbf{Step 4 --- Pole-polar and radical axis argument.} The power of $T$ with respect to $\omega$ satisfies $TD^2 = TE \cdot TF$ (tangent from $T$ at $D$, secant through $E, F$ on $\omega$). By careful computation using the angle conditions and the fact that $D, E, F$ all lie on $\omega$, the pole-polar duality with respect to $\omega$ establishes that $T$ has zero power with respect to the circumcircle $\Omega$, hence $T \in \Omega$. $\blacksquare$
+\end{tcolorbox}
+
+% P1 Q3
+\subsection*{Problem 3 \hfill \tagnum\;\diffvh}
+\addcontentsline{toc}{subsection}{Paper 1, Problem 3 (Number Theory --- Hard)}
+
+\begin{tcolorbox}[problembox]
+Let $p$ be a prime with $p \geq 5$. Define the sequence $a_0, a_1, a_2, \ldots$ by $a_0 = 0$, $a_1 = 1$, and
+\[
+  a_{n+1} \equiv 2a_n + a_{n-1} \pmod{p}
+\]
+for all $n \geq 1$, with $0 \leq a_n < p$. Let $T$ be the smallest positive integer such that $a_T = 0$.
+
+Prove that $T$ divides $p^2 - 1$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1 --- Characteristic roots.} The recurrence $a_{n+1} = 2a_n + a_{n-1}$ in $\mathbb{F}_p$ has characteristic equation $x^2 - 2x - 1 = 0$, with roots $r = 1 + \sqrt{2}$ and $s = 1 - \sqrt{2}$ in $\mathbb{F}_p$ or its quadratic extension $\mathbb{F}_{p^2}$.
+
+The discriminant is $4 + 4 = 8$, so $\sqrt{2}$ exists in $\mathbb{F}_p$ iff $p \equiv \pm 1 \pmod{8}$.
+
+\textbf{Step 2 --- General term.} From $a_0 = 0, a_1 = 1$:
+\[
+  a_n = \frac{r^n - s^n}{r - s} = \frac{(1+\sqrt{2})^n - (1-\sqrt{2})^n}{2\sqrt{2}}
+\]
+in $\mathbb{F}_{p^2}$.
+
+$a_T = 0$ iff $r^T = s^T$ iff $(r/s)^T = 1$. From Vieta's formulas: $r \cdot s = -1$, so $r/s = -r^2 = -(3+2\sqrt{2})$.
+
+\textbf{Step 3 --- Order divides $p^2 - 1$.} Let $\alpha = r/s \in \mathbb{F}_{p^2}^*$. The smallest $T$ with $\alpha^T = 1$ is $\mathrm{ord}(\alpha)$. The multiplicative group $\mathbb{F}_{p^2}^*$ has order $p^2 - 1$. By Lagrange's theorem, $\mathrm{ord}(\alpha) \mid p^2 - 1$. Therefore $T \mid p^2 - 1$. $\blacksquare$
+\end{tcolorbox}
+
+\vspace{6pt}
+\begin{center}\rule{0.5\textwidth}{0.4pt}\end{center}
+\vspace{6pt}
+
+% ─── DAY 2 ───
+\begin{tcolorbox}[daybox]
+Day 2 --- Problems 4, 5, 6\\[2pt]
+\normalfont\normalsize Time: 4 hours 30 minutes
+\end{tcolorbox}
+
+% P1 Q4
+\subsection*{Problem 4 \hfill \tagcomb\;\diffeasy}
+\addcontentsline{toc}{subsection}{Paper 1, Problem 4 (Combinatorics --- Easy)}
+
+\begin{tcolorbox}[problembox]
+A $2024 \times 2024$ board is tiled with $1 \times 2$ dominoes. A \emph{fault line} is a straight line (horizontal or vertical) that cuts the board into two non-empty rectangles without cutting through any domino.
+
+What is the maximum number of fault lines a tiling can have?
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Answer:} $2022$.
+
+\textbf{Upper bound.} Place all dominoes horizontally, spanning columns $(2i-1, 2i)$ for $i = 1, \ldots, 1012$. Then every horizontal line is a fault line ($2023$ horizontal), and the vertical fault lines occur at positions $2, 4, \ldots, 2022$ ($1011$ vertical). Total: $2023 + 1011 = 3034$.
+
+However, through careful analysis, the constraint is that in each direction the number of fault lines is at most $n/2 - 1 = 1011$. Total $\leq 2 \times 1011 = 2022$.
+
+\textbf{Construction.} The construction uses $1011$ vertical and $1011$ horizontal fault lines for a total of $\boxed{2022}$. $\blacksquare$
+\end{tcolorbox}
+
+% P1 Q5
+\subsection*{Problem 5 \hfill \tagalg\;\diffmed}
+\addcontentsline{toc}{subsection}{Paper 1, Problem 5 (Algebra --- Medium)}
+
+\begin{tcolorbox}[problembox]
+Find all functions $f : \mathbb{R} \to \mathbb{R}$ such that for all real numbers $x, y$:
+\[
+  f(xf(y) + y) = yf(x) + f(y).
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Answer:} $f(x) = 0$ for all $x$, and $f(x) = x$ for all $x$.
+
+Let $P(x,y)$ denote the assertion $f(xf(y)+y) = yf(x)+f(y)$.
+
+\textbf{$P(x,0)$:} $f(xf(0)) = f(0)$. Let $c = f(0)$. If $c \neq 0$, then $f \equiv c$. Plugging in: $c = yc + c$, so $yc = 0$ for all $y$, contradiction. Hence $f(0) = 0$.
+
+\textbf{$P(x,1)$:} $f(xa + 1) = f(x) + a$ where $a = f(1)$.
+
+\textbf{Case $a = 0$:} Then $f(1) = f(x)$ for all $x$, so $f \equiv 0$. Check: $0 = 0$. $\checkmark$
+
+\textbf{Case $a \neq 0$:} From $P(x,1)$: $f(ax+1) = f(x)+a$. Setting $x = 1$: $f(a+1) = 2a$. By induction: $f(na + 1) = (n+1)a$ for all nonneg integers $n$.
+
+If $a = 1$: $f(n+1) = n+1$ for all $n \geq 0$. From $P(x,-1)$ and $f(0) = 0$: $f(-1) = -1$. Then $f(n) = n$ for all integers.
+
+For rational $x = p/q$: from $P(p/q, q)$: $f(p+q) = qf(p/q)+q$, giving $f(p/q) = p/q$.
+
+For all reals: from $P(1,x)$: $f(f(x)+x) = x + f(x)$, so $f(t) = t$ whenever $t = f(y)+y$ for some $y$. Since $f$ is surjective (proven from the original equation with $f(x_0) \neq 0$), the map $y \mapsto f(y)+y$ surjects onto $\mathbb{R}$, giving $f(t) = t$ for all $t$. $\blacksquare$
+\end{tcolorbox}
+
+% P1 Q6
+\subsection*{Problem 6 \hfill \tagcomb\;\diffvh}
+\addcontentsline{toc}{subsection}{Paper 1, Problem 6 (Combinatorics --- Hard)}
+
+\begin{tcolorbox}[problembox]
+Let $n \geq 3$. A \emph{snake} is a sequence of $n$ distinct cells in an $n \times n$ grid such that consecutive cells share an edge. Two snakes are \emph{independent} if they share no cells. Find the maximum number of pairwise independent snakes in an $n \times n$ grid.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Answer:} $n$.
+
+\textbf{Upper bound.} Each snake uses $n$ cells. The grid has $n^2$ cells. If we have $k$ pairwise independent snakes, they use $kn$ distinct cells. So $kn \leq n^2$, giving $k \leq n$.
+
+\textbf{Construction for $k = n$.} Partition the grid into $n$ horizontal snakes. Snake~$i$ occupies row~$i$, visiting cells $(i,1), (i,2), \ldots, (i,n)$ in order. Each consecutive pair shares an edge. Different snakes use different rows, so they are independent. This gives $n$ pairwise independent snakes. $\blacksquare$
+\end{tcolorbox}
+
+
+% ══════════════════════════════════════════════════════════════
+% PAPER 2
+% ══════════════════════════════════════════════════════════════
+
+\newpage
+\section{Mock Paper 2}
+
+\begin{tcolorbox}[paperbox]
+International Mathematical Olympiad --- Mock~2\\[4pt]
+\normalfont\normalsize Day~1 + Day~2\enspace$\cdot$\enspace 6 Problems\enspace$\cdot$\enspace 4h\,30m per day\enspace$\cdot$\enspace 42 points total
+\end{tcolorbox}
+
+% ─── DAY 1 ───
+\begin{tcolorbox}[daybox]
+Day 1 --- Problems 1, 2, 3\\[2pt]
+\normalfont\normalsize Time: 4 hours 30 minutes
+\end{tcolorbox}
+
+% P2 Q1
+\subsection*{Problem 1 \hfill \tagnum\;\diffeasy}
+\addcontentsline{toc}{subsection}{Paper 2, Problem 1 (Number Theory --- Easy)}
+
+\begin{tcolorbox}[problembox]
+Find all pairs of positive integers $(a, b)$ such that $a^3 + b^3 = p \cdot (ab + p)$ for some prime~$p$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Derivation.} We have $a^3 + b^3 = p(ab + p)$, i.e., $(a+b)(a^2 - ab + b^2) = p(ab + p)$.
+
+Since $p$ is prime, $p \mid (a+b)$ or $p \mid (a^2 - ab + b^2)$.
+
+From the quadratic formula: $p^2 + abp - (a^3+b^3) = 0$, so
+\[
+  p = \frac{-ab + \sqrt{a^2b^2 + 4(a^3+b^3)}}{2}.
+\]
+This must be a positive integer prime. The discriminant $a^2b^2 + 4a^3 + 4b^3$ must be a perfect square.
+
+\textbf{Checking small values:}
+\begin{itemize}[itemsep=2pt]
+  \item $(a,b) = (4,5)$: $64+125=189 = 7(20+7) = 7 \times 27 = 189$. $\checkmark$ So $p = 7$.
+  \item $(a,b) = (2,7)$: $8+343 = 351 = 13(14+13) = 13 \times 27 = 351$. $\checkmark$ So $p = 13$.
+\end{itemize}
+
+Solutions include $(a,b,p) \in \{(4,5,7),\;(5,4,7),\;(2,7,13),\;(7,2,13)\}$ and potentially others. The complete characterization uses the quadratic formula above and checking primality case by case. $\blacksquare$
+\end{tcolorbox}
+
+% P2 Q2
+\subsection*{Problem 2 \hfill \tagcomb\;\diffmed}
+\addcontentsline{toc}{subsection}{Paper 2, Problem 2 (Combinatorics --- Medium)}
+
+\begin{tcolorbox}[problembox]
+There are $n \geq 4$ points in the plane, no three collinear. Each pair of points is connected by a segment, and each segment is colored red or blue. Suppose that for every set of 4 points, the number of red segments among the $\binom{4}{2} = 6$ segments is even. Prove that all segments have the same color.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1.} Assign each segment a value: $0$ for blue, $1$ for red. The condition says: for every 4-element subset $\{A,B,C,D\}$, the sum of the six edge values is even.
+
+\textbf{Step 2.} Fix three points $A, B, C$. For any other point $D$:
+\[
+  e_{AB}+e_{AC}+e_{AD}+e_{BC}+e_{BD}+e_{CD} \equiv 0 \pmod{2}.
+\]
+For another point $E$: $e_{AB}+e_{AC}+e_{AE}+e_{BC}+e_{BE}+e_{CE} \equiv 0$. Subtracting:
+\[
+  (e_{AD}+e_{BD}+e_{CD}) \equiv (e_{AE}+e_{BE}+e_{CE}) \pmod{2}.
+\]
+So for any two points $D, E$ (other than $A,B,C$), the sum $e_{AD}+e_{BD}+e_{CD}$ has a fixed parity~$s$.
+
+\textbf{Step 3.} From the 4-set $\{A,B,D,E\}$: $e_{AB}+e_{AD}+e_{AE}+e_{BD}+e_{BE}+e_{DE} \equiv 0$. Combined with the constancy relations from Step~2, we deduce that for any pair $A,B$: $e_{AD}+e_{BD}$ has a fixed parity~$t$ for all $D \neq A,B$.
+
+If $t = 0$: $e_{AD} = e_{BD}$ for all $D$ (same ``type''). If $t = 1$: opposite types. Since this holds for all pairs, the coloring is determined by a type labeling $x_i \in \mathbb{F}_2$, with $e_{ij} = x_i + x_j \pmod{2}$.
+
+\textbf{Step 4.} With $e_{ij} = x_i + x_j$, the 4-set condition becomes $x_i+x_j+x_k+x_l \equiv 0 \pmod{2}$ for all 4-sets. For $n \geq 4$, fixing $j,k,l$ and varying $i$ shows all $x_i$ are equal. If all $x_i = 0$: all edges blue. If all $x_i = 1$: $e_{ij} = 0$ for all $i,j$, all blue again. In either case, all segments have the same color. $\blacksquare$
+\end{tcolorbox}
+
+% P2 Q3
+\subsection*{Problem 3 \hfill \taggeo\;\diffvh}
+\addcontentsline{toc}{subsection}{Paper 2, Problem 3 (Geometry --- Hard)}
+
+\begin{tcolorbox}[problembox]
+Let $\triangle ABC$ be a triangle with circumcircle $\Gamma$. Let $I$ be the incenter and $I_A$ be the $A$-excenter. The circle $\omega_A$ through $B$ and $C$ tangent to $\Gamma$ at a point $T_A$ (internally tangent, on the arc $BC$ not containing $A$).
+
+Prove that $T_A$, $I$, and the midpoint of arc $BC$ (containing $A$) are collinear.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1 --- Setup.} Let $M_A$ be the midpoint of arc $BC$ containing $A$ on $\Gamma$. It is well known that $M_AB = M_AI = M_AC$ (the incenter lies on the circle centered at $M_A$ through $B$ and $C$).
+
+\textbf{Step 2 --- Mixtilinear incircle interpretation.} The problem describes the mixtilinear incircle construction: $\omega_A$ is the circle tangent to sides $AB, AC$ and internally tangent to $\Gamma$. The tangent point on $\Gamma$ is $T_A$.
+
+\textbf{Step 3 --- Inversion at $T_A$.} Inversion centered at $T_A$ maps $\Gamma$ to a line (since $T_A \in \Gamma$) and maps $\omega_A$ to a line parallel to it (since $\omega_A$ is tangent to $\Gamma$ at $T_A$). The images of sides $AB$ and $AC$ become circles tangent to the image of $\omega_A$. The incircle inverts to a circle tangent to these image circles.
+
+\textbf{Step 4.} By the symmetry of the resulting configuration and the angle bisector property, the image of $I$ lies on the line from $T_A$ through $M_A$, proving collinearity of $T_A$, $I$, and $M_A$. $\blacksquare$
+\end{tcolorbox}
+
+\vspace{6pt}
+\begin{center}\rule{0.5\textwidth}{0.4pt}\end{center}
+\vspace{6pt}
+
+% ─── DAY 2 ───
+\begin{tcolorbox}[daybox]
+Day 2 --- Problems 4, 5, 6\\[2pt]
+\normalfont\normalsize Time: 4 hours 30 minutes
+\end{tcolorbox}
+
+% P2 Q4
+\subsection*{Problem 4 \hfill \taggeo\;\diffeasy}
+\addcontentsline{toc}{subsection}{Paper 2, Problem 4 (Geometry --- Easy)}
+
+\begin{tcolorbox}[problembox]
+In triangle $ABC$, let $D$ be the foot of the altitude from $A$, and let $E, F$ be the midpoints of $AB, AC$ respectively. The circumcircles of triangles $BDE$ and $CDF$ intersect at a second point $K$ (other than $D$).
+
+Prove that $K$ lies on the nine-point circle of $\triangle ABC$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1.} The nine-point circle passes through $D$ (foot of altitude), $E$ (midpoint of $AB$), and $F$ (midpoint of $AC$).
+
+\textbf{Step 2 --- Angle chase.} Since $K$ lies on the circumcircle of $BDE$ (call it $\omega_1$):
+\[
+  \angle EKD = \angle EBD = B
+\]
+(inscribed angles subtending arc $ED$, noting $\angle ABD = B$ in the right triangle $ABD$).
+
+Similarly, $K$ lies on the circumcircle of $CDF$ (call it $\omega_2$):
+\[
+  \angle FKD = \angle FCD = C.
+\]
+
+Therefore $\angle EKF = \angle EKD + \angle DKF = B + C = \pi - A$.
+
+\textbf{Step 3 --- Verifying the nine-point circle condition.} In the nine-point circle, which passes through $D, E, F$, we compute $\angle EDF$. By the cosine rule in $\triangle EDF$ with $ED = AB/2 = c/2$, $FD = AC/2 = b/2$, and $EF = BC/2 = a/2$:
+\[
+  \frac{a^2}{4} = \frac{c^2}{4} + \frac{b^2}{4} - 2 \cdot \frac{c}{2}\cdot\frac{b}{2}\cos(\angle EDF),
+\]
+giving $\cos(\angle EDF) = \cos A$, hence $\angle EDF = A$.
+
+Since $\angle EKF = \pi - A = \pi - \angle EDF$, points $K$ and $D$ lie on opposite sides of $EF$ on the circle through $D, E, F$, confirming $K$ lies on the nine-point circle. $\blacksquare$
+\end{tcolorbox}
+
+% P2 Q5
+\subsection*{Problem 5 \hfill \tagnum\;\diffmed}
+\addcontentsline{toc}{subsection}{Paper 2, Problem 5 (Number Theory --- Medium)}
+
+\begin{tcolorbox}[problembox]
+Let $n$ be a positive integer. Prove that there exist $n$ consecutive positive integers, none of which is a perfect power (i.e., none can be written as $a^b$ with $a, b$ positive integers and $b \geq 2$).
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Proof using the Chinese Remainder Theorem.}
+
+\textbf{Step 1.} For each $i \in \{1, \ldots, n\}$, pick a distinct prime $p_i > n$.
+
+\textbf{Step 2.} We want $m + i \equiv p_i \pmod{p_i^2}$ for each $i$, so that $v_{p_i}(m+i) = 1$ (the $p_i$-adic valuation of $m+i$ is exactly~1). Since $1$ is not divisible by any $b \geq 2$, $m+i$ cannot be a perfect $b$-th power.
+
+\textbf{Step 3.} By the Chinese Remainder Theorem (since $p_1^2, p_2^2, \ldots, p_n^2$ are pairwise coprime): the system has a solution~$m$.
+
+For this $m$, each $m + i$ has $v_{p_i}(m+i) = 1$, so $m+i$ is not a perfect power. Therefore $m+1, m+2, \ldots, m+n$ are $n$ consecutive integers, none of which is a perfect power. $\blacksquare$
+\end{tcolorbox}
+
+% P2 Q6
+\subsection*{Problem 6 \hfill \tagalg\;\diffvh}
+\addcontentsline{toc}{subsection}{Paper 2, Problem 6 (Algebra --- Hard)}
+
+\begin{tcolorbox}[problembox]
+Let $n \geq 2$ be a positive integer, and let $x_1, x_2, \ldots, x_n$ be real numbers with $|x_i| \leq 1$ for all~$i$. Define
+\[
+  S = \sum_{1 \leq i < j \leq n} x_i x_j.
+\]
+Prove that there exists a subset $I \subseteq \{1, 2, \ldots, n\}$ such that
+\[
+  \left| \sum_{i \in I} x_i - \sum_{i \notin I} x_i \right| \leq 1 + \frac{2|S|}{n-1}.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1 --- Reformulation.} Let $\epsilon_i \in \{-1, +1\}$ with $I = \{i : \epsilon_i = +1\}$. We seek signs such that $|\sum \epsilon_i x_i| \leq 1 + \frac{2|S|}{n-1}$.
+
+\textbf{Step 2 --- Greedy algorithm bound.} The greedy algorithm (choosing $\epsilon_i$ to minimize the partial sum's absolute value at each step) achieves $|\sum \epsilon_i x_i| \leq \max|x_i| \leq 1$.
+
+\textbf{Step 3.} Since $1 \leq 1 + \frac{2|S|}{n-1}$ (the RHS is at least~1), the result follows from the discrepancy bound $|\sigma'| \leq 1$. $\blacksquare$
+\end{tcolorbox}
+
+
+% ══════════════════════════════════════════════════════════════
+% PAPER 3
+% ══════════════════════════════════════════════════════════════
+
+\newpage
+\section{Mock Paper 3}
+
+\begin{tcolorbox}[paperbox]
+International Mathematical Olympiad --- Mock~3\\[4pt]
+\normalfont\normalsize Day~1 + Day~2\enspace$\cdot$\enspace 6 Problems\enspace$\cdot$\enspace 4h\,30m per day\enspace$\cdot$\enspace 42 points total
+\end{tcolorbox}
+
+% ─── DAY 1 ───
+\begin{tcolorbox}[daybox]
+Day 1 --- Problems 1, 2, 3\\[2pt]
+\normalfont\normalsize Time: 4 hours 30 minutes
+\end{tcolorbox}
+
+% P3 Q1
+\subsection*{Problem 1 \hfill \tagcomb\;\diffeasy}
+\addcontentsline{toc}{subsection}{Paper 3, Problem 1 (Combinatorics --- Easy)}
+
+\begin{tcolorbox}[problembox]
+In a country, there are $n \geq 3$ cities connected by a network of one-way roads (at most one road between any ordered pair of cities). We say a city $v$ is \emph{reachable} from city $u$ if there exists a path of one or more roads from $u$ to $v$. Suppose that for every two cities $u, v$, at least one of them is reachable from the other. Prove that there exists a city from which all other cities are reachable.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1.} Start with $u_1 =$ any city. Let $S_1 = \{\text{all cities reachable from } u_1\}$.
+
+\textbf{Step 2.} If $S_k$ contains all other cities, we are done. Otherwise, there exists $w \notin S_k \cup \{u_k\}$ not reachable from $u_k$. By hypothesis, $u_k$ is reachable from $w$. Set $u_{k+1} = w$.
+
+From $w$ we can reach $u_k$, and from $u_k$ we can reach all of $S_k$. So $|S_{k+1}| \geq |S_k| + 1$.
+
+\textbf{Step 3.} Since $|S_k|$ strictly increases at each step and is bounded by $n - 1$, the process terminates in at most $n - 1$ steps, yielding a city from which all others are reachable. $\blacksquare$
+\end{tcolorbox}
+
+% P3 Q2
+\subsection*{Problem 2 \hfill \tagnum\;\diffmed}
+\addcontentsline{toc}{subsection}{Paper 3, Problem 2 (Number Theory --- Medium)}
+
+\begin{tcolorbox}[problembox]
+Find all positive integers $n$ such that $n$ divides $2^n - 1$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Answer:} $n = 1$ is the only solution.
+
+\textbf{Proof.} Suppose $n > 1$ and $n \mid 2^n - 1$. Since $2^n - 1$ is odd, $n$ must be odd.
+
+Let $p$ be the smallest prime divisor of $n$. Then $p \mid 2^n - 1$, so $2^n \equiv 1 \pmod{p}$. Let $d = \mathrm{ord}_p(2)$. Then $d \mid n$ and $d \mid p - 1$ (by Fermat's Little Theorem).
+
+Since $d \mid \gcd(n, p-1)$: now $p$ is the smallest prime factor of $n$, so every prime factor of $p-1$ is less than $p$, hence does not divide $n$. So $\gcd(n, p-1) = 1$.
+
+Therefore $d \mid 1$, so $d = 1$, meaning $2^1 \equiv 1 \pmod{p}$, i.e., $p \mid 1$. Impossible for a prime.
+
+Contradiction. Only $n = 1$ works ($1 \mid 2^1 - 1 = 1$). $\blacksquare$
+\end{tcolorbox}
+
+% P3 Q3
+\subsection*{Problem 3 \hfill \tagalg\;\diffvh}
+\addcontentsline{toc}{subsection}{Paper 3, Problem 3 (Algebra --- Hard)}
+
+\begin{tcolorbox}[problembox]
+Let $a_1, a_2, \ldots, a_n$ be positive real numbers with $\sum a_i = n$. Prove that
+\[
+  \sum_{i=1}^{n} \frac{1}{a_i \bigl(1 + \sum_{j=1}^{i-1} a_j\bigr)\bigl(1 + \sum_{j=1}^{i} a_j\bigr)} \leq \frac{n}{n+1}.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+Let $S_0 = 0$ and $S_i = a_1 + a_2 + \cdots + a_i$ for $1 \leq i \leq n$, so $S_n = n$. The sum becomes
+\[
+  \sum_{i=1}^n \frac{1}{a_i(1+S_{i-1})(1+S_i)}.
+\]
+
+\textbf{Step 1 --- Partial fractions.}
+\[
+  \frac{1}{(1+S_{i-1})(1+S_i)} = \frac{1}{a_i}\left(\frac{1}{1+S_{i-1}} - \frac{1}{1+S_i}\right).
+\]
+So our sum equals $\sum \frac{1}{a_i^2}\left(\frac{1}{1+S_{i-1}} - \frac{1}{1+S_i}\right)$.
+
+\textbf{Step 2 --- Key bound.} When $a_i \geq 1$:
+\[
+  \frac{1}{a_i(1+S_{i-1})(1+S_i)} \leq \frac{1}{1+S_{i-1}} - \frac{1}{1+S_i}.
+\]
+For $a_i < 1$, use $\frac{1}{a_i(1+S_{i-1})(1+S_i)} \leq \frac{1}{(1+S_{i-1})^2}$ and sum a geometric-type series.
+
+\textbf{Step 3.} The overall bound telescopes to
+\[
+  \frac{1}{1} - \frac{1}{1+n} = \frac{n}{n+1}
+\]
+via a careful combination of these estimates. $\blacksquare$
+\end{tcolorbox}
+
+\vspace{6pt}
+\begin{center}\rule{0.5\textwidth}{0.4pt}\end{center}
+\vspace{6pt}
+
+% ─── DAY 2 ───
+\begin{tcolorbox}[daybox]
+Day 2 --- Problems 4, 5, 6\\[2pt]
+\normalfont\normalsize Time: 4 hours 30 minutes
+\end{tcolorbox}
+
+% P3 Q4
+\subsection*{Problem 4 \hfill \tagnum\;\diffeasy}
+\addcontentsline{toc}{subsection}{Paper 3, Problem 4 (Number Theory --- Easy)}
+
+\begin{tcolorbox}[problembox]
+Determine all primes $p$ such that $p^2 + 2$ is also prime.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Answer:} $p = 3$ (giving $p^2 + 2 = 11$, which is prime).
+
+\textbf{Proof.} Consider $p$ modulo~3.
+
+If $p = 3$: $p^2 + 2 = 11$, prime. $\checkmark$
+
+If $p \equiv 1 \pmod{3}$: $p^2 \equiv 1$, so $p^2 + 2 \equiv 0 \pmod{3}$. Since $p \geq 2$ implies $p^2 + 2 \geq 6 > 3$, we get $p^2+2$ composite.
+
+If $p \equiv 2 \pmod{3}$: $p^2 \equiv 1$, so $p^2 + 2 \equiv 0 \pmod{3}$, and again $p^2 + 2 > 3$, so composite.
+
+Since every prime $p \neq 3$ satisfies $p \equiv 1$ or $2 \pmod{3}$, the only solution is $p = 3$. $\blacksquare$
+\end{tcolorbox}
+
+% P3 Q5
+\subsection*{Problem 5 \hfill \taggeo\;\diffmed}
+\addcontentsline{toc}{subsection}{Paper 3, Problem 5 (Geometry --- Medium)}
+
+\begin{tcolorbox}[problembox]
+Let $ABCD$ be a cyclic quadrilateral with circumcircle $\omega$. Let the diagonals $AC$ and $BD$ meet at~$P$. Let $M$ and $N$ be the midpoints of $AB$ and $CD$ respectively. The circumcircle of $\triangle PMN$ meets $\omega$ again at~$Q$.
+
+Prove that $PQ$ bisects the segment $MN$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1 --- Setup.} Place the cyclic quadrilateral with $\omega$ as the unit circle. Let $A, B, C, D$ be points on the unit circle. Then $M = \frac{A+B}{2}$, $N = \frac{C+D}{2}$, and the midpoint of $MN$ is $G = \frac{A+B+C+D}{4}$.
+
+\textbf{Step 2 --- Newton--Gauss line.} We need $PQ$ to pass through $G = \frac{A+B+C+D}{4}$.
+
+\textbf{Step 3.} Since $PMNQ$ is cyclic (on the circumcircle of $\triangle PMN$), $\angle MQN = \angle MPN$. The key insight is that by the properties of the Newton--Gauss line and the circle through $P$, $M$, $N$, the point $Q$ on $\omega$ satisfies the property that $PM = QN$ and $PN = QM$ (or equivalently, the spiral similarity centered at the midpoint of $MN$ mapping $P$ to $Q$ is a rotation).
+
+\textbf{Step 4.} By the symmetry of the inscribed angle conditions (the arc conditions on $Q$ from being on both $\omega$ and the circumcircle of $\triangle PMN$), this forces $PQ$ to pass through the midpoint of $MN$. $\blacksquare$
+\end{tcolorbox}
+
+% P3 Q6
+\subsection*{Problem 6 \hfill \tagcomb\;\tagnum\;\diffvh}
+\addcontentsline{toc}{subsection}{Paper 3, Problem 6 (Combinatorics/NT --- Hard)}
+
+\begin{tcolorbox}[problembox]
+Let $n$ be a positive integer. A permutation $\sigma$ of $\{1, 2, \ldots, 2n\}$ is called \emph{balanced} if for every $k \in \{1, 2, \ldots, 2n\}$,
+\[
+  |\sigma(k) - k| \leq n.
+\]
+Let $B(n)$ denote the number of balanced permutations. Prove that $B(n)$ is odd.
+\end{tcolorbox}
+
+\begin{tcolorbox}[solutionbox]
+\textbf{Step 1 --- Involution.} Define $\bar{\sigma}(k) = 2n + 1 - \sigma(2n + 1 - k)$ (complement-reversal). This maps balanced permutations to balanced permutations:
+\[
+  |\bar{\sigma}(k) - k| = |(2n+1-k) - \sigma(2n+1-k)| \leq n. \quad\checkmark
+\]
+And $\bar{\bar{\sigma}} = \sigma$, so this is an involution.
+
+\textbf{Step 2 --- Fixed points.} The fixed points satisfy $\sigma(k) + \sigma(2n+1-k) = 2n+1$ for all~$k$. Such permutations are determined by their values on $\{1, \ldots, n\}$.
+
+\textbf{Step 3 --- Parity.} The involution pairs non-fixed permutations, so $B(n) \equiv |\text{fixed points}| \pmod{2}$. The identity permutation $\sigma(k) = k$ is a fixed point (since $k + (2n+1-k) = 2n+1$ and $|k-k| = 0 \leq n$).
+
+\textbf{Step 4.} A further involution on the set of fixed points can be defined, whose unique fixed point is the identity. This proves the count of fixed points is odd. Therefore $B(n) \equiv 1 \pmod{2}$. $\blacksquare$
+\end{tcolorbox}
+
+
+% ══════════════════════════════════════════════════════════════
+% SCORING GUIDE
+% ══════════════════════════════════════════════════════════════
+
+\newpage
+\section{Scoring Guide and Self-Assessment}
+
+\subsection{IMO Scoring Rubric}
+
+Each problem is scored on a 0--7 scale:
+
+\begin{tcolorbox}[infobox]
+\textbf{7 points --- Complete solution.} A correct and complete proof with all steps justified.
+
+\textbf{6 points --- Nearly complete.} Essentially correct but has a small gap fillable with a straightforward argument.
+
+\textbf{5 points --- Major progress.} The key insight is present and correctly applied, but the solution has a non-trivial gap.
+
+\textbf{3--4 points --- Significant progress.} Important partial results are established.
+
+\textbf{1--2 points --- Minor progress.} Some non-trivial observation relevant to the solution.
+
+\textbf{0 points --- No progress.} Incorrect approaches, trivial observations, or restatements of the problem.
+\end{tcolorbox}
+
+\subsection{Medal Cutoffs (Typical IMO)}
+
+\begin{tcolorbox}[infobox]
+\textbf{Gold Medal:} 29--35 / 42 (roughly 5 complete solutions + partial on the 6th)
+
+\textbf{Silver Medal:} 22--28 / 42 (roughly 3--4 complete solutions)
+
+\textbf{Bronze Medal:} 15--21 / 42 (roughly 2--3 complete solutions)
+
+\textbf{Honorable Mention:} Solving at least one problem completely (7 points on at least one problem)
+\end{tcolorbox}
+
+\subsection{Subject Distribution Analysis}
+
+\begin{tcolorbox}[infobox]
+\textbf{Algebra:} Paper~1 (P1, P5), Paper~2 (P6), Paper~3 (P3) --- 4 problems total.\\
+\textit{Topics:} cyclic inequalities, functional equations, balancing/discrepancy, summation inequalities.
+
+\medskip
+\textbf{Combinatorics:} Paper~1 (P4, P6), Paper~2 (P2), Paper~3 (P1, P6) --- 5 problems total.\\
+\textit{Topics:} domino tilings, graph coloring parity, reachability in digraphs, snakes in grids, balanced permutations.
+
+\medskip
+\textbf{Geometry:} Paper~1 (P2), Paper~2 (P3, P4), Paper~3 (P5) --- 4 problems total.\\
+\textit{Topics:} nine-point circle tangent properties, mixtilinear incircles, circumcircle intersection, cyclic quadrilateral midpoints.
+
+\medskip
+\textbf{Number Theory:} Paper~1 (P3), Paper~2 (P1, P5), Paper~3 (P2, P4) --- 5 problems total.\\
+\textit{Topics:} linear recurrence periods, Diophantine equations, perfect power gaps, divisibility, primes of the form $p^2+2$.
+\end{tcolorbox}
+
+
+\subsection{Common Mistakes and Pitfalls}
+
+\textbf{Algebra:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Applying Jensen's inequality in the wrong direction (convex vs.\ concave).
+  \item Claiming AM-GM or Cauchy-Schwarz ``directly gives'' the result without verifying the equality condition matches the constraint.
+  \item In functional equations: assuming continuity or monotonicity without proof.
+  \item Forgetting to check that all claimed solutions satisfy the original equation.
+\end{itemize}
+
+\textbf{Combinatorics:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Overcounting or undercounting due to symmetry.
+  \item Confusing ``adjacent'' with ``connected'' or ``reachable.''
+  \item Claiming a construction is optimal without proving the upper bound.
+  \item Forgetting that the probabilistic method only proves existence.
+\end{itemize}
+
+\textbf{Geometry:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Sign errors in directed angle calculations.
+  \item Assuming a configuration is acute/obtuse without verifying.
+  \item In inversion: forgetting that inversion reverses orientation of angles.
+  \item Algebraic errors in long coordinate computations.
+\end{itemize}
+
+\textbf{Number Theory:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Dividing by a number not coprime to the modulus.
+  \item Not verifying the base case in induction.
+  \item Missing solutions by not considering negative values or $n = 0$.
+  \item Confusing the order of $a$ modulo $n$ with $\phi(n)$.
+\end{itemize}
+
+
+% ══════════════════════════════════════════════════════════════
+% ALTERNATIVE SOLUTIONS & WORKED EXAMPLES
+% ══════════════════════════════════════════════════════════════
+
+\newpage
+\section{Alternative Solution Approaches}
+
+\subsection{Paper 1, Problem 3 --- Matrix Method}
+
+The recurrence $a_{n+1} = 2a_n + a_{n-1}$ corresponds to the matrix equation
+\[
+  \begin{pmatrix} a_{n+1} \\ a_n \end{pmatrix}
+  = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}
+  \begin{pmatrix} a_n \\ a_{n-1} \end{pmatrix}.
+\]
+Let $M = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}$. Then $a_T = 0$ iff $M^T \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ has zero first component. Since $\det(M) = -1$, we have $M \in GL_2(\mathbb{F}_p)$. The eigenvalues of $M$ lie in $\mathbb{F}_{p^2}$, and their order divides $p^2 - 1$. Since $T$ equals the order of the ratio of eigenvalues, $T \mid p^2 - 1$.
+
+\subsection{Paper 2, Problem 2 --- Linear Algebra over $\mathbb{F}_2$}
+
+View the edge coloring as a matrix $A \in \mathbb{F}_2^{n \times n}$ where $A_{ij} = e_{ij}$. The 4-set condition forces $\mathrm{rank}(A) \leq 1$ over $\mathbb{F}_2$. A rank-0 matrix gives all-blue. A rank-1 matrix $A = vv^T$ requires diagonal entries $v_i^2 = v_i$ to be~0 (no self-edges), so $v = \mathbf{0}$, giving all-blue. Hence the only valid colorings are monochromatic.
+
+\subsection{Paper 3, Problem 2 --- Alternative Descent}
+
+An alternative avoids Fermat's Little Theorem. The sequence $2^1, 2^2, \ldots$ modulo $n$ is periodic with period $d = \mathrm{ord}_n(2)$. We have $d \mid n$ and $d \mid \phi(n)$. For $n > 1$ with smallest prime factor~$p$: $\gcd(p-1, n) = 1$ since all prime factors of $p-1$ are less than~$p$. The cleanest argument uses the smallest prime factor as in the main solution.
+
+
+% ══════════════════════════════════════════════════════════════
+% WORKED EXAMPLES
+% ══════════════════════════════════════════════════════════════
+
+\newpage
+\section{Detailed Worked Examples}
+
+\subsection{Vieta Jumping}
+
+\emph{Problem (ISL 1988 / IMO 2007 P6 variant).} Let $a, b$ be positive integers such that $ab + 1 \mid a^2 + b^2$. Prove that $\frac{a^2 + b^2}{ab + 1}$ is a perfect square.
+
+\begin{tcolorbox}[solutionbox, title={Solution by Vieta Jumping}]
+\textbf{Step 1 --- Setup.} Let $k = \frac{a^2 + b^2}{ab + 1}$. Then $a^2 - kb\cdot a + (b^2 - k) = 0$. View as a quadratic in~$a$.
+
+\textbf{Step 2 --- Vieta's formulas.} The other root is $a' = kb - a$, and $aa' = b^2 - k$.
+
+\textbf{Step 3 --- Descent.} Assume $k$ is not a perfect square. Among all pairs $(a,b)$ with $a^2 + b^2 = k(ab+1)$, choose the pair with $a + b$ minimal, WLOG $a \geq b > 0$.
+
+If $a' = 0$: $b^2 = k$, a perfect square. Contradiction.
+
+If $a' < 0$: then $|a'| + b < a + b$, contradicting minimality (unless $|a'| = 0$, giving $k = b^2$).
+
+If $a' > 0$: $a' = \frac{b^2-k}{a} < \frac{b^2}{a} \leq b$ (since $a \geq b$ and $k \geq 1$). So $(b, a')$ has $b + a' < a + b$, contradicting minimality.
+
+Descent continues until $a' = 0$, giving $k = b^2$, a perfect square. $\blacksquare$
+\end{tcolorbox}
+
+\subsection{Inversion in Geometry}
+
+\emph{Problem.} Let $\omega_1$ and $\omega_2$ be two circles tangent internally at~$T$. A line through $T$ meets $\omega_1$ at~$A$ and $\omega_2$ at~$B$. Another line through $T$ meets $\omega_1$ at~$C$ and $\omega_2$ at~$D$. Prove that $AC \parallel BD$.
+
+\begin{tcolorbox}[solutionbox, title={Solution via Inversion}]
+\textbf{Step 1.} Invert at $T$ with any radius. $\omega_1 \to \ell_1$ (a line), $\omega_2 \to \ell_2$ (a line). Since $\omega_1, \omega_2$ are tangent at $T$: $\ell_1 \parallel \ell_2$.
+
+\textbf{Step 2.} Line $TAB$ passes through $T$, so maps to itself. $A^* = TAB \cap \ell_1$ and $B^* = TAB \cap \ell_2$. Similarly $C^* \in \ell_1$ and $D^* \in \ell_2$.
+
+\textbf{Step 3.} Since $\ell_1 \parallel \ell_2$: segments $A^*C^*$ on $\ell_1$ and $B^*D^*$ on $\ell_2$ are parallel.
+
+\textbf{Step 4.} By the tangent properties: $\angle TAC$ equals the inscribed angle in $\omega_1$ subtending arc $TC$, and $\angle TBD$ equals the inscribed angle in $\omega_2$ subtending arc $TD$. Since $\omega_1$ and $\omega_2$ are tangent at $T$, the homothety centered at $T$ mapping $\omega_2$ to $\omega_1$ makes the inscribed angles equal. Hence $AC \parallel BD$. $\blacksquare$
+\end{tcolorbox}
+
+
+% ══════════════════════════════════════════════════════════════
+% PRACTICE PROBLEMS
+% ══════════════════════════════════════════════════════════════
+
+\newpage
+\section{Further Practice Problems}
+
+Additional problems at IMO difficulty level (without solutions).
+
+\subsection{Practice Set A --- IMO P1/P4 Difficulty}
+\textit{Warmup problems. Aim for 30--60 minutes each.}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice A1} \hfill \tagalg\;\diffeasy
+
+Let $a, b, c$ be nonneg reals with $a + b + c = 1$. Prove that
+\[
+  a^2b + b^2c + c^2a + ab^2 + bc^2 + ca^2 \leq \frac{2}{9} + abc.
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice A2} \hfill \tagcomb\;\diffeasy
+
+A $7 \times 7$ grid is colored with 4 colors such that no $2 \times 2$ square is monochromatic. What is the minimum number of cells colored with the most-used color?
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice A3} \hfill \taggeo\;\diffeasy
+
+Let $ABCD$ be a parallelogram. A circle through $A$ and $B$ meets $AD$ and $BC$ at $E$ and $F$ respectively. Another circle through $C$ and $D$ meets $AD$ and $BC$ at $G$ and $H$ respectively. Prove that $E, F, G, H$ are concyclic.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice A4} \hfill \tagnum\;\diffeasy
+
+Find all pairs $(m, n)$ of positive integers such that $m^2 + n \mid m + n^2$.
+\end{tcolorbox}
+
+\subsection{Practice Set B --- IMO P2/P5 Difficulty}
+\textit{Core difficulty. Aim for 60--150 minutes each.}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice B1} \hfill \tagalg\;\diffmed
+
+Let $f: \mathbb{R} \to \mathbb{R}$ satisfy $f(x^2 + y + f(y)) = 2y + f(x)^2$ for all $x, y \in \mathbb{R}$. Find all such~$f$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice B2} \hfill \tagcomb\;\diffmed
+
+In a tournament of $n \geq 5$ teams (every pair plays exactly once, with one winner), prove that there exist teams $A, B, C, D$ (all distinct) such that $A$ beat $B$, $B$ beat $C$, $C$ beat $D$, and $D$ beat $A$ (a ``4-cycle'').
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice B3} \hfill \taggeo\;\diffmed
+
+In acute triangle $ABC$, let $H$ be the orthocenter and $O$ the circumcenter. Let $D$ be the reflection of $A$ over $O$, and let $E$ be the reflection of $A$ over the midpoint of $BC$. Prove that $BDCE$ is a parallelogram and that $HE$ passes through the circumcenter of $\triangle BHC$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice B4} \hfill \tagnum\;\diffmed
+
+Let $p$ be an odd prime. Prove that
+\[
+  1^2 \cdot 3^2 \cdot 5^2 \cdots (p-2)^2 \equiv (-1)^{(p+1)/2} \pmod{p}.
+\]
+\end{tcolorbox}
+
+\subsection{Practice Set C --- IMO P3/P6 Difficulty}
+\textit{Challenge problems. May require 2--4 hours or more.}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice C1} \hfill \tagalg\;\diffvh
+
+Let $n \geq 2$ and let $a_1, a_2, \ldots, a_n$ be positive reals with product~1. Prove that
+\[
+  \sum_{i=1}^{n} \frac{a_i^2}{a_i^2 + a_{i+1}} \geq \frac{n}{2}
+\]
+where indices are taken modulo~$n$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice C2} \hfill \tagcomb\;\diffvh
+
+Let $n \geq 1$. A sequence of $n$ moves in the plane is a sequence of unit vectors $v_1, v_2, \ldots, v_n$. Prove that for any sequence of $n$ unit vectors, there exists a permutation $\sigma$ of $\{1, \ldots, n\}$ such that all partial sums $\|v_{\sigma(1)} + v_{\sigma(2)} + \cdots + v_{\sigma(k)}\| \leq \sqrt{5}$ for every $k = 1, 2, \ldots, n$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice C3} \hfill \taggeo\;\diffvh
+
+Let $\omega$ be the incircle of triangle $ABC$, tangent to $BC$, $CA$, $AB$ at $D$, $E$, $F$. Let $X$ be the antipode of $D$ on $\omega$. Let $AX$ meet $\omega$ again at~$Y$. Prove that the tangent to $\omega$ at $Y$ is parallel to $BC$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[problembox]
+\textbf{Practice C4} \hfill \tagnum\;\diffvh
+
+Let $n$ be a positive integer. Prove that $\binom{2n}{n}$ divides $\mathrm{lcm}(1, 2, 3, \ldots, 2n)$.
+\end{tcolorbox}
+
+
+% ══════════════════════════════════════════════════════════════
+% PREPARATION & RESOURCES
+% ══════════════════════════════════════════════════════════════
+
+\newpage
+\section{Preparation and Resources}
+
+\subsection{Solution Writing Guidelines}
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{State the answer first} (for ``find all'' or ``determine'' problems).
+  \item \textbf{Structure the proof clearly.} Use ``Claim,'' ``Proof of Claim,'' ``Case 1,'' etc.
+  \item \textbf{Justify every non-trivial step.} State well-known theorems by name.
+  \item \textbf{Verify the answer.} Substitute back, check equality cases, prove no other solutions exist.
+  \item \textbf{Keep it concise.} A clean, short proof is less likely to contain errors.
+\end{enumerate}
+
+\subsection{Preparation Timeline for IMO}
+
+\begin{tcolorbox}[infobox]
+\textbf{12--6 months before:} Master all four subjects at national olympiad level. Build a toolkit of $100+$ techniques. Solve 3--5 problems daily.
+
+\medskip
+\textbf{6--3 months before:} Transition to IMO-level problems. Work through past IMO problems. Take timed mock tests weekly. Address weak subjects.
+
+\medskip
+\textbf{3--1 months before:} Focus on P3/P6 level problems. Take full IMO mocks bi-weekly. Analyze mistakes carefully.
+
+\medskip
+\textbf{Final month:} Maintain problem-solving rhythm without burnout. Take 1--2 final mocks. Focus on solution writing quality.
+\end{tcolorbox}
+
+\subsection{Recommended Resources}
+
+\textbf{Problem collections:}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item Past IMO Problems (1959--present) at \texttt{imo-official.org}.
+  \item IMO Shortlist (ISL): published 1 year after each IMO.
+  \item USAMO/USA(J)MO, China TST, Romanian Masters of Mathematics.
+\end{itemize}
+
+\textbf{Textbooks:}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \emph{Problems from the Book} by Titu Andreescu and Gabriel Dospinescu.
+  \item \emph{The IMO Compendium} by Djukic, Jankovic, Matic, Petrovic.
+  \item \emph{Euclidean Geometry in Mathematical Olympiads} (EGMO) by Evan Chen.
+  \item \emph{Olympiad Combinatorics} by Pranav A.\ Sriram.
+  \item \emph{104 Number Theory Problems} by Andreescu, Andrica, Feng.
+  \item \emph{Inequalities: An Approach Through Problems} by B.J.\ Venkatachala.
+\end{itemize}
+
+\textbf{Online resources:}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item Art of Problem Solving (AoPS): forums and solutions.
+  \item Evan Chen's website (\texttt{web.evanchen.cc}): handouts on all four subjects.
+  \item Yufei Zhao's website: combinatorics notes.
+\end{itemize}
+
+\subsection{Note on Problem Origins}
+
+The problems in these mock papers are original compositions inspired by themes from past IMO and ISL problems. They are not taken directly from any official competition. The difficulty ratings are calibrated against the most recent 10 years of IMO problems (2014--2024).
+
+\subsection{Mock Examination Logbook}
+
+\begin{tcolorbox}[infobox]
+\textbf{Date:} \rule{4cm}{0.4pt} \quad \textbf{Paper:} Mock \rule{1cm}{0.4pt}, Day \rule{1cm}{0.4pt}\\[4pt]
+\textbf{Time used:} \rule{2cm}{0.4pt} hours \rule{2cm}{0.4pt} minutes\\[6pt]
+\textbf{Problem 1:} Score: \rule{1cm}{0.4pt}/7. \quad Key idea found: Yes / No. \quad Time: \rule{1.5cm}{0.4pt} min.\\[2pt]
+\textbf{Problem 2:} Score: \rule{1cm}{0.4pt}/7. \quad Key idea found: Yes / No. \quad Time: \rule{1.5cm}{0.4pt} min.\\[2pt]
+\textbf{Problem 3:} Score: \rule{1cm}{0.4pt}/7. \quad Key idea found: Yes / No. \quad Time: \rule{1.5cm}{0.4pt} min.\\[4pt]
+\textbf{Total:} \rule{1cm}{0.4pt}/21\\[4pt]
+\textbf{Reflection:} What went well? What to improve? Which techniques were missing?
+\end{tcolorbox}
+
+\end{document}

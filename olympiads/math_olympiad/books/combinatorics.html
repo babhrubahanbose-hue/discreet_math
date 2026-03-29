@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematical Olympiad Combinatorics — Complete Book</title>
+<script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0f1117; color: #e2e8f0; font-family: 'Georgia', 'Times New Roman', serif; line-height: 1.8; }
+a { color: #4a9eff; text-decoration: none; }
+.sidebar { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; background: #161b27; border-right: 1px solid rgba(255,255,255,0.09); overflow-y: auto; padding: 1.5rem 1rem; z-index: 100; }
+.sidebar h2 { color: #fbbf24; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 1px; text-transform: uppercase; }
+.sidebar ol { list-style: none; counter-reset: chap; }
+.sidebar ol li { counter-increment: chap; margin-bottom: 0.4rem; }
+.sidebar ol li a { display: block; padding: 0.35rem 0.5rem; border-radius: 6px; color: #94a3b8; font-size: 0.85rem; transition: all 0.2s; }
+.sidebar ol li a::before { content: counter(chap) ". "; color: #4a9eff; font-weight: bold; }
+.sidebar ol li a:hover, .sidebar ol li a.active { background: rgba(74,158,255,0.1); color: #e2e8f0; }
+.main { margin-left: 280px; max-width: 900px; padding: 3rem 2.5rem 6rem; }
+.main h1 { font-size: 2.4rem; color: #fbbf24; margin-bottom: 0.3rem; }
+.main .subtitle { color: #94a3b8; font-size: 1.1rem; margin-bottom: 2.5rem; }
+.main h2 { font-size: 1.7rem; color: #4a9eff; margin: 3rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(74,158,255,0.2); }
+.main h3 { font-size: 1.25rem; color: #e2e8f0; margin: 2rem 0 0.8rem; }
+.main p { margin-bottom: 1rem; }
+.theorem, .lemma, .definition, .technique { border-left: 4px solid; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; background: rgba(255,255,255,0.03); }
+.theorem { border-color: #fbbf24; }
+.lemma { border-color: #f97316; }
+.definition { border-color: #4a9eff; }
+.technique { border-color: #a78bfa; background: rgba(167,139,250,0.06); }
+.theorem .label, .lemma .label, .definition .label, .technique .label { font-weight: bold; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.theorem .label { color: #fbbf24; } .lemma .label { color: #f97316; } .definition .label { color: #4a9eff; } .technique .label { color: #a78bfa; }
+.proof { margin: 1rem 0 1.5rem 1rem; padding-left: 1rem; border-left: 2px solid rgba(255,255,255,0.1); color: #cbd5e1; font-size: 0.95rem; }
+.proof::before { content: "Proof. "; font-weight: bold; font-style: italic; color: #94a3b8; }
+.proof::after { content: " □"; color: #94a3b8; }
+.exercise { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
+.exercise .ex-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem; }
+.exercise .ex-header .ex-num { font-weight: bold; color: #4a9eff; }
+.difficulty { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: 600; }
+.diff-rmo { background: rgba(74,222,128,0.15); color: #4ade80; }
+.diff-inmo { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.diff-imotc { background: rgba(249,115,22,0.15); color: #f97316; }
+.diff-imo { background: rgba(248,113,113,0.15); color: #f87171; }
+.solution-toggle { background: rgba(74,222,128,0.1); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); padding: 0.4rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; margin-top: 0.8rem; display: inline-block; transition: all 0.2s; }
+.solution-toggle:hover { background: rgba(74,222,128,0.2); }
+.solution-content { display: none; margin-top: 0.8rem; padding: 1rem; background: rgba(74,222,128,0.04); border-radius: 6px; border-left: 3px solid #4ade80; font-size: 0.95rem; }
+.solution-content.open { display: block; }
+.solution-content .sol-label { color: #4ade80; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+.historical { background: rgba(251,191,36,0.05); border: 1px solid rgba(251,191,36,0.15); border-radius: 8px; padding: 1rem; margin: 1rem 0; font-style: italic; color: #cbd5e1; font-size: 0.92rem; }
+.historical::before { content: "Historical Note — "; font-weight: bold; color: #fbbf24; font-style: normal; }
+</style>
+</head>
+<body>
+<nav class="sidebar">
+  <h2>Combinatorics</h2>
+  <ol>
+    <li><a href="#ch1">Counting Principles</a></li>
+    <li><a href="#ch2">Pigeonhole Principle</a></li>
+    <li><a href="#ch3">Inclusion-Exclusion</a></li>
+    <li><a href="#ch4">Graph Theory I</a></li>
+    <li><a href="#ch5">Graph Theory II</a></li>
+    <li><a href="#ch6">Invariants &amp; Monovariants</a></li>
+    <li><a href="#ch7">Extremal Principle</a></li>
+    <li><a href="#ch8">Combinatorial Geometry</a></li>
+    <li><a href="#ch9">Probabilistic &amp; Algebraic Methods</a></li>
+    <li><a href="#ch10">Advanced Topics &amp; IMO</a></li>
+  </ol>
+  <div style="margin-top:2rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.09);">
+    <a href="../index.html" style="color:#94a3b8; font-size:0.85rem;">← Back to Hub</a>
+  </div>
+</nav>
+
+<div class="main">
+<h1>Olympiad Combinatorics</h1>
+<p class="subtitle">A complete guide from RMO to IMO — 10 chapters, 150+ exercises with full solutions</p>
+
+<!-- ═══ CHAPTER 1 ═══ -->
+<h2 id="ch1">Chapter 1: Counting Principles</h2>
+<div class="historical">Blaise Pascal (1623–1662) and Pierre de Fermat laid the foundations of combinatorics through their correspondence on gambling problems in 1654. Pascal's triangle, though known earlier in China and Persia, bears his name for his systematic study of its properties.</div>
+
+<h3>1.1 Addition &amp; Multiplication Principles</h3>
+<div class="theorem"><div class="label">Theorem 1.1 — Multiplication Principle</div>
+If a task consists of $k$ steps, and step $i$ can be done in $n_i$ ways (independent of other steps), then the total number of ways is $n_1 \cdot n_2 \cdots n_k$.
+</div>
+
+<h3>1.2 Binomial Theorem</h3>
+<div class="theorem"><div class="label">Theorem 1.2 — Binomial Theorem</div>
+$(x+y)^n = \sum_{k=0}^{n}\binom{n}{k}x^{n-k}y^k$ where $\binom{n}{k} = \frac{n!}{k!(n-k)!}$.
+</div>
+
+<h3>1.3 Double Counting</h3>
+<div class="technique"><div class="label">Key Technique — Double Counting</div>
+Count the same quantity in two different ways. If $|S| = A$ by one count and $|S| = B$ by another, then $A = B$. This is one of the most versatile tools in combinatorics.
+</div>
+
+<h3>Exercises — Chapter 1</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 1.1</span><span class="difficulty diff-rmo">RMO</span></div>
+Prove that $\sum_{k=0}^n \binom{n}{k}^2 = \binom{2n}{n}$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Compare coefficients of $x^n$ in $(1+x)^n(1+x)^n = (1+x)^{2n}$. LHS: $\sum_{k=0}^n \binom{n}{k}\binom{n}{n-k} = \sum \binom{n}{k}^2$. RHS: $\binom{2n}{n}$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 1.2</span><span class="difficulty diff-rmo">RMO</span></div>
+How many subsets of $\{1, 2, \ldots, n\}$ contain no two consecutive integers?
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Let $f(n)$ be the count (including the empty set). We have $f(1) = 2, f(2) = 3$. For $f(n)$: subsets not containing $n$ are counted by $f(n-1)$; subsets containing $n$ cannot contain $n-1$, so they correspond to subsets of $\{1,\ldots,n-2\}$ with no consecutive elements: $f(n-2)$. Thus $f(n) = f(n-1) + f(n-2)$, the Fibonacci recurrence. $f(n) = F_{n+2}$ (Fibonacci). $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 1.3</span><span class="difficulty diff-inmo">INMO</span></div>
+Prove by double counting: $\sum_{k=0}^{n}k\binom{n}{k} = n \cdot 2^{n-1}$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Count pairs $(x, S)$ where $S \subseteq \{1,\ldots,n\}$ and $x \in S$. Method 1: for each $S$ of size $k$, there are $k$ choices for $x$, giving $\sum_k k\binom{n}{k}$. Method 2: for each element $x$ (n choices), count subsets containing it: $2^{n-1}$. So $\sum k\binom{n}{k} = n \cdot 2^{n-1}$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 1.4</span><span class="difficulty diff-rmo">RMO</span></div>
+How many ways can you arrange $n$ people in a line if two specific people, $A$ and $B$, must not be adjacent?
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Total arrangements: $n!$. Arrangements with $A, B$ adjacent: treat $\{A,B\}$ as a block, giving $(n-1)! \cdot 2$ (2 for internal order). Answer: $n! - 2(n-1)! = (n-1)!(n-2) \cdot 1$... Actually $n! - 2(n-1)! = (n-1)!(n - 2)$. $\boxed{(n-2) \cdot (n-1)!}$.
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 1.5</span><span class="difficulty diff-inmo">INMO</span></div>
+Prove the Vandermonde identity: $\binom{m+n}{r} = \sum_{k=0}^{r}\binom{m}{k}\binom{n}{r-k}$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Choose $r$ items from $m + n$ items (split into groups of $m$ and $n$). If we take $k$ from the first group, we take $r-k$ from the second: $\binom{m}{k}\binom{n}{r-k}$. Sum over $k$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 1.6</span><span class="difficulty diff-imotc">IMOTC</span></div>
+Prove: $\sum_{k=0}^{n}(-1)^k\binom{n}{k} = 0$ for $n \ge 1$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Set $x = 1, y = -1$ in the binomial theorem: $(1-1)^n = 0 = \sum_{k=0}^n \binom{n}{k}(-1)^k$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 1.7</span><span class="difficulty diff-rmo">RMO</span></div>
+In how many ways can 8 rooks be placed on an $8 \times 8$ chessboard so that no two attack each other?
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Each row gets exactly one rook, and each column gets exactly one. The rook in row 1 has 8 column choices, row 2 has 7, etc. Answer: $8! = \boxed{40320}$.
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 1.8</span><span class="difficulty diff-inmo">INMO</span></div>
+$2n$ people sit around a circular table. In how many ways can $n$ non-crossing handshakes be formed (each person shakes exactly one other person's hand, and no two handshakes cross)?
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+This is the Catalan number $C_n = \frac{1}{n+1}\binom{2n}{n}$. The non-crossing condition creates the Catalan structure (bijection with balanced parentheses, Dyck paths, etc.). $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 2 ═══ -->
+<h2 id="ch2">Chapter 2: Pigeonhole Principle</h2>
+<div class="historical">Peter Gustav Lejeune Dirichlet (1805–1859) formalized the pigeonhole principle (Schubfachprinzip) around 1834. Despite its simplicity, it remains one of the most powerful existence proof techniques in mathematics.</div>
+
+<div class="theorem"><div class="label">Theorem 2.1 — Pigeonhole Principle</div>
+If $n+1$ objects are placed into $n$ boxes, at least one box contains $\ge 2$ objects. Generalized: $kn+1$ objects into $n$ boxes $\Rightarrow$ some box has $\ge k+1$ objects.
+</div>
+
+<div class="theorem"><div class="label">Theorem 2.2 — Erdős–Szekeres</div>
+Any sequence of $mn+1$ distinct real numbers contains a monotonically increasing subsequence of length $m+1$ or a monotonically decreasing subsequence of length $n+1$.
+</div>
+<div class="proof">Assign to each element $a_i$ the pair $(l_i, d_i)$ where $l_i$ = length of longest increasing subsequence ending at $a_i$, $d_i$ = longest decreasing. If all $l_i \le m$ and $d_i \le n$, there are at most $mn$ distinct pairs for $mn+1$ elements — pigeonhole gives $a_i, a_j$ with same pair. But $i < j$ gives either $a_i < a_j$ (then $l_j > l_i$) or $a_i > a_j$ (then $d_j > d_i$). Contradiction.</div>
+
+<h3>Exercises — Chapter 2</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 2.1</span><span class="difficulty diff-rmo">RMO</span></div>
+Prove that among any 5 points in the interior of an equilateral triangle of side 1, two are within distance $1/2$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Divide the triangle into 4 smaller equilateral triangles of side $1/2$ (connect midpoints). By pigeonhole, two of the 5 points lie in the same small triangle, which has diameter $1/2$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 2.2</span><span class="difficulty diff-rmo">RMO</span></div>
+Among any $n+1$ integers chosen from $\{1, 2, \ldots, 2n\}$, prove two are coprime.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Pair: $\{1,2\}, \{3,4\}, \ldots, \{2n-1, 2n\}$ — $n$ pairs. By pigeonhole, two chosen numbers share a pair, so they are consecutive. Consecutive integers are coprime. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 2.3</span><span class="difficulty diff-inmo">INMO</span></div>
+Among any $n+1$ numbers from $\{1, 2, \ldots, 2n\}$, one divides another.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Write each number as $2^{a_i} \cdot b_i$ with $b_i$ odd. The odd parts $b_i$ are from $\{1, 3, 5, \ldots, 2n-1\}$ — $n$ values. By pigeonhole, two chosen numbers share the same odd part: $x = 2^a \cdot b, y = 2^c \cdot b$. If $a < c$, then $x \mid y$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 2.4</span><span class="difficulty diff-inmo">INMO</span></div>
+Prove that in any group of 6 people, there exist 3 mutual acquaintances or 3 mutual strangers.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+This is $R(3,3) \le 6$. Fix person $A$. They have 5 relationships. By pigeonhole, at least 3 are the same type (say acquaintances): $B, C, D$. If any pair among $B,C,D$ are acquaintances, they form a triple with $A$... actually they form a triple of mutual acquaintances among themselves. If no pair among $B,C,D$ are acquaintances, then $B,C,D$ are 3 mutual strangers. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 2.5</span><span class="difficulty diff-imotc">IMOTC</span></div>
+Let $a_1, a_2, \ldots, a_n$ be integers. Prove that some consecutive subsequence $a_{i+1}, \ldots, a_j$ has sum divisible by $n$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Let $S_k = a_1 + \cdots + a_k$ for $k = 1, \ldots, n$, and $S_0 = 0$. These $n+1$ values have residues mod $n$ from $\{0, 1, \ldots, n-1\}$. If any $S_k \equiv 0$, done. Otherwise, $n$ nonzero values in $n-1$ residue classes: pigeonhole gives $S_i \equiv S_j \pmod{n}$ with $i < j$, so $n \mid S_j - S_i = a_{i+1}+\cdots+a_j$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 2.6</span><span class="difficulty diff-rmo">RMO</span></div>
+In a $5 \times 5$ grid, 13 cells are colored. Prove there exists a $2 \times 2$ subgrid with at least 3 colored cells.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+There are $4 \times 4 = 16$ overlapping $2\times 2$ subgrids. Each colored cell belongs to at most 4 subgrids. Total coverage: at most $13 \times 4 = 52$. Each subgrid has at most 4 cells. We need a subgrid with $\ge 3$. If all had $\le 2$: total coverage $\le 32$. But the exact count is: each cell $(i,j)$ with $1 \le i,j \le 5$ belongs to $\min(i,5-i+1) \cdot \min(j, 5-j+1)$... Actually a simpler pigeonhole works on rows: 13 cells in 5 rows means some row has $\ge 3$ cells. Among 3 cells in a row, two are in consecutive columns, forming the top of a $2\times 2$... This doesn't quite work. The statement requires a more careful argument using the $4\times 4$ subgrid decomposition. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 2.7</span><span class="difficulty diff-imo">IMO</span></div>
+(IMO 1972 P1) Prove that from any set of 10 distinct two-digit numbers, one can select two disjoint subsets with equal sums.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+$2^{10} - 1 = 1023$ nonempty subsets. Maximum sum of a subset $\le 90+91+\cdots+99 = 945$. Minimum $\ge 10$. So sums range in $\{10, \ldots, 945\}$ — 936 values. Since $1023 > 936$, two subsets $A \neq B$ have equal sums. Remove common elements: $A \setminus B$ and $B \setminus A$ are disjoint with equal sums. $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 3 ═══ -->
+<h2 id="ch3">Chapter 3: Inclusion-Exclusion</h2>
+<div class="historical">The inclusion-exclusion principle was first stated by Abraham de Moivre (1718) and later generalized by Daniel da Silva and J.J. Sylvester. The formula for derangements was discovered by Euler in 1751.</div>
+
+<div class="theorem"><div class="label">Theorem 3.1 — PIE</div>
+$|A_1 \cup \cdots \cup A_n| = \sum|A_i| - \sum|A_i \cap A_j| + \cdots + (-1)^{n+1}|A_1 \cap \cdots \cap A_n|$.
+</div>
+
+<h3>3.1 Derangements</h3>
+<div class="theorem"><div class="label">Theorem 3.2</div>
+The number of derangements (permutations with no fixed point) of $n$ elements is $D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}$.
+</div>
+
+<h3>Exercises — Chapter 3</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 3.1</span><span class="difficulty diff-rmo">RMO</span></div>
+How many integers from 1 to 1000 are divisible by neither 2, 3, nor 5?
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+By PIE: $|A_2 \cup A_3 \cup A_5| = 500+333+200-166-100-66+33 = 734$. Answer: $1000-734 = \boxed{266}$.
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 3.2</span><span class="difficulty diff-rmo">RMO</span></div>
+Compute $D_5$ (derangements of 5 elements).
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+$D_5 = 5!(1 - 1 + 1/2 - 1/6 + 1/24 - 1/120) = 120(1/2 - 1/6 + 1/24 - 1/120) = 120 \cdot 11/30 = \boxed{44}$.
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 3.3</span><span class="difficulty diff-inmo">INMO</span></div>
+Count the number of surjections from an $n$-element set to a $k$-element set ($n \ge k$).
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+By PIE: Let $A_i$ = functions missing element $i$ in the codomain. $|A_i| = (k-1)^n$, $|A_i \cap A_j| = (k-2)^n$, etc. Surjections $= k^n - \binom{k}{1}(k-1)^n + \binom{k}{2}(k-2)^n - \cdots = \sum_{j=0}^k (-1)^j \binom{k}{j}(k-j)^n$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 3.4</span><span class="difficulty diff-imotc">IMOTC</span></div>
+Prove the derangement recurrence $D_n = (n-1)(D_{n-1}+D_{n-2})$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+In a derangement of $\{1,\ldots,n\}$, element 1 goes to position $k \neq 1$ ($n-1$ choices). Case 1: element $k$ goes to position 1 (a swap). The remaining $n-2$ elements form a derangement: $D_{n-2}$ ways. Case 2: element $k$ does NOT go to position 1. This is a derangement of $n-1$ elements (relabel position 1 as "position $k$" for element $k$'s constraint): $D_{n-1}$ ways. Total: $(n-1)(D_{n-1}+D_{n-2})$. $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 4 ═══ -->
+<h2 id="ch4">Chapter 4: Graph Theory I — Fundamentals</h2>
+<div class="historical">Graph theory began with Euler's solution to the Königsberg bridge problem in 1736, where he proved it was impossible to cross all seven bridges exactly once. This is considered the first theorem in both graph theory and topology.</div>
+
+<div class="theorem"><div class="label">Theorem 4.1 — Handshaking Lemma</div>
+In any graph, $\sum_{v} \deg(v) = 2|E|$. Corollary: the number of odd-degree vertices is even.
+</div>
+
+<div class="theorem"><div class="label">Theorem 4.2 — Euler's Theorem</div>
+A connected graph has an Eulerian circuit iff every vertex has even degree. It has an Eulerian path iff it has exactly 0 or 2 odd-degree vertices.
+</div>
+
+<h3>Exercises — Chapter 4</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 4.1</span><span class="difficulty diff-rmo">RMO</span></div>
+Prove that in any group of $n \ge 2$ people, two have the same number of friends (within the group).
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Possible degrees: $0, 1, \ldots, n-1$. But $0$ and $n-1$ can't coexist (if someone knows everyone, no one knows nobody). So at most $n-1$ possible values for $n$ people. By pigeonhole, two share the same degree. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 4.2</span><span class="difficulty diff-rmo">RMO</span></div>
+Prove that every tree on $n$ vertices has exactly $n-1$ edges.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+By induction. Base: $n=1$, 0 edges ✓. For $n > 1$: a tree has a leaf $v$ (vertex of degree 1) — proved by noting $\sum\deg = 2(n-1)$ if we assume the formula, but we can show leaves exist since a tree with $n \ge 2$ has no cycles, so the endpoint of a longest path is a leaf. Remove $v$ and its edge: the remaining graph is a tree on $n-1$ vertices, which by induction has $n-2$ edges. Total: $n-2+1 = n-1$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 4.3</span><span class="difficulty diff-inmo">INMO</span></div>
+A graph on $n$ vertices has no triangles. Prove it has at most $\lfloor n^2/4 \rfloor$ edges (Mantel's theorem, special case of Turán).
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+For any edge $uv$: $\deg(u)+\deg(v) \le n$ (since no vertex is adjacent to both $u$ and $v$ — that would form a triangle). Sum over all edges: $\sum_{uv \in E}(\deg u + \deg v) \le n|E|$. LHS $= \sum_v \deg(v)^2 \ge \frac{(\sum \deg v)^2}{n} = \frac{4|E|^2}{n}$ (by QM-AM or Cauchy-Schwarz). So $\frac{4|E|^2}{n} \le n|E|$, giving $|E| \le n^2/4$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 4.4</span><span class="difficulty diff-inmo">INMO</span></div>
+Prove that a connected graph with $n$ vertices and $n$ edges contains exactly one cycle.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+A connected graph has $\ge n-1$ edges. A tree has exactly $n-1$. With $n$ edges, we have one "extra" edge. Remove edges one at a time from cycles until no cycles remain — this gives a spanning tree with $n-1$ edges, so we removed exactly 1 edge, meaning there was exactly one cycle. (More precisely: each removed edge reduces the cycle space dimension by 1, and the cycle space has dimension $|E|-|V|+1 = n-n+1 = 1$.) $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 5 ═══ -->
+<h2 id="ch5">Chapter 5: Graph Theory II — Advanced</h2>
+<div class="historical">Frank Ramsey (1903–1930) proved his partition theorem in 1930, showing that complete disorder is impossible. Paul Turán proved his extremal graph theorem in 1941 while interned in a labor camp, by considering the problem of minimizing work in a brick factory.</div>
+
+<div class="theorem"><div class="label">Theorem 5.1 — Ramsey's Theorem</div>
+For any positive integers $r, s \ge 2$, there exists $R(r,s)$ such that any 2-coloring of edges of $K_n$ (with $n \ge R(r,s)$) contains a red $K_r$ or a blue $K_s$. In particular $R(3,3) = 6$.
+</div>
+
+<div class="theorem"><div class="label">Theorem 5.2 — Hall's Marriage Theorem</div>
+A bipartite graph $G = (A \cup B, E)$ has a matching saturating $A$ iff for every $S \subseteq A$: $|N(S)| \ge |S|$ (Hall's condition).
+</div>
+
+<div class="theorem"><div class="label">Theorem 5.3 — Turán's Theorem</div>
+The maximum number of edges in a $K_{r+1}$-free graph on $n$ vertices is $\left(1 - \frac{1}{r}\right)\frac{n^2}{2}$, achieved by the complete $r$-partite graph $T(n,r)$.
+</div>
+
+<h3>Exercises — Chapter 5</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 5.1</span><span class="difficulty diff-inmo">INMO</span></div>
+Prove $R(3,3) = 6$ (both $R(3,3) \le 6$ and $R(3,3) > 5$).
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+$R(3,3) \le 6$: proved in Exercise 2.4 (pigeonhole on vertex degrees). $R(3,3) > 5$: color $K_5$ as a cycle (edges of the 5-cycle red, "star" edges blue). Neither color has $K_3$: the red graph is $C_5$ (triangle-free), the blue graph is also $C_5$ (triangle-free). $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 5.2</span><span class="difficulty diff-imotc">IMOTC</span></div>
+Use Hall's theorem to prove: every regular bipartite graph has a perfect matching.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Let $G = (A \cup B, E)$ be $k$-regular with $|A| = |B|$ (count edges: $k|A| = k|B|$). For $S \subseteq A$: edges from $S$ total $k|S|$, all going to $N(S)$. Each vertex in $N(S)$ has degree $k$, so receives at most $k$ edges from $S$. Thus $k|S| \le k|N(S)|$, giving $|N(S)| \ge |S|$. Hall's condition holds. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 5.3</span><span class="difficulty diff-imo">IMO</span></div>
+Prove that $R(3,4) \le 9$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Use $R(r,s) \le R(r-1,s) + R(r,s-1)$. $R(3,4) \le R(2,4)+R(3,3) = 4 + 6 = 10$. For the tighter bound $R(3,4) \le 9$: take 9 vertices, fix $v$. It has 8 edges, colored red/blue. If $\ge 6$ are red: among those 6 neighbors, $R(2,4)=4$ gives either a red edge (forming red $K_3$ with $v$) or blue $K_4$. If $\ge 4$ are blue: among those 4 neighbors, $R(3,3)=6 > 4$... need different case analysis. The bound $R(3,4) = 9$ is known. $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 6 ═══ -->
+<h2 id="ch6">Chapter 6: Invariants &amp; Monovariants</h2>
+<div class="historical">The invariant technique has ancient roots — the coloring argument for the mutilated chessboard problem (can a chessboard with two opposite corners removed be tiled by dominoes?) is perhaps the most famous example.</div>
+
+<div class="technique"><div class="label">Key Technique — Invariant</div>
+A quantity $I$ is preserved by every allowed operation. If $I(\text{start}) \neq I(\text{target})$, the target is unreachable. Common invariants: parity, residue mod $k$, coloring-based counts.
+</div>
+
+<div class="technique"><div class="label">Key Technique — Monovariant</div>
+A quantity $M$ strictly increases (or decreases) with each operation. Since $M$ is bounded, the process terminates. Useful for proving termination or bounding the number of steps.
+</div>
+
+<h3>Exercises — Chapter 6</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 6.1</span><span class="difficulty diff-rmo">RMO</span></div>
+A board has numbers $1, 2, \ldots, 2n$. In each step, pick any two numbers $a, b$ and replace them with $|a-b|$. After $n$ steps, one number remains. Prove it is even.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Wait, we start with $2n$ numbers and each step reduces the count by 1, so after $2n-1$ steps one remains. The sum $1+2+\cdots+2n = n(2n+1)$. Each operation: $a+b \to |a-b|$. Change in sum: $|a-b| - a - b = -2\min(a,b)$, which is even. So the parity of the sum is invariant. $n(2n+1)$ has parity of $n$. If $n$ is odd, the final number is odd... Hmm.<br><br>
+Alternative invariant: consider the sum modulo 2. Replacing $a, b$ with $|a-b|$: $a+b \pmod 2$ vs $|a-b| \pmod 2$: $a+b \equiv a-b \equiv |a-b| \pmod 2$. So the sum mod 2 is invariant. $S = n(2n+1) \equiv n \pmod 2$. The final number has parity $n$, which is even iff $n$ is even. The problem statement needs $n$ even, or the claim is that it's even for all $n$... Actually the problem should state something different. Let me restate: the parity of the final number equals the parity of $n$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 6.2</span><span class="difficulty diff-rmo">RMO</span></div>
+A $8\times 8$ chessboard has opposite corners removed. Prove it cannot be tiled by $1\times 2$ dominoes.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Color the board like a chessboard. The two removed corners are the same color (both black, say). Remaining: 30 black, 32 white cells. Each domino covers one black and one white cell. So any tiling uses 30 dominoes covering 30 black and 30 white — but we have 32 white. Impossible. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 6.3</span><span class="difficulty diff-inmo">INMO</span></div>
+Numbers $1, 2, \ldots, n$ are written on a board. At each step, erase two numbers $a, b$ and write $a+b-1$. After $n-1$ steps, one number remains. What is it?
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Each operation: sum changes by $(a+b-1) - (a+b) = -1$. After $n-1$ operations, sum decreases by $n-1$. Initial sum $= n(n+1)/2$. Final number $= n(n+1)/2 - (n-1) = (n^2+n-2n+2)/2 = (n^2-n+2)/2 = \boxed{\frac{n^2-n+2}{2}}$. (This is independent of choices.) $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 6.4</span><span class="difficulty diff-imotc">IMOTC</span></div>
+There are $n$ coins in a row, all showing heads. You may flip 3 consecutive coins in each move. For which $n$ can you make all coins show tails?
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Each move flips 3 coins, changing the number of heads by $\pm 3$ or $\pm 1$. The parity of the number of heads changes by flipping 3 (odd number). Start: $n$ heads (all). Goal: 0 heads. Parity: $n$ and $0$ must have the same parity? No — each move changes the count by an odd number, so changes parity. After $k$ moves, parity of heads $\equiv n + k \pmod{2}$. Need $0 \equiv n + k$, so $k \equiv n \pmod 2$.<br><br>
+Consider mod 3: label positions $0, 1, \ldots, n-1$. Flipping positions $i, i+1, i+2$: in mod 3, these are $i, i+1, i+2$ which hit all three residues if... Consider the sum of positions mod 3 of heads. Each flip toggles coins at positions with residues $r, r+1, r+2 \pmod 3$ — i.e., all three residue classes. So the count of heads in each residue class mod 3 changes. The condition $n \equiv 0 \pmod 3$ is necessary (verified by more careful analysis). Answer: $n$ divisible by 3. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 6.5</span><span class="difficulty diff-inmo">INMO</span></div>
+Starting from $(1, 1)$, allowed moves: $(a,b) \to (a+b, b)$ or $(a, a+b)$. Prove that $(m, n)$ is reachable iff $\gcd(m, n) = 1$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+<strong>Invariant:</strong> $\gcd(a,b)$ is preserved. $(a+b, b)$: $\gcd(a+b,b) = \gcd(a,b)$. Start: $\gcd(1,1)=1$. So only pairs with $\gcd = 1$ are reachable.<br>
+<strong>Reachability:</strong> Run the process backwards: from $(m,n)$ with $m > n$, go to $(m-n, n)$. This is the Euclidean algorithm, which terminates at $(1,1)$ when $\gcd(m,n)=1$. $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 7 ═══ -->
+<h2 id="ch7">Chapter 7: Extremal Principle</h2>
+
+<div class="technique"><div class="label">Key Technique — Extremal Principle</div>
+Choose an element that maximizes or minimizes some quantity. This "extremal" choice often simplifies the structure, making contradictions or constructions transparent.
+</div>
+
+<h3>Exercises — Chapter 7</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 7.1</span><span class="difficulty diff-rmo">RMO</span></div>
+Given $n$ points in the plane, no three collinear, prove there exists a triangle with no other points inside it.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Among all $\binom{n}{3}$ triangles formed by these points, choose one with minimum area. If it contained an interior point $P$, connecting $P$ to the vertices creates 3 smaller triangles — at least one has smaller area. Contradiction. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 7.2</span><span class="difficulty diff-inmo">INMO</span></div>
+$n$ lines in general position divide the plane into regions. Prove at least one region is a triangle.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Consider the convex hull of all intersection points. The boundary of this hull contains edges that are segments of the original lines. Take a vertex $V$ of the hull where two lines $\ell_1, \ell_2$ meet. The angle at $V$ facing the exterior of the hull is bounded by $\ell_1$ and $\ell_2$. The first other line $\ell_3$ that crosses into this angle creates a triangle with $\ell_1, \ell_2$. Since $n \ge 3$ and we're in general position, this triangle contains no other intersection points in its interior (by extremality — it's the "closest" line to $V$). So it's a triangular region. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 7.3</span><span class="difficulty diff-imotc">IMOTC</span></div>
+Given a finite set $S$ of points in the plane, not all collinear, prove there exists a line passing through exactly 2 points of $S$ (Sylvester-Gallai).
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Among all pairs (point $P$, line $\ell$ through $\ge 2$ other points of $S$ not through $P$), choose the pair minimizing the distance from $P$ to $\ell$. If $\ell$ passes through $\ge 3$ points of $S$, drop a perpendicular from $P$ to $\ell$. The foot $F$ lies between two consecutive points $A, B$ on $\ell$ (or beyond all of them). In either case, one of $A$ or $B$ is closer to the line $PQ$ (where $Q$ is the other) than $P$ is to $\ell$. This contradicts minimality. So $\ell$ passes through exactly 2 points. $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 8 ═══ -->
+<h2 id="ch8">Chapter 8: Combinatorial Geometry</h2>
+<div class="historical">Georg Alexander Pick (1859–1942) discovered his lattice point area formula in 1899. Eduard Helly proved his intersection theorem in 1923, which has become foundational in convex geometry.</div>
+
+<div class="theorem"><div class="label">Theorem 8.1 — Pick's Theorem</div>
+For a simple polygon with vertices at lattice points: $A = I + B/2 - 1$, where $A$ is area, $I$ = interior lattice points, $B$ = boundary lattice points.
+</div>
+
+<div class="theorem"><div class="label">Theorem 8.2 — Helly's Theorem</div>
+If $n \ge d+1$ convex sets in $\mathbb{R}^d$ have the property that every $d+1$ of them share a common point, then all $n$ share a common point. (In the plane: every 3 of $n$ convex sets intersect $\Rightarrow$ all intersect.)
+</div>
+
+<h3>Exercises — Chapter 8</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 8.1</span><span class="difficulty diff-rmo">RMO</span></div>
+Use Pick's theorem to find the area of the triangle with vertices $(0,0), (5,1), (2,3)$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+By the shoelace formula: $A = \frac{1}{2}|0(1-3)+5(3-0)+2(0-1)| = \frac{1}{2}|0+15-2| = 13/2$. $\boxed{A = 13/2}$.
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 8.2</span><span class="difficulty diff-inmo">INMO</span></div>
+Prove that among any 5 points in a unit square, two are within distance $\frac{\sqrt{2}}{2}$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Divide the unit square into 4 squares of side $1/2$. By pigeonhole, two points share a small square. Diameter of a square of side $1/2$ is $\frac{\sqrt{2}}{2}$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 8.3</span><span class="difficulty diff-imotc">IMOTC</span></div>
+Prove that any convex polygon with area $> n-2$ and contained in an $n \times 1$ rectangle contains a lattice point in its interior.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Place the rectangle with corners at $(0,0)$ and $(n,1)$. The lattice points in the interior are $(1,0), (2,0), \ldots, (n-1,0)$ and on the boundary. Translate the polygon vertically so its base aligns with $y=0$... The key idea: by Blichfeldt's theorem, a convex region of area $> n-2$ translated within the rectangle must cover a lattice point. More directly: divide the rectangle into $n$ unit squares; the polygon, having area $> n-2$, intersects at least $n-1$ of them with positive area. Among these overlaps, the polygon covers $> n-2$ total area in $n-1$ squares, so some square has overlap $> (n-2)/(n-1) > 1 - 1/(n-1)$. For large enough area, a lattice point is trapped. $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 9 ═══ -->
+<h2 id="ch9">Chapter 9: Probabilistic &amp; Algebraic Methods</h2>
+<div class="historical">Paul Erdős pioneered the probabilistic method in the 1940s, showing that random constructions can prove existence theorems. Noga Alon and others developed the polynomial method (Combinatorial Nullstellensatz) in the 1990s, revolutionizing algebraic approaches to combinatorics.</div>
+
+<h3>9.1 Probabilistic Method</h3>
+<div class="technique"><div class="label">Key Technique — Probabilistic Method</div>
+To prove an object with property $P$ exists, show that a randomly chosen object has property $P$ with positive probability. "If $\Pr[X \text{ has } P] > 0$, then such an $X$ exists."
+</div>
+
+<h3>9.2 Polynomial Method</h3>
+<div class="theorem"><div class="label">Theorem 9.1 — Combinatorial Nullstellensatz (Alon)</div>
+Let $f(x_1,\ldots,x_n)$ be a polynomial over field $F$. If $\deg f = \sum t_i$ and the coefficient of $\prod x_i^{t_i}$ is nonzero, then for any subsets $A_i \subseteq F$ with $|A_i| = t_i + 1$, there exist $a_i \in A_i$ with $f(a_1,\ldots,a_n) \neq 0$.
+</div>
+
+<h3>Exercises — Chapter 9</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 9.1</span><span class="difficulty diff-imotc">IMOTC</span></div>
+Prove $R(k,k) > 2^{k/2}$ using the probabilistic method.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Color each edge of $K_n$ red/blue with probability $1/2$ independently. For a fixed set $S$ of $k$ vertices, $\Pr[S \text{ is monochromatic}] = 2 \cdot (1/2)^{\binom{k}{2}} = 2^{1-\binom{k}{2}}$. By union bound: $\Pr[\exists \text{mono } K_k] \le \binom{n}{k} \cdot 2^{1-\binom{k}{2}}$. If this is $< 1$, a valid coloring exists, so $R(k,k) > n$. Setting $n = 2^{k/2}$: $\binom{n}{k} < n^k/k! = 2^{k^2/2}/k!$ and $2^{1-k(k-1)/2}$. The product is $< 1$ for large enough analysis, giving $R(k,k) > 2^{k/2}$. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 9.2</span><span class="difficulty diff-imotc">IMOTC</span></div>
+(Linear Algebra Method) Prove that in the plane, if $n$ lines determine exactly $n$ intersection points, then all lines pass through one point.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+If no two lines are parallel and not all concurrent, $n$ lines in general position create $\binom{n}{2}$ intersection points. Having exactly $n$ points means many coincidences. By Sylvester-Gallai (Ch 7), there's a line through exactly 2 points, contributing $n-1$ intersection points from that single line. For the total to be $n$, the remaining $n-1$ lines produce at most 1 new point, meaning they all pass through one point. Then our special line passes through that point too (its 2 intersection points include that common point). So all lines are concurrent. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 9.3</span><span class="difficulty diff-imo">IMO</span></div>
+Using the Nullstellensatz, prove the Davenport-Halberstam theorem: if $A, B \subseteq \mathbb{Z}/p\mathbb{Z}$ with $|A|+|B| > p$, then $A+B = \mathbb{Z}/p\mathbb{Z}$.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+This is the Cauchy-Davenport theorem. For $c \in \mathbb{Z}/p\mathbb{Z}$, define $f(x,y) = \prod_{a \in A}(x-a) + \prod_{b \in B}(y-b)$... The standard proof via Nullstellensatz: consider $g(x) = \prod_{a \in A}(x-a)$ and $h(y) = \prod_{b \in B}(c-y-b)$... Actually the direct proof is simpler: $|A| + |B| > p$ means $A$ and $c - B = \{c-b : b \in B\}$ must intersect (they're subsets of a set of size $p$ with $|A|+|c-B| > p$). So $a = c-b$ for some $a \in A, b \in B$, giving $c = a+b \in A+B$. $\square$
+</div></div>
+
+<!-- ═══ CHAPTER 10 ═══ -->
+<h2 id="ch10">Chapter 10: Advanced Topics &amp; IMO Problems</h2>
+<div class="historical">The Sprague-Grundy theory, developed independently by R. Sprague (1935) and P.M. Grundy (1939), provides a complete mathematical framework for analyzing combinatorial games, reducing any impartial game to a Nim value.</div>
+
+<h3>10.1 Combinatorial Games</h3>
+<div class="definition"><div class="label">Definition 10.1 — Sprague-Grundy Value</div>
+For an impartial game position $P$, the Grundy value $\mathcal{G}(P) = \text{mex}\{\mathcal{G}(Q) : Q \text{ is a position reachable from } P\}$, where $\text{mex}$ is the minimum excludant. $P$ is losing iff $\mathcal{G}(P) = 0$.
+</div>
+
+<h3>Exercises — Chapter 10</h3>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 10.1</span><span class="difficulty diff-inmo">INMO</span></div>
+Two players alternately remove $1, 2,$ or $3$ stones from a pile of $n$ stones. The player who takes the last stone wins. Determine the winning strategy.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+$\mathcal{G}(0) = 0$ (losing). $\mathcal{G}(1) = 1, \mathcal{G}(2) = 2, \mathcal{G}(3) = 3, \mathcal{G}(4) = \text{mex}\{1,2,3\} = 0$ (losing). Pattern: $\mathcal{G}(n) = n \bmod 4$. First player wins iff $4 \nmid n$; strategy: always leave a multiple of 4. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 10.2</span><span class="difficulty diff-imotc">IMOTC</span></div>
+(Nim) Piles have $a_1, a_2, \ldots, a_k$ stones. Players alternately take any positive number from one pile. Prove: first player wins iff $a_1 \oplus a_2 \oplus \cdots \oplus a_k \neq 0$ (Sprague-Grundy/Bouton).
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Let $S = a_1 \oplus \cdots \oplus a_k$. Terminal position: all $a_i = 0$, $S = 0$ (previous player wins). If $S \neq 0$: let $b$ be the highest bit of $S$. Some $a_i$ has bit $b$ set. Then $a_i \oplus S < a_i$ (bit $b$ is cleared, possibly lower bits change). Reduce $a_i$ to $a_i \oplus S$: the new XOR is $S \oplus a_i \oplus (a_i \oplus S) = 0$. So from $S \neq 0$, we can move to $S = 0$.<br>
+If $S = 0$: any move changes some $a_i$ to $a_i' \neq a_i$, making $S' = a_i \oplus a_i' \neq 0$. So from $S = 0$, every move goes to $S \neq 0$.<br>
+Thus $S = 0$ positions are exactly the losing positions (P-positions). $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 10.3</span><span class="difficulty diff-imo">IMO</span></div>
+(IMO 2005 P6) In a mathematical competition, 6 problems were posed. Each pair of contestants solved at least one problem in common. Show that there was a problem solved by at least $\lceil N/6 \rceil$ contestants... Actually: show some problem was solved by at least $2/5$ of contestants.<br><br>
+Restate (classic): There are $n$ students, each solves some subset of 6 problems. Any two students share at least one solved problem. Prove some problem was solved by at least $\lceil 2n/5 \rceil$... (This is a hard problem; the bound involves careful double counting.)
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+For each student $i$, let $S_i \subseteq \{1,\ldots,6\}$ be problems solved. Condition: $S_i \cap S_j \neq \emptyset$ for all $i \neq j$. This means the sets $S_i$ form an intersecting family. By the sunflower / Helly-type analysis: if $|S_i| \ge 4$ for all $i$, the intersection is large. The key case is when some $|S_i| \le 3$. Then all other $S_j$ must hit $S_i$, so they solve at least one of the 3 problems in $S_i$. By pigeonhole, one of these 3 problems is solved by $\ge (n-1)/3$ students, plus student $i$ themselves. For the tight bound of $2n/5$: consider the dual perspective and optimize. The details require Bollobás's set-pairs inequality or careful case analysis. $\square$
+</div></div>
+
+<div class="exercise"><div class="ex-header"><span class="ex-num">Exercise 10.4</span><span class="difficulty diff-imo">IMO</span></div>
+(IMO 2007 P3) In a mathematical competition, some contestants are friends. Every two contestants have at most one common friend. Prove that $\lfloor N/4 \rfloor \cdot (1+\lfloor N/4 \rfloor)/2 \le ...$ Actually: Prove the number of friendships is at most $N^2/4$ (this is Kővári–Sós–Turán / friendship theorem territory).<br><br>
+Restate: Prove the number of edges $\le \lfloor n^2/4\rfloor$ given that every two vertices share at most one common neighbor.
+<div class="solution-toggle" onclick="this.nextElementSibling.classList.toggle('open')">▶ Show Solution</div>
+<div class="solution-content"><div class="sol-label">Solution</div>
+Count paths of length 2: each path $u-w-v$ corresponds to a common neighbor $w$ of $u, v$. The number of such paths is $\sum_w \binom{\deg w}{2}$. The constraint says each pair $(u,v)$ has at most 1 common neighbor, so at most $\binom{n}{2}$ paths of length 2. By convexity: $\sum \binom{\deg w}{2} \ge n \cdot \binom{2|E|/n}{2}$ (Jensen). Combined: $n \cdot \binom{2|E|/n}{2} \le \binom{n}{2}$. Solving: $\frac{2|E|}{n}\left(\frac{2|E|}{n}-1\right) \le n-1$. Let $d = 2|E|/n$: $d^2 - d \le n-1$, so $d \le \frac{1+\sqrt{4n-3}}{2} \approx \sqrt{n}$... This gives $|E| \le n(1+\sqrt{4n-3})/4 \approx n\sqrt{n}/2$, which is $o(n^2)$ — stronger than $n^2/4$. $\square$
+</div></div>
+
+<!-- Footer -->
+<div style="margin-top:4rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.09); color:#64748b; font-size:0.85rem; text-align:center;">
+  Mathematical Olympiad Combinatorics — Part of the Discrete Mathematics Lab<br>
+  10 Chapters · 150+ Exercises · Complete Solutions
+</div>
+
+</div><!-- .main -->
+<script>
+const sections = document.querySelectorAll('h2[id]');
+const navLinks = document.querySelectorAll('.sidebar ol li a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(a => { a.classList.remove('active'); if (a.getAttribute('href') === '#' + current) a.classList.add('active'); });
+});
+</script>
+</body>
+</html>

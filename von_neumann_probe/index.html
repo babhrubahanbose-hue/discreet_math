@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Von Neumann Probe Simulator</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .back-nav { margin-bottom: 20px; }
+        .back-nav a {
+            color: #4a9eff;
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .back-nav a:hover { opacity: 1; text-decoration: underline; }
+        header { text-align: center; margin-bottom: 30px; }
+        header h1 {
+            font-size: 2.2em;
+            background: linear-gradient(135deg, #4a9eff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        header .subtitle { color: #888; font-size: 1.1em; }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .card h2 {
+            color: #4a9eff;
+            margin-bottom: 16px;
+            font-size: 1.4em;
+        }
+        .card h3 { color: #7c9eff; margin-bottom: 10px; }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 4px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px 20px;
+            background: transparent;
+            color: #888;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        .tab-btn:hover { color: #ccc; background: rgba(255,255,255,0.05); }
+        .tab-btn.active {
+            background: rgba(74, 158, 255, 0.15);
+            color: #4a9eff;
+            box-shadow: 0 2px 8px rgba(74,158,255,0.2);
+        }
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Theory Tab */
+        .theory-section { margin-bottom: 16px; }
+        .theory-section p, .theory-section li { margin-bottom: 8px; color: #ccc; }
+        .theory-section ul { padding-left: 24px; }
+        .math-block {
+            background: rgba(74,158,255,0.08);
+            border-left: 3px solid #4a9eff;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+
+        /* Configure Tab */
+        .config-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .config-group {
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .config-group label {
+            display: block;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        .config-group .range-inputs {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .config-group .range-inputs span { color: #666; font-size: 13px; }
+        input[type="number"], select {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 100%;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #4a9eff;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: #4a9eff;
+            margin-top: 4px;
+        }
+        .range-value {
+            text-align: right;
+            color: #4a9eff;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn.primary {
+            background: linear-gradient(135deg, #4a9eff, #3a7ed5);
+            color: white;
+            box-shadow: 0 4px 15px rgba(74,158,255,0.3);
+        }
+        .btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74,158,255,0.4);
+        }
+        .btn.secondary {
+            background: rgba(255,255,255,0.08);
+            color: #ccc;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .btn.secondary:hover { background: rgba(255,255,255,0.12); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .preset-select {
+            margin-bottom: 20px;
+        }
+        .preset-select select {
+            max-width: 300px;
+        }
+
+        /* Stats Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover { transform: scale(1.03); }
+        .stat-card .stat-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+        .stat-card .stat-value {
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+        .stat-card.green .stat-value { color: #4ade80; }
+        .stat-card.blue .stat-value { color: #4a9eff; }
+        .stat-card.cyan .stat-value { color: #22d3ee; }
+        .stat-card.red .stat-value { color: #f87171; }
+        .stat-card.orange .stat-value { color: #fb923c; }
+        .stat-card.purple .stat-value { color: #a78bfa; }
+        .stat-card.yellow .stat-value { color: #facc15; }
+        .stat-card.white .stat-value { color: #e0e0e0; }
+
+        /* Particle Canvas */
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 20px;
+        }
+        .canvas-container canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+        .speed-control label { color: #888; font-size: 13px; }
+        .speed-control input[type="range"] { width: 120px; }
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a9eff, #7c3aed);
+            border-radius: 3px;
+            transition: width 0.1s;
+            width: 0%;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .chart-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .chart-card h3 {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .chart-card canvas { width: 100% !important; height: 250px !important; }
+        .chart-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .chart-toggle label { color: #888; font-size: 13px; cursor: pointer; }
+        .chart-toggle input[type="checkbox"] { accent-color: #4a9eff; }
+
+        /* Analysis Tab */
+        .analysis-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .timeline-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        .timeline-container canvas { width: 100% !important; height: 400px !important; }
+        .event-log {
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .event-log table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .event-log th {
+            background: rgba(74,158,255,0.1);
+            color: #4a9eff;
+            padding: 10px 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            font-weight: 600;
+        }
+        .event-log td {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            color: #ccc;
+        }
+        .event-log tr:hover td { background: rgba(255,255,255,0.03); }
+        .event-type-created { color: #4ade80 !important; font-weight: 600; }
+        .event-type-extinct { color: #f87171 !important; font-weight: 600; }
+        .event-type-reappeared { color: #facc15 !important; font-weight: 600; }
+
+        /* Compare mode */
+        .compare-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .compare-charts .chart-card canvas { height: 300px !important; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .config-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .charts-grid { grid-template-columns: 1fr; }
+            .analysis-summary { grid-template-columns: 1fr; }
+            .compare-charts { grid-template-columns: 1fr; }
+            .tabs { flex-wrap: wrap; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+        /* KaTeX overrides */
+        .katex { color: #e0e0e0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="back-nav"><a href="../index.html">Back to Games</a></div>
+    <header>
+        <h1>Von Neumann Probe Simulator</h1>
+        <p class="subtitle">Simulating the evolution of self-replicating space probes</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="theory">Theory</button>
+        <button class="tab-btn" data-tab="configure">Configure</button>
+        <button class="tab-btn" data-tab="simulate">Simulate</button>
+        <button class="tab-btn" data-tab="charts">Charts</button>
+        <button class="tab-btn" data-tab="analysis">Analysis</button>
+    </div>
+
+    <!-- TAB 1: THEORY -->
+    <div id="tab-theory" class="tab-content active">
+        <div class="card theory-section">
+            <h2>What is a Von Neumann Probe?</h2>
+            <p>A <strong>von Neumann probe</strong> is a hypothetical self-replicating spacecraft. Named after mathematician John von Neumann, who first rigorously studied self-replicating systems, these probes could theoretically explore the entire galaxy by creating copies of themselves from resources found at each destination.</p>
+            <p>In this simulator, we model populations of von Neumann probes undergoing stochastic birth-death processes with heritable, mutable parameters.</p>
+        </div>
+
+        <div class="card theory-section">
+            <h2>The Model</h2>
+            <p>Each probe \(V\) is an ordered tuple of real numbers:</p>
+            <div class="math-block">
+                \[V = (R,\; P_D,\; P_R,\; R_R,\; \text{var}_R,\; \text{Parent})\]
+            </div>
+            <ul>
+                <li>\(R\) &mdash; the resource amount held by the probe</li>
+                <li>\(P_D \in [0.005, 0.995]\) &mdash; the probability of death (disintegration) each generation</li>
+                <li>\(P_R \in [0.01, 0.99]\) &mdash; the probability of replication each generation</li>
+                <li>\(R_R\) &mdash; the resource cost of replication</li>
+                <li>\(\text{var}_R\) &mdash; the offspring mutation variance</li>
+                <li>\(\text{Parent}\) &mdash; the parent probe from which this one was replicated</li>
+            </ul>
+        </div>
+
+        <div class="card theory-section">
+            <h2>Generation Dynamics</h2>
+            <p>At each time step (one generation), the following occurs for every probe:</p>
+            <ul>
+                <li><strong>Death phase:</strong> The probe disintegrates with probability \(P_D\).</li>
+                <li><strong>Replication phase:</strong> Surviving probes replicate with probability \(P_R\), producing an offspring whose parameters are mutated.</li>
+            </ul>
+        </div>
+
+        <div class="card theory-section">
+            <h2>Mutation Rules</h2>
+            <p>When probe \(V\) replicates, the offspring \(V'\) has parameters:</p>
+            <div class="math-block">
+                \[P'_D = \max\!\big(0.005,\;\min(0.995,\;P_D + X_1)\big)\]
+                \[P'_R = \max\!\big(0.01,\;\min(0.99,\;P_R + X_2)\big)\]
+                \[R'_R = R_R \cdot e^{X_3}\]
+                \[\text{var}'_R = \text{var}_R \cdot e^{X_4}\]
+            </div>
+            <p>where \(X_i \sim \mathcal{N}(0, \text{var}_R)\) are independent Gaussian random variables. The offspring receives resources equal to \(R_R\) (the parent's replication cost).</p>
+        </div>
+
+        <div class="card theory-section">
+            <h2>Species Definition</h2>
+            <p>A <strong>species</strong> is defined by binning probe parameters into ranges:</p>
+            <ul>
+                <li>\(P_D\) and \(P_R\) are grouped into <strong>linear bins of width 0.1</strong> (e.g., \([0, 0.1)\), \([0.1, 0.2)\), ...)</li>
+                <li>\(R\) and \(R_R\) are grouped into <strong>logarithmic bins spanning one order of magnitude</strong> (e.g., \([1, 10)\), \([10, 100)\), ...)</li>
+            </ul>
+            <p>All probes sharing the same bin combination belong to the same species.</p>
+        </div>
+    </div>
+
+    <!-- TAB 2: CONFIGURE -->
+    <div id="tab-configure" class="tab-content">
+        <div class="card">
+            <h2>Simulation Configuration</h2>
+            <div class="preset-select">
+                <label>Preset Configuration</label>
+                <select id="presetSelect">
+                    <option value="conservative">Conservative</option>
+                    <option value="aggressive">Aggressive Replicators</option>
+                    <option value="highvariance">High Variance</option>
+                    <option value="fragile">Fragile but Fast</option>
+                    <option value="custom">Custom</option>
+                </select>
+            </div>
+
+            <div class="config-grid" id="configGrid">
+                <div class="config-group">
+                    <label>Initial Population (N)</label>
+                    <input type="number" id="cfgN" min="10" max="10000" value="100">
+                </div>
+                <div class="config-group">
+                    <label>Death Probability (P_D) Range</label>
+                    <div class="range-inputs">
+                        <input type="number" id="cfgPDMin" step="0.001" min="0.005" max="0.995" value="0.03">
+                        <span>to</span>
+                        <input type="number" id="cfgPDMax" step="0.001" min="0.005" max="0.995" value="0.07">
+                    </div>
+                </div>
+                <div class="config-group">
+                    <label>Replication Probability (P_R) Range</label>
+                    <div class="range-inputs">
+                        <input type="number" id="cfgPRMin" step="0.001" min="0.01" max="0.99" value="0.08">
+                        <span>to</span>
+                        <input type="number" id="cfgPRMax" step="0.001" min="0.01" max="0.99" value="0.12">
+                    </div>
+                </div>
+                <div class="config-group">
+                    <label>Resource (R) Range</label>
+                    <div class="range-inputs">
+                        <input type="number" id="cfgRMin" step="1" min="1" value="800">
+                        <span>to</span>
+                        <input type="number" id="cfgRMax" step="1" min="1" value="1200">
+                    </div>
+                </div>
+                <div class="config-group">
+                    <label>Replication Cost (R_R) Range</label>
+                    <div class="range-inputs">
+                        <input type="number" id="cfgRRMin" step="1" min="1" value="80">
+                        <span>to</span>
+                        <input type="number" id="cfgRRMax" step="1" min="1" value="120">
+                    </div>
+                </div>
+                <div class="config-group">
+                    <label>Offspring Variance (var_R) Range</label>
+                    <div class="range-inputs">
+                        <input type="number" id="cfgVarMin" step="0.001" min="0.001" value="0.008">
+                        <span>to</span>
+                        <input type="number" id="cfgVarMax" step="0.001" min="0.001" value="0.012">
+                    </div>
+                </div>
+                <div class="config-group">
+                    <label>Population Cap</label>
+                    <input type="range" id="cfgPopCap" min="1000" max="200000" value="50000" step="1000">
+                    <div class="range-value" id="popCapValue">50,000</div>
+                </div>
+                <div class="config-group">
+                    <label>Number of Generations</label>
+                    <input type="range" id="cfgGens" min="100" max="5000" value="1000" step="50">
+                    <div class="range-value" id="gensValue">1,000</div>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn primary" id="startBtn">Start Simulation</button>
+                <button class="btn secondary" id="compareBtn">Compare All Presets</button>
+            </div>
+        </div>
+
+        <div id="compareResults" style="display:none;">
+            <div class="card">
+                <h2>Preset Comparison</h2>
+                <p style="color:#888; margin-bottom:16px;">Running all 4 presets with the same generation count and population cap...</p>
+                <div id="compareProgress" style="margin-bottom:16px;">
+                    <div class="progress-bar-container"><div class="progress-fill" id="compareProgressFill"></div></div>
+                    <p style="color:#888; font-size:13px; margin-top:6px;" id="compareProgressText">Preparing...</p>
+                </div>
+                <div class="compare-charts" id="compareChartsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: SIMULATE -->
+    <div id="tab-simulate" class="tab-content">
+        <div class="stats-grid">
+            <div class="stat-card white"><div class="stat-label">Generation</div><div class="stat-value" id="statGen">0</div></div>
+            <div class="stat-card green"><div class="stat-label">Species Count</div><div class="stat-value" id="statSpecies">0</div></div>
+            <div class="stat-card blue"><div class="stat-label">Total Population</div><div class="stat-value" id="statPop">0</div></div>
+            <div class="stat-card cyan"><div class="stat-label">Births This Gen</div><div class="stat-value" id="statBirths">0</div></div>
+            <div class="stat-card red"><div class="stat-label">Deaths This Gen</div><div class="stat-value" id="statDeaths">0</div></div>
+            <div class="stat-card orange"><div class="stat-label">Largest Species %</div><div class="stat-value" id="statLargest">0%</div></div>
+            <div class="stat-card purple"><div class="stat-label">Smallest Species %</div><div class="stat-value" id="statSmallest">0%</div></div>
+            <div class="stat-card yellow"><div class="stat-label">Resources Consumed</div><div class="stat-value" id="statResources">0</div></div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="glCanvas"></canvas>
+            <canvas id="overlayCanvas"></canvas>
+        </div>
+
+        <div class="controls-bar">
+            <button class="btn primary" id="playPauseBtn" disabled>Play</button>
+            <button class="btn secondary" id="stepBtn" disabled>Step</button>
+            <button class="btn secondary" id="resetBtn" disabled>Reset</button>
+            <div class="speed-control">
+                <label>Speed:</label>
+                <input type="range" id="speedSlider" min="1" max="50" value="5">
+                <span id="speedValue" style="color:#4a9eff; font-size:13px; min-width:60px;">5 gen/f</span>
+            </div>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-fill" id="simProgressFill"></div>
+        </div>
+        <p style="color:#888; font-size:13px; margin-top:6px;" id="simProgressText">Not started</p>
+    </div>
+
+    <!-- TAB 4: CHARTS -->
+    <div id="tab-charts" class="tab-content">
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Species Count</h3>
+                <canvas id="chartSpecies"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Total Population</h3>
+                <div class="chart-toggle">
+                    <input type="checkbox" id="logScaleToggle"><label for="logScaleToggle">Log Scale</label>
+                </div>
+                <canvas id="chartPopulation"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Births per Generation</h3>
+                <canvas id="chartBirths"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Deaths per Generation</h3>
+                <canvas id="chartDeaths"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Largest Species %</h3>
+                <canvas id="chartLargest"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Smallest Species %</h3>
+                <canvas id="chartSmallest"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Resources Consumed per Gen</h3>
+                <canvas id="chartResources"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 5: ANALYSIS -->
+    <div id="tab-analysis" class="tab-content">
+        <div class="analysis-summary">
+            <div class="stat-card green"><div class="stat-label">Total Species Created</div><div class="stat-value" id="anaCreated">0</div></div>
+            <div class="stat-card red"><div class="stat-label">Total Extinctions</div><div class="stat-value" id="anaExtinct">0</div></div>
+            <div class="stat-card yellow"><div class="stat-label">Total Re-creations</div><div class="stat-value" id="anaRecreated">0</div></div>
+            <div class="stat-card cyan"><div class="stat-label">Avg Species Lifespan</div><div class="stat-value" id="anaLifespan">0</div></div>
+            <div class="stat-card blue"><div class="stat-label">Peak Population</div><div class="stat-value" id="anaPeakPop">0</div></div>
+            <div class="stat-card purple"><div class="stat-label">Peak Species Count</div><div class="stat-value" id="anaPeakSpecies">0</div></div>
+        </div>
+
+        <div class="card">
+            <h2>Species Lifecycle Timeline</h2>
+            <div class="timeline-container">
+                <canvas id="timelineCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Species Events Log</h2>
+            <div class="event-log">
+                <table>
+                    <thead><tr><th>Gen</th><th>Event</th><th>Species Key</th><th>Population</th></tr></thead>
+                    <tbody id="eventLogBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== UTILITY FUNCTIONS =====
+function gaussianRandom(mean, stddev) {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    const z = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    return z * stddev + mean;
+}
+
+function speciesKey(probe) {
+    const pdBin = Math.floor(probe.pD / 0.1);
+    const prBin = Math.floor(probe.pR / 0.1);
+    const rBin = probe.r > 0 ? Math.floor(Math.log10(probe.r)) : 0;
+    const rrBin = probe.rR > 0 ? Math.floor(Math.log10(probe.rR)) : 0;
+    return pdBin + '_' + prBin + '_' + rBin + '_' + rrBin;
+}
+
+function hashColor(key) {
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) {
+        hash = key.charCodeAt(i) + ((hash << 5) - hash);
+        hash = hash & hash;
+    }
+    const h = ((hash & 0xFF) / 255) * 360;
+    const s = 50 + ((hash >> 8) & 0x3F);
+    const l = 40 + ((hash >> 14) & 0x1F);
+    return `hsl(${h}, ${s}%, ${l}%)`;
+}
+
+function hslToRgb(h, s, l) {
+    s /= 100; l /= 100;
+    const k = n => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return [f(0), f(8), f(4)];
+}
+
+function hashColorRGB(key) {
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) {
+        hash = key.charCodeAt(i) + ((hash << 5) - hash);
+        hash = hash & hash;
+    }
+    const h = ((hash & 0xFF) / 255) * 360;
+    const s = 50 + ((hash >> 8) & 0x3F);
+    const l = 40 + ((hash >> 14) & 0x1F);
+    const [r, g, b] = hslToRgb(h, s, l);
+    return [r, g, b];
+}
+
+function formatNum(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+    return Math.round(n).toLocaleString();
+}
+
+// ===== PRESETS =====
+const PRESETS = {
+    conservative: { name: 'Conservative', N: 100, pdMin: 0.03, pdMax: 0.07, prMin: 0.08, prMax: 0.12, rMin: 800, rMax: 1200, rrMin: 80, rrMax: 120, varMin: 0.008, varMax: 0.012 },
+    aggressive: { name: 'Aggressive Replicators', N: 50, pdMin: 0.08, pdMax: 0.12, prMin: 0.45, prMax: 0.55, rMin: 400, rMax: 600, rrMin: 40, rrMax: 60, varMin: 0.04, varMax: 0.06 },
+    highvariance: { name: 'High Variance', N: 200, pdMin: 0.03, pdMax: 0.07, prMin: 0.18, prMax: 0.22, rMin: 800, rMax: 1200, rrMin: 80, rrMax: 120, varMin: 0.15, varMax: 0.25 },
+    fragile: { name: 'Fragile but Fast', N: 100, pdMin: 0.25, pdMax: 0.35, prMin: 0.55, prMax: 0.65, rMin: 150, rMax: 250, rrMin: 25, rrMax: 35, varMin: 0.08, varMax: 0.12 }
+};
+
+// ===== SIMULATION ENGINE =====
+class SimulationEngine {
+    constructor() {
+        this.probes = [];
+        this.speciesMap = new Map();
+        this.metrics = [];
+        this.speciesEvents = [];
+        this.generation = 0;
+        this.config = null;
+    }
+
+    initialize(config) {
+        this.config = config;
+        this.probes = [];
+        this.speciesMap = new Map();
+        this.metrics = [];
+        this.speciesEvents = [];
+        this.generation = 0;
+
+        for (let i = 0; i < config.N; i++) {
+            const probe = {
+                r: config.rMin + Math.random() * (config.rMax - config.rMin),
+                pD: config.pdMin + Math.random() * (config.pdMax - config.pdMin),
+                pR: config.prMin + Math.random() * (config.prMax - config.prMin),
+                rR: config.rrMin + Math.random() * (config.rrMax - config.rrMin),
+                varR: config.varMin + Math.random() * (config.varMax - config.varMin)
+            };
+            this.probes.push(probe);
+        }
+
+        this._updateSpeciesMap();
+    }
+
+    _updateSpeciesMap() {
+        const currentCounts = new Map();
+        for (const probe of this.probes) {
+            const key = speciesKey(probe);
+            currentCounts.set(key, (currentCounts.get(key) || 0) + 1);
+        }
+
+        // Check for new species and reappearances
+        for (const [key, count] of currentCounts) {
+            if (!this.speciesMap.has(key)) {
+                this.speciesMap.set(key, { count, firstSeen: this.generation, lastSeen: this.generation, reappearances: 0, active: true });
+                this.speciesEvents.push({ gen: this.generation, type: 'created', speciesKey: key, population: count });
+            } else {
+                const info = this.speciesMap.get(key);
+                if (!info.active) {
+                    info.reappearances++;
+                    info.active = true;
+                    this.speciesEvents.push({ gen: this.generation, type: 'reappeared', speciesKey: key, population: count });
+                }
+                info.count = count;
+                info.lastSeen = this.generation;
+            }
+        }
+
+        // Check for extinctions
+        for (const [key, info] of this.speciesMap) {
+            if (info.active && !currentCounts.has(key)) {
+                info.active = false;
+                info.count = 0;
+                this.speciesEvents.push({ gen: this.generation, type: 'extinct', speciesKey: key, population: 0 });
+            }
+        }
+    }
+
+    step() {
+        this.generation++;
+        let births = 0;
+        let deaths = 0;
+        let resourcesConsumed = 0;
+        const survivors = [];
+        const offspring = [];
+
+        // Death phase
+        for (const probe of this.probes) {
+            if (Math.random() < probe.pD) {
+                deaths++;
+            } else {
+                survivors.push(probe);
+            }
+        }
+
+        // Replication phase
+        for (const probe of survivors) {
+            if (Math.random() < probe.pR) {
+                const varR = probe.varR;
+                const child = {
+                    r: probe.rR,
+                    pD: Math.max(0.005, Math.min(0.995, probe.pD + gaussianRandom(0, varR))),
+                    pR: Math.max(0.01, Math.min(0.99, probe.pR + gaussianRandom(0, varR))),
+                    rR: probe.rR * Math.exp(gaussianRandom(0, varR)),
+                    varR: probe.varR * Math.exp(gaussianRandom(0, varR))
+                };
+                offspring.push(child);
+                births++;
+                resourcesConsumed += probe.rR;
+            }
+        }
+
+        this.probes = survivors.concat(offspring);
+
+        // Population cap
+        if (this.probes.length > this.config.popCap) {
+            // Shuffle and truncate
+            for (let i = this.probes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [this.probes[i], this.probes[j]] = [this.probes[j], this.probes[i]];
+            }
+            const culled = this.probes.length - this.config.popCap;
+            this.probes.length = this.config.popCap;
+            deaths += culled;
+        }
+
+        this._updateSpeciesMap();
+
+        // Compute metrics
+        const activeSpecies = [];
+        for (const [key, info] of this.speciesMap) {
+            if (info.active) activeSpecies.push({ key, count: info.count });
+        }
+        const totalPop = this.probes.length;
+        const speciesCount = activeSpecies.length;
+        let largestPct = 0, smallestPct = 0;
+        if (speciesCount > 0) {
+            const counts = activeSpecies.map(s => s.count);
+            largestPct = (Math.max(...counts) / totalPop) * 100;
+            smallestPct = speciesCount > 1 ? (Math.min(...counts) / totalPop) * 100 : largestPct;
+        }
+
+        const metric = {
+            generation: this.generation,
+            speciesCount,
+            totalPopulation: totalPop,
+            births,
+            deaths,
+            largestPct,
+            smallestPct,
+            resourcesConsumed
+        };
+        this.metrics.push(metric);
+        return metric;
+    }
+
+    getProbeSnapshot() {
+        // Return arrays for rendering
+        const n = this.probes.length;
+        const data = new Float32Array(n * 6); // pD, pR, r, rR, colorR, colorG, colorB packed as 6 floats
+        for (let i = 0; i < n; i++) {
+            const p = this.probes[i];
+            const key = speciesKey(p);
+            const [cr, cg, cb] = hashColorRGB(key);
+            const idx = i * 6;
+            data[idx] = p.pD;
+            data[idx + 1] = p.pR;
+            data[idx + 2] = p.r;
+            data[idx + 3] = cr;
+            data[idx + 4] = cg;
+            data[idx + 5] = cb;
+        }
+        return { data, count: n };
+    }
+
+    getAnalysis() {
+        let totalCreated = 0, totalExtinctions = 0, totalRecreations = 0;
+        let totalLifespan = 0, lifespanCount = 0;
+        let peakPop = 0, peakSpecies = 0;
+
+        for (const [key, info] of this.speciesMap) {
+            totalCreated++;
+            totalRecreations += info.reappearances;
+            if (!info.active) {
+                totalExtinctions++;
+                totalLifespan += (info.lastSeen - info.firstSeen);
+                lifespanCount++;
+            } else {
+                totalLifespan += (this.generation - info.firstSeen);
+                lifespanCount++;
+            }
+        }
+
+        for (const m of this.metrics) {
+            if (m.totalPopulation > peakPop) peakPop = m.totalPopulation;
+            if (m.speciesCount > peakSpecies) peakSpecies = m.speciesCount;
+        }
+
+        return {
+            totalCreated,
+            totalExtinctions,
+            totalRecreations,
+            avgLifespan: lifespanCount > 0 ? (totalLifespan / lifespanCount).toFixed(1) : 0,
+            peakPop,
+            peakSpecies
+        };
+    }
+
+    getSpeciesLifecycles() {
+        const result = [];
+        for (const [key, info] of this.speciesMap) {
+            result.push({ key, firstSeen: info.firstSeen, lastSeen: info.lastSeen, active: info.active, reappearances: info.reappearances });
+        }
+        result.sort((a, b) => a.firstSeen - b.firstSeen);
+        return result;
+    }
+}
+
+// ===== WEB WORKER (INLINE) =====
+function createSimWorker() {
+    const workerCode = `
+        ${gaussianRandom.toString()}
+        ${speciesKey.toString()}
+        ${hashColorRGB.toString()}
+        ${hslToRgb.toString()}
+
+        class WorkerEngine {
+            constructor() {
+                this.probes = [];
+                this.speciesMap = new Map();
+                this.speciesEvents = [];
+                this.generation = 0;
+                this.config = null;
+            }
+
+            initialize(config) {
+                this.config = config;
+                this.probes = [];
+                this.speciesMap = new Map();
+                this.speciesEvents = [];
+                this.generation = 0;
+                for (let i = 0; i < config.N; i++) {
+                    this.probes.push({
+                        r: config.rMin + Math.random() * (config.rMax - config.rMin),
+                        pD: config.pdMin + Math.random() * (config.pdMax - config.pdMin),
+                        pR: config.prMin + Math.random() * (config.prMax - config.prMin),
+                        rR: config.rrMin + Math.random() * (config.rrMax - config.rrMin),
+                        varR: config.varMin + Math.random() * (config.varMax - config.varMin)
+                    });
+                }
+                this._updateSpeciesMap();
+            }
+
+            _updateSpeciesMap() {
+                const currentCounts = new Map();
+                for (const probe of this.probes) {
+                    const key = speciesKey(probe);
+                    currentCounts.set(key, (currentCounts.get(key) || 0) + 1);
+                }
+                for (const [key, count] of currentCounts) {
+                    if (!this.speciesMap.has(key)) {
+                        this.speciesMap.set(key, { count, firstSeen: this.generation, lastSeen: this.generation, reappearances: 0, active: true });
+                        this.speciesEvents.push({ gen: this.generation, type: 'created', speciesKey: key, population: count });
+                    } else {
+                        const info = this.speciesMap.get(key);
+                        if (!info.active) {
+                            info.reappearances++;
+                            info.active = true;
+                            this.speciesEvents.push({ gen: this.generation, type: 'reappeared', speciesKey: key, population: count });
+                        }
+                        info.count = count;
+                        info.lastSeen = this.generation;
+                    }
+                }
+                for (const [key, info] of this.speciesMap) {
+                    if (info.active && !currentCounts.has(key)) {
+                        info.active = false;
+                        info.count = 0;
+                        this.speciesEvents.push({ gen: this.generation, type: 'extinct', speciesKey: key, population: 0 });
+                    }
+                }
+            }
+
+            step() {
+                this.generation++;
+                let births = 0, deaths = 0, resourcesConsumed = 0;
+                const survivors = [];
+                const offspring = [];
+                for (const probe of this.probes) {
+                    if (Math.random() < probe.pD) { deaths++; }
+                    else { survivors.push(probe); }
+                }
+                for (const probe of survivors) {
+                    if (Math.random() < probe.pR) {
+                        const varR = probe.varR;
+                        offspring.push({
+                            r: probe.rR,
+                            pD: Math.max(0.005, Math.min(0.995, probe.pD + gaussianRandom(0, varR))),
+                            pR: Math.max(0.01, Math.min(0.99, probe.pR + gaussianRandom(0, varR))),
+                            rR: probe.rR * Math.exp(gaussianRandom(0, varR)),
+                            varR: probe.varR * Math.exp(gaussianRandom(0, varR))
+                        });
+                        births++;
+                        resourcesConsumed += probe.rR;
+                    }
+                }
+                this.probes = survivors.concat(offspring);
+                if (this.probes.length > this.config.popCap) {
+                    for (let i = this.probes.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [this.probes[i], this.probes[j]] = [this.probes[j], this.probes[i]];
+                    }
+                    const culled = this.probes.length - this.config.popCap;
+                    this.probes.length = this.config.popCap;
+                    deaths += culled;
+                }
+                this._updateSpeciesMap();
+                const activeSpecies = [];
+                for (const [key, info] of this.speciesMap) {
+                    if (info.active) activeSpecies.push({ key, count: info.count });
+                }
+                const totalPop = this.probes.length;
+                const sc = activeSpecies.length;
+                let lp = 0, sp = 0;
+                if (sc > 0) {
+                    const counts = activeSpecies.map(s => s.count);
+                    lp = (Math.max(...counts) / totalPop) * 100;
+                    sp = sc > 1 ? (Math.min(...counts) / totalPop) * 100 : lp;
+                }
+                return { generation: this.generation, speciesCount: sc, totalPopulation: totalPop, births, deaths, largestPct: lp, smallestPct: sp, resourcesConsumed };
+            }
+
+            getProbeSnapshot() {
+                const n = this.probes.length;
+                const data = new Float32Array(n * 6);
+                for (let i = 0; i < n; i++) {
+                    const p = this.probes[i];
+                    const key = speciesKey(p);
+                    const [cr, cg, cb] = hashColorRGB(key);
+                    const idx = i * 6;
+                    data[idx] = p.pD;
+                    data[idx + 1] = p.pR;
+                    data[idx + 2] = p.r;
+                    data[idx + 3] = cr;
+                    data[idx + 4] = cg;
+                    data[idx + 5] = cb;
+                }
+                return { data, count: n };
+            }
+
+            getAnalysis() {
+                let totalCreated = 0, totalExtinctions = 0, totalRecreations = 0;
+                let totalLifespan = 0, lifespanCount = 0;
+                let peakPop = 0, peakSpecies = 0;
+                for (const [key, info] of this.speciesMap) {
+                    totalCreated++;
+                    totalRecreations += info.reappearances;
+                    if (!info.active) {
+                        totalExtinctions++;
+                        totalLifespan += (info.lastSeen - info.firstSeen);
+                    } else {
+                        totalLifespan += (this.generation - info.firstSeen);
+                    }
+                    lifespanCount++;
+                }
+                return { totalCreated, totalExtinctions, totalRecreations, avgLifespan: lifespanCount > 0 ? (totalLifespan / lifespanCount).toFixed(1) : 0, peakPop, peakSpecies };
+            }
+
+            getSpeciesLifecycles() {
+                const result = [];
+                for (const [key, info] of this.speciesMap) {
+                    result.push({ key, firstSeen: info.firstSeen, lastSeen: info.lastSeen, active: info.active, reappearances: info.reappearances });
+                }
+                result.sort((a, b) => a.firstSeen - b.firstSeen);
+                return result;
+            }
+        }
+
+        let engine = new WorkerEngine();
+
+        self.onmessage = function(e) {
+            const msg = e.data;
+            if (msg.type === 'init') {
+                engine.initialize(msg.config);
+                const snap = engine.getProbeSnapshot();
+                self.postMessage({ type: 'initialized', snapshot: snap.data.buffer, count: snap.count }, [snap.data.buffer]);
+            } else if (msg.type === 'run') {
+                const batchSize = msg.batchSize || 10;
+                const metrics = [];
+                for (let i = 0; i < batchSize; i++) {
+                    if (engine.generation >= msg.maxGen) break;
+                    metrics.push(engine.step());
+                }
+                const snap = engine.getProbeSnapshot();
+                const events = engine.speciesEvents.slice(-100);
+                self.postMessage({
+                    type: 'batch',
+                    metrics,
+                    snapshot: snap.data.buffer,
+                    count: snap.count,
+                    events,
+                    done: engine.generation >= msg.maxGen,
+                    speciesLifecycles: engine.getSpeciesLifecycles(),
+                    analysis: engine.getAnalysis()
+                }, [snap.data.buffer]);
+            }
+        };
+    `;
+    const blob = new Blob([workerCode], { type: 'application/javascript' });
+    return new Worker(URL.createObjectURL(blob));
+}
+
+// ===== WEBGL PARTICLE RENDERER =====
+class ParticleRenderer {
+    constructor(glCanvas, overlayCanvas) {
+        this.glCanvas = glCanvas;
+        this.overlayCanvas = overlayCanvas;
+        this.ctx2d = overlayCanvas.getContext('2d');
+        this.gl = null;
+        this.useWebGL = true;
+        this.program = null;
+        this.posBuffer = null;
+        this.colorBuffer = null;
+        this.sizeBuffer = null;
+        this.particleCount = 0;
+
+        // Margins for axes
+        this.margin = { top: 20, right: 20, bottom: 50, left: 60 };
+
+        try {
+            this.gl = glCanvas.getContext('webgl', { antialias: true, alpha: true });
+            if (!this.gl) throw new Error('No WebGL');
+            this._initWebGL();
+        } catch (e) {
+            console.warn('WebGL not available, falling back to Canvas 2D');
+            this.useWebGL = false;
+        }
+    }
+
+    _initWebGL() {
+        const gl = this.gl;
+        const vsSource = `
+            attribute vec2 aPosition;
+            attribute vec3 aColor;
+            attribute float aSize;
+            varying vec3 vColor;
+            void main() {
+                gl_Position = vec4(aPosition, 0.0, 1.0);
+                gl_PointSize = aSize;
+                vColor = aColor;
+            }
+        `;
+        const fsSource = `
+            precision mediump float;
+            varying vec3 vColor;
+            void main() {
+                vec2 pc = gl_PointCoord - vec2(0.5);
+                float dist = length(pc);
+                if (dist > 0.5) discard;
+                float alpha = 1.0 - smoothstep(0.35, 0.5, dist);
+                gl_FragColor = vec4(vColor, alpha * 0.85);
+            }
+        `;
+        const vs = gl.createShader(gl.VERTEX_SHADER);
+        gl.shaderSource(vs, vsSource);
+        gl.compileShader(vs);
+        const fs = gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(fs, fsSource);
+        gl.compileShader(fs);
+        this.program = gl.createProgram();
+        gl.attachShader(this.program, vs);
+        gl.attachShader(this.program, fs);
+        gl.linkProgram(this.program);
+        gl.useProgram(this.program);
+
+        this.aPosition = gl.getAttribLocation(this.program, 'aPosition');
+        this.aColor = gl.getAttribLocation(this.program, 'aColor');
+        this.aSize = gl.getAttribLocation(this.program, 'aSize');
+
+        this.posBuffer = gl.createBuffer();
+        this.colorBuffer = gl.createBuffer();
+        this.sizeBuffer = gl.createBuffer();
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    }
+
+    resize() {
+        const rect = this.glCanvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const dpr = window.devicePixelRatio || 1;
+        this.glCanvas.width = w * dpr;
+        this.glCanvas.height = h * dpr;
+        this.overlayCanvas.width = w * dpr;
+        this.overlayCanvas.height = h * dpr;
+        this.glCanvas.style.width = w + 'px';
+        this.glCanvas.style.height = h + 'px';
+        this.overlayCanvas.style.width = w + 'px';
+        this.overlayCanvas.style.height = h + 'px';
+        this.width = w * dpr;
+        this.height = h * dpr;
+        this.dpr = dpr;
+        if (this.gl) {
+            this.gl.viewport(0, 0, this.width, this.height);
+        }
+    }
+
+    updateData(snapshotBuffer, count) {
+        const data = new Float32Array(snapshotBuffer);
+        this.particleCount = count;
+
+        const m = this.margin;
+        const dpr = this.dpr;
+        const plotW = this.width - (m.left + m.right) * dpr;
+        const plotH = this.height - (m.top + m.bottom) * dpr;
+        const ox = m.left * dpr;
+        const oy = m.top * dpr;
+
+        if (this.useWebGL && this.gl) {
+            const gl = this.gl;
+            const positions = new Float32Array(count * 2);
+            const colors = new Float32Array(count * 3);
+            const sizes = new Float32Array(count);
+
+            for (let i = 0; i < count; i++) {
+                const idx = i * 6;
+                const pD = data[idx];
+                const pR = data[idx + 1];
+                const r = data[idx + 2];
+
+                // Map to clip space, accounting for margins
+                const nx = (pD / 1.0) * (plotW / this.width) * 2 - 1 + (ox / this.width) * 2;
+                const ny = (pR / 1.0) * (plotH / this.height) * 2 - 1 + (oy / this.height) * 2;
+                // Flip y for WebGL (bottom-up)
+                positions[i * 2] = nx;
+                positions[i * 2 + 1] = ny;
+
+                colors[i * 3] = data[idx + 3];
+                colors[i * 3 + 1] = data[idx + 4];
+                colors[i * 3 + 2] = data[idx + 5];
+
+                sizes[i] = Math.max(2, Math.min(8, 2 + (r > 0 ? Math.log10(r) : 0)));
+            }
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, this.posBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, positions, gl.DYNAMIC_DRAW);
+            gl.enableVertexAttribArray(this.aPosition);
+            gl.vertexAttribPointer(this.aPosition, 2, gl.FLOAT, false, 0, 0);
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, this.colorBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, colors, gl.DYNAMIC_DRAW);
+            gl.enableVertexAttribArray(this.aColor);
+            gl.vertexAttribPointer(this.aColor, 3, gl.FLOAT, false, 0, 0);
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, this.sizeBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, sizes, gl.DYNAMIC_DRAW);
+            gl.enableVertexAttribArray(this.aSize);
+            gl.vertexAttribPointer(this.aSize, 1, gl.FLOAT, false, 0, 0);
+        }
+
+        this._probeData = data;
+    }
+
+    render() {
+        if (this.useWebGL && this.gl) {
+            const gl = this.gl;
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            if (this.particleCount > 0) {
+                gl.drawArrays(gl.POINTS, 0, this.particleCount);
+            }
+        } else {
+            // Canvas 2D fallback
+            this._renderCanvas2D();
+        }
+        this._drawOverlay();
+    }
+
+    _renderCanvas2D() {
+        const ctx = this.ctx2d;
+        const data = this._probeData;
+        if (!data) return;
+        const m = this.margin;
+        const dpr = this.dpr;
+        const plotX = m.left * dpr;
+        const plotY = m.top * dpr;
+        const plotW = this.width - (m.left + m.right) * dpr;
+        const plotH = this.height - (m.top + m.bottom) * dpr;
+
+        for (let i = 0; i < this.particleCount; i++) {
+            const idx = i * 6;
+            const pD = data[idx];
+            const pR = data[idx + 1];
+            const r = data[idx + 2];
+            const cr = data[idx + 3];
+            const cg = data[idx + 4];
+            const cb = data[idx + 5];
+
+            const x = plotX + (pD / 1.0) * plotW;
+            const y = plotY + plotH - (pR / 1.0) * plotH;
+            const size = Math.max(1.5, Math.min(5, 1.5 + (r > 0 ? Math.log10(r) * 0.5 : 0)));
+
+            ctx.fillStyle = `rgba(${Math.round(cr*255)},${Math.round(cg*255)},${Math.round(cb*255)},0.7)`;
+            ctx.beginPath();
+            ctx.arc(x, y, size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    _drawOverlay() {
+        const ctx = this.ctx2d;
+        const dpr = this.dpr;
+        const w = this.width;
+        const h = this.height;
+        const m = this.margin;
+
+        // Clear only the overlay areas (not the plot area if using WebGL)
+        if (this.useWebGL) {
+            ctx.clearRect(0, 0, w, h);
+        }
+
+        const plotX = m.left * dpr;
+        const plotY = m.top * dpr;
+        const plotW = w - (m.left + m.right) * dpr;
+        const plotH = h - (m.top + m.bottom) * dpr;
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+        ctx.lineWidth = 1;
+
+        // Grid lines
+        ctx.setLineDash([4, 4]);
+        for (let i = 0; i <= 10; i++) {
+            const x = plotX + (i / 10) * plotW;
+            const y = plotY + (i / 10) * plotH;
+            ctx.beginPath(); ctx.moveTo(x, plotY); ctx.lineTo(x, plotY + plotH); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(plotX, y); ctx.lineTo(plotX + plotW, y); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Axes
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(plotX, plotY);
+        ctx.lineTo(plotX, plotY + plotH);
+        ctx.lineTo(plotX + plotW, plotY + plotH);
+        ctx.stroke();
+
+        // Labels
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.font = `${12 * dpr}px -apple-system, sans-serif`;
+        ctx.textAlign = 'center';
+
+        // X-axis ticks
+        for (let i = 0; i <= 10; i++) {
+            const val = (i / 10).toFixed(1);
+            const x = plotX + (i / 10) * plotW;
+            ctx.fillText(val, x, plotY + plotH + 20 * dpr);
+        }
+        // X label
+        ctx.font = `${14 * dpr}px -apple-system, sans-serif`;
+        ctx.fillText('P_D (Death Probability)', plotX + plotW / 2, plotY + plotH + 42 * dpr);
+
+        // Y-axis ticks
+        ctx.font = `${12 * dpr}px -apple-system, sans-serif`;
+        ctx.textAlign = 'right';
+        for (let i = 0; i <= 10; i++) {
+            const val = (i / 10).toFixed(1);
+            const y = plotY + plotH - (i / 10) * plotH;
+            ctx.fillText(val, plotX - 8 * dpr, y + 4 * dpr);
+        }
+        // Y label
+        ctx.save();
+        ctx.translate(16 * dpr, plotY + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.font = `${14 * dpr}px -apple-system, sans-serif`;
+        ctx.fillText('P_R (Replication Probability)', 0, 0);
+        ctx.restore();
+
+        // If not using WebGL, draw particles here
+        if (!this.useWebGL) {
+            this._renderCanvas2D();
+        }
+    }
+}
+
+// ===== CHART MANAGER =====
+class ChartManager {
+    constructor() {
+        this.charts = {};
+        this.maxPoints = 5000;
+        const defaultOpts = (label, color, yTitle) => ({
+            type: 'line',
+            data: { labels: [], datasets: [{ label, data: [], borderColor: color, borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0.1 }] },
+            options: {
+                animation: false,
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { display: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#888', maxTicksLimit: 10 }, title: { display: true, text: 'Generation', color: '#888' } },
+                    y: { display: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#888' }, title: { display: true, text: yTitle, color: '#888' } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        this.charts.species = new Chart(document.getElementById('chartSpecies'), defaultOpts('Species Count', '#4ade80', 'Count'));
+        this.charts.population = new Chart(document.getElementById('chartPopulation'), defaultOpts('Total Population', '#4a9eff', 'Population'));
+        this.charts.births = new Chart(document.getElementById('chartBirths'), defaultOpts('Births', '#22d3ee', 'Births'));
+        this.charts.deaths = new Chart(document.getElementById('chartDeaths'), defaultOpts('Deaths', '#f87171', 'Deaths'));
+        this.charts.largest = new Chart(document.getElementById('chartLargest'), defaultOpts('Largest %', '#fb923c', '%'));
+        this.charts.smallest = new Chart(document.getElementById('chartSmallest'), defaultOpts('Smallest %', '#a78bfa', '%'));
+        this.charts.resources = new Chart(document.getElementById('chartResources'), defaultOpts('Resources', '#facc15', 'Resources'));
+    }
+
+    addMetrics(metricsArray) {
+        for (const m of metricsArray) {
+            const gen = m.generation;
+            this.charts.species.data.labels.push(gen);
+            this.charts.species.data.datasets[0].data.push(m.speciesCount);
+            this.charts.population.data.labels.push(gen);
+            this.charts.population.data.datasets[0].data.push(m.totalPopulation);
+            this.charts.births.data.labels.push(gen);
+            this.charts.births.data.datasets[0].data.push(m.births);
+            this.charts.deaths.data.labels.push(gen);
+            this.charts.deaths.data.datasets[0].data.push(m.deaths);
+            this.charts.largest.data.labels.push(gen);
+            this.charts.largest.data.datasets[0].data.push(m.largestPct);
+            this.charts.smallest.data.labels.push(gen);
+            this.charts.smallest.data.datasets[0].data.push(m.smallestPct);
+            this.charts.resources.data.labels.push(gen);
+            this.charts.resources.data.datasets[0].data.push(m.resourcesConsumed);
+        }
+        for (const key in this.charts) {
+            this.charts[key].update('none');
+        }
+    }
+
+    setLogScale(enabled) {
+        this.charts.population.options.scales.y.type = enabled ? 'logarithmic' : 'linear';
+        this.charts.population.update('none');
+    }
+
+    reset() {
+        for (const key in this.charts) {
+            this.charts[key].data.labels = [];
+            this.charts[key].data.datasets[0].data = [];
+            this.charts[key].update('none');
+        }
+    }
+
+    destroy() {
+        for (const key in this.charts) {
+            this.charts[key].destroy();
+        }
+    }
+}
+
+// ===== MAIN APP =====
+document.addEventListener('DOMContentLoaded', function() {
+    // KaTeX rendering (handled by tryRenderKaTeX below)
+
+    // Tab navigation
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            if (btn.dataset.tab === 'simulate' && renderer) {
+                renderer.resize();
+                renderer.render();
+            }
+            if (btn.dataset.tab === 'charts' && chartManager) {
+                for (const key in chartManager.charts) {
+                    chartManager.charts[key].resize();
+                }
+            }
+        });
+    });
+
+    // Config presets
+    const presetSelect = document.getElementById('presetSelect');
+    function applyPreset(key) {
+        if (key === 'custom') return;
+        const p = PRESETS[key];
+        if (!p) return;
+        document.getElementById('cfgN').value = p.N;
+        document.getElementById('cfgPDMin').value = p.pdMin;
+        document.getElementById('cfgPDMax').value = p.pdMax;
+        document.getElementById('cfgPRMin').value = p.prMin;
+        document.getElementById('cfgPRMax').value = p.prMax;
+        document.getElementById('cfgRMin').value = p.rMin;
+        document.getElementById('cfgRMax').value = p.rMax;
+        document.getElementById('cfgRRMin').value = p.rrMin;
+        document.getElementById('cfgRRMax').value = p.rrMax;
+        document.getElementById('cfgVarMin').value = p.varMin;
+        document.getElementById('cfgVarMax').value = p.varMax;
+    }
+    presetSelect.addEventListener('change', () => applyPreset(presetSelect.value));
+    applyPreset('conservative');
+
+    // Range sliders
+    const popCapSlider = document.getElementById('cfgPopCap');
+    const gensSlider = document.getElementById('cfgGens');
+    popCapSlider.addEventListener('input', () => {
+        document.getElementById('popCapValue').textContent = parseInt(popCapSlider.value).toLocaleString();
+    });
+    gensSlider.addEventListener('input', () => {
+        document.getElementById('gensValue').textContent = parseInt(gensSlider.value).toLocaleString();
+    });
+
+    function getConfig() {
+        return {
+            N: parseInt(document.getElementById('cfgN').value),
+            pdMin: parseFloat(document.getElementById('cfgPDMin').value),
+            pdMax: parseFloat(document.getElementById('cfgPDMax').value),
+            prMin: parseFloat(document.getElementById('cfgPRMin').value),
+            prMax: parseFloat(document.getElementById('cfgPRMax').value),
+            rMin: parseFloat(document.getElementById('cfgRMin').value),
+            rMax: parseFloat(document.getElementById('cfgRMax').value),
+            rrMin: parseFloat(document.getElementById('cfgRRMin').value),
+            rrMax: parseFloat(document.getElementById('cfgRRMax').value),
+            varMin: parseFloat(document.getElementById('cfgVarMin').value),
+            varMax: parseFloat(document.getElementById('cfgVarMax').value),
+            popCap: parseInt(popCapSlider.value),
+            maxGen: parseInt(gensSlider.value)
+        };
+    }
+
+    // Renderer
+    let renderer = new ParticleRenderer(document.getElementById('glCanvas'), document.getElementById('overlayCanvas'));
+    renderer.resize();
+    window.addEventListener('resize', () => {
+        renderer.resize();
+        renderer.render();
+    });
+
+    // Chart manager
+    let chartManager = new ChartManager();
+
+    // Log scale toggle
+    document.getElementById('logScaleToggle').addEventListener('change', (e) => {
+        chartManager.setLogScale(e.target.checked);
+    });
+
+    // Simulation state
+    let worker = null;
+    let playing = false;
+    let simConfig = null;
+    let allMetrics = [];
+    let allEvents = [];
+    let allLifecycles = [];
+    let analysisData = null;
+    let currentGen = 0;
+    let animFrameId = null;
+
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const stepBtn = document.getElementById('stepBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const speedSlider = document.getElementById('speedSlider');
+    const speedValue = document.getElementById('speedValue');
+
+    speedSlider.addEventListener('input', () => {
+        speedValue.textContent = speedSlider.value + ' gen/f';
+    });
+
+    function updateStats(m) {
+        document.getElementById('statGen').textContent = m.generation;
+        document.getElementById('statSpecies').textContent = m.speciesCount;
+        document.getElementById('statPop').textContent = formatNum(m.totalPopulation);
+        document.getElementById('statBirths').textContent = formatNum(m.births);
+        document.getElementById('statDeaths').textContent = formatNum(m.deaths);
+        document.getElementById('statLargest').textContent = m.largestPct.toFixed(1) + '%';
+        document.getElementById('statSmallest').textContent = m.smallestPct.toFixed(1) + '%';
+        document.getElementById('statResources').textContent = formatNum(m.resourcesConsumed);
+    }
+
+    function updateProgress(gen, maxGen) {
+        const pct = (gen / maxGen * 100).toFixed(1);
+        document.getElementById('simProgressFill').style.width = pct + '%';
+        document.getElementById('simProgressText').textContent = `Generation ${gen} / ${maxGen} (${pct}%)`;
+    }
+
+    function updateAnalysis(analysis, lifecycles, events) {
+        if (analysis) {
+            // Compute peak from allMetrics
+            let peakPop = 0, peakSpecies = 0;
+            for (const m of allMetrics) {
+                if (m.totalPopulation > peakPop) peakPop = m.totalPopulation;
+                if (m.speciesCount > peakSpecies) peakSpecies = m.speciesCount;
+            }
+            document.getElementById('anaCreated').textContent = analysis.totalCreated;
+            document.getElementById('anaExtinct').textContent = analysis.totalExtinctions;
+            document.getElementById('anaRecreated').textContent = analysis.totalRecreations;
+            document.getElementById('anaLifespan').textContent = analysis.avgLifespan;
+            document.getElementById('anaPeakPop').textContent = formatNum(peakPop);
+            document.getElementById('anaPeakSpecies').textContent = peakSpecies;
+        }
+
+        // Event log
+        const tbody = document.getElementById('eventLogBody');
+        tbody.innerHTML = '';
+        const displayEvents = events.slice(-500);
+        for (const ev of displayEvents) {
+            const tr = document.createElement('tr');
+            const typeClass = ev.type === 'created' ? 'event-type-created' : ev.type === 'extinct' ? 'event-type-extinct' : 'event-type-reappeared';
+            tr.innerHTML = `<td>${ev.gen}</td><td class="${typeClass}">${ev.type.toUpperCase()}</td><td>${ev.speciesKey}</td><td>${ev.population}</td>`;
+            tbody.appendChild(tr);
+        }
+
+        // Timeline
+        if (lifecycles && lifecycles.length > 0) {
+            drawTimeline(lifecycles);
+        }
+    }
+
+    function drawTimeline(lifecycles) {
+        const canvas = document.getElementById('timelineCanvas');
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = 400 * dpr;
+        canvas.style.width = rect.width + 'px';
+        canvas.style.height = '400px';
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const margin = { top: 20 * dpr, right: 20 * dpr, bottom: 40 * dpr, left: 100 * dpr };
+        const plotW = canvas.width - margin.left - margin.right;
+        const plotH = canvas.height - margin.top - margin.bottom;
+
+        const maxGen = simConfig ? simConfig.maxGen : (allMetrics.length > 0 ? allMetrics[allMetrics.length - 1].generation : 100);
+        const displayed = lifecycles.slice(0, 50); // Show top 50 species
+        const barH = Math.min(plotH / displayed.length - 2, 12 * dpr);
+
+        // Axes
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(margin.left, margin.top);
+        ctx.lineTo(margin.left, margin.top + plotH);
+        ctx.lineTo(margin.left + plotW, margin.top + plotH);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.font = `${11 * dpr}px -apple-system, sans-serif`;
+        ctx.textAlign = 'center';
+        for (let i = 0; i <= 5; i++) {
+            const gen = Math.round((i / 5) * maxGen);
+            const x = margin.left + (i / 5) * plotW;
+            ctx.fillText(gen.toString(), x, margin.top + plotH + 20 * dpr);
+        }
+        ctx.font = `${13 * dpr}px -apple-system, sans-serif`;
+        ctx.fillText('Generation', margin.left + plotW / 2, canvas.height - 5 * dpr);
+
+        // Bars
+        ctx.textAlign = 'right';
+        ctx.font = `${9 * dpr}px monospace`;
+        for (let i = 0; i < displayed.length; i++) {
+            const sp = displayed[i];
+            const y = margin.top + (i / displayed.length) * plotH + barH / 2;
+            const x1 = margin.left + (sp.firstSeen / maxGen) * plotW;
+            const x2 = margin.left + (sp.lastSeen / maxGen) * plotW;
+
+            ctx.fillStyle = hashColor(sp.key);
+            ctx.fillRect(x1, y - barH / 2, Math.max(x2 - x1, 2 * dpr), barH);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.5)';
+            const label = sp.key.length > 10 ? sp.key.substring(0, 10) + '..' : sp.key;
+            ctx.fillText(label, margin.left - 5 * dpr, y + 3 * dpr);
+        }
+    }
+
+    function startSimulation() {
+        if (worker) { worker.terminate(); }
+        simConfig = getConfig();
+        allMetrics = [];
+        allEvents = [];
+        allLifecycles = [];
+        analysisData = null;
+        currentGen = 0;
+        playing = false;
+        playPauseBtn.textContent = 'Play';
+
+        chartManager.reset();
+        document.getElementById('eventLogBody').innerHTML = '';
+
+        worker = createSimWorker();
+        worker.onmessage = handleWorkerMessage;
+        worker.postMessage({ type: 'init', config: simConfig });
+
+        playPauseBtn.disabled = false;
+        stepBtn.disabled = false;
+        resetBtn.disabled = false;
+
+        // Switch to simulate tab
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        document.querySelector('[data-tab="simulate"]').classList.add('active');
+        document.getElementById('tab-simulate').classList.add('active');
+
+        renderer.resize();
+        updateProgress(0, simConfig.maxGen);
+    }
+
+    function handleWorkerMessage(e) {
+        const msg = e.data;
+        if (msg.type === 'initialized') {
+            renderer.updateData(msg.snapshot, msg.count);
+            renderer.render();
+            updateStats({ generation: 0, speciesCount: 1, totalPopulation: simConfig.N, births: 0, deaths: 0, largestPct: 100, smallestPct: 100, resourcesConsumed: 0 });
+        } else if (msg.type === 'batch') {
+            allMetrics.push(...msg.metrics);
+            if (msg.events) allEvents = msg.events;
+            if (msg.speciesLifecycles) allLifecycles = msg.speciesLifecycles;
+            if (msg.analysis) analysisData = msg.analysis;
+
+            const lastMetric = msg.metrics[msg.metrics.length - 1];
+            currentGen = lastMetric.generation;
+            updateStats(lastMetric);
+            updateProgress(currentGen, simConfig.maxGen);
+            chartManager.addMetrics(msg.metrics);
+
+            renderer.updateData(msg.snapshot, msg.count);
+            renderer.render();
+
+            updateAnalysis(analysisData, allLifecycles, allEvents);
+
+            if (msg.done) {
+                playing = false;
+                playPauseBtn.textContent = 'Done';
+                playPauseBtn.disabled = true;
+                if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+            } else if (playing) {
+                animFrameId = requestAnimationFrame(runBatch);
+            }
+        }
+    }
+
+    function runBatch() {
+        if (!playing || !worker) return;
+        const batchSize = parseInt(speedSlider.value);
+        worker.postMessage({ type: 'run', batchSize, maxGen: simConfig.maxGen });
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+        if (currentGen >= simConfig.maxGen) return;
+        playing = !playing;
+        playPauseBtn.textContent = playing ? 'Pause' : 'Play';
+        if (playing) {
+            animFrameId = requestAnimationFrame(runBatch);
+        } else {
+            if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+        }
+    });
+
+    stepBtn.addEventListener('click', () => {
+        if (!worker || currentGen >= simConfig.maxGen) return;
+        playing = false;
+        playPauseBtn.textContent = 'Play';
+        worker.postMessage({ type: 'run', batchSize: 1, maxGen: simConfig.maxGen });
+    });
+
+    resetBtn.addEventListener('click', () => {
+        playing = false;
+        if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+        if (worker) { worker.terminate(); worker = null; }
+        playPauseBtn.textContent = 'Play';
+        playPauseBtn.disabled = true;
+        stepBtn.disabled = true;
+        resetBtn.disabled = true;
+        currentGen = 0;
+        allMetrics = [];
+        allEvents = [];
+        chartManager.reset();
+        updateProgress(0, 1);
+        document.getElementById('simProgressText').textContent = 'Not started';
+        document.getElementById('eventLogBody').innerHTML = '';
+        ['statGen','statSpecies','statPop','statBirths','statDeaths','statLargest','statSmallest','statResources'].forEach(id => {
+            document.getElementById(id).textContent = id === 'statLargest' || id === 'statSmallest' ? '0%' : '0';
+        });
+        renderer.resize();
+        if (renderer.gl) {
+            renderer.gl.clearColor(0,0,0,0);
+            renderer.gl.clear(renderer.gl.COLOR_BUFFER_BIT);
+        }
+        renderer._drawOverlay();
+    });
+
+    document.getElementById('startBtn').addEventListener('click', startSimulation);
+
+    // ===== COMPARE ALL PRESETS =====
+    document.getElementById('compareBtn').addEventListener('click', async function() {
+        const compareDiv = document.getElementById('compareResults');
+        compareDiv.style.display = 'block';
+        const container = document.getElementById('compareChartsContainer');
+        container.innerHTML = '';
+        const progressFill = document.getElementById('compareProgressFill');
+        const progressText = document.getElementById('compareProgressText');
+
+        const maxGen = parseInt(gensSlider.value);
+        const popCap = parseInt(popCapSlider.value);
+        const presetKeys = ['conservative', 'aggressive', 'highvariance', 'fragile'];
+        const presetNames = presetKeys.map(k => PRESETS[k].name);
+        const colors = ['#4ade80', '#f87171', '#facc15', '#a78bfa'];
+        const allResults = {};
+
+        let completedPresets = 0;
+
+        for (let pi = 0; pi < presetKeys.length; pi++) {
+            const key = presetKeys[pi];
+            const p = PRESETS[key];
+            const config = { ...p, popCap, maxGen };
+            progressText.textContent = `Running ${p.name}...`;
+
+            const results = await new Promise((resolve) => {
+                const engine = new SimulationEngine();
+                engine.initialize(config);
+                const metrics = [];
+                const batchSize = 50;
+                function runBatch() {
+                    for (let i = 0; i < batchSize && engine.generation < maxGen; i++) {
+                        metrics.push(engine.step());
+                    }
+                    const pct = ((completedPresets + engine.generation / maxGen) / presetKeys.length * 100).toFixed(0);
+                    progressFill.style.width = pct + '%';
+                    if (engine.generation < maxGen) {
+                        setTimeout(runBatch, 0);
+                    } else {
+                        resolve(metrics);
+                    }
+                }
+                runBatch();
+            });
+
+            allResults[key] = results;
+            completedPresets++;
+        }
+
+        progressText.textContent = 'Comparison complete!';
+        progressFill.style.width = '100%';
+
+        // Create comparison charts
+        const chartConfigs = [
+            { title: 'Species Count', field: 'speciesCount', yLabel: 'Count' },
+            { title: 'Total Population', field: 'totalPopulation', yLabel: 'Population' },
+            { title: 'Births per Generation', field: 'births', yLabel: 'Births' },
+            { title: 'Deaths per Generation', field: 'deaths', yLabel: 'Deaths' },
+            { title: 'Largest Species %', field: 'largestPct', yLabel: '%' },
+            { title: 'Smallest Species %', field: 'smallestPct', yLabel: '%' },
+            { title: 'Resources Consumed', field: 'resourcesConsumed', yLabel: 'Resources' }
+        ];
+
+        for (const cc of chartConfigs) {
+            const card = document.createElement('div');
+            card.className = 'chart-card';
+            card.innerHTML = `<h3>${cc.title}</h3><canvas></canvas>`;
+            container.appendChild(card);
+            const canvas = card.querySelector('canvas');
+
+            const datasets = presetKeys.map((key, i) => ({
+                label: presetNames[i],
+                data: allResults[key].map(m => m[cc.field]),
+                borderColor: colors[i],
+                borderWidth: 1.5,
+                pointRadius: 0,
+                fill: false,
+                tension: 0.1
+            }));
+
+            new Chart(canvas, {
+                type: 'line',
+                data: {
+                    labels: allResults[presetKeys[0]].map(m => m.generation),
+                    datasets
+                },
+                options: {
+                    animation: false,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#888', maxTicksLimit: 10 }, title: { display: true, text: 'Generation', color: '#888' } },
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#888' }, title: { display: true, text: cc.yLabel, color: '#888' } }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#ccc', font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+    });
+
+    // Render KaTeX after a delay to ensure scripts are loaded
+    function tryRenderKaTeX() {
+        if (typeof renderMathInElement === 'function') {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '\\[', right: '\\]', display: true },
+                    { left: '\\(', right: '\\)', display: false },
+                    { left: '$', right: '$', display: false }
+                ]
+            });
+        } else {
+            setTimeout(tryRenderKaTeX, 200);
+        }
+    }
+    tryRenderKaTeX();
+
+    // Initial overlay render
+    renderer._drawOverlay();
+});
+</script>
+</body>
+</html>

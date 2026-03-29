@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisoner's Dilemma - Evolution of Cooperation</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="back-nav">
+            <a href="../index.html">Back to Games</a>
+        </div>
+
+        <header>
+            <h1>Prisoner's Dilemma</h1>
+            <p class="subtitle">Evolution of Cooperation in a World of Defection</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-section="rules">Rules</button>
+            <button class="nav-tab" data-section="species">Species</button>
+            <button class="nav-tab" data-section="simulation">Simulation</button>
+            <button class="nav-tab" data-section="results">Results</button>
+            <button class="nav-tab" data-section="explanation">Analysis</button>
+        </div>
+
+        <!-- Section 1: Rules -->
+        <section id="rules" class="card">
+            <h2>The Game</h2>
+
+            <p>The Prisoner's Dilemma is a classic game theory scenario where two players must choose to either <strong>Cooperate</strong> or <strong>Defect</strong>.</p>
+
+            <table class="payoff-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Opponent Cooperates</th>
+                        <th>Opponent Defects</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>You Cooperate</th>
+                        <td><span class="payoff-high">(3, 3)</span></td>
+                        <td><span class="payoff-low">(0, 5)</span></td>
+                    </tr>
+                    <tr>
+                        <th>You Defect</th>
+                        <td><span class="payoff-high">(5, 0)</span></td>
+                        <td><span class="payoff-low">(1, 1)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="insight-box">
+                <h4>The Paradox of Defection</h4>
+                <p>Looking at the payoff matrix, defecting seems to be the rational choice:</p>
+                <ul>
+                    <li>If opponent cooperates: Defecting gives 5 vs Cooperating gives 3</li>
+                    <li>If opponent defects: Defecting gives 1 vs Cooperating gives 0</li>
+                </ul>
+                <p>Yet if everyone defects, everyone gets 1 point - far less than the 3 points from mutual cooperation!</p>
+            </div>
+
+            <h3>The Universe Rules</h3>
+            <ul>
+                <li><strong>Population:</strong> 1000 individuals from 10 different species (100 each)</li>
+                <li><strong>Matches:</strong> Each individual plays every other individual</li>
+                <li><strong>Match Length:</strong> Minimum 100 rounds, then 10% chance per round to end (~110 avg)</li>
+                <li><strong>Noise:</strong> 1% chance each move randomly flips</li>
+                <li><strong>Selection:</strong> Bottom 500 individuals are culled, top 500 replicate</li>
+                <li><strong>Mutation:</strong> 0.5% chance offspring becomes a different species</li>
+            </ul>
+
+            <div class="controls-container">
+                <button id="startBtn" class="btn primary">Begin Simulation</button>
+            </div>
+        </section>
+
+        <!-- Section 2: Species -->
+        <section id="species" class="card hidden">
+            <h2>The 10 Species</h2>
+            <p>Each species uses a different strategy for deciding when to cooperate or defect.</p>
+
+            <div class="species-grid">
+                <div class="species-card" style="border-color: var(--color-always-cooperate)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-always-cooperate); color: #000">AllC</span>
+                        Always Cooperate
+                    </h4>
+                    <p>Always cooperates no matter what. The ultimate symbiote - trusts everyone unconditionally.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-always-defect)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-always-defect); color: #000">AllD</span>
+                        Always Defect
+                    </h4>
+                    <p>Always defects no matter what. The ultimate parasite - exploits everyone it meets.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-tit-for-tat)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-tit-for-tat); color: #000">TFT</span>
+                        Tit for Tat
+                    </h4>
+                    <p>Starts by cooperating, then mirrors opponent's last move. Nice, retaliatory, and forgiving.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-tit-for-two-tats)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-tit-for-two-tats); color: #000">TF2T</span>
+                        Tit for Two Tats
+                    </h4>
+                    <p>Defects only after two consecutive opponent defections. More forgiving than Tit for Tat.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-tat-for-tit)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-tat-for-tit); color: #000">TaFT</span>
+                        Tat for Tit
+                    </h4>
+                    <p>Starts by defecting, then mirrors opponent's last move. Suspicious but responsive.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-tat-for-two-tits)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-tat-for-two-tits); color: #000">Ta2T</span>
+                        Tat for Two Tits
+                    </h4>
+                    <p>Cooperates only after two consecutive opponent cooperations. Very suspicious.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-fully-random)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-fully-random); color: #000">Rand</span>
+                        Fully Random
+                    </h4>
+                    <p>Randomly cooperates or defects with 50/50 probability. Completely unpredictable.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-semi-random-coop)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-semi-random-coop); color: #000">SRC</span>
+                        Semi-Random Cooperating
+                    </h4>
+                    <p>Cooperates 75% of the time, defects 25%. Mostly nice but occasionally opportunistic.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-semi-random-defect)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-semi-random-defect); color: #000">SRD</span>
+                        Semi-Random Defecting
+                    </h4>
+                    <p>Defects 75% of the time, cooperates 25%. Mostly exploitative with rare cooperation.</p>
+                </div>
+
+                <div class="species-card" style="border-color: var(--color-predator)">
+                    <h4>
+                        <span class="species-tag" style="background: var(--color-predator); color: #fff">Pred</span>
+                        Predator
+                    </h4>
+                    <p>Uses a neural network to learn and adapt. Analyzes opponent patterns and evolves over generations.</p>
+                </div>
+            </div>
+
+            <div class="controls-container">
+                <button class="btn secondary nav-btn" data-section="rules">Back to Rules</button>
+                <button class="btn primary nav-btn" data-section="simulation">Start Simulation</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Simulation -->
+        <section id="simulation" class="card hidden">
+            <h2>Tournament Simulation</h2>
+
+            <div class="generation-info">
+                <div>
+                    <span class="generation-label">Current Generation</span>
+                    <div class="generation-number" id="generationNumber">0</div>
+                </div>
+                <div>
+                    <span class="generation-label">Total Population</span>
+                    <div class="generation-number" id="totalPopulation">1000</div>
+                </div>
+            </div>
+
+            <h3>Population Distribution</h3>
+            <div class="population-display" id="populationDisplay">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <div class="controls-container">
+                <button id="nextGenBtn" class="btn primary">Next Generation</button>
+                <button id="skipToEndBtn" class="btn secondary">Skip to Generation 50</button>
+            </div>
+
+            <div class="controls-container" style="margin-top: 0.5rem;">
+                <button class="btn secondary nav-btn" data-section="species">View Species</button>
+                <button id="viewResultsBtn" class="btn secondary">View Results</button>
+            </div>
+        </section>
+
+        <!-- Section 4: Results -->
+        <section id="results" class="card hidden">
+            <h2>Population Trajectories</h2>
+
+            <div class="chart-container">
+                <canvas id="populationChart"></canvas>
+            </div>
+
+            <div class="chart-legend" id="chartLegend">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <h3>Final Rankings</h3>
+            <div id="finalRankings" class="stats-grid">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <div class="controls-container">
+                <button class="btn secondary nav-btn" data-section="simulation">Back to Simulation</button>
+                <button class="btn primary nav-btn" data-section="explanation">Why This Happened</button>
+            </div>
+        </section>
+
+        <!-- Section 5: Explanation -->
+        <section id="explanation" class="card hidden">
+            <h2>Analysis: The Evolution of Cooperation</h2>
+
+            <div class="explanation-content">
+                <h3>Why Tit for Tat Succeeds</h3>
+                <p>Tit for Tat embodies four winning principles:</p>
+                <ul>
+                    <li><strong class="key-insight">Nice:</strong> It never defects first, establishing trust</li>
+                    <li><strong class="key-insight">Retaliatory:</strong> It punishes defection immediately</li>
+                    <li><strong class="key-insight">Forgiving:</strong> It returns to cooperation when opponent cooperates</li>
+                    <li><strong class="key-insight">Clear:</strong> Its behavior is easy for opponents to understand</li>
+                </ul>
+
+                <h3>Why Always Defect Fails</h3>
+                <p>Despite seeming optimal in a single round, Always Defect suffers because:</p>
+                <ul>
+                    <li>It can never achieve mutual cooperation (3,3 payoff)</li>
+                    <li>Against other defectors, it gets only 1 point per round</li>
+                    <li>It triggers retaliation from responsive strategies</li>
+                </ul>
+
+                <div class="insight-box">
+                    <h4>The Role of Noise</h4>
+                    <p>The 1% noise prevents "death spirals" between retaliatory strategies. Without noise, a single accidental defection could lock two Tit for Tat players into permanent mutual defection. Noise allows forgiveness and restoration of cooperation.</p>
+                </div>
+
+                <h3>The Predator's Evolution</h3>
+                <p>The neural network Predator is an interesting case:</p>
+                <ul>
+                    <li>Its random initial weights mean early Predators perform unpredictably</li>
+                    <li>Through selection, networks that learned to cooperate with cooperators thrive</li>
+                    <li>Successful Predators often evolve to approximate Tit for Tat behavior</li>
+                </ul>
+
+                <h3>Lessons for Life</h3>
+                <p>This simulation reveals profound truths about cooperation:</p>
+                <ul>
+                    <li>Cooperation can emerge without central authority</li>
+                    <li>Being "nice" (never defecting first) is evolutionarily advantageous</li>
+                    <li>Forgiveness is essential for maintaining cooperation</li>
+                    <li>Clear, predictable behavior helps others cooperate with you</li>
+                    <li>Short-term exploitation leads to long-term failure</li>
+                </ul>
+            </div>
+
+            <div class="controls-container">
+                <button id="restartBtn" class="btn primary">Start New Simulation</button>
+            </div>
+        </section>
+
+        <!-- Progress Modal -->
+        <div id="progressModal" class="progress-modal hidden">
+            <div class="progress-modal-content">
+                <h3>Running Simulation...</h3>
+                <div class="progress-bar">
+                    <div id="simProgressFill" class="progress-fill"></div>
+                </div>
+                <p id="simProgressText" class="progress-text">Generation 0 of 50</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load scripts in order -->
+    <script src="neural-network.js"></script>
+    <script src="strategies.js"></script>
+    <script src="tournament.js"></script>
+    <script src="universe.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

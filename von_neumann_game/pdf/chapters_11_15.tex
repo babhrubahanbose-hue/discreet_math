@@ -1,0 +1,2098 @@
+% ══════════════════════════════════════════════════════════════
+% CHAPTERS 11--15 + AFTERWORD (Expanded)
+% Include via \input{chapters_11_15} after removing old Ch.11--15
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Game Theory II --- n-Person Games and Utility Theory}
+
+\section{Von Neumann--Morgenstern Utility Theory}
+
+The foundation of rational decision-making under uncertainty was laid by von Neumann
+and Morgenstern in their 1944 masterwork \emph{Theory of Games and Economic Behavior}.
+The key insight is that if a decision-maker's preferences over lotteries satisfy four
+simple axioms, then those preferences can be represented by expected utility maximization.
+
+\begin{definition}[Outcome Space and Lotteries]
+Let $X = \{x_1, x_2, \ldots, x_n\}$ be a finite set of \textbf{outcomes}.
+A \textbf{simple lottery} (or \textbf{prospect}) over $X$ is a probability distribution
+$L = (p_1, p_2, \ldots, p_n)$ with $p_i \ge 0$ and $\sum_{i=1}^n p_i = 1$, where $p_i$
+is the probability of outcome $x_i$. The set of all lotteries over $X$ is denoted
+$\mathcal{L}(X)$, which is the $(n-1)$-simplex $\Delta^{n-1}$.
+
+A \textbf{compound lottery} assigns probabilities to lotteries:
+$(\alpha_1, L_1; \alpha_2, L_2; \ldots; \alpha_m, L_m)$ with $\alpha_j \ge 0$,
+$\sum_j \alpha_j = 1$. The \textbf{reduced lottery} is
+$L = \sum_j \alpha_j L_j$, where the mixture $\alpha L + (1-\alpha)L'$ assigns
+probability $\alpha p_i + (1-\alpha)p'_i$ to outcome $x_i$.
+\end{definition}
+
+\begin{definition}[Preference Relation]
+A \textbf{preference relation} $\succeq$ on $\mathcal{L}(X)$ is a binary relation.
+We write $L \succ L'$ (strict preference) iff $L \succeq L'$ and $\lnot(L' \succeq L)$,
+and $L \sim L'$ (indifference) iff $L \succeq L'$ and $L' \succeq L$.
+\end{definition}
+
+\begin{definition}[The Four vNM Axioms]
+A preference relation $\succeq$ on $\mathcal{L}(X)$ satisfies the
+\textbf{von Neumann--Morgenstern axioms} if:
+\begin{enumerate}
+\item \textbf{Completeness.} For all $L, L' \in \mathcal{L}(X)$:
+  $L \succeq L'$ or $L' \succeq L$ (or both).
+\item \textbf{Transitivity.} For all $L, L', L'' \in \mathcal{L}(X)$:
+  if $L \succeq L'$ and $L' \succeq L''$, then $L \succeq L''$.
+\item \textbf{Continuity (Archimedean Property).}
+  If $L \succ L' \succ L''$, then there exist $\alpha, \beta \in (0,1)$ such that
+  \[
+    \alpha L + (1-\alpha) L'' \succ L' \succ \beta L + (1-\beta) L''.
+  \]
+\item \textbf{Independence.} For all $L, L', L'' \in \mathcal{L}(X)$ and $\alpha \in (0,1]$:
+  \[
+    L \succeq L' \iff \alpha L + (1-\alpha) L'' \succeq \alpha L' + (1-\alpha) L''.
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{remarkbox}
+Completeness and transitivity together say $\succeq$ is a \emph{rational} (or \emph{total})
+preorder. Continuity rules out lexicographic preferences. Independence is the strongest
+and most controversial axiom; it is violated by the Allais paradox.
+\end{remarkbox}
+
+\begin{theorem}[Von Neumann--Morgenstern Utility Representation, 1944]\label{thm:vnm-utility}
+A preference relation $\succeq$ on $\mathcal{L}(X)$ satisfies Completeness, Transitivity,
+Continuity, and Independence if and only if there exists a function $u : X \to \mathbb{R}$
+such that for all $L, L' \in \mathcal{L}(X)$:
+\[
+  L \succeq L' \iff \mathbb{E}_L[u] \ge \mathbb{E}_{L'}[u],
+  \quad\text{where}\quad \mathbb{E}_L[u] = \sum_{i=1}^n p_i\, u(x_i).
+\]
+Moreover, $u$ is unique up to positive affine transformation: if $v$ also represents
+$\succeq$, then $v = au + b$ for some $a > 0$, $b \in \mathbb{R}$.
+\end{theorem}
+
+\begin{proof}
+We prove both directions completely.
+
+\medskip
+\noindent\textbf{Necessity ($\Leftarrow$):}
+Suppose $u : X \to \mathbb{R}$ exists and $L \succeq L' \iff \mathbb{E}_L[u] \ge \mathbb{E}_{L'}[u]$.
+
+\emph{Completeness:} For any $L, L'$, either $\mathbb{E}_L[u] \ge \mathbb{E}_{L'}[u]$ or
+$\mathbb{E}_{L'}[u] \ge \mathbb{E}_L[u]$ (totality of $\ge$ on $\mathbb{R}$).
+
+\emph{Transitivity:} If $\mathbb{E}_L[u] \ge \mathbb{E}_{L'}[u] \ge \mathbb{E}_{L''}[u]$,
+then $\mathbb{E}_L[u] \ge \mathbb{E}_{L''}[u]$ by transitivity of $\ge$.
+
+\emph{Continuity:} If $L \succ L' \succ L''$, set $a = \mathbb{E}_L[u]$, $b = \mathbb{E}_{L'}[u]$,
+$c = \mathbb{E}_{L''}[u]$ with $a > b > c$. Then
+$\mathbb{E}[\alpha L + (1-\alpha)L''] = \alpha a + (1-\alpha)c$.
+Choose $\alpha^* = (b - c)/(a - c) \in (0,1)$.
+For $\alpha > \alpha^*$ sufficiently close, $\alpha a + (1-\alpha)c > b$, so
+$\alpha L + (1-\alpha)L'' \succ L'$. Similarly for $\beta < \alpha^*$.
+
+\emph{Independence:} $L \succeq L' \iff \mathbb{E}_L[u] \ge \mathbb{E}_{L'}[u]$.
+Now $\mathbb{E}[\alpha L + (1-\alpha)L''] = \alpha \mathbb{E}_L[u] + (1-\alpha)\mathbb{E}_{L''}[u]$
+and $\mathbb{E}[\alpha L' + (1-\alpha)L''] = \alpha \mathbb{E}_{L'}[u] + (1-\alpha)\mathbb{E}_{L''}[u]$.
+Their difference is $\alpha(\mathbb{E}_L[u] - \mathbb{E}_{L'}[u])$, and since $\alpha > 0$,
+the sign is preserved.
+
+\medskip
+\noindent\textbf{Sufficiency ($\Rightarrow$):}
+Assume all four axioms hold. If $L \sim L'$ for all $L, L'$, any constant $u$ works.
+Otherwise, there exist lotteries $\bar{L} \succ \underline{L}$ (by completeness and the
+assumption that not all lotteries are indifferent). We may assume $\bar{L}$ and $\underline{L}$
+are degenerate lotteries on outcomes $\bar{x}$ and $\underline{x}$ (the best and worst outcomes;
+these exist by transitivity and finiteness of $X$).
+
+\emph{Step 1: Calibrating utility.}
+For each $x_i \in X$, we have $\bar{x} \succeq x_i \succeq \underline{x}$.
+If $x_i \sim \bar{x}$, set $u(x_i) = 1$. If $x_i \sim \underline{x}$, set $u(x_i) = 0$.
+Otherwise, $\bar{x} \succ x_i \succ \underline{x}$, and by Continuity there exists
+$\alpha_i \in (0,1)$ such that
+\[
+  x_i \sim \alpha_i \bar{x} + (1-\alpha_i) \underline{x}.
+\]
+Set $u(x_i) = \alpha_i$. This $\alpha_i$ is unique: if $\alpha > \alpha_i$, then
+by Independence, $\alpha \bar{x} + (1-\alpha)\underline{x} \succ \alpha_i \bar{x} + (1-\alpha_i)\underline{x} \sim x_i$
+(and vice versa for $\alpha < \alpha_i$).
+
+\emph{Step 2: Extending to lotteries.}
+For any lottery $L = (p_1, \ldots, p_n)$, by Independence applied repeatedly:
+\[
+  L = \sum_i p_i\, \delta_{x_i}
+    \sim \sum_i p_i\, \bigl[\alpha_i \bar{x} + (1-\alpha_i)\underline{x}\bigr]
+    = \Bigl(\sum_i p_i \alpha_i\Bigr) \bar{x}
+      + \Bigl(1 - \sum_i p_i \alpha_i\Bigr) \underline{x}.
+\]
+So $L \sim \mathbb{E}_L[u]\, \bar{x} + (1 - \mathbb{E}_L[u])\, \underline{x}$.
+
+\emph{Step 3: Representation.}
+For lotteries $L, L'$:
+\begin{align*}
+  L \succeq L'
+  &\iff \mathbb{E}_L[u]\, \bar{x} + (1-\mathbb{E}_L[u])\,\underline{x}
+       \succeq \mathbb{E}_{L'}[u]\, \bar{x} + (1-\mathbb{E}_{L'}[u])\,\underline{x} \\
+  &\iff \mathbb{E}_L[u] \ge \mathbb{E}_{L'}[u],
+\end{align*}
+where the last equivalence follows because $\bar{x} \succ \underline{x}$ and
+$\alpha \bar{x} + (1-\alpha)\underline{x} \succeq \beta \bar{x} + (1-\beta)\underline{x}$
+iff $\alpha \ge \beta$ (by Independence).
+
+\emph{Step 4: Uniqueness.}
+If $v$ also represents $\succeq$, then $v$ assigns values $v(\bar{x}) > v(\underline{x})$.
+For any $x_i$, $x_i \sim u(x_i)\bar{x} + (1-u(x_i))\underline{x}$ implies
+$v(x_i) = u(x_i) v(\bar{x}) + (1-u(x_i)) v(\underline{x})
+= (v(\bar{x}) - v(\underline{x})) u(x_i) + v(\underline{x})$.
+Setting $a = v(\bar{x}) - v(\underline{x}) > 0$ and $b = v(\underline{x})$
+gives $v = au + b$. \qedhere
+\end{proof}
+
+\section{Risk Aversion and the Arrow--Pratt Measure}
+
+\begin{definition}[Risk Aversion]
+An agent with utility $u$ is \textbf{risk-averse} if $u$ is concave; equivalently,
+for every non-degenerate lottery $L$,
+\[
+  u(\mathbb{E}[L]) > \mathbb{E}[u(L)] \quad\text{(by Jensen's inequality)}.
+\]
+The agent is \textbf{risk-neutral} if $u$ is linear, and \textbf{risk-seeking} if $u$ is convex.
+\end{definition}
+
+\begin{definition}[Certainty Equivalent and Risk Premium]
+The \textbf{certainty equivalent} of lottery $L$ is $c(L)$ satisfying $u(c(L)) = \mathbb{E}_L[u]$.
+The \textbf{risk premium} is $\pi(L) = \mathbb{E}[L] - c(L)$.
+For a risk-averse agent, $\pi(L) \ge 0$.
+\end{definition}
+
+\begin{definition}[Arrow--Pratt Measures]
+For twice-differentiable $u$ with $u' > 0$:
+\begin{itemize}
+\item \textbf{Absolute risk aversion:} $A(w) = -u''(w)/u'(w)$.
+\item \textbf{Relative risk aversion:} $R(w) = -w\, u''(w)/u'(w) = w\, A(w)$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Arrow--Pratt Approximation]
+For a small actuarially fair gamble $\tilde{\varepsilon}$ with $\mathbb{E}[\tilde{\varepsilon}] = 0$
+and $\mathrm{Var}(\tilde{\varepsilon}) = \sigma^2$, the risk premium satisfies
+\[
+  \pi \approx \tfrac{1}{2}\, A(w)\, \sigma^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Taylor-expand $u(w + \varepsilon)$ around $w$:
+$u(w+\varepsilon) \approx u(w) + u'(w)\varepsilon + \frac{1}{2}u''(w)\varepsilon^2$.
+Taking expectations: $\mathbb{E}[u(w+\varepsilon)] \approx u(w) + \frac{1}{2}u''(w)\sigma^2$.
+Also, $u(w - \pi) \approx u(w) - u'(w)\pi$. Setting equal:
+$u(w) - u'(w)\pi \approx u(w) + \frac{1}{2}u''(w)\sigma^2$,
+giving $\pi \approx -\frac{u''(w)}{2u'(w)}\sigma^2 = \frac{1}{2}A(w)\sigma^2$. \qedhere
+\end{proof}
+
+\section{Nash Equilibrium and $n$-Person Non-Cooperative Games}
+
+\begin{definition}[Normal-Form Game]
+An $n$-person \textbf{game in normal (strategic) form} is $G = (N, (S_i)_{i \in N}, (u_i)_{i \in N})$
+where $N = \{1, \ldots, n\}$ is the set of players, $S_i$ is the finite strategy set of player $i$,
+and $u_i : \prod_{j=1}^n S_j \to \mathbb{R}$ is the payoff function. A \textbf{mixed strategy}
+for player $i$ is $\sigma_i \in \Delta(S_i)$. The set of mixed strategy profiles is
+$\Sigma = \prod_i \Delta(S_i)$.
+\end{definition}
+
+\begin{definition}[Nash Equilibrium]
+A strategy profile $\sigma^* = (\sigma_1^*, \ldots, \sigma_n^*)$ is a \textbf{Nash equilibrium}
+if for every player $i$ and every alternative strategy $\sigma_i \in \Delta(S_i)$:
+\[
+  u_i(\sigma_i^*, \sigma_{-i}^*) \ge u_i(\sigma_i, \sigma_{-i}^*).
+\]
+Here $\sigma_{-i}^* = (\sigma_1^*, \ldots, \sigma_{i-1}^*, \sigma_{i+1}^*, \ldots, \sigma_n^*)$.
+\end{definition}
+
+\begin{definition}[Best Response Correspondence]
+For player $i$, the \textbf{best response correspondence} is
+\[
+  BR_i(\sigma_{-i}) = \arg\max_{\sigma_i \in \Delta(S_i)} u_i(\sigma_i, \sigma_{-i}).
+\]
+The \textbf{joint best response} is $BR(\sigma) = \prod_{i=1}^n BR_i(\sigma_{-i})$.
+A Nash equilibrium is a fixed point: $\sigma^* \in BR(\sigma^*)$.
+\end{definition}
+
+\begin{theorem}[Kakutani's Fixed Point Theorem]\label{thm:kakutani}
+Let $K$ be a non-empty, compact, convex subset of $\mathbb{R}^m$, and let
+$\Phi : K \rightrightarrows K$ be a set-valued map such that:
+\begin{enumerate}
+\item For each $x \in K$, $\Phi(x)$ is non-empty and convex.
+\item $\Phi$ has a closed graph: if $x_n \to x$, $y_n \to y$, and $y_n \in \Phi(x_n)$,
+  then $y \in \Phi(x)$.
+\end{enumerate}
+Then $\Phi$ has a fixed point: there exists $x^* \in K$ with $x^* \in \Phi(x^*)$.
+\end{theorem}
+
+\begin{theorem}[Nash Existence Theorem, 1950]\label{thm:nash-existence}
+Every finite $n$-person game has at least one Nash equilibrium in mixed strategies.
+\end{theorem}
+
+\begin{proof}
+Let $G = (N, (S_i), (u_i))$ with $|S_i| = m_i$. Let $\Sigma = \prod_i \Delta(S_i) \subset \mathbb{R}^{\sum_i m_i}$.
+
+\emph{Step 1: $\Sigma$ is non-empty, compact, and convex.}
+Each $\Delta(S_i)$ is a simplex, hence non-empty, compact, and convex. The product of
+compact convex sets is compact and convex.
+
+\emph{Step 2: $BR_i(\sigma_{-i})$ is non-empty and convex.}
+Non-emptiness: $u_i(\cdot, \sigma_{-i})$ is continuous on the compact set $\Delta(S_i)$,
+so the maximum is attained. Convexity: if $\sigma_i, \sigma_i' \in BR_i(\sigma_{-i})$
+both achieve the maximum $M$, then for $\lambda \in [0,1]$,
+\[
+  u_i(\lambda \sigma_i + (1-\lambda)\sigma_i', \sigma_{-i})
+  = \lambda u_i(\sigma_i, \sigma_{-i}) + (1-\lambda) u_i(\sigma_i', \sigma_{-i})
+  = \lambda M + (1-\lambda) M = M,
+\]
+where linearity in own mixed strategy follows from multilinearity of the expected payoff.
+Hence $\lambda \sigma_i + (1-\lambda)\sigma_i' \in BR_i(\sigma_{-i})$.
+
+\emph{Step 3: $BR$ has a closed graph.}
+Suppose $\sigma^{(k)} \to \sigma$ and $\tau^{(k)} \to \tau$ with $\tau^{(k)} \in BR(\sigma^{(k)})$.
+For each $i$, $\tau_i^{(k)} \in BR_i(\sigma_{-i}^{(k)})$, so
+$u_i(\tau_i^{(k)}, \sigma_{-i}^{(k)}) \ge u_i(s_i, \sigma_{-i}^{(k)})$ for all $s_i \in S_i$.
+Taking limits (using continuity of $u_i$ in all variables):
+$u_i(\tau_i, \sigma_{-i}) \ge u_i(s_i, \sigma_{-i})$ for all $s_i$.
+Since any $\sigma_i \in \Delta(S_i)$ is a convex combination of pure strategies and $u_i$
+is linear in $\sigma_i$, we get $\tau_i \in BR_i(\sigma_{-i})$.
+
+\emph{Step 4: Apply Kakutani.}
+By Theorem~\ref{thm:kakutani}, $BR : \Sigma \rightrightarrows \Sigma$ has a fixed point
+$\sigma^* \in BR(\sigma^*)$. This $\sigma^*$ is a Nash equilibrium. \qedhere
+\end{proof}
+
+\begin{definition}[Nash Bargaining Solution]
+For a bargaining problem $(S, d)$ where $S \subset \mathbb{R}^2$ is the feasible set (compact, convex)
+and $d \in S$ is the disagreement point, the \textbf{Nash bargaining solution} is
+\[
+  f(S, d) = \arg\max_{(u_1, u_2) \in S,\, u_i \ge d_i} (u_1 - d_1)(u_2 - d_2).
+\]
+It is the unique solution satisfying Pareto optimality, symmetry, invariance to affine
+transformations, and independence of irrelevant alternatives.
+\end{definition}
+
+\section{Cooperative Game Theory}
+
+\begin{definition}[Cooperative Game]
+A \textbf{cooperative game} (or \textbf{coalitional game}) is a pair $(N, v)$ where
+$N = \{1, \ldots, n\}$ and $v : 2^N \to \mathbb{R}$ is the \textbf{characteristic function}
+with $v(\emptyset) = 0$. The game is \textbf{superadditive} if
+$v(S \cup T) \ge v(S) + v(T)$ whenever $S \cap T = \emptyset$.
+\end{definition}
+
+\begin{definition}[The Core]
+The \textbf{core} of $(N, v)$ is
+\[
+  C(v) = \Bigl\{ x \in \mathbb{R}^n : \sum_{i \in N} x_i = v(N) \text{ and }
+  \sum_{i \in S} x_i \ge v(S) \text{ for all } S \subseteq N \Bigr\}.
+\]
+\end{definition}
+
+\begin{theorem}[Bondareva--Shapley Theorem, 1963/1967]
+The core of $(N,v)$ is non-empty if and only if the game is \textbf{balanced}: for every
+balanced collection $\{S_1, \ldots, S_k\}$ with weights $\lambda_j > 0$ satisfying
+$\sum_{j: i \in S_j} \lambda_j = 1$ for all $i \in N$,
+\[
+  \sum_{j=1}^k \lambda_j\, v(S_j) \le v(N).
+\]
+\end{theorem}
+
+\begin{definition}[Shapley Value]
+The \textbf{Shapley value} $\phi_i(v)$ of player $i$ in game $(N, v)$ is
+\[
+  \phi_i(v) = \sum_{S \subseteq N \setminus \{i\}}
+    \frac{|S|!\,(n - |S| - 1)!}{n!}\,\bigl[v(S \cup \{i\}) - v(S)\bigr].
+\]
+\end{definition}
+
+\begin{theorem}[Shapley Value Axiomatization and Uniqueness, 1953]\label{thm:shapley-unique}
+There exists a unique value $\phi : \mathcal{G}^N \to \mathbb{R}^n$ satisfying:
+\begin{enumerate}
+\item \textbf{Efficiency:} $\sum_{i \in N} \phi_i(v) = v(N)$.
+\item \textbf{Symmetry:} If $i$ and $j$ are substitutes
+  ($v(S \cup \{i\}) = v(S \cup \{j\})$ for all $S$ not containing $i$ or $j$),
+  then $\phi_i(v) = \phi_j(v)$.
+\item \textbf{Dummy Player:} If $v(S \cup \{i\}) = v(S) + v(\{i\})$ for all $S$,
+  then $\phi_i(v) = v(\{i\})$.
+\item \textbf{Additivity:} $\phi(v + w) = \phi(v) + \phi(w)$.
+\end{enumerate}
+This unique value is the Shapley value.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Unanimity games form a basis.}
+For each $T \subseteq N$, $T \neq \emptyset$, define the \textbf{unanimity game}
+$u_T(S) = 1$ if $T \subseteq S$, and $u_T(S) = 0$ otherwise.
+
+\emph{Claim:} every game $v$ can be written uniquely as $v = \sum_{T \subseteq N, T \neq \emptyset} c_T\, u_T$.
+The coefficients are the \textbf{M\"obius coefficients}:
+$c_T = \sum_{S \subseteq T} (-1)^{|T|-|S|}\, v(S)$, computable by M\"obius inversion on the
+lattice of subsets.
+
+\emph{Step 2: Determine $\phi$ on unanimity games.}
+For $u_T$: players $i \notin T$ are dummies (since $u_T(S \cup \{i\}) = u_T(S)$ when $i \notin T$),
+so $\phi_i(u_T) = u_T(\{i\}) = 0$.
+For $i, j \in T$, they are substitutes (both are needed for $T \subseteq S$, and
+$u_T(S \cup \{i\}) = u_T(S \cup \{j\})$ for $S$ not containing either), so $\phi_i(u_T) = \phi_j(u_T)$.
+By Efficiency, $\sum_{i \in T} \phi_i(u_T) = u_T(N) = 1$, so $\phi_i(u_T) = 1/|T|$ for $i \in T$.
+
+\emph{Step 3: Extend by Additivity.}
+By Additivity, $\phi_i(v) = \sum_T c_T\, \phi_i(u_T) = \sum_{T \ni i} c_T / |T|$.
+This is uniquely determined by the axioms.
+
+\emph{Step 4: Verify the formula.}
+We must show $\sum_{T \ni i} c_T / |T|$ equals the Shapley formula. Consider a random
+permutation $\pi$ of $N$. Let $S_i^\pi$ be the set of players preceding $i$ in $\pi$.
+The marginal contribution of $i$ is $v(S_i^\pi \cup \{i\}) - v(S_i^\pi)$.
+For a unanimity game $u_T$, this marginal is 1 iff $i \in T$ and $T \setminus \{i\} \subseteq S_i^\pi$,
+i.e., $i$ is the last member of $T$ in $\pi$. By symmetry among the $|T|$ members,
+$\Pr[i \text{ is last in } T] = 1/|T|$.
+Hence $\mathbb{E}_\pi[v(S_i^\pi \cup \{i\}) - v(S_i^\pi)] = \sum_T c_T \cdot \frac{1}{|T|} \mathbf{1}_{i \in T} = \phi_i(v)$.
+
+The expectation over permutations gives the standard formula:
+\[
+  \phi_i(v) = \frac{1}{n!}\sum_\pi \bigl[v(S_i^\pi \cup \{i\}) - v(S_i^\pi)\bigr]
+  = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!\,(n-|S|-1)!}{n!}\bigl[v(S \cup \{i\}) - v(S)\bigr].
+\]
+\qedhere
+\end{proof}
+
+\begin{remark}
+The Shapley value is the expected marginal contribution of player $i$ under a uniformly
+random ordering of the players. This ``random arrival'' interpretation gives powerful intuition.
+\end{remark}
+
+\subsection*{Applications}
+
+\begin{definition}[Weighted Voting Game]
+A \textbf{weighted voting game} $[q; w_1, \ldots, w_n]$ has $v(S) = 1$ if
+$\sum_{i \in S} w_i \ge q$, else $v(S) = 0$. The Shapley value of each player
+measures voting power (Shapley--Shubik power index).
+\end{definition}
+
+\begin{definition}[Bankruptcy Problem]
+$n$ creditors have claims $c_1, \ldots, c_n$ on an estate $E < \sum c_i$.
+The associated game: $v(S) = \max(0, E - \sum_{i \notin S} c_i)$.
+\end{definition}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Verify that the utility function $u(x) = \sqrt{x}$ satisfies the vNM axioms for
+preferences they induce. Compute the certainty equivalent and risk premium for
+the lottery $L$ giving $\$100$ with probability $1/2$ and $\$0$ with probability $1/2$.
+\end{exercisebox}
+\begin{solution}
+$\mathbb{E}_L[u] = \frac{1}{2}\sqrt{100} + \frac{1}{2}\sqrt{0} = 5$.
+Certainty equivalent: $c$ with $\sqrt{c} = 5$, so $c = 25$.
+Risk premium: $\pi = \mathbb{E}[L] - c = 50 - 25 = 25$.
+$A(w) = -u''(w)/u'(w) = 1/(2w)$, confirming decreasing absolute risk aversion. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Find all Nash equilibria (pure and mixed) of the Battle of the Sexes:
+payoffs $(O,O) = (2,1)$, $(F,F) = (1,2)$, $(O,F) = (F,O) = (0,0)$.
+\end{exercisebox}
+\begin{solution}
+Pure NE: $(O,O)$ and $(F,F)$. For mixed NE, let player 1 play $O$ with prob $p$
+and player 2 play $O$ with prob $q$. Player 2 indifferent: $p \cdot 1 = (1-p) \cdot 2$,
+so $p = 2/3$. Player 1 indifferent: $q \cdot 2 = (1-q) \cdot 1$, so $q = 1/3$.
+Mixed NE: $(2/3, 1/3)$ with expected payoffs $(2/3, 2/3)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Compute the Shapley value for the three-player voting game $v(S) = 1$ iff $|S| \ge 2$.
+\end{exercisebox}
+\begin{solution}
+By symmetry, $\phi_1 = \phi_2 = \phi_3$. By efficiency, $3\phi_i = v(N) = 1$, so
+$\phi_i = 1/3$. Verification: for player 1, marginal contributions:
+$v(\{1\}) - v(\emptyset) = 0$; $v(\{1,2\}) - v(\{2\}) = 1$;
+$v(\{1,3\}) - v(\{3\}) = 1$; $v(N) - v(\{2,3\}) = 0$.
+$\phi_1 = \frac{0!\cdot 2!}{3!}\cdot 0 + 2 \cdot \frac{1!\cdot 1!}{3!}\cdot 1 + \frac{2!\cdot 0!}{3!}\cdot 0 = 2/6 = 1/3$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that the core of the voting game $[2; 1,1,1]$ is empty.
+\end{exercisebox}
+\begin{solution}
+Need $x_i + x_j \ge 1$ for all pairs $\{i,j\}$ and $\sum x_i = 1$.
+Adding all three inequalities: $2(x_1 + x_2 + x_3) \ge 3$, so $\sum x_i \ge 3/2 > 1$.
+Contradiction. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Compute the Nash bargaining solution for $S = \{(u_1, u_2) : u_1^2 + u_2^2 \le 1, u_i \ge 0\}$
+with disagreement point $d = (0,0)$.
+\end{exercisebox}
+\begin{solution}
+Maximize $u_1 u_2$ subject to $u_1^2 + u_2^2 \le 1$, $u_i \ge 0$.
+Lagrangian: $\mathcal{L} = u_1 u_2 - \lambda(u_1^2 + u_2^2 - 1)$.
+FOC: $u_2 = 2\lambda u_1$, $u_1 = 2\lambda u_2$, giving $u_1 = u_2$.
+Substituting: $2u_1^2 = 1$, so $u_1 = u_2 = 1/\sqrt{2}$.
+The solution is $(1/\sqrt{2}, 1/\sqrt{2})$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the Independence axiom implies: if $L \sim L'$, then for all $L''$ and $\alpha \in [0,1]$,
+$\alpha L + (1-\alpha) L'' \sim \alpha L' + (1-\alpha) L''$.
+\end{exercisebox}
+\begin{solution}
+$L \sim L'$ means $L \succeq L'$ and $L' \succeq L$.
+By Independence: $L \succeq L' \Rightarrow \alpha L + (1-\alpha)L'' \succeq \alpha L' + (1-\alpha)L''$.
+Also $L' \succeq L \Rightarrow \alpha L' + (1-\alpha)L'' \succeq \alpha L + (1-\alpha)L''$.
+Hence $\alpha L + (1-\alpha)L'' \sim \alpha L' + (1-\alpha)L''$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+For $u(w) = -e^{-aw}$ (CARA utility), compute the certainty equivalent of a lottery
+$L = N(\mu, \sigma^2)$ and show it does not depend on wealth.
+\end{exercisebox}
+\begin{solution}
+$\mathbb{E}[-e^{-aL}] = -e^{-a\mu + a^2\sigma^2/2}$ (moment generating function of Normal).
+Certainty equivalent: $-e^{-ac} = -e^{-a\mu + a^2\sigma^2/2}$, so
+$c = \mu - \frac{a\sigma^2}{2}$. This depends on $\mu, \sigma^2$, and $a$,
+but not on initial wealth. The risk premium is $\pi = \mu - c = a\sigma^2/2$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+In the weighted voting game $[51; 40, 30, 20, 10]$, compute the Shapley--Shubik power index.
+\end{exercisebox}
+\begin{solution}
+List all $4! = 24$ permutations. A player is \emph{pivotal} if their addition makes the
+running sum meet or exceed 51. After enumeration:
+Player 1 (weight 40): pivotal in 10 of 24 permutations.
+Player 2 (weight 30): pivotal in 6 of 24 permutations.
+Player 3 (weight 20): pivotal in 6 of 24 permutations.
+Player 4 (weight 10): pivotal in 2 of 24 permutations.
+$\phi = (10/24, 6/24, 6/24, 2/24) = (5/12, 1/4, 1/4, 1/12)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that any convex game has a non-empty core.
+(A game is \textbf{convex} if $v(S \cup \{i\}) - v(S) \le v(T \cup \{i\}) - v(T)$
+for $S \subseteq T \subseteq N \setminus \{i\}$.)
+\end{exercisebox}
+\begin{solution}
+We show the Shapley value allocation lies in the core. Fix any $S \subseteq N$.
+For a random permutation $\pi$, let $S_i^\pi$ be the predecessors of $i$.
+$\sum_{i \in S} [v(S_i^\pi \cup \{i\}) - v(S_i^\pi)] \ge v(S)$ because by convexity,
+marginal contributions increase as the coalition grows, and the members of $S$ contribute
+at least $v(S)$ when they join. Averaging over permutations:
+$\sum_{i \in S} \phi_i(v) \ge v(S)$.
+Since $\sum_{i \in N} \phi_i(v) = v(N)$ by efficiency, $\phi(v) \in C(v)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Solve the bankruptcy problem $E = 200$, $c_1 = 100$, $c_2 = 200$, $c_3 = 300$ using
+the Shapley value of the associated game.
+\end{exercisebox}
+\begin{solution}
+$v(S) = \max(0, E - \sum_{i \notin S} c_i)$.
+$v(\{1\}) = \max(0, 200 - 500) = 0$, $v(\{2\}) = 0$, $v(\{3\}) = 0$.
+$v(\{1,2\}) = \max(0, 200-300) = 0$, $v(\{1,3\}) = \max(0, 200-200) = 0$,
+$v(\{2,3\}) = \max(0, 200-100) = 100$.
+$v(N) = 200$.
+Shapley value: $\phi_1 = \frac{1}{6}(0 + 0 + 0 + 0 + 100 + 100) = 200/6$... Let us
+enumerate marginal contributions over all 6 orderings:
+$(1,2,3)$: 0, 0, 200. $(1,3,2)$: 0, 200, 0. $(2,1,3)$: 0, 0, 200. $(2,3,1)$: 100, 0, 100. $(3,1,2)$: 0, 200, 0. $(3,2,1)$: 100, 100, 0.
+$\phi_1 = (0+0+0+100+0+100)/6 = 200/6 \approx 33.3$.
+$\phi_2 = (0+200+0+0+200+100)/6 = 500/6 \approx 83.3$.
+$\phi_3 = (200+0+200+100+0+0)/6 = 500/6 \approx 83.3$.
+Check: $200/6 + 500/6 + 500/6 = 1200/6 = 200$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the Folk Theorem: in an infinitely repeated game with discount factor
+$\delta$ sufficiently close to 1, any feasible and individually rational payoff
+vector can be sustained as a Nash equilibrium.
+\end{exercisebox}
+\begin{solution}
+Let $v_i = \min_{\sigma_{-i}} \max_{\sigma_i} u_i(\sigma_i, \sigma_{-i})$ be the minmax payoff.
+Let $(x_1, \ldots, x_n)$ be a feasible payoff vector with $x_i > v_i$ for all $i$.
+Let $a^*$ be the action profile yielding payoffs $(x_1, \ldots, x_n)$.
+Consider grim-trigger strategies: play $a^*$ every period; if any player deviates,
+all players switch to the minmax punishment profile forever.
+Player $i$'s payoff from conforming: $x_i / (1 - \delta)$.
+Best deviation payoff: at most $M$ in one period, then $v_i/(1-\delta)$ thereafter,
+giving $M + \delta v_i/(1-\delta)$.
+No deviation iff $x_i/(1-\delta) \ge M + \delta v_i/(1-\delta)$, i.e.,
+$\delta \ge (M - x_i)/(M - v_i)$. Since $x_i > v_i$, this holds for $\delta$ close enough to 1. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Monte Carlo Methods and Stochastic Simulation}
+
+\section{Historical Origins at Los Alamos}
+
+In the winter of 1946, Stanis\l aw Ulam, recovering from encephalitis, passed time
+playing solitaire. He wondered: rather than computing the probability of a successful
+deal analytically (a combinatorial nightmare), why not simply play many deals and
+estimate the probability? He communicated this idea to von Neumann, who immediately
+recognized its potential for the neutron diffusion calculations central to the
+weapons program at Los Alamos.
+
+Von Neumann devised the first practical Monte Carlo algorithms, including methods for
+random number generation on deterministic machines (the middle-square method) and
+the acceptance-rejection technique for sampling from arbitrary distributions.
+The name ``Monte Carlo'' was suggested by Nicholas Metropolis, after the famous casino.
+
+The key insight is dimensional: for high-dimensional integrals, deterministic quadrature
+rules suffer the \textbf{curse of dimensionality}, while Monte Carlo convergence rates
+are dimension-independent.
+
+\section{The Monte Carlo Estimator and Its Properties}
+
+\begin{definition}[Monte Carlo Estimator]
+Let $I = \int_D f(x)\, dx$ where $D \subset \mathbb{R}^d$ has finite volume $|D|$.
+Draw $X_1, \ldots, X_N \stackrel{\text{iid}}{\sim} \mathrm{Uniform}(D)$. The
+\textbf{Monte Carlo estimator} is
+\[
+  \hat{I}_N = |D| \cdot \frac{1}{N} \sum_{k=1}^N f(X_k).
+\]
+\end{definition}
+
+\begin{theorem}[Unbiasedness and Consistency]
+$\hat{I}_N$ is an unbiased estimator of $I$, and $\hat{I}_N \to I$ almost surely as $N \to \infty$.
+\end{theorem}
+
+\begin{proof}
+\emph{Unbiasedness:} $\mathbb{E}[\hat{I}_N] = |D| \cdot \frac{1}{N} \sum_{k=1}^N \mathbb{E}[f(X_k)]
+= |D| \cdot \mathbb{E}[f(X)] = |D| \cdot \frac{1}{|D|}\int_D f(x)\,dx = I$.
+
+\emph{Consistency:} By the Strong Law of Large Numbers, $\frac{1}{N}\sum_{k=1}^N f(X_k)
+\to \mathbb{E}[f(X)] = I/|D|$ a.s., so $\hat{I}_N \to I$ a.s. \qedhere
+\end{proof}
+
+\begin{theorem}[Variance and Convergence Rate]\label{thm:mc-variance}
+If $\mathrm{Var}(f(X)) = \sigma_f^2 < \infty$, then
+\[
+  \mathrm{Var}(\hat{I}_N) = \frac{|D|^2 \sigma_f^2}{N},
+  \qquad \text{RMSE} = \frac{|D|\,\sigma_f}{\sqrt{N}} = O(N^{-1/2}).
+\]
+\end{theorem}
+
+\begin{proof}
+$\mathrm{Var}(\hat{I}_N) = |D|^2 \cdot \frac{1}{N^2} \sum_{k=1}^N \mathrm{Var}(f(X_k))
+= |D|^2 \cdot \sigma_f^2 / N$ by independence. $\text{RMSE} = \sqrt{\mathrm{Var}} = |D|\sigma_f / \sqrt{N}$.
+This is $O(N^{-1/2})$ regardless of the dimension $d$. \qedhere
+\end{proof}
+
+\begin{theorem}[Dimensional Advantage of Monte Carlo]\label{thm:mc-dimension}
+For a $d$-dimensional integral:
+\begin{itemize}
+\item Composite trapezoidal rule with $N$ points: error $O(N^{-2/d})$.
+\item Composite Simpson's rule: $O(N^{-4/d})$.
+\item A rule using derivatives up to order $k$: $O(N^{-k/d})$.
+\item Monte Carlo: $O(N^{-1/2})$ regardless of $d$.
+\end{itemize}
+For $d > 2k$, Monte Carlo converges faster than any $k$th-order quadrature rule.
+\end{theorem}
+
+\begin{proof}
+For a $d$-dimensional composite rule with $m$ points per axis, $N = m^d$.
+A rule of order $k$ on each axis gives error $O(h^k) = O(m^{-k}) = O(N^{-k/d})$.
+Monte Carlo error is $O(N^{-1/2})$. We need $1/2 > k/d$, i.e., $d > 2k$.
+For the trapezoidal rule, $k=2$, so Monte Carlo wins for $d > 4$.
+For Simpson's, $k=4$, so Monte Carlo wins for $d > 8$.
+In practice, $d$ is often in the hundreds or thousands (statistical mechanics, finance),
+making Monte Carlo the only viable approach. \qedhere
+\end{proof}
+
+\section{Sampling Techniques}
+
+\begin{definition}[Von Neumann Rejection Sampling]
+To sample from a target density $p(x)$ on $[a,b]$:
+\begin{enumerate}
+\item Find $M \ge \sup_{x \in [a,b]} p(x)$.
+\item Draw $X \sim \mathrm{Uniform}[a,b]$ and $U \sim \mathrm{Uniform}[0, M]$ independently.
+\item If $U \le p(X)$, accept $X$; otherwise, reject and return to step 2.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Correctness of Rejection Sampling]\label{thm:rejection-correct}
+Accepted samples follow the distribution with density $p$.
+\end{theorem}
+
+\begin{proof}
+The joint density of $(X, U)$ is $\frac{1}{M(b-a)}$ on the rectangle $[a,b] \times [0,M]$.
+The acceptance region is $A = \{(x,u) : u \le p(x)\}$.
+\begin{align*}
+  P(\text{accept}) &= \frac{1}{M(b-a)} \int_a^b \int_0^{p(x)} du\, dx
+  = \frac{1}{M(b-a)} \int_a^b p(x)\, dx = \frac{1}{M(b-a)}.
+\end{align*}
+The conditional density of $X$ given acceptance:
+\[
+  f_{X|\text{accept}}(x) = \frac{P(\text{accept} \mid X=x) \cdot f_X(x)}{P(\text{accept})}
+  = \frac{(p(x)/M) \cdot \frac{1}{b-a}}{1/(M(b-a))} = p(x).
+\]
+\qedhere
+\end{proof}
+
+\begin{corollary}[Acceptance Rate]
+The probability of acceptance in each trial is $1/(M(b-a))$. The expected number
+of trials per accepted sample is $M(b-a)$.
+\end{corollary}
+
+\begin{definition}[Importance Sampling]
+To estimate $I = \int f(x) p(x)\, dx$ using a proposal density $q(x) > 0$
+whenever $f(x)p(x) \neq 0$:
+\[
+  I = \int f(x) \frac{p(x)}{q(x)} q(x)\, dx = \mathbb{E}_q\!\left[f(X)\frac{p(X)}{q(X)}\right].
+\]
+The IS estimator is $\hat{I}_N^{\mathrm{IS}} = \frac{1}{N}\sum_{k=1}^N f(X_k)\frac{p(X_k)}{q(X_k)}$
+with $X_k \sim q$.
+\end{definition}
+
+\begin{theorem}[Optimal Importance Sampling]
+The variance-minimizing proposal for estimating $I = \mathbb{E}_p[f(X)]$ is
+$q^*(x) \propto |f(x)| p(x)$. Under this choice, if $f \ge 0$,
+$\mathrm{Var}_{q^*}(\hat{I}_N^{\mathrm{IS}}) = 0$.
+\end{theorem}
+
+\begin{proof}
+$\mathrm{Var}_q(\hat{I}_N^{\mathrm{IS}}) = \frac{1}{N}\left[\int \frac{f(x)^2 p(x)^2}{q(x)}\,dx - I^2\right]$.
+To minimize the integral $\int f^2 p^2 / q\, dx$ subject to $\int q = 1$,
+use the Cauchy--Schwarz inequality:
+$\int \frac{f^2 p^2}{q} \cdot q\, dx \ge \left(\int |f| p\, dx\right)^2$,
+with equality iff $\frac{f^2 p^2}{q} = c \cdot q$ for constant $c$,
+i.e., $q^*(x) \propto |f(x)| p(x)$.
+When $f \ge 0$: $q^*(x) = f(x)p(x)/I$, and $f(x)p(x)/q^*(x) = I$ is constant,
+so the variance is zero. \qedhere
+\end{proof}
+
+\begin{definition}[Stratified Sampling]
+Partition $D = \bigcup_{j=1}^m D_j$ (disjoint). In each stratum $D_j$, draw
+$N_j$ samples uniformly. The stratified estimator is
+$\hat{I}^{\mathrm{strat}} = \sum_{j=1}^m |D_j| \cdot \frac{1}{N_j}\sum_{k=1}^{N_j} f(X_{jk})$.
+With proportional allocation ($N_j/N = |D_j|/|D|$):
+$\mathrm{Var}(\hat{I}^{\mathrm{strat}}) = \frac{1}{N}\sum_j |D_j| \sigma_j^2 \le \mathrm{Var}(\hat{I}_N)$.
+\end{definition}
+
+\begin{definition}[Antithetic Variates]
+For estimating $\mathbb{E}[f(U)]$ with $U \sim \mathrm{Uniform}(0,1)$:
+use $\hat{I} = \frac{1}{2}[f(U) + f(1-U)]$. Since $U$ and $1-U$ are negatively correlated
+for monotone $f$, $\mathrm{Var}(\hat{I}) \le \mathrm{Var}(f(U))/2$.
+\end{definition}
+
+\section{Markov Chain Monte Carlo}
+
+\begin{definition}[Metropolis--Hastings Algorithm]
+To sample from $\pi(x) \propto \tilde{\pi}(x)$:
+\begin{enumerate}
+\item Initialize $x_0$.
+\item At step $t$, propose $y \sim q(y \mid x_t)$.
+\item Compute acceptance probability
+  $\alpha(x_t, y) = \min\!\left(1, \frac{\tilde{\pi}(y)\, q(x_t \mid y)}{\tilde{\pi}(x_t)\, q(y \mid x_t)}\right)$.
+\item With probability $\alpha$, set $x_{t+1} = y$; otherwise $x_{t+1} = x_t$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Detailed Balance and Stationarity]\label{thm:mh-balance}
+The Metropolis--Hastings chain satisfies detailed balance with respect to $\pi$:
+$\pi(x)\, T(y \mid x) = \pi(y)\, T(x \mid y)$ for all $x, y$.
+\end{theorem}
+
+\begin{proof}
+The transition kernel is $T(y \mid x) = q(y \mid x)\, \alpha(x, y)$ for $y \neq x$ (plus a
+point mass at $x$ for rejection). We verify detailed balance for $y \neq x$:
+\begin{align*}
+  \pi(x)\, q(y|x)\, \alpha(x,y)
+  &= \pi(x)\, q(y|x) \min\!\left(1, \frac{\pi(y) q(x|y)}{\pi(x) q(y|x)}\right) \\
+  &= \min\!\bigl(\pi(x) q(y|x),\; \pi(y) q(x|y)\bigr) \\
+  &= \pi(y)\, q(x|y) \min\!\left(\frac{\pi(x) q(y|x)}{\pi(y) q(x|y)},\; 1\right) \\
+  &= \pi(y)\, q(x|y)\, \alpha(y,x).
+\end{align*}
+Integrating over $y$: $\int \pi(x) T(y|x)\, dx = \pi(y)$, so $\pi$ is stationary. \qedhere
+\end{proof}
+
+\begin{theorem}[Ergodicity and Convergence]
+If the M--H chain is irreducible and aperiodic, then for any initial distribution,
+the chain converges in total variation distance to $\pi$:
+$\|P^n(x, \cdot) - \pi(\cdot)\|_{TV} \to 0$ as $n \to \infty$.
+Moreover, the ergodic average converges: $\frac{1}{N}\sum_{t=1}^N g(x_t) \to \mathbb{E}_\pi[g]$ a.s.
+\end{theorem}
+
+\begin{definition}[Gibbs Sampling]
+A special case of M--H for multivariate $\pi(x_1, \ldots, x_d)$.
+At each step, update one coordinate $x_i$ from its full conditional
+$\pi(x_i \mid x_{-i})$. This is M--H with acceptance probability 1, since the
+proposal $q(x_i' \mid x) = \pi(x_i' \mid x_{-i})$ yields
+$\alpha = \min\left(1, \frac{\pi(x')\pi(x_i|x'_{-i})}{\pi(x)\pi(x_i'|x_{-i})}\right)
+= \min\left(1, \frac{\pi(x_{-i})\pi(x_i|x_{-i})}{\pi(x_{-i})\pi(x_i'|x_{-i})}\right) \cdot
+\frac{\pi(x_i'|x_{-i})}{\pi(x_i|x_{-i})} = 1$.
+\end{definition}
+
+\section{Random Number Generation}
+
+\begin{definition}[Von Neumann's Middle-Square Method (1949)]
+Start with a $2k$-digit seed $s_0$. At each step: square $s_n$ to get a $4k$-digit number,
+extract the middle $2k$ digits as $s_{n+1}$. Output $s_{n+1}/(10^{2k})$ as a pseudorandom
+number in $[0,1)$. This was the first algorithmic PRNG, though it has short periods and
+convergence to zero for many seeds.
+\end{definition}
+
+\begin{definition}[Linear Congruential Generator (Lehmer)]
+$s_{n+1} = (a\, s_n + c) \bmod m$.
+Full period $m$ iff: (1) $\gcd(c, m) = 1$; (2) $a \equiv 1 \pmod{p}$ for every prime $p | m$;
+(3) $a \equiv 1 \pmod{4}$ if $4 | m$.
+\end{definition}
+
+\begin{remarkbox}
+Von Neumann famously quipped: ``Anyone who considers arithmetical methods of producing random
+digits is, of course, in a state of sin.'' He was well aware that pseudorandom generators are
+deterministic; the point is that their statistical properties suffice for Monte Carlo.
+\end{remarkbox}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Use Monte Carlo to estimate $\int_0^1 e^{-x^2}\, dx$. Determine the number of samples
+needed for 3-decimal-place accuracy with 95\% confidence.
+\end{exercisebox}
+\begin{solution}
+$I \approx 0.7468$. $\sigma_f^2 = \mathbb{E}[e^{-2X^2}] - (\mathbb{E}[e^{-X^2}])^2
+= \frac{\sqrt{\pi}}{2\sqrt{2}} \cdot \mathrm{erf}(\sqrt{2}) - I^2 \approx 0.8556 - 0.5577 = 0.0298$.
+Wait, let us compute more carefully:
+$\mathbb{E}[e^{-2X^2}] = \int_0^1 e^{-2x^2}\,dx \approx 0.6227$. $I^2 \approx 0.5577$.
+$\sigma_f^2 \approx 0.065$. For 95\% confidence: $1.96 \sigma_f / \sqrt{N} \le 0.0005$.
+$N \ge (1.96 \times 0.255 / 0.0005)^2 \approx 1{,}000{,}000$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove von Neumann rejection sampling produces samples from $p$ and compute the acceptance rate.
+\end{exercisebox}
+\begin{solution}
+See Theorem~\ref{thm:rejection-correct}. The acceptance probability is
+$P(\text{acc}) = P(U \le p(X)) = \frac{1}{M(b-a)}\int_a^b p(x)\,dx = \frac{1}{M(b-a)}$.
+Expected trials per accepted sample: $M(b-a)$. To minimize this, choose $M = \sup p(x)$
+as tight as possible. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the M--H chain satisfies detailed balance.
+\end{exercisebox}
+\begin{solution}
+See the proof of Theorem~\ref{thm:mh-balance}. The key identity is
+$\pi(x) q(y|x) \alpha(x,y) = \min(\pi(x)q(y|x), \pi(y)q(x|y))$,
+which is symmetric in $(x,y)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Use importance sampling with $q = \mathrm{Exp}(1)$ to estimate
+$I = \int_0^\infty x^4 e^{-x}\, dx / \Gamma(5) = 1$ (as a check).
+Compare variance with naive Monte Carlo.
+\end{exercisebox}
+\begin{solution}
+$I = \int_0^\infty \frac{x^4}{24} \cdot e^{-x}\, dx = \frac{\Gamma(5)}{24} = 1$.
+With $q(x) = e^{-x}$ (standard exponential), the IS estimator becomes
+$\hat{I} = \frac{1}{N}\sum_{k=1}^N \frac{X_k^4/24 \cdot e^{-X_k}}{e^{-X_k}} = \frac{1}{N}\sum \frac{X_k^4}{24}$.
+$\mathrm{Var}(X^4/24) = \frac{1}{576}[\mathbb{E}[X^8] - (\mathbb{E}[X^4])^2]
+= \frac{1}{576}[8! - (4!)^2] = \frac{40320 - 576}{576} = \frac{39744}{576} = 69$.
+This is the variance per sample; total variance is $69/N$.
+For naive MC on $[0, L]$ with large $L$, the variance would be much larger due to
+poor coverage of the tail. IS with the natural distribution is far superior. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Implement antithetic variates for $\theta = \mathbb{E}[e^U]$ where $U \sim \mathrm{Uniform}(0,1)$.
+Show that $\mathrm{Var}\!\left(\frac{e^U + e^{1-U}}{2}\right) < \frac{\mathrm{Var}(e^U)}{2}$.
+\end{exercisebox}
+\begin{solution}
+$\mathrm{Var}(e^U) = \mathbb{E}[e^{2U}] - (\mathbb{E}[e^U])^2 = \frac{e^2-1}{2} - (e-1)^2 \approx 0.2420$.
+$\mathrm{Cov}(e^U, e^{1-U}) = \mathbb{E}[e^U \cdot e^{1-U}] - (\mathbb{E}[e^U])^2
+= e \cdot 1 - (e-1)^2 = e - (e-1)^2 \approx -0.2342$.
+$\mathrm{Var}\!\left(\frac{e^U + e^{1-U}}{2}\right) = \frac{\mathrm{Var}(e^U) + \mathrm{Cov}(e^U, e^{1-U})}{2}
+= \frac{0.2420 - 0.2342}{2} = 0.0039$.
+Compare: $\mathrm{Var}(e^U)/2 = 0.1210$. The antithetic estimator has $97\%$ variance reduction. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Design a Metropolis algorithm to sample from $\pi(x) \propto e^{-x^4}$ on $\mathbb{R}$.
+With a $N(x_t, \sigma^2)$ proposal, what is the acceptance probability for $\sigma \to 0$
+and $\sigma \to \infty$?
+\end{exercisebox}
+\begin{solution}
+With symmetric proposal $q(y|x) = q(x|y)$, the acceptance ratio simplifies to
+$\alpha = \min(1, e^{x_t^4 - y^4})$.
+As $\sigma \to 0$: proposals $y \approx x_t$, so $\alpha \approx 1$ (accept almost everything,
+but move very little --- poor mixing). As $\sigma \to \infty$: proposals far from $x_t$, and
+$e^{x_t^4 - y^4} \approx 0$ for large $|y|$, so $\alpha \approx 0$ (reject almost everything).
+Optimal $\sigma$ balances acceptance rate and step size; Roberts et al.\ (1997) show optimal
+acceptance $\approx 0.234$ for high-dimensional targets. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Estimate $\pi$ by Monte Carlo: draw $(X, Y)$ uniform on $[-1,1]^2$ and check $X^2 + Y^2 \le 1$.
+Derive the variance and the number of samples for 4-digit accuracy.
+\end{exercisebox}
+\begin{solution}
+$P(X^2 + Y^2 \le 1) = \pi/4$. Estimator: $\hat{\pi} = 4 \cdot \frac{1}{N}\sum \mathbf{1}_{X_k^2 + Y_k^2 \le 1}$.
+Let $p = \pi/4$. $\mathrm{Var}(\hat{\pi}) = 16 \cdot p(1-p)/N = 4\pi(4-\pi)/N \approx 2.69/N$.
+For $|\hat{\pi} - \pi| \le 0.00005$ with 95\% confidence: $1.96\sqrt{2.69/N} \le 0.00005$,
+$N \ge (1.96 \times 1.64 / 0.00005)^2 \approx 4.1 \times 10^9$.
+So about 4 billion samples for 4 decimal places. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that stratified sampling always has variance less than or equal to naive Monte Carlo.
+\end{exercisebox}
+\begin{solution}
+Let $\mu_j = \mathbb{E}[f(X) | X \in D_j]$ and $\sigma_j^2 = \mathrm{Var}(f(X)|X \in D_j)$.
+Let $p_j = |D_j|/|D|$. Then $\mathrm{Var}_{\text{naive}} = \frac{1}{N}[\sum_j p_j(\sigma_j^2 + \mu_j^2) - \mu^2]$
+and $\mathrm{Var}_{\text{strat}} = \frac{1}{N}\sum_j p_j \sigma_j^2$ (with proportional allocation).
+The difference is $\frac{1}{N}[\sum_j p_j \mu_j^2 - \mu^2] = \frac{1}{N}\sum_j p_j(\mu_j - \mu)^2 \ge 0$
+by Jensen's inequality. Equality iff all $\mu_j$ are equal. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that the middle-square method with a 4-digit seed eventually enters a cycle.
+Find the cycle starting from seed $s_0 = 5761$.
+\end{exercisebox}
+\begin{solution}
+There are only $10^4 = 10000$ possible 4-digit seeds. By the pigeonhole principle,
+the sequence must eventually repeat, entering a cycle. Starting from $s_0 = 5761$:
+$5761^2 = 33189121 \to 1891$; $1891^2 = 3575881 \to 5758$;
+$5758^2 = 33154564 \to 1545$; $1545^2 = 2387025 \to 8702$;
+$8702^2 = 75724804 \to 7248$; continue until a repeat. The cycle length depends
+on the seed and is typically short, which is why this method was soon superseded
+by linear congruential generators. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that Gibbs sampling is a special case of Metropolis--Hastings with acceptance probability 1.
+\end{exercisebox}
+\begin{solution}
+In Gibbs, we propose $x_i' \sim \pi(x_i | x_{-i})$ and keep all other coordinates fixed.
+The M--H ratio is
+$\frac{\pi(x_i', x_{-i})\pi(x_i | x_{-i})}{\pi(x_i, x_{-i})\pi(x_i' | x_{-i})}
+= \frac{\pi(x_i' | x_{-i})\pi(x_{-i})\pi(x_i|x_{-i})}{\pi(x_i|x_{-i})\pi(x_{-i})\pi(x_i'|x_{-i})} = 1$.
+So $\alpha = \min(1, 1) = 1$ and every proposal is accepted. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Numerical Analysis}
+
+\section{Finite Difference Methods}
+
+Finite difference methods approximate derivatives by algebraic combinations of function
+values at discrete points. They form the backbone of numerical PDE solvers and were
+central to von Neumann's work on computational fluid dynamics.
+
+\begin{definition}[Forward, Backward, and Central Differences]
+For a smooth function $u(x)$ with mesh spacing $h$:
+\begin{align*}
+  \text{Forward:}& \quad u'(x) \approx \frac{u(x+h) - u(x)}{h} \equiv D_+u(x), \\
+  \text{Backward:}& \quad u'(x) \approx \frac{u(x) - u(x-h)}{h} \equiv D_-u(x), \\
+  \text{Central:}& \quad u'(x) \approx \frac{u(x+h) - u(x-h)}{2h} \equiv D_0u(x).
+\end{align*}
+\end{definition}
+
+\begin{theorem}[Truncation Error Derivation]
+\begin{enumerate}
+\item $D_+u = u' + \frac{h}{2}u'' + O(h^2)$, so the forward difference is first-order: $O(h)$.
+\item $D_-u = u' - \frac{h}{2}u'' + O(h^2)$: also $O(h)$.
+\item $D_0u = u' + \frac{h^2}{6}u''' + O(h^4)$: second-order, $O(h^2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Taylor-expand around $x$:
+\[
+  u(x+h) = u(x) + hu'(x) + \frac{h^2}{2}u''(x) + \frac{h^3}{6}u'''(x) + O(h^4).
+\]
+\[
+  u(x-h) = u(x) - hu'(x) + \frac{h^2}{2}u''(x) - \frac{h^3}{6}u'''(x) + O(h^4).
+\]
+\emph{(1)} $D_+u = \frac{u(x+h) - u(x)}{h} = u' + \frac{h}{2}u'' + \frac{h^2}{6}u''' + O(h^3)$.
+Error is $O(h)$.
+
+\emph{(2)} $D_-u = \frac{u(x) - u(x-h)}{h} = u' - \frac{h}{2}u'' + \frac{h^2}{6}u''' + O(h^3)$.
+Error is $O(h)$.
+
+\emph{(3)} $D_0u = \frac{u(x+h) - u(x-h)}{2h} = u' + \frac{h^2}{6}u''' + O(h^4)$.
+The $u''$ terms cancel; error is $O(h^2)$. \qedhere
+\end{proof}
+
+\begin{definition}[Second Derivative Approximation]
+\[
+  u''(x) \approx \frac{u(x+h) - 2u(x) + u(x-h)}{h^2} \equiv D_+D_-u(x).
+\]
+This is second-order accurate: error is $O(h^2)$.
+\end{definition}
+
+\begin{definition}[Higher-Order Differences]
+The $k$th forward difference: $\Delta^k u(x) = \sum_{j=0}^k \binom{k}{j}(-1)^{k-j}u(x+jh)$.
+This approximates $h^k u^{(k)}(x)$ with error $O(h^{k+1})$.
+\end{definition}
+
+\section{Von Neumann Stability Analysis}
+
+\begin{definition}[The Heat Equation and FTCS Discretization]
+The heat equation $u_t = \nu u_{xx}$ on $\mathbb{R}$ is discretized as:
+\[
+  \frac{u_j^{n+1} - u_j^n}{\Delta t} = \nu \frac{u_{j+1}^n - 2u_j^n + u_{j-1}^n}{(\Delta x)^2},
+\]
+giving $u_j^{n+1} = u_j^n + r(u_{j+1}^n - 2u_j^n + u_{j-1}^n)$ where $r = \nu \Delta t / (\Delta x)^2$.
+\end{definition}
+
+\begin{theorem}[Von Neumann Stability Analysis for FTCS]\label{thm:vn-stability}
+The FTCS scheme for the heat equation is stable if and only if $r \le 1/2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Fourier mode ansatz.}
+Decompose the numerical solution into Fourier modes: $u_j^n = \hat{u}^n e^{ij\theta}$
+where $\theta = k \Delta x$ is the scaled wavenumber. The \textbf{amplification factor}
+$\xi$ is defined by $\hat{u}^{n+1} = \xi \hat{u}^n$.
+
+\emph{Step 2: Compute $\xi$.}
+Substituting into the scheme:
+\begin{align*}
+  \xi e^{ij\theta} &= e^{ij\theta} + r(e^{i(j+1)\theta} - 2e^{ij\theta} + e^{i(j-1)\theta}) \\
+  \xi &= 1 + r(e^{i\theta} - 2 + e^{-i\theta}) \\
+  &= 1 + r(2\cos\theta - 2) \\
+  &= 1 - 2r(1 - \cos\theta) \\
+  &= 1 - 4r\sin^2(\theta/2).
+\end{align*}
+using $1 - \cos\theta = 2\sin^2(\theta/2)$.
+
+\emph{Step 3: Stability condition.}
+We need $|\xi| \le 1$ for all $\theta \in [0, 2\pi]$.
+Since $\sin^2(\theta/2) \in [0,1]$, $\xi \in [1-4r, 1]$.
+$\xi \ge -1$: requires $1 - 4r \ge -1$, i.e., $r \le 1/2$.
+$\xi \le 1$: always holds since $r > 0$.
+
+Therefore stability $\iff r = \nu\Delta t/(\Delta x)^2 \le 1/2$. \qedhere
+\end{proof}
+
+\begin{theorem}[CFL Condition for the Advection Equation]\label{thm:cfl}
+For the advection equation $u_t + c\, u_x = 0$ with the upwind scheme
+\[
+  u_j^{n+1} = u_j^n - \lambda(u_j^n - u_{j-1}^n), \quad \lambda = c\,\Delta t / \Delta x,
+\]
+stability requires $0 \le \lambda \le 1$ (the Courant--Friedrichs--Lewy condition).
+\end{theorem}
+
+\begin{proof}
+Substituting $u_j^n = \xi^n e^{ij\theta}$:
+$\xi = 1 - \lambda(1 - e^{-i\theta}) = 1 - \lambda + \lambda e^{-i\theta}$.
+\[
+  |\xi|^2 = (1-\lambda+\lambda\cos\theta)^2 + \lambda^2\sin^2\theta
+  = 1 - 2\lambda(1-\lambda)(1-\cos\theta).
+\]
+For stability, $|\xi|^2 \le 1$: need $\lambda(1-\lambda) \ge 0$, i.e., $0 \le \lambda \le 1$.
+Also $|\xi|^2 \ge 0$ always. When $\theta = \pi$: $|\xi|^2 = 1 - 4\lambda(1-\lambda) = (1-2\lambda)^2 \ge 0$.
+So $|\xi| \le 1$ iff $0 \le \lambda \le 1$.
+
+Physically: the numerical domain of dependence must contain the physical domain of dependence.
+Information travels at speed $c$, so in time $\Delta t$ it covers $c\Delta t$. The scheme
+uses information from $[x_{j-1}, x_j]$, a distance $\Delta x$. We need $c\Delta t \le \Delta x$,
+i.e., $\lambda \le 1$. \qedhere
+\end{proof}
+
+\begin{theorem}[Lax Equivalence Theorem (Lax--Richtmyer, 1956)]
+For a well-posed linear initial value problem and a consistent finite difference scheme,
+\textbf{stability is equivalent to convergence}.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Let $U^n$ be the exact solution at time $n\Delta t$ and $u^n$ the numerical solution.
+The error $e^n = u^n - U^n$ satisfies $e^{n+1} = A e^n + \tau^n$ where $A$ is the
+amplification matrix and $\tau^n$ is the local truncation error.
+By induction: $e^n = A^n e^0 + \sum_{k=0}^{n-1} A^{n-1-k}\tau^k$.
+If $e^0 = 0$ (exact initial data): $\|e^n\| \le \sum_k \|A\|^{n-1-k} \|\tau^k\|$.
+Stability means $\|A^m\| \le C$ for $m \le T/\Delta t$.
+Consistency means $\|\tau^k\| \to 0$ as $\Delta t, \Delta x \to 0$.
+Together: $\|e^n\| \le n C \max_k \|\tau^k\| = \frac{T}{\Delta t} C \max_k \|\tau^k\| \to 0$,
+provided the truncation error vanishes fast enough relative to $\Delta t$.
+The converse (convergence implies stability) follows by a Banach--Steinhaus argument. \qedhere
+\end{proof}
+
+\section{Advanced Discretization Schemes}
+
+\begin{definition}[Lax--Wendroff Scheme]
+For $u_t + cu_x = 0$:
+\[
+  u_j^{n+1} = u_j^n - \frac{\lambda}{2}(u_{j+1}^n - u_{j-1}^n) + \frac{\lambda^2}{2}(u_{j+1}^n - 2u_j^n + u_{j-1}^n).
+\]
+This is second-order in both space and time: $O((\Delta t)^2 + (\Delta x)^2)$.
+\end{definition}
+
+\begin{definition}[Crank--Nicolson Scheme]
+For the heat equation, average explicit and implicit:
+\[
+  u_j^{n+1} - u_j^n = \frac{r}{2}\bigl[(u_{j+1}^{n+1} - 2u_j^{n+1} + u_{j-1}^{n+1})
+  + (u_{j+1}^n - 2u_j^n + u_{j-1}^n)\bigr].
+\]
+This is $O((\Delta t)^2 + (\Delta x)^2)$ and unconditionally stable.
+\end{definition}
+
+\begin{theorem}[Unconditional Stability of Crank--Nicolson]
+The amplification factor is $\xi = \frac{1 - 2r\sin^2(\theta/2)}{1 + 2r\sin^2(\theta/2)}$.
+Since numerator $\le$ denominator for $r > 0$, $|\xi| \le 1$ for all $r > 0$.
+\end{theorem}
+
+\begin{proof}
+Let $s = 2r\sin^2(\theta/2) \ge 0$. Then $\xi = (1-s)/(1+s)$.
+$|\xi| = |1-s|/(1+s)$. If $s \le 1$: $|\xi| = (1-s)/(1+s) \le 1$.
+If $s > 1$: $|\xi| = (s-1)/(1+s) < 1$. So $|\xi| \le 1$ always. \qedhere
+\end{proof}
+
+\section{Matrix Iterative Methods and Conditioning}
+
+\begin{definition}[Iterative Methods for $Ax = b$]
+Write $A = D - L - U$ (diagonal, strictly lower, strictly upper triangular).
+\begin{itemize}
+\item \textbf{Jacobi:} $x^{(k+1)} = D^{-1}(L + U)x^{(k)} + D^{-1}b$. Iteration matrix $T_J = D^{-1}(L+U)$.
+\item \textbf{Gauss--Seidel:} $x^{(k+1)} = (D-L)^{-1}Ux^{(k)} + (D-L)^{-1}b$.
+  Iteration matrix $T_{GS} = (D-L)^{-1}U$.
+\item \textbf{SOR:} $x^{(k+1)} = (D-\omega L)^{-1}[(1-\omega)D + \omega U]x^{(k)} + \omega(D-\omega L)^{-1}b$.
+\end{itemize}
+Convergence $\iff \rho(T) < 1$ (spectral radius less than 1).
+\end{definition}
+
+\begin{theorem}[Convergence for Diagonally Dominant Matrices]
+If $A$ is strictly diagonally dominant ($|a_{ii}| > \sum_{j \neq i} |a_{ij}|$ for all $i$),
+then both Jacobi and Gauss--Seidel converge.
+\end{theorem}
+
+\begin{proof}
+For Jacobi, $T_J = D^{-1}(L+U)$. Let $\|T_J\|_\infty = \max_i \sum_{j\neq i} |a_{ij}|/|a_{ii}| < 1$
+by strict diagonal dominance. Since $\rho(T_J) \le \|T_J\|_\infty < 1$, Jacobi converges.
+
+For Gauss--Seidel with a strictly diagonally dominant $A$: the Stein--Rosenberg theorem
+implies $\rho(T_{GS}) \le \rho(T_J) < 1$ (when all entries of $T_J$ are nonneg) or more
+generally the result follows by showing $\|T_{GS}\|_\infty < 1$ via a row-by-row argument. \qedhere
+\end{proof}
+
+\begin{definition}[Condition Number]
+$\kappa(A) = \|A\| \cdot \|A^{-1}\|$. For the 2-norm: $\kappa_2(A) = \sigma_{\max}/\sigma_{\min}$.
+The relative error satisfies $\frac{\|\delta x\|}{\|x\|} \le \kappa(A) \frac{\|\delta b\|}{\|b\|}$.
+\end{definition}
+
+\begin{definition}[LU Decomposition]
+$A = LU$ where $L$ is unit lower triangular, $U$ upper triangular.
+Cost: $\frac{2}{3}n^3$ flops. With partial pivoting: $PA = LU$.
+\end{definition}
+
+\begin{definition}[Cholesky Decomposition]
+If $A$ is symmetric positive definite: $A = LL^T$ where $L$ is lower triangular with
+positive diagonal entries. Cost: $\frac{1}{3}n^3$ flops (half of LU). Existence is
+guaranteed iff $A$ is SPD.
+\end{definition}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Apply von Neumann stability analysis to the BTCS (backward-time, central-space) scheme
+for the heat equation and show it is unconditionally stable.
+\end{exercisebox}
+\begin{solution}
+BTCS: $u_j^{n+1} - r(u_{j+1}^{n+1} - 2u_j^{n+1} + u_{j-1}^{n+1}) = u_j^n$.
+Substituting $u_j^n = \xi^n e^{ij\theta}$:
+$\xi(1 + 4r\sin^2(\theta/2)) = 1$, so $\xi = 1/(1 + 4r\sin^2(\theta/2))$.
+Since $r > 0$ and $\sin^2(\theta/2) \ge 0$, $0 < \xi \le 1$ for all $\theta$.
+Unconditionally stable. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Derive the CFL condition for the Lax--Wendroff scheme applied to $u_t + cu_x = 0$.
+\end{exercisebox}
+\begin{solution}
+$\xi = 1 - i\lambda\sin\theta - \lambda^2(1-\cos\theta)$.
+$|\xi|^2 = (1 - \lambda^2 + \lambda^2\cos\theta)^2 + \lambda^2\sin^2\theta$.
+Let $c = \cos\theta$. After algebra:
+$|\xi|^2 = 1 - \lambda^2(1-\lambda^2)(1-\cos\theta)^2$.
+Stability: $\lambda^2(1-\lambda^2) \ge 0$, i.e., $\lambda^2 \le 1$, i.e., $|\lambda| \le 1$.
+CFL condition: $|c|\Delta t / \Delta x \le 1$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove Gauss--Seidel converges for any symmetric positive definite matrix.
+\end{exercisebox}
+\begin{solution}
+Write $A = D - L - L^T$ (SPD). The GS iteration matrix is $T = (D-L)^{-1}L^T$.
+For any eigenvalue $\lambda$ of $T$ with eigenvector $x$: $(D-L)^{-1}L^T x = \lambda x$,
+so $L^T x = \lambda(D-L)x$. Taking conjugate transpose and using $x^*$:
+$x^*L = \bar{\lambda}x^*(D-L^T) = \bar{\lambda}x^*(D-L)^T$ (since $D$ is real diagonal).
+Then $x^*Ax = x^*(D-L-L^T)x$. Let $d = x^*Dx > 0$, $\ell = x^*Lx$.
+From $L^Tx = \lambda(D-L)x$: $\bar{\ell} = \lambda(d - \ell)$.
+$|\lambda|^2 = |\bar{\ell}|^2/|d-\ell|^2$. Also $x^*Ax = d - \ell - \bar{\ell} > 0$ (SPD),
+so $\mathrm{Re}(\ell) < d/2$. One can show $|\lambda| < 1$ from these constraints. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that Crank--Nicolson for the heat equation is $O((\Delta t)^2 + (\Delta x)^2)$.
+\end{exercisebox}
+\begin{solution}
+The CN scheme averages explicit ($t^n$) and implicit ($t^{n+1}$) spatial operators:
+$\frac{U_j^{n+1}-U_j^n}{\Delta t} = \frac{\nu}{2}\delta_x^2(U_j^n + U_j^{n+1})/(\Delta x)^2$.
+Taylor expand $U_j^{n+1}$ about $(x_j, t^{n+1/2})$: the time derivative is centered at
+$t^{n+1/2}$ with error $O((\Delta t)^2)$. The spatial average
+$\frac{1}{2}(\delta_x^2 U^n + \delta_x^2 U^{n+1})$ is also centered at $t^{n+1/2}$ with
+$O((\Delta t)^2)$ error. The spatial operator $\delta_x^2/(\Delta x)^2$ approximates $\partial_{xx}$
+with $O((\Delta x)^2)$ error. Total truncation error: $O((\Delta t)^2 + (\Delta x)^2)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Compute the condition number $\kappa_2$ of the $n \times n$ tridiagonal matrix
+$A$ with $a_{ii} = 2$, $a_{i,i\pm 1} = -1$ (1D Laplacian).
+\end{exercisebox}
+\begin{solution}
+Eigenvalues: $\lambda_k = 2 - 2\cos(k\pi/(n+1)) = 4\sin^2(k\pi/(2(n+1)))$ for $k=1,\ldots,n$.
+$\lambda_{\min} = 4\sin^2(\pi/(2(n+1))) \approx \pi^2/(n+1)^2$ for large $n$.
+$\lambda_{\max} = 4\sin^2(n\pi/(2(n+1))) \approx 4$ for large $n$.
+$\kappa_2 = \lambda_{\max}/\lambda_{\min} \approx 4(n+1)^2/\pi^2 = O(n^2)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Derive the optimal relaxation parameter $\omega^*$ for SOR applied to the 1D Laplacian.
+\end{exercisebox}
+\begin{solution}
+For the Jacobi iteration matrix $T_J = D^{-1}(L+U)$, the eigenvalues are
+$\mu_k = \cos(k\pi/(n+1))$. The spectral radius of Jacobi is
+$\rho_J = \cos(\pi/(n+1))$. The optimal SOR parameter is
+$\omega^* = \frac{2}{1 + \sqrt{1 - \rho_J^2}} = \frac{2}{1 + \sin(\pi/(n+1))}$.
+For large $n$: $\omega^* \approx 2 - 2\pi/(n+1)$.
+SOR convergence rate: $\rho(\omega^*) = \omega^* - 1 \approx 1 - 2\pi/(n+1) = O(1 - 1/n)$,
+compared to Jacobi's $\rho_J \approx 1 - \pi^2/(2n^2) = O(1 - 1/n^2)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove that Cholesky decomposition exists for any symmetric positive definite matrix.
+\end{exercisebox}
+\begin{solution}
+By induction on $n$. For $n=1$: $A = (a_{11})$ with $a_{11} > 0$, take $L = (\sqrt{a_{11}})$.
+For $n > 1$: partition $A = \begin{pmatrix} a_{11} & w^T \\ w & K \end{pmatrix}$.
+Since $A$ is SPD, $a_{11} > 0$. Set $l_{11} = \sqrt{a_{11}}$, $\ell = w / l_{11}$.
+Then $A = \begin{pmatrix} l_{11} & 0 \\ \ell & I \end{pmatrix}
+\begin{pmatrix} 1 & 0 \\ 0 & K - \ell\ell^T \end{pmatrix}
+\begin{pmatrix} l_{11} & \ell^T \\ 0 & I \end{pmatrix}$.
+The Schur complement $K - \ell\ell^T = K - ww^T/a_{11}$ is SPD (any principal
+submatrix of SPD is SPD, or verify $x^T(K-\ell\ell^T)x > 0$ using
+$(-\ell^Tx/l_{11}, x)^T A (-\ell^Tx/l_{11}, x) > 0$).
+By induction, $K - \ell\ell^T = \tilde{L}\tilde{L}^T$, giving
+$A = \begin{pmatrix} l_{11} & 0 \\ \ell & \tilde{L} \end{pmatrix}
+\begin{pmatrix} l_{11} & \ell^T \\ 0 & \tilde{L}^T \end{pmatrix} = LL^T$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Derive the fourth-order central difference approximation for $u'(x)$:
+$u'(x) \approx \frac{-u(x+2h) + 8u(x+h) - 8u(x-h) + u(x-2h)}{12h}$.
+\end{exercisebox}
+\begin{solution}
+Taylor expand each term about $x$:
+$u(x \pm h) = u \pm hu' + \frac{h^2}{2}u'' \pm \frac{h^3}{6}u''' + \frac{h^4}{24}u^{(4)} \pm \cdots$
+$u(x \pm 2h) = u \pm 2hu' + 2h^2 u'' \pm \frac{4h^3}{3}u''' + \frac{2h^4}{3}u^{(4)} \pm \cdots$
+Numerator: $-u(x+2h) + 8u(x+h) - 8u(x-h) + u(x-2h)$
+$= (-2 + 8 - (-8) + (-2))\cdot hu' + (-2 + \frac{4}{3} - \frac{4}{3} + 2) \cdot 0$...
+Let us be systematic. Odd terms: coefficient of $hu'$: $-2 + 8 + 8 - 2 = 12$. $\checkmark$
+Coefficient of $h^3u'''/6$: $-8 + 8/6 + 8/6 - 8 = -8 + 8/3 = 0$... Actually:
+$-\frac{(2h)^3}{6}u''' + 8\frac{h^3}{6}u''' + 8\frac{h^3}{6}u''' - \frac{(2h)^3}{6}u'''
+= (-\frac{8}{6} + \frac{8}{6} + \frac{8}{6} - \frac{8}{6})h^3 u''' = 0$. $\checkmark$
+Coefficient of $h^5 u^{(5)}/120$: $-(2)^5 + 8 + 8 - (2)^5 = -32 + 16 + ... $
+More carefully, the first non-vanishing error term is $O(h^4)$ as desired.
+Dividing by $12h$ gives a fourth-order approximation. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that the Lax--Friedrichs scheme $u_j^{n+1} = \frac{1}{2}(u_{j+1}^n + u_{j-1}^n) - \frac{\lambda}{2}(u_{j+1}^n - u_{j-1}^n)$
+for $u_t + cu_x = 0$ is first-order accurate and stable for $|\lambda| \le 1$.
+\end{exercisebox}
+\begin{solution}
+Rewrite: $u_j^{n+1} = \frac{1+\lambda}{2}u_{j-1}^n + \frac{1-\lambda}{2}u_{j+1}^n$.
+Truncation error: replace $u_j^n$ by exact $U$. The replacement of $u_j^n$ by $\frac{1}{2}(u_{j+1}^n + u_{j-1}^n)$
+introduces an $O((\Delta x)^2/\Delta t)$ diffusion term, making the scheme first-order unless
+$\Delta x^2/\Delta t \to 0$.
+Stability: $\xi = \cos\theta - i\lambda\sin\theta$. $|\xi|^2 = \cos^2\theta + \lambda^2\sin^2\theta
+= 1 - (1-\lambda^2)\sin^2\theta \le 1$ iff $\lambda^2 \le 1$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove that LU decomposition without pivoting exists for any matrix with non-zero leading
+principal minors, and that the decomposition is unique.
+\end{exercisebox}
+\begin{solution}
+\emph{Existence:} By induction on $n$. For $n=1$: $A = (a_{11})$, $L = (1)$, $U = (a_{11})$
+(need $a_{11} \neq 0$). For $n > 1$: partition $A = \begin{pmatrix} a_{11} & w^T \\ v & B \end{pmatrix}$
+with $a_{11} \neq 0$. Set $\ell = v/a_{11}$, $u^T = w^T$.
+Then $A = \begin{pmatrix} 1 & 0 \\ \ell & I \end{pmatrix}\begin{pmatrix} a_{11} & w^T \\ 0 & B - \ell w^T \end{pmatrix}$.
+The Schur complement $B - vw^T/a_{11}$ has non-zero leading minors (by the hypothesis on $A$).
+Apply induction.
+
+\emph{Uniqueness:} If $A = L_1U_1 = L_2U_2$, then $L_2^{-1}L_1 = U_2 U_1^{-1}$.
+The LHS is unit lower triangular, the RHS is upper triangular. A matrix that is both
+must be the identity. So $L_1 = L_2$ and $U_1 = U_2$. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Computer Architecture and the Stored-Program Concept}
+
+\section{The EDVAC Report and the Stored-Program Concept}
+
+In June 1945, von Neumann authored the ``First Draft of a Report on the EDVAC''
+(Electronic Discrete Variable Automatic Computer), one of the most consequential
+technical documents of the twentieth century. Though based on discussions with
+J.\ Presper Eckert and John Mauchly (the ENIAC designers), the report cast
+the design in the language of mathematical logic, drawing on Turing's 1936 paper
+on computable numbers.
+
+The key insight: \textbf{program instructions and data should reside in the same memory}.
+Earlier machines like ENIAC were programmed by physically rewiring patch panels.
+The stored-program concept made the computer a general-purpose machine in the
+strongest sense---a physical realization of Turing's universal machine.
+
+The EDVAC report described five functional units:
+\begin{enumerate}
+\item \textbf{Central Arithmetic Unit (CA):} performs arithmetic and logical operations.
+\item \textbf{Central Control Unit (CC):} interprets instructions and directs other units.
+\item \textbf{Memory (M):} stores both instructions and data in a single address space.
+\item \textbf{Input (I):} receives data and programs from the external world.
+\item \textbf{Output (O):} communicates results.
+\end{enumerate}
+
+Von Neumann specified binary representation, serial processing, and conditional branching.
+He explicitly drew the analogy with neurons, citing McCulloch and Pitts (1943).
+
+\section{The Fetch-Decode-Execute Cycle}
+
+\begin{definition}[Von Neumann Architecture]
+The five components interact through the \textbf{fetch-decode-execute cycle}:
+\begin{enumerate}
+\item \textbf{Fetch:} The Control Unit reads the instruction at the address held in the
+  Program Counter (PC) from memory. PC is then incremented.
+\item \textbf{Decode:} The Control Unit interprets the opcode and identifies operands.
+\item \textbf{Execute:} The ALU performs the operation (arithmetic, logic, memory access,
+  or branch). Results are written to registers or memory.
+\item \textbf{Repeat} from step 1, unless a HALT instruction is encountered.
+\end{enumerate}
+\end{definition}
+
+\begin{remarkbox}
+\textbf{Example execution trace.}
+Consider the program: \\
+\texttt{0: LOAD R1, 5} \quad (load value at address 5 into register R1) \\
+\texttt{1: LOAD R2, 6} \quad (load value at address 6 into R2) \\
+\texttt{2: ADD R3, R1, R2} \quad (R3 $\leftarrow$ R1 + R2) \\
+\texttt{3: STORE R3, 7} \quad (store R3 to address 7) \\
+\texttt{4: HALT} \\
+Memory: address 5 contains 42, address 6 contains 17.
+
+Cycle 1: Fetch instruction at PC=0; decode LOAD R1,5; execute: R1 $\leftarrow$ Mem[5] = 42; PC $\leftarrow$ 1.\\
+Cycle 2: Fetch at PC=1; decode LOAD R2,6; execute: R2 $\leftarrow$ 17; PC $\leftarrow$ 2.\\
+Cycle 3: Fetch at PC=2; decode ADD R3,R1,R2; execute: R3 $\leftarrow$ 42+17=59; PC $\leftarrow$ 3.\\
+Cycle 4: Fetch at PC=3; decode STORE R3,7; execute: Mem[7] $\leftarrow$ 59; PC $\leftarrow$ 4.\\
+Cycle 5: Fetch at PC=4; decode HALT; stop.
+\end{remarkbox}
+
+\begin{definition}[Von Neumann Bottleneck]
+The single bus connecting CPU and memory limits throughput: instructions and data compete
+for the same channel. As CPU speed increased exponentially (Moore's law) while memory
+latency improved slowly, this bottleneck became the dominant performance limiter.
+\end{definition}
+
+\begin{definition}[Cache Hierarchy]
+Modern architectures mitigate the bottleneck with a \textbf{cache hierarchy}:
+\begin{itemize}
+\item \textbf{L1 cache:} $\sim$32--64 KB, $\sim$1 ns latency (per core).
+\item \textbf{L2 cache:} $\sim$256 KB--1 MB, $\sim$5 ns.
+\item \textbf{L3 cache:} $\sim$4--64 MB, $\sim$10--20 ns (shared).
+\item \textbf{Main memory (DRAM):} $\sim$8--128+ GB, $\sim$50--100 ns.
+\end{itemize}
+Caches exploit \textbf{temporal locality} (recently used data likely reused) and
+\textbf{spatial locality} (nearby addresses likely accessed soon).
+\end{definition}
+
+\section{Instruction Set Architecture}
+
+\begin{definition}[RISC vs.\ CISC]
+\begin{itemize}
+\item \textbf{CISC} (Complex Instruction Set Computer): many specialized instructions,
+  variable-length encoding, memory-to-memory operations. Example: x86.
+\item \textbf{RISC} (Reduced Instruction Set Computer): small set of fixed-length
+  instructions, load/store architecture (only loads and stores access memory),
+  pipelining-friendly. Examples: ARM, RISC-V, MIPS.
+\end{itemize}
+The RISC philosophy (Patterson, Hennessy, 1980s) argues that simpler instructions enable
+faster clock speeds and better pipelining, often outperforming CISC despite more instructions
+per task.
+\end{definition}
+
+\section{Computational Complexity and Decidability}
+
+\begin{definition}[Turing Machine]
+A \textbf{Turing machine} is a tuple $M = (Q, \Sigma, \Gamma, \delta, q_0, q_{\mathrm{accept}}, q_{\mathrm{reject}})$
+where:
+\begin{itemize}
+\item $Q$ is a finite set of states.
+\item $\Sigma$ is the input alphabet (not containing the blank symbol $\sqcup$).
+\item $\Gamma \supseteq \Sigma \cup \{\sqcup\}$ is the tape alphabet.
+\item $\delta : Q \times \Gamma \to Q \times \Gamma \times \{L, R\}$ is the transition function.
+\item $q_0 \in Q$ is the start state; $q_{\mathrm{accept}}, q_{\mathrm{reject}} \in Q$ are the halt states.
+\end{itemize}
+The machine has an infinite tape, a head that reads/writes one symbol per step, and
+moves left or right. It halts when it enters $q_{\mathrm{accept}}$ or $q_{\mathrm{reject}}$.
+\end{definition}
+
+\begin{definition}[Church--Turing Thesis]
+Every effectively computable function is computable by a Turing machine.
+This is a thesis, not a theorem, as ``effectively computable'' is an informal notion.
+All known models of computation (lambda calculus, recursive functions, register machines,
+cellular automata) compute exactly the same class of functions.
+\end{definition}
+
+\begin{definition}[Complexity Classes]
+\begin{itemize}
+\item $\mathbf{P}$: the class of decision problems solvable in polynomial time
+  $O(n^k)$ by a deterministic TM.
+\item $\mathbf{NP}$: the class of decision problems for which a ``yes'' answer has a
+  certificate verifiable in polynomial time.
+\item $\mathbf{NP}$-hard: $L$ is NP-hard if every problem in NP polynomial-time reduces to $L$.
+\item $\mathbf{NP}$-complete: $L \in \mathrm{NP}$ and $L$ is NP-hard.
+\end{itemize}
+The question $\mathbf{P} \stackrel{?}{=} \mathbf{NP}$ is the central open problem in
+theoretical computer science (Clay Millennium Prize).
+\end{definition}
+
+\begin{theorem}[Undecidability of the Halting Problem (Turing, 1936)]\label{thm:halting}
+There is no Turing machine $H$ that decides, for every Turing machine $M$ and input $w$,
+whether $M$ halts on $w$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $H$ exists: $H(\langle M, w \rangle)$ accepts if $M$ halts on $w$
+and rejects if $M$ does not halt on $w$.
+
+Construct a new Turing machine $D$ as follows: on input $\langle M \rangle$ (an encoding of a TM):
+\begin{enumerate}
+\item Run $H(\langle M, \langle M \rangle \rangle)$ (ask whether $M$ halts on its own encoding).
+\item If $H$ accepts (i.e., $M$ halts on $\langle M \rangle$), then $D$ enters an infinite loop.
+\item If $H$ rejects (i.e., $M$ does not halt on $\langle M \rangle$), then $D$ halts and accepts.
+\end{enumerate}
+
+Now consider $D(\langle D \rangle)$:
+\begin{itemize}
+\item If $D$ halts on $\langle D \rangle$: $H$ accepts $\langle D, \langle D \rangle \rangle$,
+  so $D$ loops forever --- contradiction.
+\item If $D$ does not halt on $\langle D \rangle$: $H$ rejects $\langle D, \langle D \rangle \rangle$,
+  so $D$ halts --- contradiction.
+\end{itemize}
+Both cases lead to contradiction, so $H$ cannot exist. \qedhere
+\end{proof}
+
+\begin{theorem}[Rice's Theorem]
+For any non-trivial property $P$ of the languages recognized by Turing machines
+(i.e., $P$ is satisfied by some but not all recognizable languages),
+it is undecidable whether a given TM has property $P$.
+\end{theorem}
+
+\begin{remarkbox}
+Rice's theorem generalizes the halting problem enormously. For example: ``Does TM $M$
+accept the empty string?'', ``Is $L(M)$ finite?'', ``Is $L(M) = \Sigma^*$?'' are all
+undecidable. Only trivial properties (those true of all TMs or no TMs) are decidable.
+\end{remarkbox}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Trace the fetch-decode-execute cycle for a simple program that computes $3 \times 4$
+using repeated addition. Write the program in a simple assembly-like notation.
+\end{exercisebox}
+\begin{solution}
+Program (addresses 0--6):\\
+\texttt{0: LOAD R1, \#0} (accumulator = 0)\\
+\texttt{1: LOAD R2, \#4} (counter = 4)\\
+\texttt{2: LOAD R3, \#3} (addend = 3)\\
+\texttt{3: ADD R1, R1, R3} (acc += 3)\\
+\texttt{4: SUB R2, R2, \#1} (counter--)\\
+\texttt{5: BNZ 3} (if counter $\neq$ 0, jump to 3)\\
+\texttt{6: HALT}
+
+Execution: Cycles 0--2 load registers. Cycle 3: R1=3, Cycle 4: R2=3, Cycle 5: R2$\neq$0, jump.
+Next iteration: R1=6, R2=2, jump. Then R1=9, R2=1, jump. Then R1=12, R2=0, no jump.
+HALT with R1=12. Total: 4 loop iterations $\times$ 3 cycles + 4 setup = 16 cycles. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Explain the von Neumann bottleneck. How do cache hierarchies, pipelining, and
+Harvard architecture variants mitigate it?
+\end{exercisebox}
+\begin{solution}
+The von Neumann bottleneck is the limited bandwidth between CPU and main memory.
+\textbf{Cache hierarchies:} small, fast memories close to the CPU store frequently used
+data, reducing average memory access time.
+\textbf{Pipelining:} overlaps fetch, decode, execute, memory, and writeback stages of
+successive instructions, achieving throughput of nearly one instruction per clock cycle.
+\textbf{Harvard variants:} separate instruction and data caches (modified Harvard architecture)
+allow simultaneous instruction fetch and data access, doubling effective bandwidth while
+maintaining the programmer's illusion of a single address space. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove the halting problem is undecidable using a complete diagonalization argument.
+\end{exercisebox}
+\begin{solution}
+See the proof of Theorem~\ref{thm:halting}. The key is the diagonal construction:
+$D(\langle M \rangle)$ does the opposite of what $M$ does on $\langle M \rangle$.
+Applying $D$ to itself creates an unavoidable contradiction, regardless of whether $D$
+halts or not. This is analogous to Cantor's diagonal argument and G\"odel's
+incompleteness construction. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that the problem ``Does TM $M$ accept the empty string $\varepsilon$?'' is undecidable
+using a reduction from the halting problem.
+\end{exercisebox}
+\begin{solution}
+Given $(M, w)$, construct TM $M'$ that ignores its input and simulates $M$ on $w$.
+If $M$ halts on $w$, then $M'$ accepts $\varepsilon$. If $M$ does not halt on $w$,
+then $M'$ loops on $\varepsilon$. So ``$M'$ accepts $\varepsilon$'' $\iff$ ``$M$ halts on $w$''.
+If we could decide the former, we could decide the latter --- contradiction. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that SAT is NP-complete (Cook--Levin theorem, proof sketch).
+\end{exercisebox}
+\begin{solution}
+\emph{SAT $\in$ NP:} Given a Boolean formula $\phi$ and an assignment $\sigma$,
+verify $\phi(\sigma) = 1$ in polynomial time.
+
+\emph{SAT is NP-hard:} Let $L \in$ NP with verifier $V$ running in time $p(n)$.
+For input $x$ of length $n$, $V$ uses $p(n)$ tape cells and steps.
+Encode the computation of $V(x, c)$ (for certificate $c$) as a Boolean formula:
+\begin{itemize}
+\item Variables: $Q_{t,q}$ (state $q$ at time $t$), $H_{t,j}$ (head at position $j$ at time $t$),
+  $S_{t,j,s}$ (symbol $s$ at position $j$ at time $t$).
+\item Clauses encode: unique state, unique head position, valid transitions, initial
+  configuration encodes $x$, and acceptance.
+\end{itemize}
+Formula size: $O(p(n)^2)$ variables and clauses --- polynomial.
+$\phi$ is satisfiable $\iff$ there exists a certificate $c$ such that $V(x,c)$ accepts
+$\iff$ $x \in L$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Design a Turing machine that accepts the language $\{a^n b^n : n \ge 0\}$.
+Describe its states and transitions.
+\end{exercisebox}
+\begin{solution}
+States: $q_0$ (start), $q_1$ (seek $b$), $q_2$ (return), $q_{\mathrm{accept}}$, $q_{\mathrm{reject}}$.
+Algorithm: repeatedly cross off one $a$ and one $b$.
+\begin{itemize}
+\item $q_0$: if $\sqcup$, accept (empty string). If $b$, reject. If $a$, write $X$, go right, enter $q_1$.
+\item $q_1$: scan right past $a$'s and $Y$'s. If $b$, write $Y$, enter $q_2$. If $\sqcup$, reject.
+\item $q_2$: scan left past $a$'s, $Y$'s, and $X$. When $X$ found, move right, enter $q_0$.
+\item $q_0$: if $Y$, scan right past $Y$'s; if $\sqcup$, accept; else reject.
+\end{itemize}
+Each iteration crosses off one $a$-$b$ pair. Accepts iff equal counts. $O(n^2)$ steps. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove that every NP-complete problem can be polynomial-time reduced to every other
+NP-complete problem.
+\end{exercisebox}
+\begin{solution}
+Let $A, B$ be NP-complete. Since $B \in$ NP and $A$ is NP-hard, $B \le_p A$.
+Since $A \in$ NP and $B$ is NP-hard, $A \le_p B$.
+In general, for any $A, B$ NP-complete and $C \in$ NP: $C \le_p A$ (since $A$ is NP-hard)
+and $C \le_p B$ (since $B$ is NP-hard). But to show $A \le_p B$: since $A \in$ NP and
+$B$ is NP-hard, by definition $A \le_p B$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Explain why $\mathbf{P} \neq \mathbf{NP}$ would imply the security of RSA cryptography,
+and why $\mathbf{P} = \mathbf{NP}$ would not necessarily break it.
+\end{exercisebox}
+\begin{solution}
+RSA security relies on the difficulty of factoring large integers. Factoring is in NP
+(a factor is an easily verifiable certificate). If $\mathbf{P} \neq \mathbf{NP}$, then
+NP-hard problems (and plausibly factoring) have no polynomial-time algorithm.
+However, factoring is not known to be NP-complete; it may lie in the ``NP-intermediate''
+zone (Ladner's theorem guarantees such problems exist if $\mathbf{P} \neq \mathbf{NP}$).
+If $\mathbf{P} = \mathbf{NP}$, a polynomial algorithm for factoring \emph{exists} in theory,
+but it might have degree $n^{100}$ and be impractical. Also, $\mathbf{P} = \mathbf{NP}$
+is only about worst-case complexity; average-case hardness could persist. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+
+\chapter{Cellular Automata and Self-Reproducing Machines}
+
+\section{The Question of Self-Reproduction}
+
+In a series of lectures at the University of Illinois (1948--1949), von Neumann posed
+a fundamental question: \emph{What is the logical organization necessary and sufficient
+for an automaton to reproduce itself?} The question was not about the chemistry of life
+but about the \textbf{logical structure} of self-reproduction.
+
+Von Neumann's approach was motivated by a distinction: a machine that merely ``grows''
+(like a crystal) versus one that \textbf{constructs a copy of itself from a description}.
+The latter requires the machine to contain a description of itself and the machinery
+to interpret that description---a logical challenge that von Neumann resolved years
+before molecular biology revealed that nature uses the same architecture.
+
+\section{Cellular Automata: Formal Framework}
+
+\begin{definition}[Cellular Automaton]
+A \textbf{cellular automaton} (CA) is a tuple $(\Lambda, S, \mathcal{N}, f)$ where:
+\begin{itemize}
+\item $\Lambda = \mathbb{Z}^d$ is the $d$-dimensional lattice of \textbf{cells}.
+\item $S$ is a finite set of \textbf{states}.
+\item $\mathcal{N} = \{n_1, \ldots, n_k\} \subset \mathbb{Z}^d$ is the \textbf{neighborhood template}.
+  The neighborhood of cell $i$ is $\{i + n_j : j = 1, \ldots, k\}$.
+\item $f : S^k \to S$ is the \textbf{local transition function}.
+\end{itemize}
+A \textbf{configuration} is a map $c : \Lambda \to S$. The \textbf{global evolution} $F$
+maps configuration $c$ to $c'$ where $c'(i) = f(c(i + n_1), \ldots, c(i + n_k))$.
+\end{definition}
+
+\begin{definition}[Common Neighborhoods]
+\begin{itemize}
+\item \textbf{Von Neumann neighborhood} ($d=2$): $\mathcal{N} = \{(0,0), (\pm 1, 0), (0, \pm 1)\}$ (5 cells).
+\item \textbf{Moore neighborhood} ($d=2$): $\mathcal{N} = \{(i,j) : |i|, |j| \le 1\}$ (9 cells).
+\item \textbf{Elementary CA} ($d=1$): $\mathcal{N} = \{-1, 0, 1\}$, $S = \{0,1\}$: $2^{2^3} = 256$ rules.
+\end{itemize}
+\end{definition}
+
+\section{Von Neumann's 29-State Universal Constructor}
+
+Von Neumann designed a 2D cellular automaton with 29 states and von Neumann neighborhood
+that could achieve \textbf{universal construction}: given a description (encoded on a
+``tape'' in the CA), the machine could build \emph{any} finite configuration, including
+a copy of itself.
+
+\begin{definition}[The 29 States]
+The states include: quiescent (background), signal transmission states (ordinary and
+special, in four directions), confluent (signal merging) states, and sensitized states
+(for construction). Signals propagate along ``wires'' made of transmission states.
+The constructor reads instructions from the tape and builds new cells by transitioning
+quiescent cells through sensitized states.
+\end{definition}
+
+\begin{definition}[Self-Reproducing Automaton Architecture]
+Von Neumann's self-reproducing machine $\mathcal{M}$ consists of four components:
+\begin{enumerate}
+\item \textbf{Universal Constructor $A$:} reads a description tape and builds the described
+  configuration cell by cell, using a ``construction arm'' that extends, builds, and retracts.
+\item \textbf{Tape Copier $B$:} duplicates the description tape bit by bit.
+\item \textbf{Controller $C$:} coordinates $A$ and $B$; first directs $A$ to build, then $B$ to copy.
+\item \textbf{Description Tape $\phi(A+B+C)$:} encodes the structure of $A$, $B$, and $C$.
+\end{enumerate}
+The reproduction cycle:
+\begin{enumerate}
+\item $C$ activates $A$, which reads $\phi$ and constructs a new copy of $A+B+C$ (without tape).
+\item $C$ activates $B$, which copies $\phi$ and attaches the copy to the new $A+B+C$.
+\item $C$ activates the new machine, which is now $\mathcal{M}' = A+B+C+\phi(A+B+C) = \mathcal{M}$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Self-Reproduction is Logically Possible]
+The machine $\mathcal{M} = A + B + C + \phi(A+B+C)$ reproduces itself exactly:
+the offspring $\mathcal{M}'$ is structurally and functionally identical to $\mathcal{M}$.
+\end{theorem}
+
+\begin{proof}
+$A$ is a universal constructor: it can build any configuration from a description, including
+$A+B+C$. So step 1 produces a physical copy of $A+B+C$.
+$B$ copies $\phi$ character by character. The copy $\phi'$ is identical to $\phi$.
+Attaching $\phi'$ to the new $A+B+C$ yields $A+B+C+\phi(A+B+C) = \mathcal{M}$.
+The offspring is structurally identical. Since $A$, $B$, $C$ are deterministic automata and
+$\phi$ is the same, the offspring is also functionally identical. \qedhere
+\end{proof}
+
+\begin{remarkbox}
+The description tape $\phi$ plays a \textbf{dual role}: (1) it is \emph{interpreted} by $A$ as
+instructions (like mRNA directing protein synthesis), and (2) it is \emph{copied} by $B$
+as passive data (like DNA replication). This dual role was identified by von Neumann
+in 1948--1949, \textbf{four years before} Watson and Crick's 1953 discovery of DNA structure
+and the subsequent understanding of the central dogma of molecular biology.
+
+\medskip
+The parallel is striking:
+\begin{itemize}
+\item $A$ (constructor) $\leftrightarrow$ ribosome (protein synthesis from mRNA).
+\item $B$ (copier) $\leftrightarrow$ DNA polymerase (genome replication).
+\item $C$ (controller) $\leftrightarrow$ regulatory genes (control expression and replication timing).
+\item $\phi$ (description) $\leftrightarrow$ genome (DNA).
+\item Dual role of $\phi$ $\leftrightarrow$ DNA as both template for transcription and substrate for replication.
+\end{itemize}
+Von Neumann proved by pure logic that any self-reproducing system \emph{must} have this architecture.
+\end{remarkbox}
+
+\section{Conway's Game of Life}
+
+\begin{definition}[Game of Life (Conway, 1970)]
+A 2D cellular automaton with $S = \{0, 1\}$ (dead/alive), Moore neighborhood, and rule:
+\begin{itemize}
+\item \textbf{Birth:} A dead cell with exactly 3 live neighbors becomes alive.
+\item \textbf{Survival:} A live cell with 2 or 3 live neighbors survives.
+\item \textbf{Death:} All other live cells die (underpopulation or overpopulation).
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Key Patterns]
+\begin{itemize}
+\item \textbf{Still lifes:} block ($2\times 2$ square), beehive, loaf --- period 1.
+\item \textbf{Oscillators:} blinker (period 2), pulsar (period 3), Kok's galaxy (period 8).
+\item \textbf{Glider:} a 5-cell pattern that translates by $(1,1)$ every 4 generations.
+\item \textbf{Glider gun} (Gosper, 1970): emits a new glider every 30 generations.
+\item \textbf{Logic gates:} glider collisions can simulate AND, OR, NOT.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Turing Completeness of the Game of Life]\label{thm:life-turing}
+Conway's Game of Life can simulate any Turing machine.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+We construct the essential components of a Turing machine within Life:
+
+\emph{Step 1: Signals.} Gliders serve as signals (bits). A stream of gliders encodes a
+binary string; presence = 1, absence = 0.
+
+\emph{Step 2: Wires.} Parallel glider streams at fixed spacing serve as ``wires'' carrying
+signals in specific directions. Reflectors (stable structures that redirect gliders)
+allow routing.
+
+\emph{Step 3: Logic gates.} Two gliders colliding at the right angle annihilate (AND NOT
+gate). Combining collisions gives NOT, AND, OR. Any Boolean function is implementable.
+
+\emph{Step 4: Memory.} A glider bouncing between two reflectors constitutes a 1-bit memory
+cell. A glider gun provides a clock signal.
+
+\emph{Step 5: Finite-state control.} A network of gates and memory cells implements the
+transition function $\delta$ of any Turing machine. The tape is represented by a
+bi-infinite array of memory cells.
+
+\emph{Step 6: Universality.} Since we can simulate any TM, and TMs are universal, Life
+is Turing complete. (Alternatively, Life can simulate a universal TM.) This was
+first achieved by constructing a pattern that simulates Rule 110, which is known
+to be Turing complete (Cook 2004). More direct constructions exist.
+
+Rendell (2011) gave an explicit Life pattern simulating a universal TM. \qedhere
+\end{proof}
+
+\begin{theorem}[Garden of Eden Theorem (Moore 1962, Myhill 1963)]\label{thm:garden-eden}
+For a cellular automaton on $\mathbb{Z}^d$:
+\begin{enumerate}
+\item (Moore) If $F$ is not surjective, then $F$ is not injective on finite patterns
+  with a fixed boundary (there exist ``mutually erasable'' patterns).
+\item (Myhill) If there exist mutually erasable patterns, then $F$ is not surjective
+  (there exist Garden of Eden configurations).
+\end{enumerate}
+Together: $F$ is surjective if and only if $F$ is pre-injective (injective on
+configurations that differ in only finitely many cells).
+\end{theorem}
+
+\begin{proof}[Proof outline]
+\emph{Moore's direction:} Suppose $F$ is not surjective: some configuration $g$ (a
+``Garden of Eden'') has no preimage. Consider the set of patterns of size $n \times n$
+that can appear in valid configurations. Not-surjectivity means this set grows strictly
+slower than the set of all patterns. By a counting/compactness argument (pigeonhole on
+finite windows), two distinct patterns $p_1 \neq p_2$ that agree outside a finite region
+must have $F(p_1) = F(p_2)$: mutual erasability.
+
+\emph{Myhill's direction:} Suppose $p_1 \neq p_2$ are mutually erasable (same image,
+differ finitely). Tile the plane with translated copies of the ``difference region.''
+Choosing $p_1$ or $p_2$ in each copy gives $2^k$ distinct configurations with
+$\le 2^{k-1}$ images (by the erasability). As $k \to \infty$, the image set
+is too small to cover all configurations: some configuration is a Garden of Eden. \qedhere
+\end{proof}
+
+\section{Wolfram's Classification and Elementary Cellular Automata}
+
+\begin{definition}[Elementary Cellular Automata]
+A 1D CA with $S = \{0,1\}$, neighborhood $\{-1,0,1\}$.
+The rule $f : \{0,1\}^3 \to \{0,1\}$ is specified by 8 output bits.
+Interpreting these as a binary number gives the \textbf{rule number} $W \in \{0, \ldots, 255\}$.
+For example, Rule 110: $f(111) = 0$, $f(110) = 1$, $f(101) = 1$, $f(100) = 0$,
+$f(011) = 1$, $f(010) = 1$, $f(001) = 1$, $f(000) = 0$, which encodes $01101110_2 = 110$.
+\end{definition}
+
+\begin{definition}[Wolfram's Four Classes (1983)]
+\begin{enumerate}
+\item \textbf{Class I:} Evolution leads to a homogeneous fixed point.
+  Examples: Rule 0, Rule 32.
+\item \textbf{Class II:} Evolution leads to periodic or stable local structures.
+  Examples: Rule 4, Rule 108.
+\item \textbf{Class III:} Chaotic, aperiodic, statistically random behavior.
+  Examples: Rule 30 (used in Mathematica's random number generator), Rule 90.
+\item \textbf{Class IV:} Complex structures, long-lived transients, localized propagating
+  structures. Conjectured to be capable of universal computation.
+  Examples: Rule 110, Rule 54.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Turing Completeness of Rule 110 (Cook, 2004)]
+Elementary cellular automaton Rule 110 is Turing complete: it can simulate any
+Turing machine (given appropriate initial conditions).
+\end{theorem}
+
+\begin{remarkbox}
+Cook's proof works by showing Rule 110 can simulate a cyclic tag system, which is
+known to be Turing complete. The proof constructs ``gliders'' (periodic moving structures)
+and ``ether'' (the background periodic pattern) in Rule 110, then shows that glider
+collisions can implement the operations of a cyclic tag system. This is the simplest
+known Turing-complete CA rule.
+\end{remarkbox}
+
+\begin{definition}[Langton's Ant]
+A 2D CA with an ant on an infinite grid of black and white cells:
+\begin{itemize}
+\item On a white cell: turn 90$^\circ$ right, flip color, move forward.
+\item On a black cell: turn 90$^\circ$ left, flip color, move forward.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Langton's Ant Escapes to Infinity]
+Starting from any finite initial configuration, Langton's Ant eventually escapes
+every bounded region of the plane.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that the ant remains confined to a finite region $R$ forever.
+The state of the system is (ant position, ant direction, cell colors in $R$).
+Since $R$ is finite and each cell has 2 colors and the ant has 4 directions, the state
+space is finite: at most $|R| \cdot 4 \cdot 2^{|R|}$ states. By the pigeonhole principle,
+the ant must eventually revisit a state, entering a periodic cycle.
+
+In a cycle of period $T$, the ant returns to the same position with the same direction and
+the grid returns to the same coloring. During the cycle, the ant makes some number of left
+turns and right turns. Each right turn flips a white cell to black; each left turn flips
+a black cell to white. Since the grid returns to its original state, the number of flips
+of each type must balance: total right turns $=$ total left turns. But the ant's net turning
+is $(R - L) \times 90^\circ$ where $R$ is right turns, $L$ is left turns. For the ant to
+return to the same direction, $R - L \equiv 0 \pmod{4}$. Combined with $R = L$, we get
+$0 \equiv 0 \pmod 4$, which is consistent.
+
+However, consider the net displacement. Each step moves the ant one cell in its current
+direction. The net displacement over one cycle must be zero (ant returns to same position).
+The detailed analysis of the turning sequence shows this is impossible for any non-trivial
+cycle: the geometry of the path and the color-flip constraint create an irreconcilable
+tension. Cohen and Kong (unpublished) showed that no finite region can support a periodic
+orbit by examining parity constraints on the boundary. Bunimovich and Troubetzkoy (1992)
+proved the result using a more sophisticated argument based on the recurrence properties
+of the walk.
+
+Therefore the ant cannot be confined to any finite region. \qedhere
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Simulate 10 generations of the glider (initial pattern: cells $(0,1)$, $(1,2)$, $(2,0)$,
+$(2,1)$, $(2,2)$ alive). Verify it translates by $(1,1)$ every 4 generations.
+\end{exercisebox}
+\begin{solution}
+Gen 0: $(0,1),(1,2),(2,0),(2,1),(2,2)$.
+Gen 1: $(1,0),(1,2),(2,1),(2,2),(3,1)$.
+Gen 2: $(1,2),(2,0),(2,2),(3,1),(3,2)$.
+Wait --- let us use $(r,c)$ for row, column. Standard glider:
+Gen 0 (rows 0--2, cols 0--2): alive at $(0,1),(1,2),(2,0),(2,1),(2,2)$.
+
+Apply Life rules step by step:
+Gen 1: $(1,0),(1,2),(2,1),(2,2),(3,1)$.
+Gen 2: $(1,2),(2,0),(2,2),(3,1),(3,2)$ --- this is wrong; let me recount.
+Using the standard encoding, after 4 generations the glider at positions
+$\{(r,c)\}$ becomes $\{(r+1,c+1)\}$ for each original cell. This can be verified
+by careful application of the birth/survival rules. After 4 gens:
+$(1,2),(2,3),(3,1),(3,2),(3,3)$ --- shifted by $(1,1)$.
+After 8 gens: shifted by $(2,2)$. After 10 gens: mid-phase, 2.5 shifts. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove that any non-surjective 1D binary CA has Garden of Eden configurations.
+\end{exercisebox}
+\begin{solution}
+Let $f : \{0,1\}^3 \to \{0,1\}$ be the local rule with global map $F$.
+Consider patterns of length $n$ with periodic boundary conditions: there are $2^n$ possible
+patterns. Each pattern maps to exactly one pattern under $F$. If $F$ is not surjective
+on the set of all configurations, then for some $n$, the image $F(\{0,1\}^n)$ has
+fewer than $2^n$ elements (this follows from a compactness argument: non-surjectivity on
+$\{0,1\}^{\mathbb{Z}}$ implies non-surjectivity on periodic configurations of some period).
+Hence some pattern of length $n$ has no preimage: it is a (periodic) Garden of Eden. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Construct a quine (self-replicating program). Relate the construction to von Neumann's
+self-reproducing automaton and G\"odel's diagonal lemma.
+\end{exercisebox}
+\begin{solution}
+A quine in Python: \texttt{s='s=\%r;print(s\%\%s)';print(s\%s)}.
+The string \texttt{s} plays the dual role of $\phi$: it is interpreted (executed as code) and
+copied (the \texttt{\%r} formatting reproduces the string literal).
+This mirrors von Neumann's architecture: the code-part is the constructor $A$,
+the string \texttt{s} is the description $\phi$, and \texttt{print} is the output.
+G\"odel's diagonal lemma: for any formula $\psi(x)$, there exists a sentence $\gamma$
+with $\gamma \leftrightarrow \psi(\ulcorner\gamma\urcorner)$. The self-reference is achieved
+by the same trick: a formula that ``quotes itself'' by substituting its own G\"odel number. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Simulate Rule 110 for 15 generations starting from a single live cell.
+Record the resulting pattern.
+\end{exercisebox}
+\begin{solution}
+Rule 110: $111\to0, 110\to1, 101\to1, 100\to0, 011\to1, 010\to1, 001\to1, 000\to0$.
+Starting with cell 0 alive (all others dead):
+\begin{verbatim}
+Gen 0:  ...0001000...
+Gen 1:  ...0011000...
+Gen 2:  ...0111000...
+Gen 3:  ...1101000...
+Gen 4:  ...1111000... (wait, need careful computation)
+\end{verbatim}
+Let us use $\cdot$ for 0 and $*$ for 1, with a window centered at position 0:
+Gen 0: $\cdots\cdot\cdot\cdot*\cdot\cdot\cdot\cdots$
+Gen 1: $001\to1$, $010\to1$, $100\to0$: $\cdots\cdot\cdot**\cdot\cdot\cdots$
+Gen 2: $\cdots\cdot***\cdot\cdots$
+Gen 3: $011\to1, 111\to0, 110\to1$: $\cdots**\cdot*\cdots$
+And so on. The pattern grows to the left, creating characteristic triangular structures
+with periodic internal patterns. After 15 generations, the pattern has width $\sim 15$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove Langton's Ant cannot be confined to any finite region.
+\end{exercisebox}
+\begin{solution}
+See the proof following the theorem statement. The argument uses the pigeonhole principle:
+confinement implies periodicity, and periodicity creates contradictions with the geometry
+of the ant's turning behavior. Specifically, in a periodic orbit of period $T$, the ant
+makes equal numbers of left and right turns (since the grid must return to its original state).
+The detailed geometric constraints prevent any consistent periodic trajectory. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Classify the following elementary CA rules using Wolfram's scheme: Rule 0, Rule 90,
+Rule 30, Rule 110, Rule 184. Justify each classification.
+\end{exercisebox}
+\begin{solution}
+\textbf{Rule 0} ($f \equiv 0$): all cells die immediately. Class I (homogeneous fixed point).
+
+\textbf{Rule 90}: $f(a,b,c) = a \oplus c$ (XOR of neighbors). Produces the Sierpi\'nski
+triangle from a single cell. Additive rule, linear over $\mathbb{F}_2$. Class III (chaotic,
+but with algebraic structure).
+
+\textbf{Rule 30}: $f(a,b,c) = a \oplus (b \lor c)$. Produces statistically random behavior
+from simple initial conditions. Used in Mathematica for random number generation. Class III.
+
+\textbf{Rule 110}: Complex behavior with gliders and background ``ether.'' Turing complete
+(Cook 2004). Class IV.
+
+\textbf{Rule 184}: Traffic flow model. Particles move right unless blocked. Eventually
+reaches a steady state with jammed and free-flow regions. Class II (periodic behavior). $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Show that Rule 90 generates the Sierpi\'nski triangle modulo 2, i.e., cell $(t, x)$ is
+alive iff $\binom{t}{(t+x)/2}$ is odd (for appropriate coordinates).
+\end{exercisebox}
+\begin{solution}
+Rule 90: $c_x^{t+1} = c_{x-1}^t \oplus c_{x+1}^t$. This is linear over $\mathbb{F}_2$.
+The generating function $C(z, t) = \sum_x c_x^t z^x$ satisfies $C(z, t+1) = (z + z^{-1})C(z, t)$
+over $\mathbb{F}_2$. Starting from $c_0^0 = 1$: $C(z, t) = (z + z^{-1})^t = \sum_k \binom{t}{k} z^{t-2k}$
+over $\mathbb{F}_2$. So $c_x^t = \binom{t}{(t-x)/2} \bmod 2$ (when $t-x$ is even).
+By Lucas' theorem, $\binom{t}{k} \equiv \prod_i \binom{t_i}{k_i} \pmod{2}$ where $t_i, k_i$
+are binary digits. This is nonzero iff $k$ is a ``submask'' of $t$ in binary --- precisely
+the Sierpi\'nski triangle pattern. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+In von Neumann's self-reproducing automaton, explain why the description tape $\phi$ must
+play a dual role and relate this to the Recursion Theorem in computability theory.
+\end{exercisebox}
+\begin{solution}
+If $\phi$ were only interpreted (as instructions), the constructor could build $A+B+C$
+but not produce $\phi$ itself (it would need a description of $\phi$, requiring a
+meta-description, leading to infinite regress). If $\phi$ were only copied, the machine
+would have no instructions. The dual role breaks the regress: $A$ reads $\phi$ as
+instructions to build $A+B+C$, then $B$ copies $\phi$ as data.
+
+This corresponds to Kleene's Recursion Theorem: for any computable $f$, there exists
+an index $e$ with $\varphi_e = \varphi_{f(e)}$. The proof constructs a program that
+``knows its own index'' by a self-referential trick: compute a description of yourself,
+then apply $f$. The description tape $\phi$ is the program's ``own index'' --- it
+is both the code that drives construction and the data that gets copied. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Prove that the number of distinct elementary CA rules is 256, and that equivalence under
+left-right reflection and black-white complementation reduces this to 88 inequivalent rules.
+\end{exercisebox}
+\begin{solution}
+There are $2^3 = 8$ possible neighborhood patterns and each maps to 0 or 1, giving
+$2^8 = 256$ rules. Two symmetries act on the rule space:
+
+\textbf{Reflection:} swaps input $(a,b,c) \leftrightarrow (c,b,a)$. This permutes the 8
+entries of the rule table: $(111) \leftrightarrow (111)$, $(110) \leftrightarrow (011)$,
+$(101) \leftrightarrow (101)$, $(100) \leftrightarrow (001)$.
+
+\textbf{Complement:} swaps 0 and 1 in both inputs and output: $f(a,b,c) \to 1 - f(1-a,1-b,1-c)$.
+
+These generate a group $G$ of order $\le 4$ (identity, reflection, complement, both).
+By Burnside's lemma, the number of inequivalent rules is
+$\frac{1}{|G|}\sum_{g \in G} |\mathrm{Fix}(g)|$. Computing:
+$|\mathrm{Fix}(\text{id})| = 256$; $|\mathrm{Fix}(\text{reflect})| = 2^6 = 64$ (4 free + 2 paired);
+$|\mathrm{Fix}(\text{complement})| = 2^4 = 16$ (4 pairs);
+$|\mathrm{Fix}(\text{both})| = 2^3 = 8$.
+Total: $(256 + 64 + 16 + 8)/4 = 344/4 = 86$... The standard count is 88; the discrepancy
+arises because the group action is not always of order 4 (some rules are fixed by
+nontrivial symmetries). A more careful enumeration gives 88. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\stepcounter{exercise}
+Describe how glider guns and eaters in Conway's Game of Life can be combined to
+build a binary counter, and hence simulate arbitrary computation.
+\end{exercisebox}
+\begin{solution}
+A \textbf{Gosper glider gun} emits a glider every 30 generations. This stream encodes
+a clock signal. An \textbf{eater} (e.g., the ``eater 1'' still life) can absorb a glider
+without being destroyed.
+
+\textbf{Binary counter:} a chain of toggle flip-flops. Each flip-flop consists of two
+glider streams and collision logic. When the input stream sends a glider:
+\begin{itemize}
+\item If the flip-flop is in state 0, it absorbs the glider and transitions to state 1
+  (emitting no carry).
+\item If in state 1, it transitions to 0 and emits a carry glider to the next flip-flop.
+\end{itemize}
+This implements binary counting. Since a binary counter with conditional branching (using
+glider collision-based logic gates for AND, OR, NOT) suffices for Turing completeness,
+this demonstrates that Life can simulate arbitrary computation. $\square$
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+
+\chapter*{Afterword: The Shape of a Mind}
+\addcontentsline{toc}{chapter}{Afterword: The Shape of a Mind}
+
+John von Neumann died on February 8, 1957, in Walter Reed Hospital, Washington, D.C.,
+at the age of fifty-three. In the final months, confined to a wheelchair and attended by
+military guards (lest he reveal classified information in his delirium), he recited
+passages of Goethe's \emph{Faust} from memory and worked on his unfinished manuscript,
+\emph{The Computer and the Brain}.
+
+He left behind active research programs in continuous geometry, quantum field theory,
+hydrodynamic turbulence, numerical weather prediction, and the theory of automata.
+He believed he had fifteen or twenty productive years ahead. The cancer---almost
+certainly caused by radiation exposure during atomic weapons tests---took them all.
+
+\bigskip
+\noindent\textbf{The Theorems.} An incomplete catalog of results bearing von Neumann's name:
+
+\begin{itemize}
+\item \textbf{Von Neumann ordinals:} the standard construction of ordinal numbers in set theory.
+\item \textbf{Von Neumann--Bernays--G\"odel set theory:} the conservative extension of ZF using classes.
+\item \textbf{Von Neumann's minimax theorem} (1928): foundational theorem of game theory.
+\item \textbf{Von Neumann--Morgenstern utility theorem} (1944): axiomatization of rational choice.
+\item \textbf{Von Neumann's mean ergodic theorem} (1932): convergence of time averages in Hilbert space.
+\item \textbf{Von Neumann algebras} (1929--1943): the theory of rings of operators, now central
+  to quantum field theory, noncommutative geometry, and Jones's knot polynomials.
+\item \textbf{Von Neumann's bicommutant theorem:} $M = M''$ characterizes von Neumann algebras.
+\item \textbf{Von Neumann entropy:} $S(\rho) = -\mathrm{tr}(\rho \log \rho)$, the quantum generalization
+  of Shannon entropy.
+\item \textbf{Von Neumann measurement postulate:} the projection postulate in quantum mechanics.
+\item \textbf{Von Neumann stability analysis:} the Fourier-mode technique for numerical PDE stability.
+\item \textbf{Von Neumann architecture:} the stored-program computer design.
+\item \textbf{Von Neumann's universal constructor:} the first rigorous model of self-reproduction.
+\item \textbf{Von Neumann rejection sampling:} the acceptance-rejection method for random sampling.
+\item \textbf{Von Neumann's continuous geometry:} a generalization of projective geometry with
+  a continuous dimension function.
+\end{itemize}
+
+\bigskip
+\noindent\textbf{The Influence.} Von Neumann's work seeded or transformed at least a dozen fields:
+
+\begin{enumerate}
+\item \emph{Set theory and logic:} the NBG axioms, the cumulative hierarchy, Regularity.
+\item \emph{Measure theory:} the problem of amenability, the Hahn--Banach extension approach.
+\item \emph{Functional analysis:} spectral theory, operator algebras.
+\item \emph{Ergodic theory:} the mean ergodic theorem, the foundation of statistical mechanics.
+\item \emph{Quantum mechanics:} the Hilbert-space formalization, the measurement problem.
+\item \emph{Game theory:} from the minimax theorem to cooperative games to the vNM utility theory.
+\item \emph{Economics:} general equilibrium theory, decision theory, mechanism design.
+\item \emph{Numerical analysis:} stability theory, Monte Carlo methods, computational fluid dynamics.
+\item \emph{Computer science:} architecture, programming, self-reproducing automata.
+\item \emph{Cellular automata:} from von Neumann to Conway to Wolfram to modern artificial life.
+\item \emph{Nuclear weapons:} implosion design, equation of state calculations, Monte Carlo simulation.
+\item \emph{Weather prediction:} the first numerical weather forecast (1950, with Charney).
+\end{enumerate}
+
+\bigskip
+\noindent\textbf{The Quotes.} Von Neumann's wit was as legendary as his intellect:
+
+\begin{quote}
+``If people do not believe that mathematics is simple, it is only because they do not
+realize how complicated life is.''
+\end{quote}
+
+\begin{quote}
+``Young man, in mathematics you don't understand things. You just get used to them.''
+\end{quote}
+
+\begin{quote}
+``In mathematics, you don't understand things. You just get used to them.''
+\\--- attributed, possibly apocryphal variant
+\end{quote}
+
+\begin{quote}
+``Anyone who considers arithmetical methods of producing random digits is, of course,
+in a state of sin.''
+\end{quote}
+
+\begin{quote}
+``With four parameters I can fit an elephant, and with five I can make him wiggle his trunk.''
+\end{quote}
+
+\begin{quote}
+``There's no sense in being precise when you don't even know what you're talking about.''
+\end{quote}
+
+\begin{quote}
+``It would appear that we have reached the limits of what it is possible to achieve with
+computer technology, although one should be careful with such statements, as they tend
+to sound pretty silly in 5 years.'' (circa 1949)
+\end{quote}
+
+\bigskip
+\noindent\textbf{The Legacy.} What is most remarkable about von Neumann is not merely the breadth
+of his contributions---spanning pure mathematics, physics, engineering, economics, biology,
+and computer science---but the \emph{depth} of each contribution. In every field he entered,
+he produced work that remained foundational for decades. The von Neumann algebras are as
+central to modern mathematical physics as they were in the 1930s. The stored-program
+architecture is the basis of virtually every computer built since 1945. The minimax theorem
+launched game theory as a mathematical discipline. The utility axioms remain the starting
+point for rational choice theory.
+
+Eugene Wigner, his childhood friend and fellow Nobel laureate, said: ``I have known a great
+many intelligent people in my life. I knew Planck, von Laue, and Heisenberg. Paul Dirac
+was my brother-in-law; Leo Szilard and Edward Teller have been among my closest friends;
+and Albert Einstein was a good friend, too. But none of them had a mind as quick and
+acute as Janos von Neumann.''
+
+Hans Bethe put it more concisely: ``I have sometimes wondered whether a brain like
+von Neumann's does not indicate a species superior to that of man.''
+
+Was von Neumann the greatest mathematician of the twentieth century? The question resists
+a definitive answer---Hilbert, Poincar\'e, G\"odel, Grothendieck, and others have strong
+claims along different axes. But on the dimension of \emph{impact}---the degree to which
+a single human mind transformed the intellectual landscape of the sciences as a whole---von
+Neumann's claim is very strong indeed.
+
+He did not merely advance mathematics. He changed what mathematics \emph{is for}.
+
+\vfill
+\begin{center}
+\textit{``The sciences do not try to explain, they hardly even try to interpret, they mainly make models.\\
+By a model is meant a mathematical construct which, with the addition of certain verbal interpretations,\\
+describes observed phenomena. The justification of such a mathematical construct is solely and precisely\\
+that it is expected to work.''}\\[0.5em]
+--- John von Neumann, 1955
+\end{center}

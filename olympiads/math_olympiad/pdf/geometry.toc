@@ -1,0 +1,12 @@
+\contentsline {chapter}{\numberline {1}Triangle Fundamentals}{5}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Basic Properties}{5}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Key Formulas}{5}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Triangle Centers \& Notable Points}{7}{chapter.2}%
+\contentsline {chapter}{\numberline {3}Circle Theorems}{9}{chapter.3}%
+\contentsline {chapter}{\numberline {4}Collinearity \& Concurrence}{11}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Trigonometric Methods}{13}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Coordinate \& Analytic Geometry}{15}{chapter.6}%
+\contentsline {chapter}{\numberline {7}Transformations}{17}{chapter.7}%
+\contentsline {chapter}{\numberline {8}Inversive Geometry}{19}{chapter.8}%
+\contentsline {chapter}{\numberline {9}Projective Geometry}{21}{chapter.9}%
+\contentsline {chapter}{\numberline {10}Advanced Topics \& IMO Problems}{23}{chapter.10}%

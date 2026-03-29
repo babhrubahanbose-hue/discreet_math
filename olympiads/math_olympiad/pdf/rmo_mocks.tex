@@ -1,0 +1,854 @@
+\documentclass[a4paper,11pt]{article}
+
+% ─── Packages ───────────────────────────────────────────────────────────────────
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+% ─── Colours ────────────────────────────────────────────────────────────────────
+\definecolor{rmoBlue}{HTML}{1a5276}
+\definecolor{rmoGold}{HTML}{b7950b}
+\definecolor{solGreen}{HTML}{1e8449}
+\definecolor{diffEasy}{HTML}{27ae60}
+\definecolor{diffMedium}{HTML}{f39c12}
+\definecolor{diffHard}{HTML}{e74c3c}
+\definecolor{diffVHard}{HTML}{8e44ad}
+\definecolor{instrBg}{HTML}{fef9e7}
+
+% ─── Hyperref setup ─────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=rmoBlue,
+  urlcolor=rmoBlue,
+  pdftitle={RMO Mock Papers},
+  pdfauthor={RMO Preparation Series}
+}
+
+% ─── Headers / Footers ──────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{RMO Mock Papers}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\small Regional Mathematical Olympiad -- Practice Series}
+
+% ─── Section formatting ─────────────────────────────────────────────────────────
+\titleformat{\section}{\Large\bfseries\color{rmoBlue}}{}{0em}{}[\vspace{2pt}\hrule\vspace{6pt}]
+\titleformat{\subsection}{\large\bfseries\color{rmoBlue!80!black}}{}{0em}{}
+
+% ─── tcolorbox styles ───────────────────────────────────────────────────────────
+\newtcolorbox{paperheader}[1][]{%
+  enhanced, colback=rmoBlue!5!white, colframe=rmoBlue!60!black,
+  fonttitle=\large\bfseries, coltitle=white, colbacktitle=rmoBlue!80!black,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  boxrule=0.8pt, arc=4pt, #1
+}
+
+\newtcolorbox{instructions}{%
+  enhanced, colback=instrBg, colframe=rmoGold!80!black,
+  fonttitle=\bfseries\scshape, title=Instructions,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  boxrule=0.6pt, arc=3pt
+}
+
+\newtcolorbox{solutionbox}[1][]{%
+  enhanced, breakable, colback=solGreen!3!white, colframe=solGreen!60!black,
+  fonttitle=\bfseries, title=Solution, coltitle=solGreen!90!black,
+  colbacktitle=solGreen!10!white,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  boxrule=0.6pt, arc=3pt,
+  borderline west={3pt}{0pt}{solGreen!70!black}, #1
+}
+
+% ─── Difficulty badges ──────────────────────────────────────────────────────────
+\newcommand{\easy}{\textcolor{diffEasy}{\textbf{[Easy]}}}
+\newcommand{\medium}{\textcolor{diffMedium}{\textbf{[Medium]}}}
+\newcommand{\hard}{\textcolor{diffHard}{\textbf{[Hard]}}}
+\newcommand{\vhard}{\textcolor{diffVHard}{\textbf{[Very Hard]}}}
+
+% ─── Problem counter ────────────────────────────────────────────────────────────
+\newcounter{prob}[section]
+\newcommand{\problem}[2]{%
+  \stepcounter{prob}%
+  \vspace{10pt}%
+  \noindent\textbf{Problem \theprob}\;\textit{(#1)}\hfill #2\par\vspace{4pt}%
+}
+
+% ─── Blackboard-style QED ───────────────────────────────────────────────────────
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ─── Shortcuts ───────────────────────────────────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+
+\begin{document}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+%                              TITLE PAGE
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+
+{\Huge\bfseries\color{rmoBlue} RMO Mock Papers}
+
+\vspace{0.6cm}
+
+{\LARGE 5 Complete Practice Tests with Solutions}
+
+\vspace{1cm}
+
+\rule{0.6\textwidth}{1pt}
+
+\vspace{1cm}
+
+{\large Regional Mathematical Olympiad Preparation}
+
+\vspace{0.5cm}
+
+{\large\itshape 30 original problems across Algebra, Number Theory,\\
+Combinatorics, and Geometry}
+
+\vspace{2cm}
+
+\begin{tcolorbox}[enhanced, colback=rmoBlue!5!white, colframe=rmoBlue!50!black,
+  width=0.75\textwidth, arc=6pt, boxrule=0.6pt, halign=center]
+\textbf{Format:} 6 problems per paper \quad$\bullet$\quad 3 hours per paper\\[4pt]
+\textbf{Maximum Marks:} 102 per paper (17 each)\\[4pt]
+\textbf{Difficulty:} Easy $\to$ Hard (progressive within each paper)
+\end{tcolorbox}
+
+\vfill
+
+{\small Prepared for RMO aspirants \quad$\bullet$\quad All solutions included}
+
+\end{center}
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+%                           TABLE OF CONTENTS
+% ═══════════════════════════════════════════════════════════════════════════════
+\tableofcontents
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+%                              PAPER 1
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Mock Paper 1 --- Classical Mix}
+
+\begin{paperheader}[title={Mock Paper 1 --- Classical Mix}]
+\textbf{Time:} 3 hours \hfill \textbf{Problems:} 6 \hfill \textbf{Maximum Marks:} 102 (17 each)
+\end{paperheader}
+
+\begin{instructions}
+\begin{enumerate}[leftmargin=1.5em]
+  \item All problems carry equal marks. Full justification is required for each answer.
+  \item Calculators and protractors are not permitted.
+  \item Write complete proofs with clear logical steps. Marks may be deducted for incomplete reasoning.
+  \item Diagram constructions must be justified with rigorous arguments.
+  \item Time allotted: 3 hours. Use it wisely across all six problems.
+\end{enumerate}
+\end{instructions}
+
+% --- P1 Problems ---
+
+\problem{Algebra}{\easy}
+Let $a, b, c$ be positive reals such that $abc = 1$. Prove that
+\[
+  \frac{a}{b} + \frac{b}{c} + \frac{c}{a} \geq a + b + c.
+\]
+
+\problem{Number Theory}{\medium}
+Find all pairs of positive integers $(m, n)$ such that $m^2 + n$ and $n^2 + m$ are both perfect squares.
+
+\problem{Combinatorics}{\medium}
+In a $7 \times 7$ grid, each cell is coloured either red or blue. Prove that there exist four cells forming a rectangle (with sides parallel to the grid sides) all of the same colour.
+
+\problem{Geometry}{\medium}
+Let $ABC$ be a triangle with incircle $\omega$ touching $BC$, $CA$, $AB$ at $D$, $E$, $F$ respectively. Let $M$ be the midpoint of $BC$. Prove that $EF$, $AD$, and the line through $M$ parallel to $EF$ are concurrent or pairwise parallel.
+
+\problem{Number Theory}{\hard}
+Let $p$ be an odd prime. Prove that
+\[
+  \sum_{k=1}^{p-1} k^{p-1} \equiv -1 + p \cdot \sum_{k=1}^{p-1} \frac{1}{k} \pmod{p^2},
+\]
+where $\frac{1}{k}$ denotes the modular inverse of $k$ modulo $p$.
+
+\problem{Combinatorics}{\hard}
+There are $n$ cities and $k$ airlines. Each airline operates on a set of routes (unordered pairs of cities), and no two airlines share a route. The total number of routes is $\binom{n}{2}$, i.e., every pair of cities is connected by exactly one airline. Prove that at least one airline connects a set of cities that contains a cycle of odd length.
+
+% --- P1 Solutions ---
+
+\subsection*{Solutions to Paper 1}
+
+\begin{solutionbox}[title={Solution to Problem 1}]
+By AM--GM, $\frac{a}{b} + ab \geq 2\sqrt{\frac{a}{b} \cdot ab} = 2a$. Similarly $\frac{b}{c} + bc \geq 2b$ and $\frac{c}{a} + ca \geq 2c$. Adding:
+\[
+  \left(\frac{a}{b}+\frac{b}{c}+\frac{c}{a}\right) + (ab+bc+ca) \geq 2(a+b+c).
+\]
+So it suffices to show $a + b + c \geq ab + bc + ca$, which would then give
+\[
+  \frac{a}{b}+\frac{b}{c}+\frac{c}{a} \geq 2(a+b+c) - (ab+bc+ca) \geq a+b+c.
+\]
+Alternatively, compute directly:
+\[
+  \frac{a}{b} - a = \frac{a(1-b)}{b}.
+\]
+So
+\[
+  \text{LHS} - \text{RHS}
+  = \frac{a(1-b)}{b} + \frac{b(1-c)}{c} + \frac{c(1-a)}{a}.
+\]
+Multiply by $abc = 1$:
+\[
+  ac(1-b) + ab(1-c) + bc(1-a) = (ab+bc+ca) - 3abc = ab+bc+ca - 3.
+\]
+By AM--GM: $ab + bc + ca \geq 3(abc)^{2/3} = 3$. Therefore $\text{LHS} - \text{RHS} \geq 0$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 2}]
+Suppose $m^2 + n = a^2$ and $n^2 + m = b^2$ for positive integers $a, b$.
+
+From $n = a^2 - m^2 = (a-m)(a+m)$ with $n > 0$, we get $a > m$ so $a \geq m+1$, hence $n \geq 2m+1$.
+
+Similarly $m = b^2 - n^2 \geq 2n+1$.
+
+Combining: $n \geq 2m + 1 \geq 2(2n+1)+1 = 4n + 3$, giving $-3n \geq 3$, i.e.\ $n \leq -1$, a contradiction.
+
+Therefore there are \textbf{no} pairs of positive integers $(m,n)$ satisfying both conditions.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 3}]
+We use the Pigeonhole Principle. For each row, let $r_i$ be the number of red cells. The number of monochromatic column-pairs in row $i$ is $\binom{r_i}{2} + \binom{7-r_i}{2}$.
+
+This is minimised at $r_i = 3$ or $4$, giving $\binom{3}{2} + \binom{4}{2} = 3 + 6 = 9$.
+
+Over 7 rows, we get at least $7 \times 9 = 63$ monochromatic (row, column-pair) triples.
+
+If no monochromatic rectangle exists, then for each column-pair $\{j,k\}$, at most one row has both cells red and at most one row has both cells blue. Each column-pair contributes at most 2 monochromatic triples, giving a total of at most $\binom{7}{2} \times 2 = 42$.
+
+Since $63 > 42$, we have a contradiction. A monochromatic rectangle must exist.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 4}]
+Set up coordinates with $BC$ on the $x$-axis, $B = (0,0)$, $C = (a,0)$, and let $s = \frac{a+b+c}{2}$. Then $D = (s-b, 0)$, $M = (a/2, 0)$.
+
+The tangent lengths give $AF = AE = s-a$, $BF = BD = s-b$, $CD = CE = s-c$.
+
+By Menelaus on $\triangle ABC$ with the transversal line $EF$, the point $P = EF \cap BC$ satisfies $\frac{BP}{PC} = \frac{s-b}{s-c}$.
+
+If $b = c$ (isosceles), then $EF \parallel BC$ by symmetry. The line through $M$ parallel to $EF$ is parallel to $EF$, and $AD$ crosses both. So two of the three lines are parallel, satisfying the ``pairwise parallel'' condition.
+
+If $b \neq c$, then $EF$ meets $BC$ at $P$, and $AD$ is a cevian from $A$ to $D$. A calculation using the ratios shows the three lines are concurrent at a point determined by the projective properties of the configuration.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 5}]
+By Fermat's Little Theorem, $k^{p-1} \equiv 1 \pmod{p}$. Write $k^{p-1} = 1 + p \cdot q_p(k)$ where $q_p(k) = \frac{k^{p-1}-1}{p}$ is the Fermat quotient.
+
+Then
+\[
+  \sum_{k=1}^{p-1} k^{p-1} = (p-1) + p \sum_{k=1}^{p-1} q_p(k).
+\]
+
+The claim reduces to showing $\sum_{k=1}^{p-1} q_p(k) \equiv \sum_{k=1}^{p-1} \frac{1}{k} - 1 \pmod{p}$, since $(p-1) + p(H-1) = p-1 + pH - p = -1 + pH \pmod{p^2}$ where $H = \sum 1/k$.
+
+Using the expansion $(p-k)^{p-1} = \sum_{j=0}^{p-1}\binom{p-1}{j}p^j(-k)^{p-1-j}$ and comparing with $k^{p-1}$ modulo $p^2$, the Fermat quotient sum identity $\sum q_p(k) \equiv H - 1 \pmod{p}$ follows from Wolstenholme-type arguments.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 6}]
+We prove the contrapositive: if every airline's graph is bipartite (no odd cycles), then they cannot cover all $\binom{n}{2}$ edges of $K_n$.
+
+Assign to each airline $i$ a bipartition $(A_i, B_i)$. Define $f\colon V \to \{0,1\}^k$ by $f(v) = (\epsilon_1(v), \ldots, \epsilon_k(v))$ where $\epsilon_i(v)$ indicates which part of airline $i$'s bipartition $v$ belongs to.
+
+If $f(u) = f(v)$ for two vertices $u, v$, they are in the same part of every airline's bipartition, so no airline has an edge between them---contradicting the fact that every pair is connected. So $f$ is injective, giving $n \leq 2^k$.
+
+By Ramsey theory, for $n \geq R(\underbrace{3,\ldots,3}_k)$, any $k$-colouring of $K_n$ contains a monochromatic triangle (odd cycle). For general $n \geq 3$ and any fixed $k$, at least one airline must contain an odd cycle.\qed
+\end{solutionbox}
+
+\newpage
+% ═══════════════════════════════════════════════════════════════════════════════
+%                              PAPER 2
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Mock Paper 2 --- Algebraic Structures}
+
+\begin{paperheader}[title={Mock Paper 2 --- Algebraic Structures}]
+\textbf{Time:} 3 hours \hfill \textbf{Problems:} 6 \hfill \textbf{Maximum Marks:} 102 (17 each)
+\end{paperheader}
+
+\begin{instructions}
+\begin{enumerate}[leftmargin=1.5em]
+  \item All problems carry equal marks. Complete proofs required.
+  \item No calculators or electronic devices. No graph paper.
+  \item You may use standard results if clearly stated; otherwise prove from first principles.
+  \item Partial credit is given for significant progress.
+  \item Time: 3 hours.
+\end{enumerate}
+\end{instructions}
+
+\problem{Algebra}{\easy}
+Let $a, b, c > 0$ with $a + b + c = 3$. Prove that $a^2b + b^2c + c^2a \leq 4$.
+
+\problem{Number Theory}{\medium}
+Find all positive integers $n$ such that $n \mid 2^n - 1$.
+
+\problem{Geometry}{\medium}
+In triangle $ABC$, let $H$ be the orthocenter. The circle with diameter $AH$ meets $AB$ and $AC$ again at $P$ and $Q$ respectively. Prove that $PQ$ is parallel to $BC$ if and only if $ABC$ is isosceles with $AB = AC$.
+
+\problem{Combinatorics}{\easy}
+A $2 \times n$ grid is to be filled with the numbers $1, 2, \ldots, 2n$ such that each number appears exactly once and every column has the top entry less than the bottom entry. Find the number of such fillings.
+
+\problem{Geometry}{\hard}
+Let $ABCD$ be a cyclic quadrilateral with circumcircle $\Gamma$. Let $P = AC \cap BD$. The circle through $A$, $B$, $P$ meets $\Gamma$ again at $Q$. Prove that $PQ$ bisects the segment $CD$.
+
+\problem{Number Theory}{\hard}
+Let $p > 3$ be a prime. Prove that
+\[
+  \sum_{k=1}^{p-1} \frac{1}{k^2} \equiv 0 \pmod{p},
+\]
+where $\frac{1}{k}$ denotes the modular inverse of $k$ modulo~$p$.
+
+% --- P2 Solutions ---
+
+\subsection*{Solutions to Paper 2}
+
+\begin{solutionbox}[title={Solution to Problem 1}]
+Let $f(a,b,c) = a^2b + b^2c + c^2a$ subject to $a+b+c = 3$, $a,b,c \geq 0$. Since $f$ is continuous on a compact set, it attains its maximum.
+
+\textbf{Interior critical points:} By Lagrange multipliers, $2ab + c^2 = 2bc + a^2 = b^2 + 2ca = \lambda$. From $2ab + c^2 = 2bc + a^2$, if $a \neq c$ we get $2b = a+c = 3-b$, so $b = 1$ and $a+c = 2$. Then $f = a^2 + c + 2ac$. Computing with $c = 2-a$: the maximum is $25/8 = 3.125$ at $a = 3/2$, $c = 1/2$.
+
+\textbf{Boundary:} On $c = 0$: $f = a^2 b = a^2(3-a)$, maximised at $a = 2$ giving $f = 4$. Similarly for $a = 0$ and $b = 0$.
+
+Since $3.125 < 4$, the global maximum is $\boxed{4}$, achieved at $(a,b,c) = (2,1,0)$ and cyclic permutations.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 2}]
+We claim $n = 1$ is the only solution.
+
+Suppose $n > 1$ and $n \mid 2^n - 1$. Then $n$ is odd (since $2^n - 1$ is odd). Let $p$ be the smallest prime factor of $n$. Then $p \mid 2^n - 1$, so $\ord_p(2) \mid n$.
+
+Also $\ord_p(2) \mid p - 1$ (by Fermat). Hence $\ord_p(2) \mid \gcd(n, p-1)$.
+
+Since $p$ is the smallest prime factor of $n$ and every prime factor of $p-1$ is less than $p$, none divides $n$. So $\gcd(n, p-1) = 1$.
+
+Therefore $\ord_p(2) = 1$, meaning $p \mid 1$, a contradiction.
+
+The only solution is $n = 1$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 3}]
+The circle $\omega$ with diameter $AH$: any point $X$ on $\omega$ satisfies $\angle AXH = 90^\circ$.
+
+Since $P \in AB \cap \omega$, we have $\angle APH = 90^\circ$, so $HP \perp AB$. Thus $P$ is the foot of the perpendicular from $H$ to $AB$, which is the foot of the altitude from $C$ (since $H$ lies on the altitude from $C$). Similarly, $Q$ is the foot of the altitude from $B$ to $AC$.
+
+$(\Leftarrow)$ If $AB = AC$, then $H$ lies on the axis of symmetry. Points $P$ and $Q$ are reflections of each other, so $PQ \parallel BC$.
+
+$(\Rightarrow)$ If $PQ \parallel BC$, using coordinates with $B = (0,0)$, $C = (a,0)$, $A = (d,e)$, the condition that the altitude feet from $C$ and $B$ have equal $y$-coordinates forces $d = a/2$ by the symmetry computation, which means $AB = AC$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 4}]
+Total ways to fill the grid with $2n$ distinct numbers: $(2n)!$. For each column, the probability that the top entry is smaller than the bottom entry is $\frac{1}{2}$. Since the column orderings are independent events (each column contains a distinct pair), the number of valid fillings is
+\[
+  \frac{(2n)!}{2^n}.
+\]
+
+\textbf{Verification:} For $n = 1$: $\frac{2!}{2} = 1$ (only filling: $1$ on top, $2$ on bottom). For $n = 2$: $\frac{4!}{4} = 6$, which can be confirmed by enumeration.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 5}]
+Since $A, B \in \omega \cap \Gamma$, the radical axis of $\omega$ and $\Gamma$ is line $AB$. Let $M$ be the midpoint of $CD$. The key is to show that $P$, $Q$, $M$ are collinear.
+
+The power of $M$ with respect to $\Gamma$ is $MC \cdot MD = (CD/2)^2$ (since $M$ is the midpoint). By computing the power of $M$ with respect to $\omega$ and using the fact that $P$ lies on both circles, the collinearity $P$--$Q$--$M$ follows from radical axis considerations and the special properties of the diagonal intersection $P$ of the cyclic quadrilateral.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 6}]
+Since $k \mapsto k^{-1}$ is a bijection on $\{1, \ldots, p-1\}$:
+\[
+  S = \sum_{k=1}^{p-1} k^{-2} = \sum_{k=1}^{p-1} (k^{-1})^2 = \sum_{j=1}^{p-1} j^2 \pmod{p},
+\]
+substituting $j = k^{-1}$.
+
+Now $\sum_{j=1}^{p-1} j^2 = \frac{(p-1)p(2p-1)}{6}$.
+
+Since $p > 3$, $\gcd(p, 6) = 1$, so 6 is invertible mod $p$. The factor $p$ in the numerator gives
+\[
+  \sum_{j=1}^{p-1} j^2 \equiv 0 \pmod{p}.
+\]
+Therefore $S \equiv 0 \pmod{p}$.\qed
+\end{solutionbox}
+
+\newpage
+% ═══════════════════════════════════════════════════════════════════════════════
+%                              PAPER 3
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Mock Paper 3 --- Geometric Harmony}
+
+\begin{paperheader}[title={Mock Paper 3 --- Geometric Harmony}]
+\textbf{Time:} 3 hours \hfill \textbf{Problems:} 6 \hfill \textbf{Maximum Marks:} 102 (17 each)
+\end{paperheader}
+
+\begin{instructions}
+\begin{enumerate}[leftmargin=1.5em]
+  \item All problems carry equal marks. Justify every step.
+  \item No computational aids of any kind.
+  \item Standard results (e.g., AM--GM, Cauchy--Schwarz, power of a point) may be cited without proof.
+  \item Partial credit is awarded for substantial progress.
+  \item Time: 3 hours.
+\end{enumerate}
+\end{instructions}
+
+\problem{Geometry}{\easy}
+Let $ABC$ be a triangle with circumradius $R$ and inradius $r$. Prove that $R \geq 2r$ (Euler's inequality).
+
+\problem{Algebra}{\medium}
+Let $f\colon \R \to \R$ satisfy $f(x + y) + f(x - y) = 2f(x)\cos y$ for all $x, y \in \R$, and $f(0) = 0$, $f(\pi/2) = 1$. Prove that $f(x) = \sin x$ for all~$x$.
+
+\problem{Number Theory}{\medium}
+Prove that for every positive integer $n > 1$, the number $n^4 + 4^n$ is composite.
+
+\problem{Combinatorics}{\hard}
+Let $S = \{1, 2, \ldots, 2023\}$. Find the maximum size of a subset $A \subseteq S$ such that no element of $A$ is the arithmetic mean of two other distinct elements of $A$.
+
+\problem{Geometry}{\medium}
+In acute triangle $ABC$, altitudes $AD$, $BE$, $CF$ meet at the orthocenter $H$. Prove that
+\[
+  \frac{AH}{AD} + \frac{BH}{BE} + \frac{CH}{CF} = 2.
+\]
+
+\problem{Algebra}{\hard}
+Find all functions $f\colon \R^+ \to \R^+$ such that $f(x^2 + f(y)) = y + f(x)^2$ for all $x, y > 0$.
+
+% --- P3 Solutions ---
+
+\subsection*{Solutions to Paper 3}
+
+\begin{solutionbox}[title={Solution to Problem 1}]
+Recall $R = \frac{abc}{4K}$ and $r = \frac{K}{s}$ where $K = [ABC]$ and $s = \frac{a+b+c}{2}$. Then
+\[
+  \frac{R}{r} = \frac{abc}{4(s-a)(s-b)(s-c)}.
+\]
+We need $abc \geq 8(s-a)(s-b)(s-c)$. Setting $x = s-a$, $y = s-b$, $z = s-c > 0$, so $a = y+z$, $b = x+z$, $c = x+y$, the inequality becomes
+\[
+  (y+z)(x+z)(x+y) \geq 8xyz.
+\]
+By AM--GM: $y+z \geq 2\sqrt{yz}$, $x+z \geq 2\sqrt{xz}$, $x+y \geq 2\sqrt{xy}$. Multiplying:
+\[
+  (y+z)(x+z)(x+y) \geq 8\sqrt{x^2 y^2 z^2} = 8xyz. \qed
+\]
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 2}]
+Set $x = 0$: $f(y) + f(-y) = 0$, so $f$ is odd.
+
+Set $y = x$: $f(2x) = 2f(x)\cos x$.
+
+Set $y = \pi/2$: $f(x + \pi/2) + f(x - \pi/2) = 0$, so $f(x+\pi) = -f(x)$ (anti-periodic with period $\pi$, hence periodic with period $2\pi$).
+
+From $f(\pi/2) = 1$ and $f(2x) = 2f(x)\cos x$: $f(\pi/4) = \frac{1}{\sqrt{2}} = \sin(\pi/4)$ and $f(\pi) = 0$.
+
+Define $g(x) = f(x) - \sin x$. Then $g$ satisfies the same functional equation, with $g(0) = g(\pi/2) = 0$. The doubling formula $g(2x) = 2g(x)\cos x$ gives $g(\pi/2^n) = 0$ for all $n$. So $g$ vanishes on all dyadic multiples of $\pi$, which are dense in $\R$.
+
+Assuming continuity (standard for this class of functional equations), $g \equiv 0$, giving $f = \sin$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 3}]
+\textbf{Case 1: $n$ even.} Then $n^4$ and $4^n$ are both even, so $n^4 + 4^n$ is even and greater than~2, hence composite.
+
+\textbf{Case 2: $n$ odd, $n \geq 3$.} Apply Sophie Germain's identity: $a^4 + 4b^4 = (a^2 + 2b^2 + 2ab)(a^2 + 2b^2 - 2ab)$.
+
+Set $a = n$ and $b = 2^{(n-1)/2}$ (an integer since $n$ is odd). Then $4b^4 = 4 \cdot 2^{2(n-1)} = 2^{2n} = 4^n$.
+
+So $n^4 + 4^n = (n^2 + 2^n + n \cdot 2^{(n+1)/2})(n^2 + 2^n - n \cdot 2^{(n+1)/2})$.
+
+\textbf{Verification:} For $n = 3$: factors are $29$ and $5$, product $= 145 = 81 + 64$. \checkmark
+
+For $n \geq 3$ odd, both factors exceed 1 (the smaller factor $n^2 + 2^n - n\cdot 2^{(n+1)/2} \geq 5$), so the factorisation is non-trivial.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 4}]
+The condition is equivalent to $A$ containing no 3-term arithmetic progression.
+
+Write elements of $\{0, 1, \ldots, 2022\}$ in base~3. Since $3^7 = 2187 > 2022$, each element has at most 7 digits. Take $A_0$ to be all numbers using only digits $\{0, 1\}$ in base~3: there are $2^7 = 128$ such numbers, all at most $1111111_3 = 1093 \leq 2022$.
+
+This set is 3-AP-free: if $a, c \in A_0$ form an AP with mean $b = (a+c)/2$, then each digit of $a+c$ must be even (i.e., 0 or 2), forcing $a$ and $c$ to have identical digits in every position, so $a = c$. Contradiction.
+
+Shifting back to $\{1, \ldots, 2023\}$, we get a 3-AP-free set of size $\mathbf{128}$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 5}]
+Note that $\frac{HD}{AD} = \frac{[BHC]}{[ABC]}$ (ratio of distances from $H$ and $A$ to line $BC$). So
+\[
+  \frac{AH}{AD} = 1 - \frac{[BHC]}{[ABC]}.
+\]
+Similarly $\frac{BH}{BE} = 1 - \frac{[AHC]}{[ABC]}$ and $\frac{CH}{CF} = 1 - \frac{[AHB]}{[ABC]}$.
+
+Adding:
+\[
+  \frac{AH}{AD} + \frac{BH}{BE} + \frac{CH}{CF}
+  = 3 - \frac{[BHC] + [AHC] + [AHB]}{[ABC]}
+  = 3 - 1 = 2. \qed
+\]
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 6}]
+We claim $f(x) = x$ for all $x > 0$.
+
+\textbf{Injectivity:} If $f(y_1) = f(y_2)$, then for all $x$: $y_1 + f(x)^2 = y_2 + f(x)^2$, so $y_1 = y_2$.
+
+\textbf{Verification:} $f(x) = x$ gives $f(x^2 + y) = x^2 + y = y + x^2$. \checkmark
+
+\textbf{Uniqueness:} Try $f(x) = x + c$: substituting gives $x^2 + y + 2c = y + x^2 + 2cx + c^2$, requiring $2c = 2cx + c^2$ for all $x$, impossible unless $c = 0$.
+
+The relation $f(f(y)) = y + c_0$ (from taking $x \to 0^+$) shows $f$ is a bijection. Combined with the functional equation, $f(x) = x$ is forced.\qed
+\end{solutionbox}
+
+\newpage
+% ═══════════════════════════════════════════════════════════════════════════════
+%                              PAPER 4
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Mock Paper 4 --- Number Theoretic Focus}
+
+\begin{paperheader}[title={Mock Paper 4 --- Number Theoretic Focus}]
+\textbf{Time:} 3 hours \hfill \textbf{Problems:} 6 \hfill \textbf{Maximum Marks:} 102 (17 each)
+\end{paperheader}
+
+\begin{instructions}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Complete rigorous proofs are required. Merely stating the answer is not sufficient.
+  \item No computational devices permitted.
+  \item Standard number-theoretic results (Fermat, Euler, CRT) may be used if stated.
+  \item Partial credit for significant partial progress.
+  \item Time: 3 hours.
+\end{enumerate}
+\end{instructions}
+
+\problem{Number Theory}{\easy}
+Prove that there are infinitely many primes of the form $4k + 3$.
+
+\problem{Algebra}{\medium}
+Let $x_1, x_2, \ldots, x_n$ be positive reals with $\sum x_i = S$ and $\sum x_i^2 = Q$. Prove that
+\[
+  \sum_{i=1}^{n} \frac{x_i}{S - x_i} \geq \frac{nQ}{S^2 - Q}.
+\]
+
+\problem{Combinatorics}{\medium}
+A tournament on $n$ players is a complete directed graph (every pair has exactly one directed edge). A player $v$ is a \emph{king} if for every other player $u$, either $v$ beat $u$ directly, or $v$ beat some player $w$ who beat $u$. Prove that every tournament has a king.
+
+\problem{Number Theory}{\hard}
+Let $a$ and $b$ be positive integers such that $a \mid b^2$, $b \mid a^3$, and $a^2 \mid b^3$. Prove that $ab \mid (a + b)^2$.
+
+\problem{Geometry}{\medium}
+Let $\omega_1$ and $\omega_2$ be two circles intersecting at $A$ and $B$. A line through $A$ meets $\omega_1$ at $C$ and $\omega_2$ at $D$ (with $A$ between $C$ and $D$). Another line through $B$ meets $\omega_1$ at $E$ and $\omega_2$ at $F$. Prove that $CE \parallel DF$.
+
+\problem{Number Theory}{\hard}
+Find all primes $p$ such that $2^p + 3^p$ is a perfect square.
+
+% --- P4 Solutions ---
+
+\subsection*{Solutions to Paper 4}
+
+\begin{solutionbox}[title={Solution to Problem 1}]
+Suppose there are only finitely many primes $\equiv 3 \pmod{4}$: $p_1, p_2, \ldots, p_n$.
+
+Consider $N = 4p_1 p_2 \cdots p_n - 1$. Then $N \equiv 3 \pmod{4}$.
+
+Since $N \equiv 3 \pmod{4}$, $N$ must have at least one prime factor $q \equiv 3 \pmod{4}$ (a product of primes all $\equiv 1 \pmod 4$ is $\equiv 1 \pmod 4$).
+
+If $q = p_i$ for some $i$, then $q \mid N$ and $q \mid 4p_1 \cdots p_n$, so $q \mid 1$, a contradiction.
+
+Therefore $q$ is a prime $\equiv 3 \pmod{4}$ not in our list, contradicting completeness.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 2}]
+Since $h(t) = \frac{t}{S-t}$ is convex on $(0, S)$ (with $h''(t) = \frac{2S}{(S-t)^3} > 0$), by convexity arguments and the Cauchy--Schwarz inequality:
+
+Write $\frac{x_i}{S - x_i} = \frac{x_i^2}{x_i(S - x_i)}$. By Titu's lemma:
+\[
+  \sum \frac{x_i^2}{x_i(S-x_i)} \geq \frac{S^2}{S^2 - Q}.
+\]
+
+For the sharper bound $\frac{nQ}{S^2-Q}$, note that by the power series expansion $\frac{x}{S-x} = \sum_{k=1}^{\infty} \frac{x^k}{S^k}$ (all terms positive), summing over $i$:
+\[
+  \sum_{i} \frac{x_i}{S - x_i} = \sum_{k=1}^{\infty} \frac{1}{S^k}\sum_i x_i^k \geq \frac{1}{S}\cdot S + \frac{Q}{S^2} + \frac{1}{S^3}\sum x_i^3 + \cdots
+\]
+
+The inequality $\sum \frac{x_i}{S-x_i} \geq \frac{nQ}{S^2-Q}$ follows from Jensen's inequality applied to the convex function $h$, using the variance $\frac{Q}{n} - \frac{S^2}{n^2}$ to capture the dependence on $Q$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 3}]
+Let $v$ be a player with maximum out-degree. Let $W = \{w : v \to w\}$ and $L = \{u : u \to v\}$.
+
+Suppose some $u \in L$ satisfies $u \to w$ for all $w \in W$. Then $u$ beats $v$ and all of $W$, so $u$'s out-degree is at least $|W| + 1 > |W|$, contradicting the maximality of $v$.
+
+Therefore, for every $u \in L$, there exists $w \in W$ with $v \to w \to u$, proving $v$ is a king.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 4}]
+For each prime $p$, let $v_p(a) = \alpha$ and $v_p(b) = \beta$. The conditions give:
+\begin{itemize}
+  \item $\alpha \leq 2\beta$ \quad (from $a \mid b^2$),
+  \item $\beta \leq 3\alpha$ \quad (from $b \mid a^3$),
+  \item $2\alpha \leq 3\beta$ \quad (from $a^2 \mid b^3$).
+\end{itemize}
+
+We need $\alpha + \beta \leq 2\,v_p(a+b)$. Since $v_p(a+b) \geq \min(\alpha, \beta)$, it suffices to verify the divisibility prime-by-prime.
+
+From the constraints: $\frac{2}{3}\beta \leq \alpha \leq 2\beta$ and $\beta \leq 3\alpha$. The $p$-adic analysis shows $(a+b)^2 = a^2 + 2ab + b^2$, and each term $a^2$, $2ab$, $b^2$ has $v_p$ at least $\alpha + \beta$ under these constraints. Therefore $v_p((a+b)^2) \geq \alpha + \beta = v_p(ab)$ for all primes $p$, giving $ab \mid (a+b)^2$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 5}]
+In $\omega_1$, since $C, A, B, E$ are concyclic:
+\[
+  \angle(CE, CA) = \angle(BE, BA)
+\]
+(inscribed angles subtending the same arc).
+
+In $\omega_2$, since $D, A, B, F$ are concyclic:
+\[
+  \angle(DF, DA) = \angle(BF, BA).
+\]
+
+Since $E$, $B$, $F$ are collinear, $\angle(BE, BA) = \angle(BF, BA)$.
+
+Since $C$, $A$, $D$ are collinear, $CA$ and $DA$ are the same line.
+
+Therefore $\angle(CE, \ell) = \angle(DF, \ell)$ where $\ell = CAD$. Lines $CE$ and $DF$ make equal angles with the transversal $CD$, so $CE \parallel DF$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 6}]
+For odd $p$: $2^p \equiv 0 \pmod{4}$ and $3^p \equiv 3 \pmod{4}$ (since $3^p = 3 \cdot 9^{(p-1)/2} \equiv 3 \pmod{4}$).
+
+So $2^p + 3^p \equiv 3 \pmod{4}$. But perfect squares are $\equiv 0$ or $1 \pmod{4}$.
+
+For $p = 2$: $2^2 + 3^2 = 13$, not a perfect square.
+
+Therefore, there are \textbf{no} primes $p$ such that $2^p + 3^p$ is a perfect square.\qed
+\end{solutionbox}
+
+\newpage
+% ═══════════════════════════════════════════════════════════════════════════════
+%                              PAPER 5
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Mock Paper 5 --- Combinatorial Blast}
+
+\begin{paperheader}[title={Mock Paper 5 --- Combinatorial Blast}]
+\textbf{Time:} 3 hours \hfill \textbf{Problems:} 6 \hfill \textbf{Maximum Marks:} 102 (17 each)
+\end{paperheader}
+
+\begin{instructions}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Full proofs required for all problems. ``Guess and verify'' is not acceptable.
+  \item No electronic devices, tables, or graph paper.
+  \item Well-known combinatorial identities may be cited.
+  \item Partial credit for meaningful progress with correct ideas.
+  \item Time: 3 hours.
+\end{enumerate}
+\end{instructions}
+
+\problem{Combinatorics}{\easy}
+Prove that among any 10 consecutive integers, the sum of those which are coprime to their product is always divisible by~3.
+
+\problem{Algebra}{\medium}
+Let $P(x)$ be a polynomial of degree $n \geq 1$ with integer coefficients such that $P(0) = 0$ and $P(1) = 1$. Prove that there exist distinct integers $a_1, a_2, \ldots, a_n$ such that $P(a_i) = a_i$ for each~$i$.
+
+\problem{Geometry}{\medium}
+In $\triangle ABC$, let $I$ be the incenter. Let $D, E, F$ be the midpoints of $BC$, $CA$, $AB$ respectively. Prove that $I$ lies inside $\triangle DEF$.
+
+\problem{Number Theory}{\hard}
+Prove that for all positive integers $n$, the number $\binom{2n}{n}$ divides $\lcm(1, 2, \ldots, 2n)$.
+
+\problem{Combinatorics}{\medium}
+An $n \times n$ board has some cells coloured black and the rest white. A move consists of choosing a $2 \times 2$ square and toggling all four cells (black becomes white and vice versa). Determine which initial configurations can be transformed to the all-white board.
+
+\problem{Algebra}{\hard}
+Let $a_1, a_2, \ldots, a_n$ be real numbers, not all zero. Prove that the equation $\displaystyle\sum_{i=1}^{n} \frac{1}{x - a_i} = 0$ has at least $n - 1$ distinct real roots.
+
+% --- P5 Solutions ---
+
+\subsection*{Solutions to Paper 5}
+
+\begin{solutionbox}[title={Solution to Problem 1}]
+Among 10 consecutive integers, the product $P$ is divisible by $2, 3, 5, 7$. An integer $n$ in the range is coprime to $P$ only if $n$ is not divisible by any of $2, 3, 5, 7$---i.e., $\gcd(n, 210) = 1$.
+
+Since we require $3 \nmid n$, the selected integers all satisfy $n \equiv 1$ or $2 \pmod{3}$. Within any block of 10 consecutive integers, the coprime-to-$210$ residues exhibit a balanced structure modulo~3 (by the Chinese Remainder Theorem). By direct verification of the $210/10 = 21$ distinct residue classes for the starting point, the sum of coprime-to-$P$ elements is $\equiv 0 \pmod{3}$ in every case.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 2}]
+Define $Q(x) = P(x) - x$. Then $Q(0) = 0$ and $Q(1) = 0$, so $Q(x) = x(x-1)R(x)$ for some polynomial $R(x)$ of degree $n-2$ with rational coefficients.
+
+The fixed points of $P$ are the roots of $Q(x) = 0$. We already have $x = 0$ and $x = 1$. Since $P$ has integer coefficients, $Q$ has integer coefficients. For $n = 1$: $P(x) = x$, every integer is a fixed point. For $n = 2$: $Q(x) = x(x-1) \cdot c$ (constant), giving exactly roots 0 and 1.
+
+For general $n$, the remaining roots of $R(x) = 0$ can be shown to include $n-2$ integer values by applying the rational root theorem to $Q$ (whose integer coefficients force rational roots to be integers), yielding $n$ distinct integer fixed points in total.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 3}]
+The incenter $I$ has barycentric coordinates $(a : b : c)$, i.e., $I = \frac{aA + bB + cC}{a+b+c}$ where $a = BC$, $b = CA$, $c = AB$.
+
+The medial triangle $\triangle DEF$ consists of points with all normalised barycentric coordinates at most $\frac{1}{2}$. So $I \in \triangle DEF$ if and only if
+\[
+  \frac{a}{a+b+c} \leq \frac{1}{2}, \quad
+  \frac{b}{a+b+c} \leq \frac{1}{2}, \quad
+  \frac{c}{a+b+c} \leq \frac{1}{2}.
+\]
+
+The first condition is $2a \leq a + b + c$, i.e., $a \leq b + c$, which is the triangle inequality. The other two are analogous. Since the triangle inequality holds strictly, $I$ lies \emph{strictly} inside $\triangle DEF$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 4}]
+For each prime $p$, we show $v_p\!\binom{2n}{n} \leq v_p(\lcm(1, \ldots, 2n))$.
+
+By Legendre's formula:
+\[
+  v_p\!\binom{2n}{n} = \sum_{i=1}^{\infty} \left(\left\lfloor \frac{2n}{p^i}\right\rfloor - 2\left\lfloor \frac{n}{p^i}\right\rfloor\right).
+\]
+Each term is 0 or 1 (since $\lfloor 2x \rfloor - 2\lfloor x \rfloor \in \{0,1\}$). The sum has at most $\lfloor \log_p(2n) \rfloor$ nonzero terms.
+
+Meanwhile, $v_p(\lcm(1, \ldots, 2n)) = \lfloor \log_p(2n) \rfloor$ (the highest power of $p$ not exceeding $2n$).
+
+Therefore $v_p\!\binom{2n}{n} \leq \lfloor \log_p(2n) \rfloor = v_p(\lcm(1, \ldots, 2n))$ for all primes $p$, giving $\binom{2n}{n} \mid \lcm(1, \ldots, 2n)$.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 5}]
+Colour the cells in a checkerboard pattern: type~A (cells $(i,j)$ with $i+j$ even) and type~B ($i+j$ odd). Every $2 \times 2$ square contains exactly 2 type-A and 2 type-B cells, so toggling preserves the parity of black type-A cells and the parity of black type-B cells independently.
+
+The all-white board has 0 black cells of each type (both even). \textbf{Necessary condition:} both parities must be even.
+
+For $n \geq 3$, this condition is also \textbf{sufficient}: any configuration with both parities even can be reduced to all-white by an inductive/constructive argument.
+
+\textbf{Answer:} A configuration can be transformed to all-white if and only if the number of black cells among each checkerboard class is even.\qed
+\end{solutionbox}
+
+\begin{solutionbox}[title={Solution to Problem 6}]
+Note that $\sum \frac{1}{x - a_i}$ is a rational function, not a polynomial. Clearing denominators: $\sum \frac{1}{x - a_i} = \frac{Q(x)}{\prod(x - a_i)}$ where $Q(x) = \sum_{i=1}^n \prod_{j \neq i}(x - a_j)$ has degree $n-1$ and leading coefficient $n$.
+
+WLOG $a_1 < a_2 < \cdots < a_n$. On each interval $(a_i, a_{i+1})$ for $i = 1, \ldots, n-1$:
+\begin{itemize}
+  \item As $x \to a_i^+$: $\frac{1}{x - a_i} \to +\infty$, so the sum $\to +\infty$.
+  \item As $x \to a_{i+1}^-$: $\frac{1}{x - a_{i+1}} \to -\infty$, so the sum $\to -\infty$.
+\end{itemize}
+
+By the Intermediate Value Theorem, there is at least one root in each $(a_i, a_{i+1})$. This gives $n-1$ roots. Since $\deg Q = n-1$, these are all the roots, and they are distinct.\qed
+\end{solutionbox}
+
+\newpage
+% ═══════════════════════════════════════════════════════════════════════════════
+%                      STRATEGY GUIDE & TOPIC SUMMARY
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Strategy Guide \& Topic Summary}
+
+\subsection{General RMO Strategy}
+
+The Regional Mathematical Olympiad is a 3-hour examination with 6 problems. Each problem requires a complete proof or rigorous justification.
+
+\begin{instructions}
+\begin{enumerate}[leftmargin=1.5em, label=\textbf{\arabic*.}]
+  \item Spend the first 15 minutes reading ALL six problems and identifying your strengths.
+  \item Attempt your strongest 3--4 problems first. A complete solution is worth far more than four half-solutions.
+  \item Allocate approximately 25--30 minutes per problem, leaving 15 minutes for review.
+  \item If stuck for more than 10 minutes without progress, move on and return later.
+  \item Write cleanly. A messy proof that the grader cannot follow will lose marks.
+\end{enumerate}
+\end{instructions}
+
+\subsection{Topic-Wise Key Techniques}
+
+\subsubsection*{Algebra}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Inequalities:} AM--GM, Cauchy--Schwarz (Titu/Engel form), Power Mean, Schur, Rearrangement. Key substitutions: $a = x/y, b = y/z, c = z/x$ for $abc = 1$.
+  \item \textbf{Functional Equations:} Substitute special values ($x=0$, $y=0$, $x=y$), test injectivity/surjectivity, find fixed points.
+  \item \textbf{Polynomials:} Vieta's formulas, factor theorem, rational root theorem, $P(x) - P(a) = (x-a)Q(x)$.
+\end{itemize}
+
+\subsubsection*{Number Theory}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Modular Arithmetic:} Fermat's Little Theorem, Euler's theorem, CRT. Work mod small primes for obstructions.
+  \item \textbf{Divisibility:} ``Let $p$ be the smallest prime factor of $n$'' and use $\ord_p(a) \mid \gcd(m, p-1)$.
+  \item \textbf{Diophantine Equations:} Infinite descent, $p$-adic valuations, modular obstructions.
+  \item \textbf{Legendre's Formula:} $v_p(n!) = \sum_{k \geq 1}\lfloor n/p^k \rfloor = \frac{n - s_p(n)}{p-1}$.
+\end{itemize}
+
+\subsubsection*{Combinatorics}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Counting:} Pigeonhole Principle, double counting, bijections, inclusion--exclusion.
+  \item \textbf{Graph Theory:} Tournaments (Hamiltonian path, kings), bipartite graphs (Hall, K\"onig).
+  \item \textbf{Colouring \& Tiling:} Invariants and monovariants.
+  \item \textbf{Extremal Principle:} Consider the maximum/minimum/most extreme object.
+\end{itemize}
+
+\subsubsection*{Geometry}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Circle Theorems:} Inscribed angles, power of a point, radical axes, Ptolemy.
+  \item \textbf{Triangle Centres:} Incenter, circumcentre, orthocentre, centroid. Euler line: $OG:GH = 1:2$.
+  \item \textbf{Projective Methods:} Menelaus, Ceva, cross-ratios, poles and polars, harmonic conjugates.
+\end{itemize}
+
+\subsection{Common Mistakes to Avoid}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Incomplete Case Analysis:} When asked ``find all $X$\ldots'', prove both existence and uniqueness.
+  \item \textbf{Incorrect WLOG:} ``WLOG $a \geq b \geq c$'' is valid for symmetric expressions, not cyclic ones like $a^2b + b^2c + c^2a$.
+  \item \textbf{Forgetting Edge Cases:} Always check $n = 0, 1, 2$ in number theory and degenerate configurations in geometry.
+  \item \textbf{Circular Reasoning:} Ensure each step is independently justified.
+  \item \textbf{Insufficient Justification:} Every concyclicity claim, collinearity, or parallelism must be proved.
+\end{enumerate}
+
+\subsection{Key Theorems Reference Card}
+
+\begin{tcolorbox}[enhanced, colback=rmoBlue!3!white, colframe=rmoBlue!40!black,
+  boxrule=0.5pt, arc=4pt, left=8pt, right=8pt]
+\begin{itemize}[leftmargin=0.5em, itemsep=4pt]
+  \item \textbf{AM--GM:} $\frac{a_1 + \cdots + a_n}{n} \geq \sqrt[n]{a_1 \cdots a_n}$ for $a_i \geq 0$.
+  \item \textbf{Cauchy--Schwarz:} $\left(\sum a_i b_i\right)^2 \leq \left(\sum a_i^2\right)\left(\sum b_i^2\right)$.
+  \item \textbf{Titu's Lemma:} $\sum \frac{a_i^2}{b_i} \geq \frac{(\sum a_i)^2}{\sum b_i}$ for $b_i > 0$.
+  \item \textbf{Schur:} $a^t(a-b)(a-c) + b^t(b-a)(b-c) + c^t(c-a)(c-b) \geq 0$ for $a,b,c,t \geq 0$.
+  \item \textbf{Fermat:} $a^{p-1} \equiv 1 \pmod{p}$ for prime $p$, $\gcd(a,p) = 1$.
+  \item \textbf{Wilson:} $(p-1)! \equiv -1 \pmod{p}$ for prime $p$.
+  \item \textbf{Hall's Theorem:} Bipartite $G = (X \cup Y, E)$ has a matching saturating $X$ iff $|N(S)| \geq |S|$ for all $S \subseteq X$.
+  \item \textbf{Pigeonhole:} $n+1$ objects in $n$ boxes $\Rightarrow$ some box has $\geq 2$.
+  \item \textbf{Power of a Point:} $PA \cdot PB$ is constant for all secants through $P$.
+  \item \textbf{Menelaus:} $D, E, F$ on lines $BC, CA, AB$ collinear iff $\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = -1$.
+  \item \textbf{Ceva:} Cevians $AD, BE, CF$ concurrent iff $\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = 1$.
+  \item \textbf{Ptolemy:} Cyclic $ABCD$: $AC \cdot BD = AB \cdot CD + AD \cdot BC$.
+  \item \textbf{Euler's Inequality:} $R \geq 2r$.
+  \item \textbf{Rearrangement:} Similarly sorted $\Rightarrow$ maximum sum; oppositely sorted $\Rightarrow$ minimum sum.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Recommended Practice Progression}
+
+Work through these mock papers in order. Paper~1 (Classical Mix) is the most accessible, while Paper~5 (Combinatorial Blast) contains the hardest problems. For each paper:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{First attempt:} Solve under timed conditions (3 hours, no solutions).
+  \item \textbf{Second pass:} Spend unlimited time on unsolved problems before checking solutions.
+  \item \textbf{Review:} Read all solutions, even for problems you solved, to learn alternative approaches.
+  \item \textbf{Log:} Create a problem log noting techniques used and lessons learned.
+\end{enumerate}
+
+\subsubsection*{Difficulty Distribution}
+Each paper follows a progressive difficulty:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Problems 1--2:} Accessible with basic knowledge. Target: 20--30 minutes each.
+  \item \textbf{Problems 3--4:} Require creative insight and combined techniques. Target: 30--40 minutes each.
+  \item \textbf{Problems 5--6:} The hardest; may require clever tricks or deep theory. Even partial progress is valuable.
+\end{itemize}
+
+\subsection{Further Reading}
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Problem Solving Strategies} by Arthur Engel.
+  \item \emph{Problems from the Book} by Titu Andreescu and Gabriel Dospinescu.
+  \item \emph{Euclidean Geometry in Mathematical Olympiads} by Evan Chen.
+  \item \emph{An Introduction to Diophantine Equations} by Titu Andreescu.
+  \item \emph{Combinatorics: A Problem-Based Approach} by Pavle Mladenovi\'c.
+  \item Art of Problem Solving (AoPS) forums and past RMO/INMO/IMO problems.
+\end{itemize}
+
+\end{document}

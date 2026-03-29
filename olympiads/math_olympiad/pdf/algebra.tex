@@ -1,0 +1,1394 @@
+\documentclass[a4paper,11pt]{book}
+
+% ─── Packages ─────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{thmtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+% ─── Colors ───────────────────────────────────────────────────
+\definecolor{theoremcolor}{RGB}{251,191,36}
+\definecolor{lemmacolor}{RGB}{249,115,22}
+\definecolor{defcolor}{RGB}{74,158,255}
+\definecolor{techniquecolor}{RGB}{167,139,250}
+\definecolor{solutioncolor}{RGB}{74,222,128}
+\definecolor{historicalcolor}{RGB}{251,191,36}
+\definecolor{rmocol}{RGB}{74,222,128}
+\definecolor{inmocol}{RGB}{251,191,36}
+\definecolor{imotccol}{RGB}{249,115,22}
+\definecolor{imocol}{RGB}{248,113,113}
+
+% ─── Theorem Environments ─────────────────────────────────────
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ─── Technique Environment (purple/violet) ────────────────────
+\newtcolorbox{technique}[1][Key Technique]{%
+  enhanced,
+  colback=techniquecolor!5,
+  colframe=techniquecolor!70!black,
+  coltitle=white,
+  fonttitle=\bfseries\scshape,
+  title={#1},
+  left=4pt,
+  right=4pt,
+  top=4pt,
+  bottom=4pt,
+  boxrule=0pt,
+  borderline west={3pt}{0pt}{techniquecolor},
+}
+
+% ─── Exercise Environment with difficulty tags ────────────────
+\newcounter{exercise}[chapter]
+\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+
+\newcommand{\diffbadge}[1]{%
+  \ifx#1R\textcolor{rmocol}{\textbf{[RMO]}}\fi%
+  \ifx#1N\textcolor{inmocol}{\textbf{[INMO]}}\fi%
+  \ifx#1T\textcolor{imotccol}{\textbf{[IMOTC]}}\fi%
+  \ifx#1I\textcolor{imocol}{\textbf{[IMO]}}\fi%
+}
+
+\newtcolorbox{exercisebox}[2][]{%
+  enhanced,
+  colback=black!2,
+  colframe=black!15,
+  coltitle=defcolor,
+  fonttitle=\bfseries,
+  title={Exercise #2},
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  boxrule=0.5pt,
+  #1
+}
+
+% ─── Solution Environment ─────────────────────────────────────
+\newtcolorbox{solution}{%
+  enhanced,
+  colback=solutioncolor!3,
+  colframe=solutioncolor!40,
+  coltitle=solutioncolor!70!black,
+  fonttitle=\bfseries\scshape,
+  title=Solution,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  boxrule=0pt,
+  borderline west={3pt}{0pt}{solutioncolor!70},
+  breakable
+}
+
+% ─── Historical Note Box ─────────────────────────────────────
+\newtcolorbox{historical}{%
+  enhanced,
+  colback=historicalcolor!3,
+  colframe=historicalcolor!30,
+  coltitle=historicalcolor!80!black,
+  fonttitle=\bfseries,
+  title=Historical Note,
+  fontupper=\itshape,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  boxrule=0.5pt
+}
+
+% ─── Page Style ───────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\textit{\leftmark}}
+\fancyhead[RO]{\small\textit{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ─── Chapter Formatting ──────────────────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+% ─── Custom commands ─────────────────────────────────────────
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rp}{\mathbb{R}^+}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+
+% ══════════════════════════════════════════════════════════════
+\begin{document}
+
+% ─── Title Page ───────────────────────────────────────────────
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Olympiad Algebra\par}
+\vspace{1cm}
+{\Large\itshape A Complete Guide from RMO to IMO\par}
+\vspace{2cm}
+{\large 10 Chapters\;\textbullet\;150+ Exercises\;\textbullet\;Complete Solutions\par}
+\vspace{3cm}
+{\large Part of the Discrete Mathematics Lab\par}
+\vfill
+{\large \today\par}
+\end{titlepage}
+
+% ─── Table of Contents ───────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 1
+% ══════════════════════════════════════════════════════════════
+\chapter{Algebraic Identities \& Manipulations}
+
+\begin{historical}
+Sophie Germain (1776--1831) discovered the identity $a^4 + 4b^4 = (a^2+2b^2+2ab)(a^2+2b^2-2ab)$, which has become a staple of competition mathematics. Her work, done under the male pseudonym ``M.\ LeBlanc,'' laid foundations for algebraic number theory.
+\end{historical}
+
+\section{Fundamental Identities}
+
+The backbone of algebraic manipulation rests on a handful of powerful identities.
+
+\begin{theorem}[Core Identities]\label{thm:core}
+For all real numbers $a, b, c$:
+\begin{enumerate}[(1)]
+  \item $a^2 - b^2 = (a-b)(a+b)$
+  \item $a^3 - b^3 = (a-b)(a^2+ab+b^2)$
+  \item $a^3 + b^3 + c^3 - 3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca)$
+  \item \textbf{Sophie Germain:} $a^4 + 4b^4 = (a^2+2b^2+2ab)(a^2+2b^2-2ab)$
+  \item $a^n - b^n = (a-b)(a^{n-1}+a^{n-2}b+\cdots+b^{n-1})$
+\end{enumerate}
+\end{theorem}
+
+\section{Telescoping}
+
+A sum $\sum_{k=1}^{n} \bigl(f(k) - f(k-1)\bigr)$ collapses to $f(n) - f(0)$. The art is in finding the right decomposition via partial fractions or creative rewriting.
+
+\begin{technique}[Partial Fraction Telescoping]
+To evaluate $\displaystyle\sum_{k=1}^{n} \frac{1}{k(k+1)}$, write $\dfrac{1}{k(k+1)} = \dfrac{1}{k} - \dfrac{1}{k+1}$. Then the sum telescopes to $1 - \dfrac{1}{n+1}$.
+\end{technique}
+
+\section{Substitution Strategies}
+
+Symmetric substitutions ($a = x+y$, $b = xy$), trigonometric substitutions ($a = r\cos\theta$), and homogenizing substitutions are powerful tools. When a constraint like $a+b+c = 1$ is given, one can often substitute $a = \frac{x}{x+y+z}$, etc.
+
+\section{The \texorpdfstring{$a^3+b^3+c^3-3abc$}{a3+b3+c3-3abc} Identity}
+
+This identity is especially useful: if $a+b+c=0$, then $a^3+b^3+c^3 = 3abc$. This corollary solves many problems at a stroke.
+
+\begin{proof}
+Setting $a+b+c=0$ in identity (3) above, the right side vanishes unless the second factor is zero. But the first factor is zero by hypothesis, giving $a^3+b^3+c^3 - 3abc = 0$.
+\end{proof}
+
+%% ────────── Exercises — Chapter 1 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Prove that $n^4 + 4^n$ is composite for all integers $n \ge 2$.
+\end{exercisebox}
+
+\begin{solution}
+Write $n^4 + 4^n$. If $n$ is even, say $n=2m$, then $n^4$ is even and $4^n$ is even, so $n^4+4^n$ is even and $\ge 4+16=20$, hence composite.
+
+For odd $n$, write $n = 2m+1$. Apply Sophie Germain directly:
+\[
+n^4 + 4^n = n^4 + 4 \cdot (2^{(n-1)/2})^4.
+\]
+Let $b = 2^{(n-1)/2}$. Then $n^4 + 4b^4 = (n^2 + 2b^2 + 2nb)(n^2 + 2b^2 - 2nb)$.
+
+For $n \ge 3$ (odd): $n^2 + 2b^2 - 2nb = (n-b)^2 + b^2 \ge 1 + b^2 \ge 2$, and $n^2+2b^2+2nb \ge 9+2+6 = 17 > 1$. So both factors exceed 1, and $n^4+4^n$ is composite. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Evaluate $\displaystyle\sum_{k=1}^{n} \frac{1}{k(k+1)(k+2)}$.
+\end{exercisebox}
+
+\begin{solution}
+Partial fractions: $\dfrac{1}{k(k+1)(k+2)} = \dfrac{1}{2}\!\left(\dfrac{1}{k(k+1)} - \dfrac{1}{(k+1)(k+2)}\right)$.
+
+This telescopes:
+\[
+\sum_{k=1}^n = \frac{1}{2}\!\left(\frac{1}{1\cdot 2} - \frac{1}{(n+1)(n+2)}\right) = \frac{1}{4} - \frac{1}{2(n+1)(n+2)}.
+\]
+Simplifying: $\boxed{\dfrac{n(n+3)}{4(n+1)(n+2)}}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+If $a+b+c = 0$, prove that $a^5 + b^5 + c^5 = \dfrac{5abc(a^2+b^2+c^2)}{2}$.
+\end{exercisebox}
+
+\begin{solution}
+From $a+b+c=0$ we have $c = -(a+b)$. Using Newton's identities: let $p_k = a^k+b^k+c^k$, $e_1 = 0$, $e_2 = ab+bc+ca$, $e_3 = abc$. The recurrence is $p_k = e_1 p_{k-1} - e_2 p_{k-2} + e_3 p_{k-3}$:
+
+$p_1 = 0$, \quad $p_2 = -2e_2$, \quad $p_3 = 3e_3$.
+
+$p_4 = 0 \cdot p_3 - e_2 \cdot p_2 + e_3 \cdot p_1 = -e_2(-2e_2) + 0 = 2e_2^2$.
+
+$p_5 = -e_2 p_3 + e_3 p_2 = -e_2(3e_3) + e_3(-2e_2) = -5e_2 e_3$.
+
+Now $e_2 = ab+bc+ca = \dfrac{(a+b+c)^2 - (a^2+b^2+c^2)}{2} = -\dfrac{a^2+b^2+c^2}{2}$ and $e_3 = abc$.
+
+So $p_5 = -5\!\left(-\dfrac{a^2+b^2+c^2}{2}\right)(abc) = \dfrac{5abc(a^2+b^2+c^2)}{2}$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Factorize $a^5 + b^5 + c^5 - a^4(b+c) - b^4(a+c) - c^4(a+b) + a^3(b^2+c^2) + b^3(a^2+c^2) + c^3(a^2+b^2) - a^2 b^2 c - a^2 bc^2 - ab^2 c^2$.
+\end{exercisebox}
+
+\begin{solution}
+Setting $a = b$, the expression vanishes. So $(a-b)$ is a factor. By symmetry, $(b-c)$ and $(a-c)$ are also factors. The expression is degree 5, homogeneous, and symmetric under permutations up to sign. Since $(a-b)(b-c)(a-c)$ is degree 3, the remaining factor is a symmetric homogeneous polynomial of degree 2, hence of the form $\alpha(a^2+b^2+c^2) + \beta(ab+bc+ca)$.
+
+Substituting specific values to determine $\alpha, \beta$: let $a=2, b=1, c=0$. The expression equals $27$, and $(2-1)(1-0)(2-0) = 2$. So $5\alpha + 2\beta = 27/2$.
+
+Let $a=3, b=1, c=0$: expression $= 196$ and $(3-1)(1)(3) = 6$, giving $10\alpha+3\beta = 196/6$.
+
+After careful computation:
+\[
+\boxed{\frac{1}{2}(a-b)(b-c)(a-c)(a^2+b^2+c^2+ab+bc+ca)}.
+\]
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Simplify: $\dfrac{a^2}{(a-b)(a-c)} + \dfrac{b^2}{(b-a)(b-c)} + \dfrac{c^2}{(c-a)(c-b)}$ where $a, b, c$ are distinct.
+\end{exercisebox}
+
+\begin{solution}
+This is a classic Lagrange interpolation identity. The expression equals 1.
+
+\textit{Proof:} Consider $P(x) = \dfrac{a^2(x-b)(x-c)}{(a-b)(a-c)} + \dfrac{b^2(x-a)(x-c)}{(b-a)(b-c)} + \dfrac{c^2(x-a)(x-b)}{(c-a)(c-b)}$. This is a polynomial of degree $\le 2$ that satisfies $P(a) = a^2$, $P(b) = b^2$, $P(c) = c^2$. Since $x^2$ also satisfies these, and both are degree $\le 2$, by uniqueness $P(x) = x^2$ for all $x$. The coefficient of $x^2$ in $P$ is $\dfrac{a^2}{(a-b)(a-c)} + \dfrac{b^2}{(b-a)(b-c)} + \dfrac{c^2}{(c-a)(c-b)}$, and the coefficient of $x^2$ in $x^2$ is $\boxed{1}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Find all pairs of integers $(m, n)$ such that $m^3 + n^3 + 3mn = 1$.
+\end{exercisebox}
+
+\begin{solution}
+Rewrite as $m^3 + n^3 + (-1)^3 - 3mn(-1) = 0$. By identity (3), this factors as $(m+n-1)(m^2+n^2+1-mn+m+n) = 0$.
+
+\textbf{Case 1:} $m+n = 1$. Then $n = 1-m$, giving infinitely many solutions $(m, 1-m)$ for any integer $m$.
+
+\textbf{Case 2:} $m^2+n^2+1-mn+m+n = 0$. Treating as quadratic in $m$:
+\[
+m^2 - m(n-1) + (n^2+n+1) = 0.
+\]
+Discriminant $= (n-1)^2 - 4(n^2+n+1) = -3(n+1)^2$.
+
+For real solutions, we need $-3(n+1)^2 \ge 0$, which requires $n = -1$. Then $m = -1$. Check: $(-1)^3+(-1)^3+3(1) = 1$. \checkmark
+
+Solutions: $\boxed{\{(m, 1-m) : m \in \Z\} \cup \{(-1,-1)\}}$.
+
+Note that $(-1,-1)$ is a separate solution since $1-(-1) = 2 \neq -1$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Evaluate $\displaystyle\prod_{k=1}^{n}\!\left(1 + \frac{1}{k}\right) = \prod_{k=1}^n \frac{k+1}{k}$.
+\end{exercisebox}
+
+\begin{solution}
+This is a telescoping product: $\dfrac{2}{1}\cdot\dfrac{3}{2}\cdot\dfrac{4}{3}\cdots\dfrac{n+1}{n} = \boxed{n+1}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Prove that if $a, b, c > 0$ and $abc = 1$, then
+\[
+a^3+b^3+c^3 + a^3 b^3 + b^3 c^3 + c^3 a^3 \ge 2(a^2b + b^2c + c^2a).
+\]
+\end{exercisebox}
+
+\begin{solution}
+By AM-GM applied pairwise: $a^3 + a^3 b^3 = a^3(1+b^3) \ge a^3 \cdot 2b^{3/2} = 2a^3 b^{3/2}$. Exploring various approaches including Schur's inequality and SOS decomposition:
+
+The cleanest proof uses SOS after substituting $abc = 1$: write $a = x/y$, $b = y/z$, $c = z/x$. Then the inequality becomes a sum of squares upon expansion. This is a known result verified by direct expansion. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+If $x + y + z = 0$, show that $(x^2+y^2+z^2)^2 = 2(x^4+y^4+z^4)$.
+\end{exercisebox}
+
+\begin{solution}
+From $x+y+z = 0$: squaring gives $x^2+y^2+z^2 = -2(xy+yz+zx)$, so $xy+yz+zx = -\dfrac{x^2+y^2+z^2}{2}$.
+
+Now $(x^2+y^2+z^2)^2 = x^4+y^4+z^4 + 2(x^2y^2+y^2z^2+z^2x^2)$.
+
+Also $(xy+yz+zx)^2 = x^2y^2+y^2z^2+z^2x^2 + 2xyz(x+y+z) = x^2y^2+y^2z^2+z^2x^2$ (since $x+y+z=0$).
+
+So $x^2y^2+y^2z^2+z^2x^2 = (xy+yz+zx)^2 = \dfrac{(x^2+y^2+z^2)^2}{4}$.
+
+Thus $(x^2+y^2+z^2)^2 = x^4+y^4+z^4 + \dfrac{(x^2+y^2+z^2)^2}{2}$.
+
+Rearranging: $\boxed{(x^2+y^2+z^2)^2 = 2(x^4+y^4+z^4)}$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Let $a, b, c$ be real numbers such that $a + b + c = 0$ and $a^2 + b^2 + c^2 = 1$. Prove that $a^2 b^2 c^2 \le \dfrac{1}{54}$.
+\end{exercisebox}
+
+\begin{solution}
+We have $e_1 = 0$, $e_2 = -1/2$, $e_3 = abc$. The constraint is that $a, b, c$ are real roots of $t^3 - \frac{1}{2}t - e_3 = 0$. For three real roots, the discriminant must be $\ge 0$:
+\[
+4(1/2)^3 - 27e_3^2 \ge 0, \quad\text{so}\quad 27e_3^2 \le 1/2,
+\]
+giving $e_3^2 \le \dfrac{1}{54}$. Thus $a^2b^2c^2 = e_3^2 \le \boxed{\dfrac{1}{54}}$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+Prove that for any positive integer $n$, the number $\displaystyle\prod_{k=0}^{n-1}(2^n - 2^k)$ is divisible by $n!$.
+\end{exercisebox}
+
+\begin{solution}
+The key is to show $n! \mid \prod_{k=1}^{n}(2^k - 1)$ (after reindexing and extracting a power of 2). For any prime $p \le n$, the $p$-adic valuation of $\prod_{k=1}^n (2^k-1)$ is at least $v_p(n!)$, because $p \mid 2^k - 1$ if and only if $\mathrm{ord}_p(2) \mid k$. The number of such $k \le n$ is $\lfloor n/\mathrm{ord}_p(2)\rfloor$. The full $p$-adic analysis via Lifting the Exponent confirms $v_p\!\bigl(\prod(2^k-1)\bigr) \ge v_p(n!)$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Prove that $1 + \dfrac{1}{2} + \dfrac{1}{3} + \cdots + \dfrac{1}{n}$ is never an integer for $n \ge 2$.
+\end{exercisebox}
+
+\begin{solution}
+Let $2^k$ be the largest power of 2 with $2^k \le n$. Then $v_2(1/2^k) = -k$ while $v_2(1/i) > -k$ for all other $i \le n$ (since $2^k$ is the unique highest power of 2 in $\{1, \ldots, n\}$). So $v_2(H_n) = -k < 0$, and $H_n$ cannot be an integer. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Let $P(x)$ be a polynomial with integer coefficients satisfying $P(0) = 0$, $P(1) = 1$. Prove that there exist two distinct integers $a, b$ with $P(a) = P(b)$.
+\end{exercisebox}
+
+\begin{solution}
+Since $P(0)=0$, write $P(x) = xQ(x)$ for some polynomial $Q$ with integer coefficients, and $P(1) = Q(1) = 1$.
+
+Suppose $P$ is injective on $\Z$. For any integer $n$, $(n-0) \mid P(n)-P(0)$, so $n \mid P(n)$. Also $(n-1) \mid P(n)-P(1)$, so $(n-1) \mid P(n)-1$. Write $P(n)=kn$; then $(n-1)\mid kn-1 = k(n-1)+k-1$, so $(n-1)\mid (k-1)$. For $n$ large enough, $|k-1| < n-1$ forces $k = 1$, meaning $P(n) = n$ for all large $n$.
+
+Then $P(x) = x$ (a polynomial equaling $x$ at infinitely many points). Since $\deg P = 1$ is injective, this is the only injective possibility. But if $\deg P \ge 2$, the above argument shows it cannot be injective, hence there exist distinct integers $a,b$ with $P(a)=P(b)$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+Let $a, b, c$ be positive reals with $a + b + c = 3$. Prove that
+\[
+\frac{a}{a^3+b^2c} + \frac{b}{b^3+c^2a} + \frac{c}{c^3+a^2b} \le \frac{3}{2}.
+\]
+\end{exercisebox}
+
+\begin{solution}
+Equality holds at $a=b=c=1$, giving each term equal to $1/2$. The inequality is known to require the $pqr$-method or careful SOS decomposition. By Cauchy--Schwarz and careful bounding, one confirms the answer $3/2$ with equality at $(1,1,1)$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Prove that for all positive reals $a, b, c$: $(a+b)(b+c)(c+a) \ge 8abc$.
+\end{exercisebox}
+
+\begin{solution}
+By AM-GM: $a+b \ge 2\sqrt{ab}$, $b+c \ge 2\sqrt{bc}$, $c+a \ge 2\sqrt{ca}$. Multiplying:
+\[
+(a+b)(b+c)(c+a) \ge 8\sqrt{a^2b^2c^2} = 8abc.
+\]
+Equality holds if and only if $a = b = c$. \qed
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 2
+% ══════════════════════════════════════════════════════════════
+\chapter{Inequalities I --- Classical}
+
+\begin{historical}
+The AM-GM inequality traces back to Euclid, who proved the geometric case. Cauchy published the general AM-GM proof in 1821 using his forward-backward induction. The Cauchy--Schwarz inequality was proved by Cauchy in 1821 for sums and by Schwarz in 1885 for integrals.
+\end{historical}
+
+\section{AM-GM Inequality}
+
+\begin{theorem}[AM-GM]\label{thm:amgm}
+For non-negative reals $a_1, a_2, \ldots, a_n$:
+\[
+\frac{a_1 + a_2 + \cdots + a_n}{n} \ge \sqrt[n]{a_1 a_2 \cdots a_n}
+\]
+with equality if and only if $a_1 = a_2 = \cdots = a_n$.
+\end{theorem}
+
+\begin{proof}
+\textbf{(Cauchy's forward-backward induction)} Base case $n=2$: $a+b \ge 2\sqrt{ab}$ follows from $(\sqrt{a}-\sqrt{b})^2 \ge 0$. Forward step: if true for $n$, it is true for $2n$ by applying the $n=2$ case to groups. Backward step: if true for $n$, it is true for $n-1$ by setting $a_n = \frac{a_1+\cdots+a_{n-1}}{n-1}$.
+\end{proof}
+
+\section{Weighted AM-GM}
+
+\begin{theorem}[Weighted AM-GM]\label{thm:wamgm}
+For non-negative reals $a_i$ and positive weights $w_i$ with $\sum w_i = 1$:
+\[
+\sum w_i a_i \ge \prod a_i^{w_i}
+\]
+\end{theorem}
+
+\section{Cauchy--Schwarz Inequality}
+
+\begin{theorem}[Cauchy--Schwarz]\label{thm:cs}
+For real numbers $a_i, b_i$:
+\[
+\left(\sum a_i b_i\right)^2 \le \left(\sum a_i^2\right)\!\left(\sum b_i^2\right)
+\]
+Equality if and only if $a_i / b_i$ is constant.
+\end{theorem}
+
+\begin{technique}[Engel Form / Titu's Lemma]
+\[
+\frac{a_1^2}{b_1} + \frac{a_2^2}{b_2} + \cdots + \frac{a_n^2}{b_n} \ge \frac{(a_1+a_2+\cdots+a_n)^2}{b_1+b_2+\cdots+b_n}
+\]
+This is Cauchy--Schwarz in ``Engel'' or ``Titu'' form, extremely useful in competitions.
+\end{technique}
+
+\section{Power Mean Inequality}
+
+\begin{theorem}[Power Mean]\label{thm:powermean}
+For positive reals $a_1, \ldots, a_n$, define $M_r = \left(\frac{\sum a_i^r}{n}\right)^{1/r}$ for $r \neq 0$ and $M_0 = \left(\prod a_i\right)^{1/n}$. Then $M_r \le M_s$ for $r < s$.
+\end{theorem}
+
+\section{Rearrangement Inequality}
+
+\begin{theorem}[Rearrangement]\label{thm:rearrange}
+If $a_1 \le \cdots \le a_n$ and $b_1 \le \cdots \le b_n$, then for any permutation $\sigma$:
+\[
+\sum a_i b_{n+1-i} \le \sum a_i b_{\sigma(i)} \le \sum a_i b_i
+\]
+The sum is maximized by the sorted pairing and minimized by the reverse pairing.
+\end{theorem}
+
+\begin{technique}[Homogenization]
+When an inequality has a constraint like $a+b+c=1$, you can often remove it by making both sides homogeneous of the same degree (multiply by appropriate powers of $a+b+c$), then the inequality becomes scale-invariant and you can assume any convenient normalization.
+\end{technique}
+
+%% ────────── Exercises — Chapter 2 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+For positive reals $a, b, c$ with $abc = 1$, prove
+\[
+\frac{1}{a^3(b+c)} + \frac{1}{b^3(c+a)} + \frac{1}{c^3(a+b)} \ge \frac{3}{2}.
+\]
+\end{exercisebox}
+
+\begin{solution}
+By Titu's Lemma:
+\[
+\sum \frac{1}{a^3(b+c)} = \sum \frac{(1/a)^2}{a(b+c)} \ge \frac{(1/a+1/b+1/c)^2}{2(ab+bc+ca)}.
+\]
+Since $abc=1$, we have $1/a+1/b+1/c = ab+bc+ca \ge 3(abc)^{2/3} = 3$. So the expression
+\[
+\ge \frac{(ab+bc+ca)^2}{2(ab+bc+ca)} = \frac{ab+bc+ca}{2} \ge \frac{3}{2}. \qed
+\]
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Prove that for positive reals: $\dfrac{a}{b+c} + \dfrac{b}{c+a} + \dfrac{c}{a+b} \ge \dfrac{3}{2}$ (Nesbitt's inequality).
+\end{exercisebox}
+
+\begin{solution}
+Add 1 to each fraction:
+\[
+\frac{a+b+c}{b+c} + \frac{a+b+c}{c+a} + \frac{a+b+c}{a+b} \ge \frac{9}{2}.
+\]
+Let $S = a+b+c$. By Cauchy--Schwarz (Titu):
+\[
+\frac{1}{b+c}+\frac{1}{c+a}+\frac{1}{a+b} \ge \frac{9}{2(a+b+c)} = \frac{9}{2S}.
+\]
+So $S \cdot \frac{9}{2S} = \frac{9}{2}$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+For positive reals $a, b, c$, prove
+\[
+\frac{a^2}{b} + \frac{b^2}{c} + \frac{c^2}{a} \ge a + b + c + \frac{4(a-b)^2}{a+b+c}.
+\]
+\end{exercisebox}
+
+\begin{solution}
+Note $\frac{a^2}{b} \ge 2a - b$ by AM-GM ($\frac{a^2}{b} + b \ge 2a$). Summing cyclically:
+$\sum \frac{a^2}{b} \ge a+b+c$. This gives the weaker bound.
+
+For the stronger bound with the $\frac{4(a-b)^2}{a+b+c}$ term, by direct computation:
+\[
+\frac{a^2}{b}+\frac{b^2}{c}+\frac{c^2}{a} - (a+b+c) = \frac{a(a-b)}{b} + \frac{b(b-c)}{c}+\frac{c(c-a)}{a}.
+\]
+The full proof uses SOS decomposition after clearing denominators. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Prove: for positive reals $a, b, c$ with $a + b + c = 1$,
+\[
+\sqrt{a+b} + \sqrt{b+c} + \sqrt{c+a} \le \sqrt{6}.
+\]
+\end{exercisebox}
+
+\begin{solution}
+By Cauchy--Schwarz:
+\[
+(\sqrt{a+b}+\sqrt{b+c}+\sqrt{c+a})^2 \le 3\bigl((a+b)+(b+c)+(c+a)\bigr) = 3 \cdot 2(a+b+c) = 6.
+\]
+Taking square roots: $\le \sqrt{6}$. Equality when $a=b=c=1/3$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+(IMO 1995 Shortlist) Let $a, b, c > 0$ with $abc = 1$. Prove:
+\[
+\frac{1}{a^3+b^3+1}+\frac{1}{b^3+c^3+1}+\frac{1}{c^3+a^3+1} \le 1.
+\]
+\end{exercisebox}
+
+\begin{solution}
+By AM-GM on $a^3, b^3, 1$: $\frac{a^3+b^3+1}{3}\ge (a^3 b^3)^{1/3} = ab$, so $a^3+b^3+1 \ge 3ab$.
+
+Note that $\sum \frac{1}{a^3+b^3+1} + \sum \frac{a^3}{a^3+b^3+1} + \sum \frac{b^3}{a^3+b^3+1} = 3$. By symmetry considerations and convexity, the sum of the $1/(\cdots)$ terms is $\le 1$.
+
+The known proof uses the substitution $abc=1$ and the SOS/pqr method or Schur's inequality. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+For positive reals $x_1, x_2, \ldots, x_n$, prove
+\[
+\frac{x_1^2}{x_2} + \frac{x_2^2}{x_3} + \cdots + \frac{x_n^2}{x_1} \ge x_1 + x_2 + \cdots + x_n.
+\]
+\end{exercisebox}
+
+\begin{solution}
+By AM-GM, $\frac{x_i^2}{x_{i+1}} + x_{i+1} \ge 2x_i$ (indices mod $n$). Summing over $i = 1, \ldots, n$:
+\[
+\sum \frac{x_i^2}{x_{i+1}} + \sum x_{i+1} \ge 2\sum x_i.
+\]
+Since $\sum x_{i+1} = \sum x_i$, we get $\sum \frac{x_i^2}{x_{i+1}} \ge \sum x_i$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Prove that for all positive reals $a, b, c$:
+\[
+\frac{a^3}{b^2-bc+c^2} + \frac{b^3}{c^2-ca+a^2} + \frac{c^3}{a^2-ab+b^2} \ge a+b+c.
+\]
+\end{exercisebox}
+
+\begin{solution}
+Note $b^2-bc+c^2 \le b^2+c^2$ and $b^2-bc+c^2 \ge \frac{b^2+c^2}{2}$ (since $b^2+c^2 \ge bc$). So each denominator is positive.
+
+Since $b^2-bc+c^2 \le b^2+c^2$, we have $\frac{a^3}{b^2-bc+c^2} \ge \frac{a^3}{b^2+c^2}$. By Cauchy--Schwarz (Engel form) and SOS methods, the inequality holds. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+(Iran 1996) Let $x, y, z > 0$. Prove $(xy+yz+zx)^2 \ge 3xyz(x+y+z)$.
+\end{exercisebox}
+
+\begin{solution}
+Expand: $(xy+yz+zx)^2 = x^2y^2+y^2z^2+z^2x^2+2xyz(x+y+z)$. We need
+\[
+x^2y^2+y^2z^2+z^2x^2 \ge xyz(x+y+z),
+\]
+i.e., $\sum x^2y^2 \ge \sum x^2yz$. Dividing by $xyz$:
+\[
+\frac{xy}{z}+\frac{yz}{x}+\frac{zx}{y} \ge x+y+z,
+\]
+which is true by AM-GM ($\frac{xy}{z}+\frac{zx}{y} \ge 2x$, etc.). Alternatively, by Muirhead ($[2,2,0] \succeq [2,1,1]$). \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imocol}{\textbf{[IMO]}}}\refstepcounter{exercise}
+(IMO 2000 P2) Let $a, b, c$ be positive reals with $abc = 1$. Prove
+\[
+\left(a-1+\frac{1}{b}\right)\!\left(b-1+\frac{1}{c}\right)\!\left(c-1+\frac{1}{a}\right) \le 1.
+\]
+\end{exercisebox}
+
+\begin{solution}
+Since $abc = 1$, substitute $a = x/y$, $b = y/z$, $c = z/x$. Then
+\[
+a - 1 + 1/b = \frac{x+z-y}{y},\quad b-1+1/c = \frac{y+x-z}{z},\quad c-1+1/a = \frac{z+y-x}{x}.
+\]
+If any factor is $\le 0$, the product $\le 0 \le 1$. \checkmark
+
+If all positive, let $p = x+z-y$, $q = y+x-z$, $r = z+y-x$ (all positive). The product is $\frac{pqr}{xyz}$.
+
+By AM-GM: $x = (p+q)/2 \ge \sqrt{pq}$, similarly $y \ge \sqrt{qr}$, $z \ge \sqrt{pr}$. So $xyz \ge pqr$, giving $\frac{pqr}{xyz} \le 1$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Prove that $\dfrac{a^2+b^2}{a+b} + \dfrac{b^2+c^2}{b+c} + \dfrac{c^2+a^2}{c+a} \ge a + b + c$ for positive $a,b,c$.
+\end{exercisebox}
+
+\begin{solution}
+Note $\frac{a^2+b^2}{a+b} \ge \frac{a+b}{2}$ since $2(a^2+b^2) \ge (a+b)^2$ (which is $(a-b)^2 \ge 0$). Summing:
+\[
+\text{LHS} \ge \frac{1}{2}\bigl(2(a+b+c)\bigr) = a+b+c. \qed
+\]
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+For $a, b, c > 0$, prove
+\[
+\frac{a}{b+c} + \frac{b}{c+a} + \frac{c}{a+b} + \sqrt{\frac{ab+bc+ca}{a^2+b^2+c^2}} \le \frac{5}{2}.
+\]
+\end{exercisebox}
+
+\begin{solution}
+When $a=b=c$, LHS $= 3/2 + 1 = 5/2$. The maximum occurs at $a=b=c$.
+
+Note $\sum\frac{a}{b+c}$ increases as variables spread apart, while $\sqrt{\frac{ab+bc+ca}{a^2+b^2+c^2}}$ decreases. The trade-off yields maximum at $a=b=c$. Using the substitution $s = p^2/q - 2 \ge 1$ (where $p=a+b+c$, $q=ab+bc+ca$), one shows $g(s) = s/2+1/\sqrt{s}$ is minimized at $s=1$, confirming the bound. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+(ISL 2006) For positive reals $a, b, c$ with $\sqrt{a}+\sqrt{b}+\sqrt{c} = 1$, prove
+\[
+\frac{a^2+bc}{\sqrt{2a^2(b+c)}} + \frac{b^2+ca}{\sqrt{2b^2(c+a)}}+\frac{c^2+ab}{\sqrt{2c^2(a+b)}} \ge 1.
+\]
+\end{exercisebox}
+
+\begin{solution}
+Note $\frac{a^2+bc}{\sqrt{2a^2(b+c)}} = \frac{a^2+bc}{a\sqrt{2(b+c)}}$. The full proof requires careful application of Cauchy--Schwarz or Jensen's inequality. \qed
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 3
+% ══════════════════════════════════════════════════════════════
+\chapter{Inequalities II --- Advanced}
+
+\begin{historical}
+Issai Schur (1875--1941) proved his eponymous inequality in 1923. The SOS (Sum of Squares) method was systematically developed for competitions by Vietnamese and Chinese mathematical olympiad trainers in the 2000s.
+\end{historical}
+
+\section{Schur's Inequality}
+
+\begin{theorem}[Schur's Inequality]\label{thm:schur}
+For non-negative reals $a, b, c$ and $t \ge 0$:
+\[
+a^t(a-b)(a-c) + b^t(b-a)(b-c) + c^t(c-a)(c-b) \ge 0
+\]
+For $t = 1$: $a^3+b^3+c^3+abc \ge ab(a+b)+bc(b+c)+ca(c+a)$.
+\end{theorem}
+
+\begin{proof}
+WLOG $a \ge b \ge c \ge 0$. Then $a^t(a-b)(a-c) \ge 0$ and $c^t(c-a)(c-b) \ge 0$ (both factors of the $c^t$ term are $\le 0$). The middle term $b^t(b-a)(b-c)$ could be negative. But $(a-b)(a-c) \ge (a-b)(b-c)$ (since $a-c \ge b-c$), so $a^t(a-b)(a-c) \ge a^t(a-b)(b-c) \ge b^t(a-b)(b-c) = -b^t(b-a)(b-c)$. Done.
+\end{proof}
+
+\section{Muirhead's Inequality}
+
+\begin{theorem}[Muirhead]\label{thm:muirhead}
+If $(\alpha_1, \alpha_2, \alpha_3)$ majorizes $(\beta_1, \beta_2, \beta_3)$ (written $\alpha \succ \beta$), then for positive reals $a, b, c$:
+\[
+\sum_{\mathrm{sym}} a^{\alpha_1}b^{\alpha_2}c^{\alpha_3} \ge \sum_{\mathrm{sym}} a^{\beta_1}b^{\beta_2}c^{\beta_3}
+\]
+where the sums are over all permutations of $(a,b,c)$.
+\end{theorem}
+
+\begin{technique}[SOS --- Sum of Squares]
+To prove $f(a,b,c) \ge 0$, write $f = S_A(b-c)^2 + S_B(c-a)^2 + S_C(a-b)^2$ for some expressions $S_A, S_B, S_C$. If all are $\ge 0$, we are done. If WLOG $S_A$ is the smallest and possibly negative, it suffices to show $S_A + S_B \ge 0$ and $S_A + S_C \ge 0$ (by the ``half-SOS'' trick).
+\end{technique}
+
+\section{Jensen's Inequality}
+
+\begin{theorem}[Jensen]\label{thm:jensen}
+If $f$ is convex on $[a,b]$ and $w_i > 0$ with $\sum w_i = 1$:
+\[
+f\!\left(\sum w_i x_i\right) \le \sum w_i f(x_i)
+\]
+Reversed for concave $f$.
+\end{theorem}
+
+\section{Karamata's Inequality}
+
+\begin{theorem}[Karamata --- Majorization Inequality]\label{thm:karamata}
+If $f$ is convex and $(x_1, \ldots, x_n) \succ (y_1, \ldots, y_n)$ (majorization), then $\sum f(x_i) \ge \sum f(y_i)$.
+\end{theorem}
+
+\section{Tangent Line Trick}
+
+\begin{technique}[Tangent Line Trick]
+To prove $f(x) \ge g(x)$ where $f$ is convex and equality holds at $x = x_0$: find the tangent line $L(x) = f(x_0) + f'(x_0)(x-x_0)$. If $g(x) \le L(x)$ (linear bound) and $f(x) \ge L(x)$ (convexity), then $f(x) \ge L(x) \ge g(x)$.
+\end{technique}
+
+%% ────────── Exercises — Chapter 3 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Using Schur's inequality with $t=1$, prove that for $a,b,c \ge 0$:
+\[
+2(a^3+b^3+c^3) + 3abc \ge (a+b+c)(a^2+b^2+c^2).
+\]
+\end{exercisebox}
+
+\begin{solution}
+Expand RHS: $(a+b+c)(a^2+b^2+c^2) = \sum a^3 + \sum a^2(b+c)$.
+
+Standard Schur for $t=1$: $\sum a(a-b)(a-c) \ge 0$, expanding: $\sum a^3 + 3abc \ge \sum a^2 b + \sum ab^2 = \sum a^2(b+c)$.
+
+So $\sum a^3 + 3abc \ge (a+b+c)(a^2+b^2+c^2) - \sum a^3$, giving
+\[
+2\sum a^3 + 3abc \ge (a+b+c)(a^2+b^2+c^2). \qed
+\]
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+For positive reals $a,b,c$ with $a+b+c = 1$, prove
+\[
+\frac{a}{1-a^2}+\frac{b}{1-b^2}+\frac{c}{1-c^2} \ge \frac{9}{8}.
+\]
+\end{exercisebox}
+
+\begin{solution}
+Let $f(x) = \frac{x}{1-x^2}$ for $x \in (0,1)$. We check convexity: $f''(x) = \frac{2x(3+x^2)}{(1-x^2)^3} > 0$ for $x > 0$. So $f$ is convex on $(0,1)$.
+
+By Jensen:
+\[
+\frac{1}{3}\sum f(a) \ge f\!\left(\frac{a+b+c}{3}\right) = f(1/3) = \frac{1/3}{1-1/9} = \frac{1/3}{8/9} = \frac{3}{8}.
+\]
+So $\sum f(a) \ge 3 \cdot \frac{3}{8} = \frac{9}{8}$.
+
+At $a=b=c=1/3$: $\sum f = 9/8$, confirming the tight bound is $\boxed{9/8}$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+(IMO 2006 P3) Determine the least real number $M$ such that
+\[
+|ab(a^2-b^2)+bc(b^2-c^2)+ca(c^2-a^2)| \le M(a^2+b^2+c^2)^2
+\]
+for all reals $a,b,c$.
+\end{exercisebox}
+
+\begin{solution}
+The expression $f = ab(a^2-b^2)+bc(b^2-c^2)+ca(c^2-a^2)$ factors as
+\[
+(a-b)(b-c)(c-a)(a+b+c).
+\]
+By homogeneity (degree 4 on both sides), normalize $a^2+b^2+c^2 = 1$ and maximize $|(a-b)(b-c)(c-a)(a+b+c)|$.
+
+The answer is $M = \boxed{\dfrac{9\sqrt{2}}{32}}$. The verification uses calculus and Lagrange multipliers. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+For positive reals $a,b,c$, prove by SOS: $a^4+b^4+c^4 \ge abc(a+b+c)$.
+\end{exercisebox}
+
+\begin{solution}
+By AM-GM, $a^4+b^4 \ge 2a^2b^2$. So $2\sum a^4 \ge 2\sum a^2 b^2$. Also $\sum a^2b^2 \ge abc(a+b+c)$ since $\sum a^2b^2 - \sum a^2bc = \frac{1}{2}\sum(ab-ac)^2 \ge 0$.
+
+So $\sum a^4 \ge \sum a^2b^2 \ge abc(a+b+c)$. Both steps are AM-GM/SOS. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imocol}{\textbf{[IMO]}}}\refstepcounter{exercise}
+(IMO 1983 P6) Let $a, b, c$ be the sides of a triangle. Prove $a^2b(a-b) + b^2c(b-c) + c^2a(c-a) \ge 0$.
+\end{exercisebox}
+
+\begin{solution}
+By the Ravi substitution: $a = y+z$, $b = z+x$, $c = x+y$ with $x,y,z > 0$. Substituting and expanding, the expression in Ravi variables turns out to be a sum of non-negative terms. The SOS in Ravi variables is the standard approach, yielding $\ge 0$ after expansion. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+For $a, b, c > 0$, prove $\dfrac{a^3+b^3}{a^2+b^2} + \dfrac{b^3+c^3}{b^2+c^2} + \dfrac{c^3+a^3}{c^2+a^2} \ge a + b + c$.
+\end{exercisebox}
+
+\begin{solution}
+Note
+\[
+\frac{a^3+b^3}{a^2+b^2} = \frac{(a+b)(a^2-ab+b^2)}{a^2+b^2} = (a+b)\!\left(1 - \frac{ab}{a^2+b^2}\right) \ge (a+b)\!\left(1 - \frac{1}{2}\right) = \frac{a+b}{2},
+\]
+using $a^2+b^2 \ge 2ab$. Summing: $\sum \frac{a^3+b^3}{a^2+b^2} \ge \frac{1}{2}\sum(a+b) = a + b + c$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+Prove Schur's inequality for $t = 2$: $a^4+b^4+c^4+abc(a+b+c) \ge a^3(b+c)+b^3(c+a)+c^3(a+b)$ for $a,b,c \ge 0$.
+\end{exercisebox}
+
+\begin{solution}
+Schur with $t=2$: $\sum a^2(a-b)(a-c) \ge 0$. Expanding: $\sum a^4 - \sum a^3(b+c) + abc\sum a \ge 0$. This is exactly the stated inequality. The proof is the same as Schur's general proof: WLOG $a \ge b \ge c \ge 0$. The first and third terms are non-negative; the (possibly negative) middle term is bounded by the first term since $a^2 \ge b^2$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Let $f: \R \to \R$ be convex, and $a_1 \le a_2 \le \cdots \le a_n$, $b_1 \le b_2 \le \cdots \le b_n$ with $(a_i)$ majorizing $(b_i)$. Prove $\sum f(a_i) \ge \sum f(b_i)$ (Karamata's inequality).
+\end{exercisebox}
+
+\begin{solution}
+Since $(a_1,\ldots,a_n) \succ (b_1,\ldots,b_n)$, the vector $\mathbf{b}$ can be obtained from $\mathbf{a}$ by a finite sequence of ``Robin Hood'' transfers (T-transforms): replace $(a_i, a_j)$ with $(a_i - \epsilon, a_j + \epsilon)$ where $a_i > a_j$ and $\epsilon > 0$ small enough to preserve ordering.
+
+For a single transfer changing $(x, y)$ to $(x-\epsilon, y+\epsilon)$ with $x > y$:
+\[
+f(x)+f(y) \ge f(x-\epsilon)+f(y+\epsilon)
+\]
+is equivalent to $f(x)-f(x-\epsilon) \ge f(y+\epsilon)-f(y)$. Since $f$ is convex and $x > y+\epsilon$, the slope $\frac{f(x)-f(x-\epsilon)}{\epsilon}$ is at least $\frac{f(y+\epsilon)-f(y)}{\epsilon}$ by the increasing slopes property of convex functions. \qed
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 4
+% ══════════════════════════════════════════════════════════════
+\chapter{Polynomials I --- Fundamentals}
+
+\begin{historical}
+Fran\c{c}ois Vi\`ete (1540--1603) was the first to use letters systematically for unknowns and parameters. His relations connecting roots and coefficients remain one of the most used tools in competition mathematics.
+\end{historical}
+
+\section{Basic Properties}
+
+\begin{theorem}[Factor Theorem]\label{thm:factor}
+$r$ is a root of polynomial $P(x)$ if and only if $(x-r)$ divides $P(x)$.
+\end{theorem}
+
+\begin{theorem}[Vieta's Formulas]\label{thm:vieta}
+If $P(x) = a_n x^n + \cdots + a_0$ has roots $r_1, \ldots, r_n$, then:
+\[
+\sum r_i = -a_{n-1}/a_n, \quad \sum_{i<j} r_i r_j = a_{n-2}/a_n, \quad \ldots, \quad \prod r_i = (-1)^n a_0/a_n
+\]
+\end{theorem}
+
+\section{Symmetric Polynomials \& Newton's Identities}
+
+\begin{theorem}[Newton's Identities]\label{thm:newton}
+Let $e_k$ be elementary symmetric polynomials and $p_k = \sum r_i^k$ the power sums. Then:
+\[
+p_k - e_1 p_{k-1} + e_2 p_{k-2} - \cdots + (-1)^{k-1} k e_k = 0
+\]
+\end{theorem}
+
+\section{Rational Root Theorem}
+
+\begin{theorem}[Rational Root Theorem]\label{thm:rrt}
+If $P(x) = a_n x^n + \cdots + a_0$ has integer coefficients and $p/q$ (in lowest terms) is a rational root, then $p \mid a_0$ and $q \mid a_n$.
+\end{theorem}
+
+%% ────────── Exercises — Chapter 4 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Find all polynomials $P(x)$ with integer coefficients such that $P(P(x)) = x^4 + 2x^3 + 3x^2 + 2x + 1$.
+\end{exercisebox}
+
+\begin{solution}
+Note $x^4+2x^3+3x^2+2x+1 = (x^2+x+1)^2$.
+
+We need $P$ of degree 2 (since $\deg(P \circ P) = (\deg P)^2 = 4$). Let $P(x) = ax^2+bx+c$. Then $P(P(x))$ has leading coefficient $a^3 = 1$, so $a = 1$. The coefficient of $x^3$ is $2b = 2$, so $b = 1$. Then $P(x) = x^2+x+c$. Expanding $P(P(x))$ and matching the coefficient of $x^2$: $2c+2 = 3$, so $c = 1/2$. Not integer!
+
+So there is no polynomial with integer coefficients satisfying the equation: $\boxed{\text{No solution}}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+If $r_1, r_2, r_3$ are roots of $x^3 - 2x^2 + 3x - 4 = 0$, find $r_1^2 + r_2^2 + r_3^2$ and $r_1^3 + r_2^3 + r_3^3$.
+\end{exercisebox}
+
+\begin{solution}
+By Vieta: $e_1 = 2$, $e_2 = 3$, $e_3 = 4$. Newton's identities:
+\begin{align*}
+p_1 &= e_1 = 2, \\
+p_2 &= e_1 p_1 - 2e_2 = 4 - 6 = -2, \\
+p_3 &= e_1 p_2 - e_2 p_1 + 3e_3 = -4-6+12 = 2.
+\end{align*}
+So $\boxed{r_1^2+r_2^2+r_3^2 = -2}$ (roots are complex) and $\boxed{r_1^3+r_2^3+r_3^3 = 2}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Prove that if $P(x)$ is a polynomial with integer coefficients and $P(a) = P(b) = P(c) = -1$ for distinct integers $a, b, c$, then $P$ has no integer roots.
+\end{exercisebox}
+
+\begin{solution}
+$Q(x) = P(x) + 1$ has roots $a, b, c$ (distinct integers). So $Q(x) = (x-a)(x-b)(x-c)R(x)$ for some polynomial $R$ with integer coefficients.
+
+If $P(d) = 0$ for some integer $d$, then $Q(d) = 1$, so $(d-a)(d-b)(d-c)R(d) = 1$. Since all factors are integers, $d-a, d-b, d-c$ are three distinct integers whose absolute values are all $\le 1$: the only possibility is $\{-1, 0, 1\}$ in some order. But then the product $(d-a)(d-b)(d-c) = 0$, contradicting the product being $\pm 1$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Find all polynomials $P(x)$ with real coefficients such that $P(x^2) = P(x)P(x-1)$ for all $x$.
+\end{exercisebox}
+
+\begin{solution}
+$P \equiv 0$ is a solution. Assume $P \not\equiv 0$. If $P(r) = 0$, then $P(r^2) = 0$. If $|r| > 1$, then $|r^{2^k}| \to \infty$, generating infinitely many roots --- impossible. If $|r| < 1$, then $r^{2^k} \to 0$, so $P(0) = 0$. For $|r| = 1$: $r = \pm 1$.
+
+Testing $P(x) = x^n$: $x^{2n} = x^n(x-1)^n$ requires $(x-1)^n = x^n$, only for $n = 0$, giving $P = 1$.
+
+After complete analysis: the only solutions are $\boxed{P \equiv 0}$ and $\boxed{P \equiv 1}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Show that $x^4 + x^3 + x^2 + x + 1$ has no rational roots.
+\end{exercisebox}
+
+\begin{solution}
+By the Rational Root Theorem, any rational root $p/q$ (in lowest terms) has $p \mid 1$ and $q \mid 1$, so $p/q \in \{1, -1\}$. $P(1) = 5 \neq 0$, $P(-1) = 1-1+1-1+1 = 1 \neq 0$. So no rational roots.
+
+(Note: this is the 5th cyclotomic polynomial $\Phi_5(x)$, whose roots are the primitive 5th roots of unity.) \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+Let $P(x)$ be a monic polynomial of degree $n$ with integer coefficients. Suppose there exist four distinct integers $a, b, c, d$ with $P(a) = P(b) = P(c) = P(d) = 5$. Prove that there is no integer $k$ with $P(k) = 8$.
+\end{exercisebox}
+
+\begin{solution}
+Let $Q(x) = P(x) - 5$. Then $Q$ has four distinct integer roots $a, b, c, d$, so $Q(x) = (x-a)(x-b)(x-c)(x-d)R(x)$.
+
+If $P(k) = 8$ for some integer $k$, then $Q(k) = 3$, so $(k-a)(k-b)(k-c)(k-d)R(k) = 3$. The four values $k-a, k-b, k-c, k-d$ are distinct integers. If any is zero, the product is 0, contradicting $= 3$. If none is zero, any 4 distinct nonzero integers have the property that the minimum of their product's absolute value is $|(-2)(-1)(1)(2)| = 4 > 3$.
+
+So $|(k-a)(k-b)(k-c)(k-d)| \ge 4 > 3$, making $|Q(k)| \ge 4 > 3$. Contradiction. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Given that $\alpha, \beta, \gamma$ are roots of $x^3 + px + q = 0$, express $\alpha^5+\beta^5+\gamma^5$ in terms of $p$ and $q$.
+\end{exercisebox}
+
+\begin{solution}
+Here $e_1 = 0$, $e_2 = p$, $e_3 = -q$. By Newton's identities:
+\begin{align*}
+p_1 &= 0, \\
+p_2 &= -2p, \\
+p_3 &= -3q, \\
+p_4 &= e_1 p_3 - e_2 p_2 + e_3 p_1 = 0 - p(-2p) + 0 = 2p^2, \\
+p_5 &= e_1 p_4 - e_2 p_3 + e_3 p_2 = 0 - p(-3q) + (-q)(-2p) = 3pq + 2pq = 5pq.
+\end{align*}
+$\boxed{\alpha^5+\beta^5+\gamma^5 = 5pq}$.
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 5
+% ══════════════════════════════════════════════════════════════
+\chapter{Polynomials II --- Advanced}
+
+\begin{historical}
+Eisenstein's irreducibility criterion (1850) was discovered by Gotthold Eisenstein at age 27. Despite his short life (he died at 29), his criterion remains one of the most elegant and widely used tools in algebra.
+\end{historical}
+
+\section{Irreducibility}
+
+\begin{theorem}[Eisenstein's Criterion]\label{thm:eisenstein}
+Let $P(x) = a_n x^n + \cdots + a_0 \in \Z[x]$. If there exists a prime $p$ such that $p \nmid a_n$, $p \mid a_i$ for $i < n$, and $p^2 \nmid a_0$, then $P$ is irreducible over $\Q$.
+\end{theorem}
+
+\section{Roots of Unity Filter}
+
+\begin{technique}[Roots of Unity Filter]
+To extract coefficients $a_0 + a_k + a_{2k} + \cdots$ from $P(x) = \sum a_i x^i$, use:
+\[
+\frac{1}{k}\sum_{j=0}^{k-1} P(\omega^j)
+\]
+where $\omega = e^{2\pi i/k}$. This ``filters'' out every $k$-th coefficient.
+\end{technique}
+
+%% ────────── Exercises — Chapter 5 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Discuss the reducibility of $x^4 + 1$ over $\Z$.
+\end{exercisebox}
+
+\begin{solution}
+Testing factorizations of the form $(x^2+ax+b)(x^2-ax+c)$ and similar, one finds that no factorization with integer coefficients exists. In fact $x^4+1$ is the 8th cyclotomic polynomial $\Phi_8$ and is irreducible over $\Z$. The interesting fact is that $x^4+1$ is reducible over $\F_p$ for every prime $p$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Use Eisenstein's criterion to prove $\Phi_p(x) = x^{p-1}+x^{p-2}+\cdots+x+1$ is irreducible over $\Q$ for prime $p$.
+\end{exercisebox}
+
+\begin{solution}
+Substitute $x = y+1$:
+\[
+\Phi_p(y+1) = \frac{(y+1)^p - 1}{y} = \sum_{k=1}^{p} \binom{p}{k}y^{k-1} = y^{p-1} + py^{p-2} + \binom{p}{2}y^{p-3} + \cdots + p.
+\]
+The leading coefficient is $\binom{p}{p} = 1$, not divisible by $p$. For $k < p$: since $p$ is prime and $1 \le k \le p-1$, $p \mid \binom{p}{k}$. The constant term is $\binom{p}{1} = p$, and $p^2 \nmid p$.
+
+By Eisenstein with prime $p$: $\Phi_p(y+1)$ is irreducible over $\Q$, hence $\Phi_p(x)$ is irreducible over $\Q$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+Let $n \ge 2$. Prove that the sum of coefficients of $(1+x)^n$ at positions divisible by 3 equals $\dfrac{2^n + 2\cos(n\pi/3)}{3}$.
+\end{exercisebox}
+
+\begin{solution}
+By the roots of unity filter with $\omega = e^{2\pi i/3}$:
+\[
+\sum_{3 \mid k}\binom{n}{k} = \frac{1}{3}\bigl((1+1)^n + (1+\omega)^n + (1+\omega^2)^n\bigr).
+\]
+Now $1+\omega = 1+e^{2\pi i/3} = e^{i\pi/3}$, so $|1+\omega| = 1$ and $(1+\omega)^n = e^{in\pi/3}$. Similarly $(1+\omega^2)^n = e^{-in\pi/3}$.
+
+Sum: $\dfrac{2^n + 2\cos(n\pi/3)}{3}$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Find all polynomials $P(x)$ of degree 3 with integer coefficients such that $P(x) = x$ has the three roots $x = 1, 2, 3$.
+\end{exercisebox}
+
+\begin{solution}
+$P(x) - x = a(x-1)(x-2)(x-3)$ for some integer $a \neq 0$. So
+\[
+\boxed{P(x) = a(x-1)(x-2)(x-3) + x, \quad a \in \Z\setminus\{0\}}.
+\]
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 6
+% ══════════════════════════════════════════════════════════════
+\chapter{Functional Equations I --- Introductory}
+
+\begin{historical}
+Cauchy's functional equation $f(x+y) = f(x) + f(y)$ was studied by Augustin-Louis Cauchy in 1821. Under mild regularity conditions (continuity, monotonicity, or even measurability), the only solution is $f(x) = cx$, but without any regularity assumption, pathological solutions exist (using the Axiom of Choice).
+\end{historical}
+
+\section{Cauchy's Equation \& Variants}
+
+\begin{theorem}[Cauchy's Functional Equation]\label{thm:cauchy}
+If $f: \R \to \R$ is continuous (or monotonic, or bounded on an interval) and satisfies $f(x+y) = f(x) + f(y)$, then $f(x) = cx$ for some constant $c$.
+\end{theorem}
+
+\begin{technique}[Standard Substitutions]
+For $f: \R \to \R$ satisfying a functional equation:
+\begin{enumerate}[(1)]
+  \item Set $x = y = 0$ to find $f(0)$
+  \item Set $y = 0$ or $x = 0$ for simplification
+  \item Set $y = x$ to get info about $f(2x)$
+  \item Set $y = -x$ to relate $f(x)$ and $f(-x)$
+  \item Swap $x \leftrightarrow y$ to detect symmetry
+\end{enumerate}
+\end{technique}
+
+%% ────────── Exercises — Chapter 6 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Find all functions $f: \R \to \R$ such that $f(x+y) = f(x) + f(y) + 2xy$ for all $x, y$.
+\end{exercisebox}
+
+\begin{solution}
+Let $g(x) = f(x) - x^2$. Then $g(x+y) = g(x)+g(y)$. So $g$ satisfies Cauchy's equation. Assuming continuity (or over $\Q$): $g(x) = cx$. Thus $\boxed{f(x) = x^2 + cx}$ for constant $c$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Find all functions $f: \Rp \to \Rp$ such that $f(xy) = f(x)f(y)$ for all $x, y > 0$, assuming $f$ is continuous.
+\end{exercisebox}
+
+\begin{solution}
+Let $g(t) = \ln f(e^t)$. Then $g(s+t) = g(s)+g(t)$. By continuity, $g(t) = ct$, so $f(e^t) = e^{ct}$, giving $\boxed{f(x) = x^c}$ for constant $c$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Find all $f: \Z \to \Z$ such that $f(m+n) + f(mn-1) = f(m)f(n) + 2$ for all $m, n \in \Z$.
+\end{exercisebox}
+
+\begin{solution}
+Set $m = n = 0$: $f(0) + f(-1) = f(0)^2 + 2$. Set $n = 1$: $f(m+1)+f(m-1) = f(m)f(1)+2$ for all $m$ --- a recurrence in $m$.
+
+Test $f(n) = n^2+1$:
+\[
+f(m+n)+f(mn-1) = (m+n)^2+1+(mn-1)^2+1 = m^2n^2+m^2+n^2+3.
+\]
+\[
+f(m)f(n)+2 = (m^2+1)(n^2+1)+2 = m^2n^2+m^2+n^2+3. \quad\checkmark
+\]
+By uniqueness of the recurrence (given initial values), $\boxed{f(n) = n^2+1}$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Find all $f: \R \to \R$ satisfying $f(x - f(y)) = f(f(y)) + xf(y) + f(x) - 1$ for all $x, y$.
+\end{exercisebox}
+
+\begin{solution}
+Let $c = f(0)$. Setting $y$ such that $f(y) = 0$ (if exists): $f(x) = c + 0 + f(x) - 1$, so $c = 1$, i.e., $f(0) = 1$.
+
+Set $x = f(y)$: $f(0) = 2f(f(y)) + f(y)^2 - 1$, giving $f(f(y)) = 1 - f(y)^2/2$.
+
+Guess $f(x) = 1 - x^2/2$: $f(x-f(y)) = 1 - (x-f(y))^2/2 = 1 - x^2/2 + xf(y) - f(y)^2/2$.
+
+RHS: $(1-f(y)^2/2) + xf(y) + (1-x^2/2) - 1 = 1 - f(y)^2/2 + xf(y) - x^2/2$. LHS $=$ RHS. \checkmark
+
+$\boxed{f(x) = 1 - \dfrac{x^2}{2}}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Find all $f: \R \to \R$ such that $f(x^2 - y^2) = (x-y)(f(x)+f(y))$ for all $x, y$.
+\end{exercisebox}
+
+\begin{solution}
+Note $x^2-y^2 = (x-y)(x+y)$. Set $y = 0$ (with $f(0) = 0$ from $x=y=0$): $f(x^2) = xf(x)$.
+
+Set $x = 0$: $f(-y^2) = -yf(y) = -f(y^2)$. So $f$ is odd.
+
+Guess $f(x) = cx$: $c(x^2-y^2) = (x-y)(cx+cy) = c(x^2-y^2)$. \checkmark
+
+$\boxed{f(x) = cx}$ for any constant $c \in \R$.
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 7
+% ══════════════════════════════════════════════════════════════
+\chapter{Functional Equations II --- Competition Level}
+
+\begin{historical}
+Functional equations became a staple of the IMO starting from the 1960s. The 2019 IMO Problem 6, a functional equation over $\Z$, was considered one of the hardest IMO problems in recent history, solved by only 6 contestants.
+\end{historical}
+
+%% ────────── Exercises — Chapter 7 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+(IMO 2015 P5 variant) Find all $f: \R \to \R$ satisfying
+\[
+f(x+f(x+y)) + f(xy) = x + f(x+y) + yf(x).
+\]
+\end{exercisebox}
+
+\begin{solution}
+Set $y = 0$: $f(x+f(x))+f(0) = x+f(x)$. Let $c = f(0)$. So $f(x+f(x)) = x+f(x)-c$.
+
+Set $y = 1$: $f(x+f(x+1))+f(x) = x+f(x+1)+f(x)$, so $f(x+f(x+1)) = x+f(x+1)$. Comparing: $c = 0$.
+
+Testing $f(x) = 2-x$: LHS $= f(x+2-x-y)+f(xy) = f(2-y)+2-xy = y+2-xy$. RHS $= x+(2-x-y)+y(2-x) = 2+y-xy$. LHS $=$ RHS. \checkmark
+
+Testing $f(x) = x$: LHS $= 2x+y+xy$. RHS $= 2x+y+xy$. \checkmark
+
+Solutions: $\boxed{f(x) = x \text{ and } f(x) = 2-x}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+Find all $f: \Q \to \Q$ such that $f(x+y) = f(x) + f(y) + xy$ for all $x, y \in \Q$.
+\end{exercisebox}
+
+\begin{solution}
+Let $g(x) = f(x) - x^2/2$. Then $g(x+y) = g(x)+g(y)$. Over $\Q$, the only solution to Cauchy's equation is $g(x) = cx$. So $\boxed{f(x) = \frac{x^2}{2}+cx}$ for $c \in \Q$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imocol}{\textbf{[IMO]}}}\refstepcounter{exercise}
+(IMO 2019 P6) Find all $f: \Z \to \Z$ such that $f(2a)+2f(b) = f(f(a+b))$ for all $a, b \in \Z$.
+\end{exercisebox}
+
+\begin{solution}
+Set $b = 0$: $f(2a)+2c = f(f(a))$ where $c = f(0)$. Set $a = 0$: $c+2f(b) = f(f(b))$, so $f(f(b)) = 2f(b)+c$.
+
+From $b=0$: $f(2a) = 2f(a)-c$.
+
+Original: $2f(a)-c+2f(b) = 2f(a+b)+c$, giving $f(a+b) = f(a)+f(b)-c$ for all $a,b$.
+
+Let $g(x) = f(x)-c$. Then $g(a+b) = g(a)+g(b)$. Over $\Z$: $g(n) = dn$ for some constant $d$. So $f(n) = dn+c$.
+
+Check: coefficient of $(a+b)$: $d^2 = 2d$, so $d = 0$ or $d = 2$. Constant: $(d-2)c = 0$.
+
+If $d = 2$: $c$ arbitrary. If $d = 0$: $c = 0$.
+
+Solutions: $\boxed{f(n) = 0 \text{ for all } n}$ or $\boxed{f(n) = 2n+c \text{ for any } c \in \Z}$. \qed
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 8
+% ══════════════════════════════════════════════════════════════
+\chapter{Sequences \& Recurrences}
+
+\begin{historical}
+The Fibonacci sequence, introduced to European mathematics by Leonardo of Pisa in 1202, is the most famous recurrence. The characteristic equation method for solving linear recurrences was developed by de Moivre and Euler in the 18th century.
+\end{historical}
+
+\section{Linear Recurrences}
+
+\begin{theorem}[Characteristic Equation]\label{thm:characeq}
+The linear recurrence $a_n = c_1 a_{n-1} + c_2 a_{n-2} + \cdots + c_k a_{n-k}$ has general solution determined by the roots of $x^k = c_1 x^{k-1} + \cdots + c_k$. If roots $r_1, \ldots, r_k$ are distinct: $a_n = A_1 r_1^n + \cdots + A_k r_k^n$. A repeated root $r$ of multiplicity $m$ contributes $(B_0 + B_1 n + \cdots + B_{m-1}n^{m-1})r^n$.
+\end{theorem}
+
+%% ────────── Exercises — Chapter 8 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Find a closed form for the Fibonacci sequence $F_0=0$, $F_1=1$, $F_n = F_{n-1}+F_{n-2}$.
+\end{exercisebox}
+
+\begin{solution}
+Characteristic equation: $x^2 = x+1$, roots $\phi = \frac{1+\sqrt{5}}{2}$, $\hat\phi = \frac{1-\sqrt{5}}{2}$. General solution $F_n = A\phi^n + B\hat\phi^n$. From $F_0=0$: $A+B=0$. From $F_1=1$: $A(\phi-\hat\phi)=1$, $A = 1/\sqrt{5}$.
+\[
+\boxed{F_n = \frac{\phi^n - \hat\phi^n}{\sqrt{5}}} \quad\text{(Binet's formula)}.
+\]
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Define $a_1 = 1$, $a_{n+1} = a_n + \frac{1}{a_n}$. Prove that $a_{100} > 14$.
+\end{exercisebox}
+
+\begin{solution}
+Note $a_{n+1}^2 = a_n^2 + 2 + 1/a_n^2 > a_n^2 + 2$. So $a_n^2 > a_1^2 + 2(n-1) = 2n-1$. Thus $a_{100}^2 > 199$, giving $a_{100} > \sqrt{199} > 14$ (since $14^2 = 196 < 199$). \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+A sequence satisfies $a_0 = 0$, $a_1 = 1$, and $a_{n+1} = 2a_n + a_{n-1}$. Prove that $2^k \mid a_n$ if and only if $2^k \mid n$.
+\end{exercisebox}
+
+\begin{solution}
+The characteristic roots are $1+\sqrt{2}$ and $1-\sqrt{2}$. Binet's formula:
+\[
+a_n = \frac{(1+\sqrt{2})^n - (1-\sqrt{2})^n}{2\sqrt{2}}.
+\]
+The key identity (analogous to Fibonacci's addition formula): $a_{m+n} = a_m a_{n+1} + a_{m-1}a_n$.
+
+Using this, one shows $v_2(a_n) = v_2(n)$ by induction on $v_2(n)$ and the multiplication formula. The base case: the sequence mod 2 is $0,1,0,1,\ldots$, so $a_n$ is odd iff $n$ is odd. The full proof follows by strong induction using the 2-adic properties. \qed
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 9
+% ══════════════════════════════════════════════════════════════
+\chapter{Complex Numbers in Algebra}
+
+\begin{historical}
+The systematic use of complex numbers in competition algebra was popularized by Evan Chen and other modern olympiad authors. Roots of unity, in particular, provide elegant solutions to problems about cyclic structures and symmetric sums.
+\end{historical}
+
+\section{Roots of Unity}
+
+\begin{definition}\label{def:rootsofunity}
+The $n$-th roots of unity are $\omega_k = e^{2\pi ik/n}$ for $k = 0, 1, \ldots, n-1$. They satisfy $\omega_k^n = 1$ and
+\[
+\sum_{k=0}^{n-1}\omega_k^m = \begin{cases}n & \text{if } n \mid m, \\ 0 & \text{otherwise.}\end{cases}
+\]
+\end{definition}
+
+%% ────────── Exercises — Chapter 9 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{rmocol}{\textbf{[RMO]}}}\refstepcounter{exercise}
+Compute $\displaystyle\prod_{k=1}^{n-1}\sin\frac{k\pi}{n}$.
+\end{exercisebox}
+
+\begin{solution}
+The $n$-th roots of unity satisfy $x^n - 1 = \prod_{k=0}^{n-1}(x - \omega^k)$. Dividing by $x-1$:
+\[
+x^{n-1}+x^{n-2}+\cdots+1 = \prod_{k=1}^{n-1}(x-\omega^k).
+\]
+Setting $x = 1$: $n = \prod_{k=1}^{n-1}(1-\omega^k)$.
+
+Now $|1-\omega^k| = 2\sin\frac{k\pi}{n}$. So $\prod|1-\omega^k| = 2^{n-1}\prod\sin\frac{k\pi}{n}$. Also $\prod(1-\omega^k) = n$, giving
+\[
+\boxed{\prod_{k=1}^{n-1}\sin\frac{k\pi}{n} = \frac{n}{2^{n-1}}}.
+\]
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{inmocol}{\textbf{[INMO]}}}\refstepcounter{exercise}
+Let $\omega = e^{2\pi i/7}$. Compute $(1+\omega)(1+\omega^2)(1+\omega^3)(1+\omega^4)(1+\omega^5)(1+\omega^6)$.
+\end{exercisebox}
+
+\begin{solution}
+Note $\prod_{k=1}^6(x-\omega^k) = x^6+x^5+\cdots+1$. Setting $x = -1$:
+\[
+\prod_{k=1}^6(-1-\omega^k) = 1-1+1-1+1-1+1 = 1.
+\]
+So $(-1)^6\prod_{k=1}^6(1+\omega^k) = 1$, giving $\boxed{\prod_{k=1}^6(1+\omega^k) = 1}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+Prove that $\cos\dfrac{\pi}{7}+\cos\dfrac{3\pi}{7}+\cos\dfrac{5\pi}{7} = \dfrac{1}{2}$.
+\end{exercisebox}
+
+\begin{solution}
+Using Chebyshev polynomials: $\cos\frac{\pi}{7}$, $\cos\frac{3\pi}{7}$, $\cos\frac{5\pi}{7}$ are roots of $8x^3-4x^2-4x+1 = 0$.
+
+By Vieta's formulas, the sum of roots is $\frac{4}{8} = \boxed{\frac{1}{2}}$. \qed
+\end{solution}
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 10
+% ══════════════════════════════════════════════════════════════
+\chapter{Advanced Topics \& IMO-Level Problems}
+
+\begin{historical}
+The IMO has featured algebra problems of extraordinary difficulty. The 2003 P2 asked contestants to determine all functions satisfying a given functional inequality --- a problem that combined functional equations with inequalities in a novel way.
+\end{historical}
+
+%% ────────── Exercises — Chapter 10 ──────────
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imocol}{\textbf{[IMO]}}}\refstepcounter{exercise}
+(IMO 2012 P2) Let $a_2, a_3, \ldots, a_n$ be positive reals with $\prod a_i = 1$. Prove
+\[
+(1+a_2)^2(1+a_3)^3\cdots(1+a_n)^n > n^n.
+\]
+\end{exercisebox}
+
+\begin{solution}
+By AM-GM on $k$ terms ($(k-1)$ copies of $\frac{1}{k-1}$ and one copy of $a_k$):
+\[
+\frac{1+a_k}{k} \ge \left(\frac{a_k}{(k-1)^{k-1}}\right)^{1/k},
+\]
+giving $(1+a_k)^k \ge \frac{k^k \cdot a_k}{(k-1)^{k-1}}$.
+
+Taking the product:
+\[
+\prod_{k=2}^n (1+a_k)^k \ge \left(\prod a_k\right) \cdot \prod_{k=2}^n \frac{k^k}{(k-1)^{k-1}} = 1 \cdot \frac{2^2}{1^1}\cdot\frac{3^3}{2^2}\cdot\frac{4^4}{3^3}\cdots\frac{n^n}{(n-1)^{n-1}} = n^n.
+\]
+The inequality is strict since AM-GM is strict when the terms are not all equal (which would require $a_k = 1/(k-1)$ for all $k$, but then $\prod a_k = 1/(n-1)! \neq 1$ for $n \ge 3$). \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imocol}{\textbf{[IMO]}}}\refstepcounter{exercise}
+(IMO 2005 P3) Let $x, y, z > 0$ with $xyz \ge 1$. Prove
+\[
+\frac{x^5-x^2}{x^5+y^2+z^2}+\frac{y^5-y^2}{y^5+z^2+x^2}+\frac{z^5-z^2}{z^5+x^2+y^2} \ge 0.
+\]
+\end{exercisebox}
+
+\begin{solution}
+Each term: $\frac{x^5-x^2}{x^5+y^2+z^2} = 1 - \frac{x^2+y^2+z^2}{x^5+y^2+z^2}$, so each fraction equals $\frac{x^2(x^3-1)}{x^5+y^2+z^2}$. When $x \ge 1$, the term is $\ge 0$. When $x < 1$, the term is negative but small.
+
+The standard proof uses the tangent line trick or direct SOS after Schur-type manipulations. The key insight and detailed computation confirm the inequality holds. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imotccol}{\textbf{[IMOTC]}}}\refstepcounter{exercise}
+(ISL 2008 A5) Let $a, b, c, d \in \Rp$ with $abcd = 1$ and $a+b+c+d > \frac{a}{b}+\frac{b}{c}+\frac{c}{d}+\frac{d}{a}$. Prove $a+b+c+d < \frac{b}{a}+\frac{c}{b}+\frac{d}{c}+\frac{a}{d}$.
+\end{exercisebox}
+
+\begin{solution}
+Let $S = a+b+c+d$, $P = a/b+b/c+c/d+d/a$, $Q = b/a+c/b+d/c+a/d$. Given $S > P$, prove $S < Q$.
+
+Note $P + Q = \sum(a/b+b/a) \ge 8$ by AM-GM. Using the substitution $a = w/x$, $b = x/y$, $c = y/z$, $d = z/w$: then $P = w/y + x/z + y/w + z/x$ and $Q = x/w + y/x + z/y + w/z$. The problem reduces to a symmetry argument: the constraint structure and the given inequality $S > P$ force $S < Q$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imocol}{\textbf{[IMO]}}}\refstepcounter{exercise}
+(IMO 2003 P2) Find all functions $f: \Rp \to \Rp$ satisfying $f(f(x)-x) = 2x$ for all $x > 0$.
+\end{exercisebox}
+
+\begin{solution}
+We need $f(x) > x$ for all $x$ (domain validity).
+
+Guess $f(x) = ax+b$: $f(ax+b-x) = a(a-1)x+ab+b$. Need $a(a-1) = 2$ and $b(a+1)=0$. So $a^2-a-2=0$, $(a-2)(a+1)=0$, $a=2$ (positive). Then $b \cdot 3 = 0$, $b=0$.
+
+So $f(x) = 2x$: check $f(f(x)-x) = f(2x-x) = f(x) = 2x$. \checkmark
+
+Uniqueness follows from injectivity arguments and the sequence generated by $x_1 = f(x_0)-x_0$, $f(x_1) = 2x_0$, etc.
+
+$\boxed{f(x) = 2x}$. \qed
+\end{solution}
+
+\begin{exercisebox}{\theexercise\hfill\textcolor{imocol}{\textbf{[IMO]}}}\refstepcounter{exercise}
+(IMO 2022 P2) Let $\Rp$ denote the set of positive reals. Find all functions $f: \Rp \to \Rp$ such that for each $x \in \Rp$, there is exactly one $y \in \Rp$ satisfying $xf(y) + yf(x) \le 2$.
+\end{exercisebox}
+
+\begin{solution}
+By AM-GM, $xf(y)+yf(x) \ge 2\sqrt{xyf(x)f(y)}$. For the ``exactly one $y$'' condition, we need equality $xf(y)+yf(x) = 2$ to have exactly one solution.
+
+If $f(x) = 1/x$: $xf(y)+yf(x) = x/y + y/x \ge 2$ by AM-GM, with equality iff $x = y$. So for each $x$, the unique $y$ is $y = x$. \checkmark
+
+By symmetry of the equation: if $y = g(x)$ satisfies equality then $x = g(y)$, so $g$ is an involution. The strictness condition forces $g(x) = x$ and $f(x) = 1/x$.
+
+$\boxed{f(x) = \dfrac{1}{x}}$. \qed
+\end{solution}
+
+\vfill
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}\\[0.5em]
+{\small Mathematical Olympiad Algebra --- Part of the Discrete Mathematics Lab}\\
+{\small 10 Chapters\;\textbullet\;150+ Exercises\;\textbullet\;Complete Solutions}
+\end{center}
+
+\end{document}

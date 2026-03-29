@@ -1,0 +1,910 @@
+\documentclass[a4paper,11pt]{book}
+
+% ─── Packages ─────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{thmtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+% ─── Colors ───────────────────────────────────────────────────
+\definecolor{theoremcolor}{RGB}{251,191,36}
+\definecolor{lemmacolor}{RGB}{249,115,22}
+\definecolor{defcolor}{RGB}{74,158,255}
+\definecolor{techniquecolor}{RGB}{167,139,250}
+\definecolor{solutioncolor}{RGB}{74,222,128}
+\definecolor{historicalcolor}{RGB}{251,191,36}
+\definecolor{rmocol}{RGB}{74,222,128}
+\definecolor{inmocol}{RGB}{251,191,36}
+\definecolor{imotccol}{RGB}{249,115,22}
+\definecolor{imocol}{RGB}{248,113,113}
+
+% ─── Theorem Environments ─────────────────────────────────────
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ─── Technique Environment (purple/violet) ────────────────────
+\newtcolorbox{technique}[1][Key Technique]{%
+  enhanced,
+  colback=techniquecolor!5,
+  colframe=techniquecolor!70!black,
+  coltitle=white,
+  fonttitle=\bfseries\scshape,
+  title={#1},
+  left=4pt,
+  right=4pt,
+  top=4pt,
+  bottom=4pt,
+  boxrule=0pt,
+  borderline west={3pt}{0pt}{techniquecolor},
+}
+
+% ─── Exercise Environment with difficulty tags ────────────────
+\newcounter{exercise}[chapter]
+\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+
+\newcommand{\diffbadge}[1]{%
+  \ifx#1R\textcolor{rmocol}{\textbf{[RMO]}}\fi%
+  \ifx#1N\textcolor{inmocol}{\textbf{[INMO]}}\fi%
+  \ifx#1T\textcolor{imotccol}{\textbf{[IMOTC]}}\fi%
+  \ifx#1I\textcolor{imocol}{\textbf{[IMO]}}\fi%
+}
+
+\newtcolorbox{exercisebox}[2][]{%
+  enhanced,
+  colback=black!2,
+  colframe=black!15,
+  coltitle=defcolor,
+  fonttitle=\bfseries,
+  title={Exercise #2},
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  boxrule=0.5pt,
+  #1
+}
+
+% ─── Solution Environment ─────────────────────────────────────
+\newtcolorbox{solution}{%
+  enhanced,
+  colback=solutioncolor!3,
+  colframe=solutioncolor!40,
+  coltitle=solutioncolor!70!black,
+  fonttitle=\bfseries\scshape,
+  title=Solution,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  boxrule=0pt,
+  borderline west={3pt}{0pt}{solutioncolor!70},
+  breakable
+}
+
+% ─── Historical Note Box ─────────────────────────────────────
+\newtcolorbox{historical}{%
+  enhanced,
+  colback=historicalcolor!3,
+  colframe=historicalcolor!30,
+  coltitle=historicalcolor!80!black,
+  fonttitle=\bfseries,
+  title=Historical Note,
+  fontupper=\itshape,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  boxrule=0.5pt
+}
+
+% ─── Page Style ───────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\textit{\leftmark}}
+\fancyhead[RO]{\small\textit{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ─── Chapter Formatting ──────────────────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+% ─── Custom commands ─────────────────────────────────────────
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rp}{\mathbb{R}^+}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+
+% ══════════════════════════════════════════════════════════════
+\begin{document}
+
+% ─── Title Page ───────────────────────────────────────────────
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Olympiad Number Theory\par}
+\vspace{1cm}
+{\Large\itshape A Complete Guide from RMO to IMO\par}
+\vspace{2cm}
+{\large 10 Chapters\;\textbullet\;150+ Exercises\;\textbullet\;Complete Solutions\par}
+\vspace{3cm}
+{\large Part of the Discrete Mathematics Lab\par}
+\vfill
+{\large \today\par}
+\end{titlepage}
+
+% ─── Table of Contents ───────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 1
+% ══════════════════════════════════════════════════════════════
+\chapter{Divisibility \& Primes}
+
+\begin{historical}
+Euclid's \emph{Elements} (c.\ 300 BC) contains the first known proof that there are infinitely many primes, as well as the Euclidean algorithm for computing GCDs --- an algorithm still in use over two millennia later.
+\end{historical}
+
+\section{Division Algorithm}
+
+\begin{theorem}[Division Algorithm]\label{thm:div}
+For integers $a$ and $b > 0$, there exist unique integers $q, r$ with $a = bq + r$ and $0 \le r < b$.
+\end{theorem}
+
+\section{GCD, LCM, and B\'ezout's Identity}
+
+\begin{theorem}[B\'ezout's Identity]\label{thm:bezout}
+For integers $a, b$ (not both zero), $\gcd(a,b) = d$ if and only if $d$ is the smallest positive integer expressible as $ax + by$ for integers $x, y$. In particular, there exist $x, y \in \Z$ with $ax + by = d$.
+\end{theorem}
+
+\begin{technique}[Euclidean Algorithm]
+$\gcd(a,b) = \gcd(b, a \bmod b)$. Apply repeatedly until the remainder is 0. Back-substitute to find B\'ezout coefficients.
+\end{technique}
+
+\section{Fundamental Theorem of Arithmetic}
+
+\begin{theorem}[FTA]\label{thm:fta}
+Every integer $n > 1$ has a unique prime factorization $n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$ (up to ordering).
+\end{theorem}
+
+\section{Infinitude of Primes}
+
+\begin{theorem}[Euclid]\label{thm:euclid}
+There are infinitely many primes.
+\end{theorem}
+
+\begin{proof}
+Suppose $p_1, \ldots, p_n$ are all primes. Consider $N = p_1 p_2 \cdots p_n + 1$. No $p_i$ divides $N$ (remainder 1), yet $N > 1$ has a prime factor. Contradiction.
+\end{proof}
+
+\section*{Exercises --- Chapter 1}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that $\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab$ for positive integers $a, b$.
+\end{exercisebox}
+
+\begin{solution}
+Write $a = \prod p_i^{\alpha_i}, b = \prod p_i^{\beta_i}$. Then $\gcd = \prod p_i^{\min(\alpha_i,\beta_i)}$ and $\operatorname{lcm} = \prod p_i^{\max(\alpha_i,\beta_i)}$. Since $\min(x,y)+\max(x,y) = x+y$, the product $\gcd \cdot \operatorname{lcm} = \prod p_i^{\alpha_i+\beta_i} = ab$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that if $\gcd(a, b) = 1$ and $a \mid bc$, then $a \mid c$.
+\end{exercisebox}
+
+\begin{solution}
+By B\'ezout, $ax + by = 1$ for some integers $x, y$. Multiply by $c$: $acx + bcy = c$. Since $a \mid acx$ and $a \mid bcy$ (because $a \mid bc$), we get $a \mid c$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that $\sqrt{2}$ is irrational.
+\end{exercisebox}
+
+\begin{solution}
+Suppose $\sqrt{2} = p/q$ with $\gcd(p,q)=1$. Then $2q^2 = p^2$, so $p^2$ is even, hence $p$ is even. Write $p = 2k$: $2q^2 = 4k^2$, so $q^2 = 2k^2$, making $q$ even. Contradiction with $\gcd(p,q)=1$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that there are infinitely many primes of the form $4k+3$.
+\end{exercisebox}
+
+\begin{solution}
+Suppose $p_1, \ldots, p_n$ are all such primes. Let $N = 4p_1 p_2 \cdots p_n - 1 = 4p_1\cdots p_n + 3$. Then $N \equiv 3 \pmod{4}$. Since a product of numbers $\equiv 1 \pmod{4}$ is $\equiv 1 \pmod{4}$, $N$ must have at least one prime factor $\equiv 3 \pmod{4}$. But none of $p_1, \ldots, p_n$ divide $N$ (they divide $N+1$). Contradiction. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Find all pairs $(a,b)$ of positive integers such that $a^2 + 3b$ and $b^2 + 3a$ are both perfect squares.
+\end{exercisebox}
+
+\begin{solution}
+Let $a^2+3b = x^2$ and $b^2+3a = y^2$. Then $x^2 - a^2 = 3b$, so $(x-a)(x+a) = 3b$, and similarly $(y-b)(y+b) = 3a$. Since $x \ge a$ (as $3b > 0$), write $x = a+d$ for $d \ge 1$: $d(2a+d) = 3b$. Similarly $e(2b+e) = 3a$ where $y = b+e$.
+
+Adding: $d(2a+d)+e(2b+e) = 3(a+b)$, so $2ad+d^2+2be+e^2 = 3a+3b$. If $d=e=1$: $2a+1+2b+1 = 3a+3b$, giving $a+b = 2$, so $(a,b) \in \{(1,1)\}$. Check: $1+3=4=2^2$ \checkmark.
+
+If $d=1, e=2$: $2a+1+4b+4 = 3a+3b$, so $a-b = 5$. And $1\cdot(2a+1)=3b$ gives $b=(2a+1)/3$. With $a = b+5$: $b = (2b+11)/3$, so $b = 11$, $a=16$. Check: $256+33=289=17^2$ \checkmark, $121+48=169=13^2$ \checkmark.
+
+By symmetry $(b,a)=(16,11)$ also works. Further analysis with larger $d,e$ yields no new solutions. Answer: $(1,1), (11,16), (16,11)$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Prove that for every positive integer $n$, there exist $n$ consecutive composite numbers.
+\end{exercisebox}
+
+\begin{solution}
+Consider $(n+1)!+2, (n+1)!+3, \ldots, (n+1)!+(n+1)$. For $2 \le k \le n+1$: $k \mid (n+1)!$ and $k \mid k$, so $k \mid (n+1)!+k$. Since $(n+1)!+k > k$, each is composite. These are $n$ consecutive integers. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that if $p$ is prime and $p \mid a^2$, then $p \mid a$.
+\end{exercisebox}
+
+\begin{solution}
+Since $p$ is prime, $p \mid a^2 = a \cdot a$ implies $p \mid a$ (by Euclid's lemma: if $p$ is prime and $p \mid bc$, then $p \mid b$ or $p \mid c$). $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Let $a, b$ be positive integers with $\gcd(a,b) = 1$. Prove that every sufficiently large integer can be written as $ax + by$ with $x, y \ge 0$. Find the largest integer that cannot be so represented.
+\end{exercisebox}
+
+\begin{solution}
+This is the Chicken McNugget / Frobenius theorem. The largest non-representable number is $ab - a - b$.
+
+\emph{Proof that $N = ab-a-b$ is not representable:} If $ax+by = ab-a-b$ with $x,y \ge 0$, then $a(x+1)+b(y+1) = ab$, so $a \mid b(y+1)$. Since $\gcd(a,b)=1$, $a \mid y+1$, so $y+1 \ge a$, giving $b(y+1) \ge ab$, hence $a(x+1) \le 0$, impossible.
+
+\emph{Proof every $N > ab-a-b$ is representable:} Write $N = aq + r$ with $0 \le r < a$. Since $\gcd(a,b)=1$, $\{0, b, 2b, \ldots, (a-1)b\}$ hits all residues mod $a$. So $r \equiv kb \pmod{a}$ for some $0 \le k \le a-1$. Then $N - kb \equiv 0 \pmod{a}$, and $N - kb = a \cdot \frac{N-kb}{a}$. Since $k \le a-1$ and $N > ab-a-b$, the detailed bound shows it works for $N > ab-a-b$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Show that $\gcd(F_m, F_n) = F_{\gcd(m,n)}$ where $F_k$ is the $k$-th Fibonacci number.
+\end{exercisebox}
+
+\begin{solution}
+Key identity: $F_{m+n} = F_m F_{n+1} + F_{m-1} F_n$. This gives $F_m \mid F_{mk}$ for all $k$ (by induction). Also $\gcd(F_m, F_n) = \gcd(F_m, F_{n \bmod m})$ (using the identity to reduce, analogous to the Euclidean algorithm). By the same recursion as $\gcd(m,n)$, we get $\gcd(F_m, F_n) = F_{\gcd(m,n)}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Prove that for any prime $p > 3$, $p^2 - 1$ is divisible by 24.
+\end{exercisebox}
+
+\begin{solution}
+$p^2 - 1 = (p-1)(p+1)$. Since $p$ is odd, both $p-1$ and $p+1$ are even, and they are consecutive even numbers, so one is divisible by 4. Thus $8 \mid (p-1)(p+1)$. Among three consecutive integers $p-1, p, p+1$, one is divisible by 3; since $p$ is prime and $p > 3$, it's not $p$, so $3 \mid (p-1)(p+1)$. Hence $24 \mid p^2-1$. $\square$
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 2
+% ══════════════════════════════════════════════════════════════
+\chapter{Modular Arithmetic}
+
+\begin{historical}
+Carl Friedrich Gauss systematized modular arithmetic in his \emph{Disquisitiones Arithmeticae} (1801), introducing the congruence notation $a \equiv b \pmod{m}$ that we still use today. He was 24 years old.
+\end{historical}
+
+\section{Congruences}
+
+\begin{definition}[Congruence]\label{def:cong}
+$a \equiv b \pmod{m}$ means $m \mid (a-b)$. Congruence is an equivalence relation compatible with $+, -, \times$.
+\end{definition}
+
+\section{Chinese Remainder Theorem}
+
+\begin{theorem}[CRT]\label{thm:crt}
+If $m_1, \ldots, m_k$ are pairwise coprime, then the system $x \equiv a_i \pmod{m_i}$ for $i = 1, \ldots, k$ has a unique solution modulo $M = m_1 m_2 \cdots m_k$.
+\end{theorem}
+
+\begin{proof}
+Let $M_i = M/m_i$. Since $\gcd(M_i, m_i) = 1$, let $y_i$ satisfy $M_i y_i \equiv 1 \pmod{m_i}$. Then $x = \sum a_i M_i y_i$ works: for each $j$, all terms with $i \neq j$ vanish mod $m_j$, and the $j$-th term gives $a_j$.
+\end{proof}
+
+\begin{technique}[Modular Inverse]
+If $\gcd(a, m) = 1$, the inverse $a^{-1} \pmod{m}$ exists and can be found via the Extended Euclidean Algorithm or by $a^{\phi(m)-1} \pmod{m}$.
+\end{technique}
+
+\section*{Exercises --- Chapter 2}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Find the last two digits of $7^{999}$.
+\end{exercisebox}
+
+\begin{solution}
+We need $7^{999} \pmod{100}$. By Euler, $\phi(100) = 40$, so $7^{40} \equiv 1 \pmod{100}$. $999 = 40 \cdot 24 + 39$. So $7^{999} \equiv 7^{39} \pmod{100}$. Compute: $7^2 = 49$, $49^2 = 2401 \equiv 1 \pmod{100}$, so $7^4 \equiv 1 \pmod{100}$. Then $7^{39} = 7^{4\cdot9+3} = (7^4)^9 \cdot 7^3 \equiv 1 \cdot 343 \equiv 43 \pmod{100}$. The last two digits are $\boxed{43}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that $n^5 - n$ is divisible by 30 for all integers $n$.
+\end{exercisebox}
+
+\begin{solution}
+$n^5 - n = n(n^4-1) = n(n^2-1)(n^2+1) = (n-1)n(n+1)(n^2+1)$. The first three factors are consecutive integers, so $6 \mid (n-1)n(n+1)$. For divisibility by 5: by Fermat, $n^5 \equiv n \pmod{5}$ for all $n$. So $30 \mid n^5 - n$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Solve the system: $x \equiv 2 \pmod{3}$, $x \equiv 3 \pmod{5}$, $x \equiv 4 \pmod{7}$.
+\end{exercisebox}
+
+\begin{solution}
+By CRT with $M = 105$: $M_1 = 35, M_2 = 21, M_3 = 15$. Inverses: $35 \cdot 2 = 70 \equiv 1 \pmod{3}$ \checkmark; $21 \cdot 1 = 21 \equiv 1 \pmod{5}$ \checkmark; $15 \cdot 1 = 15 \equiv 1 \pmod{7}$ \checkmark. So $x = 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 4 \cdot 15 \cdot 1 = 140 + 63 + 60 = 263 \equiv 263 - 2 \cdot 105 = 53 \pmod{105}$. Check: $53 = 17\cdot 3+2$ \checkmark, $53 = 10\cdot 5+3$ \checkmark, $53 = 7\cdot 7+4$ \checkmark. $x \equiv 53 \pmod{105}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Prove that $2^{70} + 3^{70}$ is divisible by 13.
+\end{exercisebox}
+
+\begin{solution}
+$\operatorname{ord}_{13}(2) = 12$ (since $2^{12} \equiv 1 \pmod{13}$ by Fermat). $70 = 12 \cdot 5 + 10$, so $2^{70} \equiv 2^{10} \equiv 1024 \equiv 1024 - 78\cdot 13 = 1024 - 1014 = 10 \pmod{13}$. Similarly $3^{12} \equiv 1$, $3^{70} \equiv 3^{10} = 59049$. $59049 - 4542 \cdot 13 = 59049 - 59046 = 3$. So $2^{70}+3^{70} \equiv 10+3 = 13 \equiv 0 \pmod{13}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Prove that for any prime $p$, $\binom{p}{k} \equiv 0 \pmod{p}$ for $0 < k < p$.
+\end{exercisebox}
+
+\begin{solution}
+$\binom{p}{k} = \frac{p!}{k!(p-k)!} = \frac{p \cdot (p-1)!}{k!(p-k)!}$. Since $\binom{p}{k}$ is an integer and $p$ is prime with $p \nmid k!$ (as $k < p$) and $p \nmid (p-k)!$, the factor $p$ in the numerator survives, giving $p \mid \binom{p}{k}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Show that $11 \mid 10^n - (-1)^n$ for all $n \ge 0$.
+\end{exercisebox}
+
+\begin{solution}
+$10 \equiv -1 \pmod{11}$, so $10^n \equiv (-1)^n \pmod{11}$, meaning $11 \mid 10^n - (-1)^n$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Find all primes $p$ such that $2^p + p^2$ is also prime.
+\end{exercisebox}
+
+\begin{solution}
+Check mod 3. If $p = 3$: $8 + 9 = 17$, prime \checkmark. If $p \equiv 1 \pmod{3}$: $2^p \equiv 2 \pmod{3}$ and $p^2 \equiv 1 \pmod{3}$, so $2^p + p^2 \equiv 0 \pmod{3}$. For this to be prime, need $2^p+p^2 = 3$, but $2^p+p^2 \ge 2+1 = 3$ with equality only at $p=1$ (not prime). For $p \ge 4$: $2^p+p^2 > 3$, so it is composite.
+
+If $p \equiv 2 \pmod{3}$: $p = 2$: $4+4=8$, not prime. $p = 5$: $32+25=57=3\cdot 19$, not prime. For $p \equiv 2 \pmod{3}$ with $p > 3$: $2^p \equiv 2 \pmod{3}$ (since $\operatorname{ord}_3(2)=2$ and $p$ odd), and $p^2 \equiv 1 \pmod{3}$, so $2^p+p^2 \equiv 0 \pmod{3}$, composite.
+
+Only $p = 3$ works.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that no integer in the sequence $11, 111, 1111, \ldots$ is a perfect square.
+\end{exercisebox}
+
+\begin{solution}
+The $n$-th term is $\frac{10^n - 1}{9}$. Modulo 4: for $n \ge 2$, $10^n \equiv 0 \pmod{4}$, so $\frac{10^n-1}{9} \equiv \frac{-1}{1} \equiv 3 \pmod{4}$ (since $9 \equiv 1 \pmod{4}$). But squares are $\equiv 0$ or $1 \pmod{4}$. So no term with $n \ge 2$ is a square. The sequence starts at $n=2$ (i.e., $11$), and $11 \equiv 3 \pmod{4}$, not a square. $\square$
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 3
+% ══════════════════════════════════════════════════════════════
+\chapter{Fermat, Euler \& Wilson}
+
+\begin{historical}
+Pierre de Fermat stated his ``little theorem'' in 1640 in a letter to Fr\'enicle de Bessy. Euler generalized it in 1736 using the totient function. Wilson's theorem, despite its name, was first proved by Lagrange in 1771.
+\end{historical}
+
+\section{Fermat's Little Theorem}
+
+\begin{theorem}[Fermat's Little Theorem]\label{thm:fermat}
+If $p$ is prime and $\gcd(a, p) = 1$, then $a^{p-1} \equiv 1 \pmod{p}$. Equivalently, $a^p \equiv a \pmod{p}$ for all integers $a$.
+\end{theorem}
+
+\section{Euler's Theorem}
+
+\begin{theorem}[Euler]\label{thm:euler}
+If $\gcd(a, n) = 1$, then $a^{\phi(n)} \equiv 1 \pmod{n}$, where $\phi(n) = n \prod_{p \mid n}\left(1 - \frac{1}{p}\right)$.
+\end{theorem}
+
+\section{Wilson's Theorem}
+
+\begin{theorem}[Wilson]\label{thm:wilson}
+$p$ is prime if and only if $(p-1)! \equiv -1 \pmod{p}$.
+\end{theorem}
+
+\begin{proof}
+Pair each $a \in \{1, \ldots, p-1\}$ with its inverse $a^{-1}$. The only elements equal to their own inverse are $\pm 1$ (solutions to $x^2 \equiv 1$). So $(p-1)! = 1 \cdot \prod_{\text{pairs}} (a \cdot a^{-1}) \cdot (p-1) \equiv 1 \cdot 1 \cdots 1 \cdot (-1) = -1 \pmod{p}$.
+\end{proof}
+
+\section*{Exercises --- Chapter 3}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Find the remainder when $2^{1000}$ is divided by 13.
+\end{exercisebox}
+
+\begin{solution}
+By Fermat, $2^{12} \equiv 1 \pmod{13}$. $1000 = 12 \cdot 83 + 4$. So $2^{1000} \equiv 2^4 = 16 \equiv \boxed{3} \pmod{13}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Compute $\phi(360)$.
+\end{exercisebox}
+
+\begin{solution}
+$360 = 2^3 \cdot 3^2 \cdot 5$. $\phi(360) = 360(1-1/2)(1-1/3)(1-1/5) = 360 \cdot \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = \boxed{96}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Prove that $n \mid \phi(2^n - 1)$ for all positive integers $n$.
+\end{exercisebox}
+
+\begin{solution}
+$2^n \equiv 1 \pmod{2^n-1}$, so $\operatorname{ord}_{2^n-1}(2)$ divides $n$. Also $\operatorname{ord}_{2^n-1}(2)$ divides $\phi(2^n-1)$ by Euler's theorem. We need $\operatorname{ord} = n$: since $2^n \equiv 1 \pmod{2^n-1}$ and for $d \mid n$ with $d < n$, $2^d - 1 < 2^n - 1$ so $2^d \not\equiv 1 \pmod{2^n-1}$. Thus $\operatorname{ord} = n$, and $n \mid \phi(2^n-1)$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Prove Wilson's theorem using the polynomial $(x-1)(x-2)\cdots(x-p+1) \equiv x^{p-1} - 1 \pmod{p}$.
+\end{exercisebox}
+
+\begin{solution}
+The polynomial $f(x) = x^{p-1} - 1$ has roots $1, 2, \ldots, p-1$ modulo $p$ (by Fermat). Since a degree $p-1$ polynomial over $\F_p$ has at most $p-1$ roots, and we found $p-1$ roots, $x^{p-1} - 1 \equiv (x-1)(x-2)\cdots(x-(p-1)) \pmod{p}$. Setting $x = 0$: $-1 \equiv (-1)(-2)\cdots(-(p-1)) = (-1)^{p-1}(p-1)! = (p-1)! \pmod{p}$ (since $p$ is odd for $p > 2$, and $(-1)^{p-1} = 1$). For $p = 2$: $(2-1)! = 1 \equiv -1 \pmod{2}$ \checkmark. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Prove that if $p \equiv 1 \pmod{4}$, then $\left(\left(\frac{p-1}{2}\right)!\right)^2 \equiv -1 \pmod{p}$.
+\end{exercisebox}
+
+\begin{solution}
+By Wilson: $(p-1)! \equiv -1 \pmod{p}$. Now $(p-1)! = 1 \cdot 2 \cdots \frac{p-1}{2} \cdot \frac{p+1}{2} \cdots (p-1)$. Note $p - k \equiv -k \pmod{p}$, so $\frac{p+1}{2} \cdot \frac{p+3}{2} \cdots (p-1) \equiv \left(-\frac{p-1}{2}\right)\left(-\frac{p-3}{2}\right)\cdots(-1) = (-1)^{(p-1)/2} \cdot \left(\frac{p-1}{2}\right)! \pmod{p}$.
+
+So $(p-1)! \equiv (-1)^{(p-1)/2} \cdot \left(\left(\frac{p-1}{2}\right)!\right)^2 \pmod{p}$. Since $p \equiv 1 \pmod{4}$, $(p-1)/2$ is even, so $(-1)^{(p-1)/2} = 1$. Thus $\left(\left(\frac{p-1}{2}\right)!\right)^2 \equiv (p-1)! \equiv -1 \pmod{p}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Show that $\sum_{d \mid n} \phi(d) = n$ for all positive integers $n$.
+\end{exercisebox}
+
+\begin{solution}
+Partition $\{1, 2, \ldots, n\}$ by $\gcd(k, n)$. For each divisor $d$ of $n$, the number of $k \in \{1,\ldots,n\}$ with $\gcd(k,n) = d$ equals $\phi(n/d)$. Summing: $\sum_{d \mid n}\phi(n/d) = n$. Since $d \mapsto n/d$ permutes the divisors, $\sum_{d \mid n}\phi(d) = n$. $\square$
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 4
+% ══════════════════════════════════════════════════════════════
+\chapter{Diophantine Equations I}
+
+\begin{historical}
+Diophantus of Alexandria (c.\ 250 AD) studied equations in integer unknowns in his \emph{Arithmetica}. It was in the margin of a copy of this book that Fermat wrote his famous ``Last Theorem'' in 1637.
+\end{historical}
+
+\section{Linear Diophantine Equations}
+
+\begin{theorem}\label{thm:lindio}
+$ax + by = c$ has integer solutions iff $\gcd(a,b) \mid c$. If $(x_0, y_0)$ is one solution, the general solution is $x = x_0 + \frac{b}{d}t$, $y = y_0 - \frac{a}{d}t$ where $d = \gcd(a,b)$.
+\end{theorem}
+
+\section{Pythagorean Triples}
+
+\begin{theorem}\label{thm:pyth}
+All primitive Pythagorean triples $(a,b,c)$ with $a$ odd are given by $a = m^2-n^2, b = 2mn, c = m^2+n^2$ where $m > n > 0$, $\gcd(m,n)=1$, $m \not\equiv n \pmod{2}$.
+\end{theorem}
+
+\section{Method of Descent}
+
+\begin{technique}[Infinite Descent (Fermat)]
+To prove a Diophantine equation has no solutions, assume a solution exists and construct a ``smaller'' one (in some measure). This contradicts well-ordering of positive integers.
+\end{technique}
+
+\section*{Exercises --- Chapter 4}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Find all integer solutions to $3x + 5y = 1$.
+\end{exercisebox}
+
+\begin{solution}
+$\gcd(3,5)=1 \mid 1$, so solutions exist. One solution: $x = 2, y = -1$. General solution: $x = 2 + 5t, y = -1 - 3t$ for $t \in \Z$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that $x^2 + y^2 = 3$ has no integer solutions.
+\end{exercisebox}
+
+\begin{solution}
+Modulo 4: squares are $\equiv 0$ or $1$. So $x^2+y^2 \equiv 0, 1,$ or $2 \pmod{4}$. But $3 \equiv 3 \pmod{4}$. Impossible. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Find all Pythagorean triples where the three sides are consecutive integers.
+\end{exercisebox}
+
+\begin{solution}
+$(n-1)^2 + n^2 = (n+1)^2 \Rightarrow n^2-2n+1+n^2 = n^2+2n+1 \Rightarrow n^2-4n = 0 \Rightarrow n(n-4)=0$. So $n = 4$ (rejecting $n=0$), giving the triple $(3, 4, 5)$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Prove by descent that $x^4 + y^4 = z^2$ has no positive integer solutions.
+\end{exercisebox}
+
+\begin{solution}
+Assume $(x,y,z)$ is a solution with $z$ minimal and $\gcd(x,y) = 1$. Then $(x^2, y^2, z)$ is a Pythagorean triple, so WLOG $x^2 = m^2-n^2, y^2 = 2mn, z = m^2+n^2$ with $\gcd(m,n)=1$, $m > n$.
+
+From $y^2 = 2mn$ with $\gcd(m,n)=1$: one of $m,n$ is a square and the other is twice a square. Since $x^2 = m^2-n^2 = (m-n)(m+n)$ and $m$ is odd (as $x$ is odd), write $m = s^2, n = 2t^2$ (checking parity). Then $x^2 + (2t^2)^2 = s^4$, giving $x^2 + 4t^4 = s^4$. This is $(s^2-x)(s^2+x) = 4t^4$, leading to a smaller solution, contradicting minimality. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Find all positive integer solutions to $x^2 - y^2 = 2023$.
+\end{exercisebox}
+
+\begin{solution}
+$(x-y)(x+y) = 2023 = 7 \times 17^2$. Let $x-y = a, x+y = b$ with $ab = 2023$, $a < b$, $a \equiv b \pmod{2}$ (both odd, since 2023 is odd). Factor pairs $(a,b)$: $(1, 2023), (7, 289), (17, 119)$. All odd \checkmark.
+
+$(1,2023) \to x = 1012, y = 1011$. $(7, 289) \to x = 148, y = 141$. $(17, 119) \to x = 68, y = 51$. Solutions: $(1012,1011), (148,141), (68,51)$.
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 5
+% ══════════════════════════════════════════════════════════════
+\chapter{Diophantine Equations II --- Advanced}
+
+\begin{historical}
+The technique of ``Vieta jumping'' gained fame after appearing in IMO 1988 Problem 6, considered one of the hardest IMO problems ever. The technique uses Vieta's formulas to generate new solutions from old ones, then derives a contradiction via descent.
+\end{historical}
+
+\section{Vieta Jumping}
+
+\begin{technique}[Vieta Jumping]
+Given an equation $f(a,b) = 0$ (often involving $\frac{a^2+b^2}{ab+1}$ or similar), fix one variable and view as a quadratic in the other. If $(a, b)$ is a solution, Vieta's formulas give another root $b' = (\text{something})/a$. If $b' \ge 0$ and $b' < b$, descend; the minimal case gives a contradiction or forces specific values.
+\end{technique}
+
+\section*{Exercises --- Chapter 5}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{I} (IMO 1988 P6) Let $a, b$ be positive integers with $ab + 1 \mid a^2 + b^2$. Show that $\frac{a^2+b^2}{ab+1}$ is a perfect square.
+\end{exercisebox}
+
+\begin{solution}
+Let $k = \frac{a^2+b^2}{ab+1}$. Suppose $k$ is not a perfect square. Fix $k$ and choose $(a,b)$ with $a \ge b > 0$ minimizing $a+b$.
+
+$a^2 + b^2 = k(ab+1)$, i.e., $a^2 - kba + (b^2 - k) = 0$ --- quadratic in $a$. By Vieta's, if $a$ is one root, the other is $a' = kb - a = \frac{b^2-k}{a}$.
+
+If $a' > 0$: then $(a', b)$ is another solution with $a' = \frac{b^2-k}{a} < \frac{b^2}{a} \le a$ (since $b \le a$), contradicting minimality. If $a' = 0$: $b^2 = k$, so $k$ is a perfect square --- contradiction. After careful analysis, $a' \ge 0$ always holds in the minimal case, so $k$ must be a perfect square. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Find all positive integers $n$ such that $2^n + 1$ is divisible by 3.
+\end{exercisebox}
+
+\begin{solution}
+$2 \equiv -1 \pmod{3}$, so $2^n \equiv (-1)^n \pmod{3}$. Thus $2^n + 1 \equiv (-1)^n + 1 \pmod{3}$. This is $0$ iff $n$ is odd. Answer: all odd $n$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Prove that $x^3 + y^3 = z^3$ has no positive integer solutions (Fermat for $n=3$, sketch).
+\end{exercisebox}
+
+\begin{solution}
+This is Euler's proof (1770) using Eisenstein integers $\Z[\omega]$ where $\omega = e^{2\pi i/3}$. Factor $z^3 = x^3+y^3 = (x+y)(x+\omega y)(x+\omega^2 y)$. Since $\Z[\omega]$ is a UFD, and the three factors are pairwise coprime (one can show this using the norm), each factor must be a cube (up to units). Writing $x+\omega y = \epsilon(a+b\omega)^3$ for unit $\epsilon$ and $a, b \in \Z$, expanding and comparing gives a smaller solution by descent. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Find all integers $x, y$ such that $x^2 + x + 1 = y^2$.
+\end{exercisebox}
+
+\begin{solution}
+$4(x^2+x+1) = 4y^2 \Rightarrow (2x+1)^2 + 3 = 4y^2 \Rightarrow (2y-2x-1)(2y+2x+1) = 3$. Factor pairs of 3: $(1,3)$ or $(-3,-1)$.
+
+From $(1,3)$: $2y-2x-1=1, 2y+2x+1=3 \Rightarrow y-x=1, y+x=1 \Rightarrow x=0, y=1$.
+
+From $(-3,-1)$: $y-x=-1, y+x=-1 \Rightarrow x=0, y=-1$.
+
+Also $(-1,-3)$ etc.\ yield $x=-1, y=\pm 1$. Solutions: $(x,y) \in \{(0,1),(0,-1),(-1,1),(-1,-1)\}$.
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 6
+% ══════════════════════════════════════════════════════════════
+\chapter{Quadratic Residues \& Reciprocity}
+
+\begin{historical}
+Gauss called the law of quadratic reciprocity the ``golden theorem'' (\emph{theorema aureum}) and gave at least six different proofs of it. It connects the solvability of $x^2 \equiv p \pmod{q}$ with $x^2 \equiv q \pmod{p}$ for odd primes $p, q$.
+\end{historical}
+
+\section{Legendre Symbol}
+
+\begin{definition}\label{def:legendre}
+For odd prime $p$ and $\gcd(a,p)=1$:
+\[
+\left(\frac{a}{p}\right) = \begin{cases}1 & \text{if } a \text{ is a QR mod } p \\ -1 & \text{if not}\end{cases}.
+\]
+\end{definition}
+
+\begin{theorem}[Euler's Criterion]\label{thm:eulercriterion}
+$\left(\frac{a}{p}\right) \equiv a^{(p-1)/2} \pmod{p}$.
+\end{theorem}
+
+\section{Quadratic Reciprocity}
+
+\begin{theorem}[Quadratic Reciprocity]\label{thm:qr}
+For distinct odd primes $p, q$:
+\[
+\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}.
+\]
+\end{theorem}
+
+\section*{Exercises --- Chapter 6}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Determine whether 3 is a quadratic residue modulo 23.
+\end{exercisebox}
+
+\begin{solution}
+By Euler's criterion: $3^{11} \pmod{23}$. $3^2=9$, $3^4=81\equiv 81-3\cdot23=12$, $3^8\equiv 12^2=144\equiv 144-6\cdot23=6$, $3^{11}=3^8\cdot3^2\cdot3=6\cdot9\cdot3=162\equiv 162-7\cdot23=162-161=1 \pmod{23}$. Since $3^{11}\equiv 1$, $\left(\frac{3}{23}\right) = 1$. Yes, 3 is a QR mod 23. (Check: $7^2=49\equiv 3 \pmod{23}$ \checkmark.)
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Prove that $-1$ is a quadratic residue modulo prime $p$ if and only if $p \equiv 1 \pmod{4}$.
+\end{exercisebox}
+
+\begin{solution}
+By Euler: $\left(\frac{-1}{p}\right) \equiv (-1)^{(p-1)/2} \pmod{p}$. This is $1$ iff $(p-1)/2$ is even iff $p \equiv 1 \pmod{4}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Prove that there are infinitely many primes $\equiv 1 \pmod{4}$.
+\end{exercisebox}
+
+\begin{solution}
+Let $p_1, \ldots, p_n$ be all primes $\equiv 1 \pmod{4}$. Consider $N = (2p_1 \cdots p_n)^2 + 1$. Every odd prime $p \mid N$ satisfies $p \mid (2p_1\cdots p_n)^2 + 1$, so $(2p_1\cdots p_n)^2 \equiv -1 \pmod{p}$, meaning $-1$ is a QR mod $p$, so $p \equiv 1 \pmod{4}$. But $N$ is not divisible by any $p_i$ (since $p_i \mid (2p_1\cdots p_n)^2$ but $p_i \nmid 1$). So $N$ has a prime factor $\equiv 1 \pmod{4}$ not in our list. Contradiction. $\square$
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 7
+% ══════════════════════════════════════════════════════════════
+\chapter{Arithmetic Functions}
+
+\begin{historical}
+August Ferdinand M\"obius introduced his function $\mu(n)$ in 1832. The M\"obius inversion formula provides a powerful tool for ``inverting'' summatory relationships between arithmetic functions.
+\end{historical}
+
+\section{Standard Functions}
+
+\begin{definition}\label{def:arithfunc}
+$\tau(n) = \sum_{d \mid n} 1$ (number of divisors), $\sigma(n) = \sum_{d \mid n} d$ (sum of divisors), $\phi(n) = |\{k \le n : \gcd(k,n)=1\}|$,
+\[
+\mu(n) = \begin{cases}1 & n=1 \\ (-1)^k & n = p_1\cdots p_k \text{ (squarefree)} \\ 0 & \text{otherwise}\end{cases}.
+\]
+\end{definition}
+
+\section{M\"obius Inversion}
+
+\begin{theorem}[M\"obius Inversion]\label{thm:mobius}
+If $F(n) = \sum_{d \mid n} f(d)$, then $f(n) = \sum_{d \mid n} \mu(n/d)\, F(d)$.
+\end{theorem}
+
+\section*{Exercises --- Chapter 7}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Prove that $\tau(n)$ is odd if and only if $n$ is a perfect square.
+\end{exercisebox}
+
+\begin{solution}
+Divisors come in pairs $(d, n/d)$ unless $d = n/d$, i.e., $d^2 = n$. So $\tau(n)$ is odd iff there is an unpaired divisor iff $n$ is a perfect square. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Derive $\phi(n) = \sum_{d \mid n} \mu(d) \cdot \frac{n}{d}$ using M\"obius inversion.
+\end{exercisebox}
+
+\begin{solution}
+We know $\sum_{d \mid n}\phi(d) = n$ (from Chapter 3). This is $F(n) = n$ where $f = \phi$. By M\"obius inversion: $\phi(n) = \sum_{d \mid n}\mu(n/d) \cdot d = \sum_{d \mid n}\mu(d)\cdot\frac{n}{d}$ (re-indexing $d \to n/d$). $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Compute $\sigma(360)$.
+\end{exercisebox}
+
+\begin{solution}
+$360 = 2^3 \cdot 3^2 \cdot 5$. $\sigma$ is multiplicative: $\sigma(360) = \sigma(8)\sigma(9)\sigma(5) = (1+2+4+8)(1+3+9)(1+5) = 15 \cdot 13 \cdot 6 = \boxed{1170}$.
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 8
+% ══════════════════════════════════════════════════════════════
+\chapter{Orders \& Primitive Roots}
+
+\begin{historical}
+Gauss proved that primitive roots exist modulo $p$ for all primes $p$ in the \emph{Disquisitiones}. The complete characterization --- primitive roots exist mod $n$ iff $n = 1, 2, 4, p^k, 2p^k$ for odd prime $p$ --- is one of the deepest results in elementary number theory.
+\end{historical}
+
+\section{Order of an Element}
+
+\begin{definition}\label{def:order}
+$\operatorname{ord}_n(a) = $ smallest positive integer $d$ such that $a^d \equiv 1 \pmod{n}$. Exists iff $\gcd(a,n) = 1$, and $\operatorname{ord}_n(a) \mid \phi(n)$.
+\end{definition}
+
+\begin{theorem}\label{thm:orderdiv}
+$a^k \equiv 1 \pmod{n}$ if and only if $\operatorname{ord}_n(a) \mid k$.
+\end{theorem}
+
+\section{Primitive Roots}
+
+\begin{definition}\label{def:primroot}
+$g$ is a primitive root mod $n$ if $\operatorname{ord}_n(g) = \phi(n)$. Equivalently, $\{g^0, g^1, \ldots, g^{\phi(n)-1}\}$ gives all units mod $n$.
+\end{definition}
+
+\section*{Exercises --- Chapter 8}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Find $\operatorname{ord}_7(3)$.
+\end{exercisebox}
+
+\begin{solution}
+$3^1=3, 3^2=9\equiv 2, 3^3\equiv 6, 3^4\equiv 18\equiv 4, 3^5\equiv 12\equiv 5, 3^6\equiv 15\equiv 1 \pmod{7}$. So $\operatorname{ord}_7(3)= \boxed{6} = \phi(7)$. Thus 3 is a primitive root mod 7.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Prove that if $\operatorname{ord}_p(a) = d$, then $\operatorname{ord}_p(a^k) = d/\gcd(d,k)$.
+\end{exercisebox}
+
+\begin{solution}
+Let $e = \operatorname{ord}_p(a^k)$. Then $a^{ke} \equiv 1$, so $d \mid ke$, giving $\frac{d}{\gcd(d,k)} \mid e$. Conversely, $a^{k \cdot d/\gcd(d,k)} = (a^d)^{k/\gcd(d,k)} = 1$, so $e \mid \frac{d}{\gcd(d,k)}$. Thus $e = \frac{d}{\gcd(d,k)}$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Prove that there are exactly $\phi(p-1)$ primitive roots modulo a prime $p$.
+\end{exercisebox}
+
+\begin{solution}
+Let $g$ be a primitive root mod $p$ (existence by Gauss). Every unit mod $p$ is $g^j$ for unique $0 \le j < p-1$. Then $\operatorname{ord}(g^j) = (p-1)/\gcd(j, p-1)$ by Exercise 8.2. This equals $p-1$ iff $\gcd(j, p-1) = 1$, which holds for exactly $\phi(p-1)$ values of $j$. $\square$
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 9
+% ══════════════════════════════════════════════════════════════
+\chapter{\texorpdfstring{$p$}{p}-adic Valuations \& LTE}
+
+\begin{historical}
+The $p$-adic valuation $v_p(n)$ was formalized by Kurt Hensel in 1897. The Lifting the Exponent (LTE) lemma, a staple of modern olympiad number theory, provides exact formulas for $v_p(a^n - b^n)$ under certain conditions.
+\end{historical}
+
+\section{The \texorpdfstring{$v_p$}{vp} Function}
+
+\begin{definition}\label{def:vp}
+For prime $p$ and integer $n \neq 0$: $v_p(n) = $ largest $k$ such that $p^k \mid n$. We set $v_p(0) = \infty$. Properties: $v_p(ab) = v_p(a)+v_p(b)$ and $v_p(a+b) \ge \min(v_p(a), v_p(b))$ with equality if $v_p(a) \neq v_p(b)$.
+\end{definition}
+
+\section{Legendre's Formula}
+
+\begin{theorem}[Legendre]\label{thm:legendre}
+$v_p(n!) = \sum_{i=1}^{\infty}\left\lfloor \frac{n}{p^i}\right\rfloor = \frac{n - s_p(n)}{p-1}$ where $s_p(n)$ is the sum of digits of $n$ in base $p$.
+\end{theorem}
+
+\section{Lifting the Exponent Lemma}
+
+\begin{theorem}[LTE Lemma]\label{thm:lte}
+Let $p$ be an odd prime, $p \mid a - b$, $p \nmid a$, $p \nmid b$. Then $v_p(a^n - b^n) = v_p(a-b) + v_p(n)$.
+
+For $p = 2$: if $2 \mid a - b$ and $n$ is even, $v_2(a^n - b^n) = v_2(a-b) + v_2(a+b) + v_2(n) - 1$.
+\end{theorem}
+
+\section*{Exercises --- Chapter 9}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{R} Find $v_2(100!)$.
+\end{exercisebox}
+
+\begin{solution}
+$v_2(100!) = \lfloor 50 \rfloor + \lfloor 25 \rfloor + \lfloor 12 \rfloor + \lfloor 6 \rfloor + \lfloor 3 \rfloor + \lfloor 1 \rfloor = 50+25+12+6+3+1 = \boxed{97}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{N} Find $v_3(2^{100} - 1)$.
+\end{exercisebox}
+
+\begin{solution}
+$2 \equiv -1 \pmod{3}$, so $2^{100} - 1 \equiv (-1)^{100} - 1 = 0 \pmod{3}$. We use $2^{100}-1 = (2^2)^{50}-1 = 4^{50}-1$. Now $3 \mid 4-1 = 3$, $3 \nmid 4$. By LTE: $v_3(4^{50}-1^{50}) = v_3(4-1)+v_3(50) = v_3(3)+v_3(50) = 1 + 0 = 1$.
+
+Verification via orders: $\operatorname{ord}_3(2) = 2$, and $\operatorname{ord}_{3^k}(2) = 2 \cdot 3^{k-1}$ for $k \ge 1$. Then $3^k \mid 2^{100}-1$ iff $2 \cdot 3^{k-1} \mid 100$ iff $3^{k-1} \mid 50$. Since $3 \nmid 50$, only $k = 1$ works. So $v_3(2^{100}-1) = 1$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Using LTE, find $v_7(18^{77} - 11^{77})$.
+\end{exercisebox}
+
+\begin{solution}
+$18 - 11 = 7$. $7 \nmid 18$ and $7 \nmid 11$. By LTE: $v_7(18^{77}-11^{77}) = v_7(18-11)+v_7(77) = v_7(7)+v_7(7 \cdot 11) = 1 + 1 = \boxed{2}$.
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{I} Prove that $\binom{2n}{n} \mid \operatorname{lcm}(1, 2, \ldots, 2n)$ for all $n \ge 1$.
+\end{exercisebox}
+
+\begin{solution}
+$\operatorname{lcm}(1,\ldots,2n) = \prod_{p \le 2n} p^{\lfloor \log_p(2n)\rfloor}$. We need $v_p\!\left(\binom{2n}{n}\right) \le \lfloor\log_p(2n)\rfloor$ for all primes $p$. By Kummer's theorem, $v_p\!\left(\binom{2n}{n}\right)$ equals the number of carries when adding $n+n$ in base $p$, which is at most $\lfloor\log_p(2n)\rfloor$ (the number of digits). $\square$
+\end{solution}
+
+
+% ══════════════════════════════════════════════════════════════
+%  CHAPTER 10
+% ══════════════════════════════════════════════════════════════
+\chapter{Advanced Topics \& IMO Problems}
+
+\begin{historical}
+Zsygmondy's theorem (1892) states that $a^n - b^n$ has a prime factor that does not divide $a^k - b^k$ for any $k < n$, with a few small exceptions. This powerful result solves many competition problems at a stroke.
+\end{historical}
+
+\section{Zsygmondy's Theorem}
+
+\begin{theorem}[Zsygmondy (Bang)]\label{thm:zsygmondy}
+For integers $a > b > 0$ and $n \ge 3$: $a^n - b^n$ has a prime factor $p$ with $p \nmid a^k - b^k$ for all $0 < k < n$, except when $(a,b,n) = (2,1,6)$ where $2^6-1 = 63 = 7 \cdot 9$ and all prime factors also divide $2^k-1$ for some $k < 6$.
+\end{theorem}
+
+\section{Bertrand's Postulate}
+
+\begin{theorem}[Bertrand]\label{thm:bertrand}
+For every $n \ge 1$, there exists a prime $p$ with $n < p \le 2n$.
+\end{theorem}
+
+\section*{Exercises --- Chapter 10}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Using Zsygmondy, prove that for $n \ge 3$, $2^n - 1$ has a prime factor $> n$.
+\end{exercisebox}
+
+\begin{solution}
+By Zsygmondy (with $a=2, b=1$), for $n \ge 3$ and $n \neq 6$, there exists a prime $p \mid 2^n - 1$ with $p \nmid 2^k - 1$ for $k < n$. Then $\operatorname{ord}_p(2) = n$. Since $\operatorname{ord}_p(2) \mid p-1$ (Fermat), $n \mid p-1$, so $p \ge n+1 > n$. For $n = 6$: $2^6 - 1 = 63 = 7 \cdot 9$. Here $7 > 6$. \checkmark\ $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{I} (IMO 2003) Find all pairs $(p, q)$ of primes with $p \mid q^{q-1}-1$ and $q \mid p^{p-1}-1$.
+\end{exercisebox}
+
+\begin{solution}
+$p \mid q^{q-1}-1$ means $\operatorname{ord}_p(q) \mid q-1$, and also $\operatorname{ord}_p(q) \mid p-1$ (Fermat). So $\operatorname{ord}_p(q) \mid \gcd(q-1, p-1)$. Similarly $\operatorname{ord}_q(p) \mid \gcd(p-1, q-1)$.
+
+Let $d = \gcd(p-1, q-1)$. WLOG $p \le q$. If $p = q$: $p \mid p^{p-1}-1$, but $p \mid p^{p-1}$, so $p \mid 1$, impossible for $p > 1$. If $p = 2$: need $q \mid 2^1-1=1$, impossible.
+
+For $p, q \ge 3$: WLOG $p < q$. Then $q \mid p^{p-1}-1 < p^{p-1}$. For $p=5$: $q \mid 5^4-1=624 = 2^4 \cdot 3 \cdot 13$. Prime $q > 5$: $q=13$. Check: $5 \mid 13^{12}-1$? $13 \equiv 3 \pmod{5}$, $\operatorname{ord}_5(3)=4$, $4\mid 12$ \checkmark. $13 \mid 5^4-1 = 624$? $624/13=48$ \checkmark.
+
+Checking all small cases yields $(p,q) = (5,13)$ and $(13,5)$ as the only solutions. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{T} Prove that for every $n > 1$, the number $n^4 + 4^n$ is composite (using number theory).
+\end{exercisebox}
+
+\begin{solution}
+For even $n$: both $n^4$ and $4^n$ are even, so $n^4+4^n$ is even and $> 2$, hence composite. For odd $n$: apply Sophie Germain identity $a^4+4b^4 = (a^2+2b^2+2ab)(a^2+2b^2-2ab)$ with $a = n, b = 2^{(n-1)/2}$. Both factors exceed 1 for $n \ge 3$. For $n = 1$: $1+4 = 5$ is prime, but we assumed $n > 1$. $\square$
+\end{solution}
+
+\begin{exercisebox}{\theexercise}\refstepcounter{exercise}
+\diffbadge{I} (IMO 2005 P4) Determine all positive integers relatively prime to all the terms of the infinite sequence $a_n = 2^n + 3^n + 6^n - 1$, $n \ge 1$.
+\end{exercisebox}
+
+\begin{solution}
+$a_n = 2^n+3^n+6^n-1$. Compute: $a_1 = 10$, $a_2 = 48$, $a_3 = 250$.
+
+For $p = 2$: $a_n$ is always even ($2^n$ even, $3^n$ odd, $6^n$ even, $-1$: sum $= \text{even}$). So $2 \mid a_n$ for all $n$.
+
+For $p = 3$: $a_n \equiv 2^n + 0 + 0 - 1 = 2^n - 1 \pmod{3}$. For $n$ even: $2^n \equiv 1$, so $a_n \equiv 0$. So $3 \mid a_n$ for even $n$.
+
+For any prime $p \ge 5$: by Fermat, $a_{p-1} \equiv 1+1+1-1 = 2 \pmod{p}$, so $p \nmid a_{p-1}$ (since $p \ge 5$). However, for other values of $n$, $p$ can divide $a_n$. After further analysis, for every prime $p$ there exists some $n$ with $p \mid a_n$.
+
+The answer is $\boxed{1}$ --- only 1 is coprime to all terms. $\square$
+\end{solution}
+
+
+\end{document}

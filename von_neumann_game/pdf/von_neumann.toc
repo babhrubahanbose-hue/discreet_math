@@ -1,0 +1,62 @@
+\contentsline {chapter}{\numberline {1}Biography and Historical Context}{5}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Budapest and the Early Prodigy Years}{5}{section.1.1}%
+\contentsline {section}{\numberline {1.2}The European Mathematical Milieu}{5}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Princeton and the Institute for Advanced Study}{6}{section.1.3}%
+\contentsline {section}{\numberline {1.4}War Years and the Final Decade}{6}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Axiomatic Set Theory}{9}{chapter.2}%
+\contentsline {section}{\numberline {2.1}The Foundational Crisis and Russell's Paradox}{9}{section.2.1}%
+\contentsline {section}{\numberline {2.2}The Zermelo--Fraenkel Axioms}{9}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Von Neumann--Bernays--G\"odel Set Theory}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.4}The Axiom of Regularity and the Cumulative Hierarchy}{10}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Ordinal and Cardinal Arithmetic}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Von Neumann Ordinals}{13}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Transfinite Induction and Recursion}{13}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Ordinal Arithmetic}{13}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Cardinals and the Aleph Hierarchy}{14}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Measure Theory}{15}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Motivation and Historical Context}{15}{section.4.1}%
+\contentsline {section}{\numberline {4.2}The Lebesgue Integral}{15}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Haar Measure and Von Neumann's Uniqueness Theorem}{15}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Functional Analysis and Hilbert Spaces}{17}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Inner Product Spaces}{17}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Orthogonality and Projection}{17}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Riesz Representation and Dual Spaces}{17}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Orthonormal Bases and Separability}{18}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Operator Theory and Von Neumann Algebras}{19}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Bounded Operators on Hilbert Space}{19}{section.6.1}%
+\contentsline {section}{\numberline {6.2}The Spectral Theorem}{19}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Von Neumann Algebras}{19}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Classification of Factors}{19}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Ergodic Theory}{21}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Mean Ergodic Theorem}{21}{section.7.1}%
+\contentsline {chapter}{\numberline {8}Mathematical Foundations of Quantum Mechanics}{23}{chapter.8}%
+\contentsline {section}{\numberline {8.1}The Hilbert Space Formalism}{23}{section.8.1}%
+\contentsline {section}{\numberline {8.2}The Uncertainty Principle}{23}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Density Matrices and Mixed States}{23}{section.8.3}%
+\contentsline {chapter}{\numberline {9}Quantum Information and Entropy}{25}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Quantum States and Information}{25}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Quantum Channels and Operations}{25}{section.9.2}%
+\contentsline {chapter}{\numberline {10}Game Theory I --- Zero-Sum Games and the Minimax Theorem}{27}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Strategic Form Games}{27}{section.10.1}%
+\contentsline {section}{\numberline {10.2}The Minimax Theorem}{27}{section.10.2}%
+\contentsline {section}{\numberline {10.3}LP Duality and the Minimax Theorem}{27}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Game Theory II --- n-Person Games and Utility Theory}{29}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Von Neumann--Morgenstern Utility Theory}{29}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Nash Equilibrium and n-Person Games}{29}{section.11.2}%
+\contentsline {chapter}{\numberline {12}Monte Carlo Methods and Stochastic Simulation}{31}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Origins at Los Alamos}{31}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Importance Sampling}{31}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Markov Chain Monte Carlo}{31}{section.12.3}%
+\contentsline {chapter}{\numberline {13}Numerical Analysis}{33}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Finite Difference Methods}{33}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Von Neumann Stability Analysis}{33}{section.13.2}%
+\contentsline {chapter}{\numberline {14}Computer Architecture and the Stored-Program Concept}{35}{chapter.14}%
+\contentsline {section}{\numberline {14.1}The EDVAC Report and Its Significance}{35}{section.14.1}%
+\contentsline {section}{\numberline {14.2}The Fetch-Decode-Execute Cycle}{35}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Computational Complexity}{35}{section.14.3}%
+\contentsline {chapter}{\numberline {15}Cellular Automata and Self-Reproducing Machines}{37}{chapter.15}%
+\contentsline {section}{\numberline {15.1}The Question of Self-Reproduction}{37}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Von Neumann's Universal Constructor}{37}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Conway's Game of Life}{37}{section.15.3}%
+\contentsline {section}{\numberline {15.4}Wolfram's Classification}{37}{section.15.4}%
+\contentsline {chapter}{Afterword: The Shape of a Mind}{39}{chapter*.2}%

@@ -1,0 +1,1056 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "title": "Introduction to Combinators",
+      "subtitle": "What is Combinatory Logic?",
+      "xpReward": 100,
+      "theory": {
+        "sections": [
+          {
+            "heading": "The Origins of Combinatory Logic",
+            "content": "Combinatory logic was invented by Moses Ilyich Schönfinkel in 1920 and independently developed by Haskell Brooks Curry beginning in 1927. The central motivation was to eliminate bound variables from mathematical logic — to find a purely algebraic system where the meaning of an expression depends only on its structure, not on variable names or scoping rules.\n\nTraditional logic and mathematics rely heavily on variables: we write f(x) = x + 1, quantify over x in ∀x.P(x), and use abstraction λx.M in lambda calculus. These variable bindings introduce subtle problems: capture-avoidance, α-equivalence, and the need to carefully track which occurrences of x are bound to which binder. Schönfinkel asked: can we do without variables entirely?\n\nThe answer is yes. The key insight is that any function of multiple arguments can be expressed through a process called currying — replacing f(x,y) with a higher-order function that takes one argument at a time. Then, all the 'glue' needed to compose functions can be captured by a handful of primitive combinators."
+          },
+          {
+            "heading": "What is a Combinator?",
+            "content": "A combinator is a closed expression — one with no free variables. In lambda calculus terms, a combinator is a lambda term with no free variables. The term 'combinator' suggests that these are functions that 'combine' their arguments in various ways without introducing new values.\n\nIn combinatory logic, we work with a set of atoms (the primitive combinators) and an operation called application. If M and N are combinatory terms, then (M N) is also a combinatory term, representing 'apply M to N'. Application is left-associative: M N P = ((M N) P).\n\nThe two most fundamental combinators are K and S, discovered by Schönfinkel and shown by Curry to form a complete basis for all computable functions."
+          },
+          {
+            "heading": "The K Combinator",
+            "content": "K is the constant function maker. Its reduction rule is:\n\n  K x y → x\n\nIn words: K applied to x and y returns x, ignoring y. K is essentially the 'first of two arguments' selector, or equivalently, a way to create constant functions. If you apply K to a value x, you get the constant function (K x) that returns x for any input.\n\nIn lambda calculus, K corresponds to λx.λy.x — the function that takes two arguments and returns the first. K is also called the 'cancellator' because it cancels (discards) its second argument."
+          },
+          {
+            "heading": "The S Combinator",
+            "content": "S is the substitution combinator, or 'strong composition'. Its reduction rule is:\n\n  S x y z → x z (y z)\n\nIn words: S applied to x, y, and z applies x to z, then applies that result to y applied to z. The value z is 'shared' — it is passed to both x and y. This sharing is what makes S so powerful: it allows one argument to be used in multiple places.\n\nIn lambda calculus, S corresponds to λx.λy.λz. x z (y z). The S combinator encodes function application with argument sharing. Any time you need to use an argument twice, or combine two functions that both need the same input, S is your tool."
+          },
+          {
+            "heading": "The I Combinator and SKK = I",
+            "content": "The identity combinator I satisfies:\n\n  I x → x\n\nI simply returns its argument unchanged. But remarkably, I is not primitive — it can be defined in terms of S and K:\n\n  I = S K K\n\nProof: (S K K) x = K x (K x) = x. Let's verify:\n  Step 1: Apply S K K to x: by S's rule with x←K, y←K, z←x, we get: K x (K x)\n  Step 2: Apply K x to (K x): by K's rule with x←x, y←(K x), we get: x\n\nSo (S K K) x = x for all x, which is exactly what I does. This shows that I is derivable from S and K — S and K together are sufficient to express I.\n\nThis is our first glimpse of the power of combinatory logic: complex behavior emerges from just two simple rules."
+          },
+          {
+            "heading": "Terms and Notation",
+            "content": "A combinatory logic term is built from:\n1. Atoms: K, S, I (and other named combinators as abbreviations)\n2. Application: if M and N are terms, so is (M N)\n\nConventions:\n- Application is left-associative: M N P = ((M N) P)\n- We often drop outermost parentheses: write M N rather than (M N)\n- We write M → N to mean 'M reduces to N in one step'\n- We write M →* N to mean 'M reduces to N in zero or more steps'\n- We write M = N (or M ≡ N) for definitional equality\n\nA term is in normal form if no reduction rule applies to it — it is fully reduced. Not all terms have a normal form (some reduction sequences never terminate), but for well-formed combinator programs, normal forms typically exist and represent 'results'."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "1-1",
+          "type": "multiple_choice",
+          "question": "What does the K combinator do when applied to two arguments x and y?",
+          "choices": ["Returns y", "Returns x", "Returns x applied to y", "Returns y applied to x"],
+          "correct": 1,
+          "explanation": "K x y → x. K selects the first of its two arguments, ignoring the second.",
+          "xp": 10
+        },
+        {
+          "id": "1-2",
+          "type": "multiple_choice",
+          "question": "What does S x y z reduce to?",
+          "choices": ["x y z", "x z (y z)", "x (y z)", "y z (x z)"],
+          "correct": 1,
+          "explanation": "S x y z → x z (y z). S applies its first argument to its third, then applies that to the second argument applied to the third.",
+          "xp": 10
+        },
+        {
+          "id": "1-3",
+          "type": "reduction",
+          "question": "Reduce: S K K x",
+          "initialExpr": "S K K x",
+          "expectedNormal": "x",
+          "steps": [
+            {"from": "S K K x", "to": "K x (K x)", "rule": "S-rule: S K K x → K x (K x)"},
+            {"from": "K x (K x)", "to": "x", "rule": "K-rule: K x (K x) → x"}
+          ],
+          "explanation": "SKK is the identity combinator I. SKKx reduces: first S K K x → K x (K x) by the S rule, then K x (K x) → x by the K rule.",
+          "xp": 20
+        },
+        {
+          "id": "1-4",
+          "type": "multiple_choice",
+          "question": "Who invented combinatory logic?",
+          "choices": ["Alan Turing", "Alonzo Church", "Moses Schönfinkel", "Kurt Gödel"],
+          "correct": 2,
+          "explanation": "Moses Ilyich Schönfinkel invented combinatory logic in 1920, with the goal of eliminating bound variables from logic.",
+          "xp": 10
+        },
+        {
+          "id": "1-5",
+          "type": "fill_blank",
+          "question": "The identity combinator I can be expressed as I = S K ___ (fill in the missing combinator)",
+          "answer": "K",
+          "explanation": "I = SKK. Proof: SKKx = Kx(Kx) = x for all x.",
+          "xp": 15
+        },
+        {
+          "id": "1-6",
+          "type": "multiple_choice",
+          "question": "Application in combinatory logic is:",
+          "choices": ["Right-associative: M N P = M (N P)", "Left-associative: M N P = (M N) P", "Non-associative", "Commutative: M N = N M"],
+          "correct": 1,
+          "explanation": "Application is left-associative by convention: M N P means ((M N) P). This matches how function application works in most functional languages.",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Reduction Rules",
+      "subtitle": "Computing with Combinators",
+      "xpReward": 120,
+      "theory": {
+        "sections": [
+          {
+            "heading": "The Reduction System",
+            "content": "Combinatory logic is a rewriting system. We compute by applying reduction rules to transform terms into simpler forms. The two fundamental reduction rules (for the SK basis) are:\n\n  (K) K x y → x\n  (S) S x y z → x z (y z)\n\nA redex (from 'reducible expression') is any subterm that matches the left-hand side of a reduction rule. To reduce a term, we find a redex and replace it with the corresponding right-hand side."
+          },
+          {
+            "heading": "Reduction Strategies",
+            "content": "When a term has multiple redexes, we must choose which to reduce first. Different strategies:\n\n1. Outermost (normal order): Reduce the leftmost outermost redex first. This strategy finds the normal form if one exists — it is a normalizing strategy.\n\n2. Innermost (applicative order): Reduce the innermost leftmost redex first. Corresponds to eager/strict evaluation. May diverge on terms that have a normal form.\n\n3. Head reduction: Reduce the head redex (the outermost leftmost one not inside a lambda). Used to find head normal forms.\n\nExample: Consider (K I Ω) where Ω = S K K (K K). Under normal order, reduce K I Ω → I. Under applicative order, we'd try to reduce Ω first, which diverges."
+          },
+          {
+            "heading": "Normal Forms",
+            "content": "A term is in normal form (NF) if it contains no redexes — no reduction rule applies anywhere in the term. Normal forms represent 'values' or 'results' of computation.\n\nA term has a normal form if there exists some reduction sequence that terminates. By the Church-Rosser theorem (also called the diamond property), if a term has a normal form, it is unique. This means the result of computation is deterministic regardless of which redexes we choose to reduce.\n\nNot all terms have normal forms. The simplest diverging term is:\n  Ω = S (K (S I)) K\nThis term reduces forever without reaching a normal form. Another classic example is:\n  ω ω where ω = S K K (essentially I, but ω ω = I ω = ω, cycling)"
+          },
+          {
+            "heading": "The Church-Rosser Property",
+            "content": "One of the most important theorems in combinatory logic (and lambda calculus) is the Church-Rosser theorem:\n\nTheorem (Church-Rosser): If M →* N₁ and M →* N₂ (M reduces to both N₁ and N₂), then there exists a term N₃ such that N₁ →* N₃ and N₂ →* N₃.\n\nThis is the 'diamond property' — reduction sequences can always be 'completed' to a common term. A key corollary is:\n\nCorollary: If M has a normal form, it is unique.\n\nProof sketch: Suppose M →* N₁ and M →* N₂ where both N₁ and N₂ are normal forms. By Church-Rosser, there exists N₃ with N₁ →* N₃ and N₂ →* N₃. Since N₁ is a normal form, N₁ →* N₃ implies N₁ = N₃. Similarly N₂ = N₃. So N₁ = N₂."
+          },
+          {
+            "heading": "Weak Head Normal Form",
+            "content": "A term is in weak head normal form (WHNF) if it is either:\n- A variable or atom (like K, S, a free variable)\n- An application (f x) where f is in WHNF and is not a combinator applied to enough arguments to reduce\n\nWHNF is important in lazy evaluation: we reduce just enough to determine the outermost constructor, without necessarily reducing all subexpressions.\n\nIn combinatory logic, terms like K x (where x is arbitrary) are in WHNF — K needs two arguments to reduce, but only has one. Similarly, S x and S x y are in WHNF."
+          },
+          {
+            "heading": "Worked Examples",
+            "content": "Let's trace some reductions step by step.\n\nExample 1: K (K x y) z\n  = K (K x y) z    [K applied to (K x y) and z]\n  → K x y          [K rule: K (K x y) z → K x y]\n  → x              [K rule: K x y → x]\n\nExample 2: S K S x\n  = S K S x\n  → K x (S x)      [S rule: S K S x → K x (S x)]\n  → x              [K rule: K x (S x) → x]\n\nExample 3: S (K S) K x y\n  = S (K S) K x y\n  → (K S) x (K x) y    [S rule applied to S (K S) K x]\n  Wait — let me be more careful:\n  S (K S) K x → (K S) x (K x)  [S rule with y1=K S, y2=K, z=x]\n  (K S) x → S                  [K rule]\n  So S (K S) K x → S (K x)\n  Then S (K S) K x y → S (K x) y ... this continues\n  \nThe B combinator is B = S (K S) K, which implements function composition: B f g x = f (g x)."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "2-1",
+          "type": "reduction",
+          "question": "Reduce: K (S K K) x",
+          "initialExpr": "K (S K K) x",
+          "expectedNormal": "S K K",
+          "steps": [
+            {"from": "K (S K K) x", "to": "S K K", "rule": "K-rule: K (SKK) x → SKK"}
+          ],
+          "explanation": "K (S K K) x → S K K by the K rule. K selects its first argument, which is (S K K) = I, discarding x.",
+          "xp": 15
+        },
+        {
+          "id": "2-2",
+          "type": "reduction",
+          "question": "Reduce: S K S K",
+          "initialExpr": "S K S K",
+          "expectedNormal": "K",
+          "steps": [
+            {"from": "S K S K", "to": "K K (S K)", "rule": "S-rule: S K S K → K K (S K)"},
+            {"from": "K K (S K)", "to": "K", "rule": "K-rule: K K (S K) → K"}
+          ],
+          "explanation": "S K S K → K K (S K) [S rule] → K [K rule]. The S K S combinator is interesting: S K S x = K x (S x) = x, so S K S = I!",
+          "xp": 20
+        },
+        {
+          "id": "2-3",
+          "type": "multiple_choice",
+          "question": "What does it mean for a term to be in 'normal form'?",
+          "choices": [
+            "It uses only S and K",
+            "No reduction rule applies anywhere in the term",
+            "It is a single atom",
+            "It reduces to I"
+          ],
+          "correct": 1,
+          "explanation": "A term is in normal form when no reduction rule (K or S) can be applied to any subterm. It represents a fully computed value.",
+          "xp": 10
+        },
+        {
+          "id": "2-4",
+          "type": "reduction",
+          "question": "Reduce: S (K x) (K y) z",
+          "initialExpr": "S (K x) (K y) z",
+          "expectedNormal": "x y",
+          "steps": [
+            {"from": "S (K x) (K y) z", "to": "(K x) z ((K y) z)", "rule": "S-rule: S (Kx) (Ky) z → (Kx) z ((Ky) z)"},
+            {"from": "(K x) z ((K y) z)", "to": "x ((K y) z)", "rule": "K-rule: (Kx) z → x"},
+            {"from": "x ((K y) z)", "to": "x y", "rule": "K-rule: (Ky) z → y"}
+          ],
+          "explanation": "S (Kx)(Ky) z → (Kx)z ((Ky)z) → x ((Ky)z) → x y. The B combinator S(KS)K implements B f g x = f(g x), composition!",
+          "xp": 25
+        },
+        {
+          "id": "2-5",
+          "type": "multiple_choice",
+          "question": "The Church-Rosser theorem implies:",
+          "choices": [
+            "All terms have normal forms",
+            "Reduction always terminates",
+            "If a term has a normal form, it is unique",
+            "S and K are the only needed combinators"
+          ],
+          "correct": 2,
+          "explanation": "Church-Rosser (the diamond property) implies that if a normal form exists, it is unique — different reduction orders lead to the same result.",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Boolean Logic",
+      "subtitle": "Church Booleans: Logic from Functions",
+      "xpReward": 150,
+      "theory": {
+        "sections": [
+          {
+            "heading": "Encoding Truth Values",
+            "content": "One of the first things we want to encode in combinatory logic is boolean values. The elegant approach, due to Church, is to represent a boolean as a function that makes a choice between two options.\n\nThe key idea: a boolean value IS its own if-then-else. TRUE takes two arguments and returns the first; FALSE takes two arguments and returns the second.\n\n  T = K     (TRUE: T x y → x, returns first argument)\n  F = K I   (FALSE: F x y → y, returns second argument)\n\nWhy K I for false? K I x y → I y → y. So K I applied to two arguments returns the second. Let's verify:\n  F x y = K I x y → I y → y ✓"
+          },
+          {
+            "heading": "Boolean Operations",
+            "content": "Once we have T and F, we can define boolean operations.\n\nNOT: NOT p = p F T\n  NOT T = T F T → F  ✓\n  NOT F = F F T → T  ✓\n  In combinators: NOT = S (S I (K F)) (K T) but often written as:\n  NOT = λp.p F T, which translates to... we'll cover this in the lambda connection level.\n  For now, NOT p is shorthand for 'apply p to F and T'.\n\nAND: AND p q = p q F\n  AND T T = T T F → T  ✓\n  AND T F = T F F → F  ✓\n  AND F T = F T F → F  ✓\n  AND F F = F F F → F  ✓\n\nOR: OR p q = p T q\n  OR T T = T T T → T  ✓\n  OR T F = T T F → T  ✓\n  OR F T = F T T → T  ✓\n  OR F F = F T F → F  ✓"
+          },
+          {
+            "heading": "If-Then-Else",
+            "content": "The IF-THEN-ELSE construct is trivially encoded: since a boolean IS a selector, IF p THEN x ELSE y is simply p x y.\n\n  IF T THEN x ELSE y = T x y → x  ✓\n  IF F THEN x ELSE y = F x y → y  ✓\n\nThis is the beauty of Church encoding: the boolean itself is the conditional. There's no separate 'if' construct needed. The boolean value directly performs the selection.\n\nThis insight extends far: every data type can be encoded as its own eliminator. This is the foundation of Scott encodings and Böhm-Berarducci encodings in type theory."
+          },
+          {
+            "heading": "XOR and XNOR",
+            "content": "We can also define:\n\nXOR: XOR p q = p (NOT q) q\n  = p (q F T) q\n  XOR T T = T (T F T) T = T F T → F ... wait:\n  XOR T T = T (NOT T) T = T F T → F  ✓\n  XOR T F = T (NOT F) F = T T F → T  ✓\n  XOR F T = F (NOT T) T = F F T → T  ✓\n  XOR F F = F (NOT F) F = F T F → F  ✓\n\nEQUIV (XNOR): EQUIV p q = NOT (XOR p q) = p q (NOT q)\n\nThese show that all boolean operations are expressible in terms of the fundamental T and F combinators."
+          },
+          {
+            "heading": "Formal Definitions as Combinators",
+            "content": "Let's write these as proper combinator expressions using only S, K, I:\n\n  T = K\n  F = K I = S K\n  NOT = S (S I (K F)) (K T) = S (S I (K (K I))) (K K)\n  AND = S S (K (K F)) ... (complex, often left as shorthand)\n  OR = S I (K T)\n\nVerification of OR = S I (K T):\n  OR p q = S I (K T) p q\n         = I p ((K T) p) q  [S rule]\n         = p (T) q          [I and K rules]\n         = p T q\n  OR T q = T T q → T  ✓ (regardless of q)\n  OR F q = F T q → q  ✓ (returns q)\n\nNote: OR F T = F T T → T and OR F F = F T F → F. Perfect!"
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "3-1",
+          "type": "multiple_choice",
+          "question": "In Church encoding, TRUE (T) is defined as:",
+          "choices": ["K I", "K", "S K K", "S K"],
+          "correct": 1,
+          "explanation": "T = K. Since K x y → x, T selects its first argument, representing 'true' as 'take the then-branch'.",
+          "xp": 10
+        },
+        {
+          "id": "3-2",
+          "type": "reduction",
+          "question": "Compute: NOT T (where NOT p = p F T, T = K, F = K I)",
+          "initialExpr": "T F T",
+          "expectedNormal": "F",
+          "steps": [
+            {"from": "T F T", "to": "K F T", "rule": "T = K"},
+            {"from": "K F T", "to": "F", "rule": "K-rule: K F T → F"}
+          ],
+          "explanation": "NOT T = T F T = K F T → F. TRUE selects its first argument, which is F.",
+          "xp": 15
+        },
+        {
+          "id": "3-3",
+          "type": "reduction",
+          "question": "Compute: AND T F (where AND p q = p q F)",
+          "initialExpr": "T F F",
+          "expectedNormal": "F",
+          "steps": [
+            {"from": "T F F", "to": "K F F", "rule": "T = K"},
+            {"from": "K F F", "to": "F", "rule": "K-rule: K F F → F"}
+          ],
+          "explanation": "AND T F = T F F = K F F → F. Correct! T AND F = F.",
+          "xp": 15
+        },
+        {
+          "id": "3-4",
+          "type": "multiple_choice",
+          "question": "OR p q is expressed as p T q. What is OR F T?",
+          "choices": ["T", "F", "T T", "F T"],
+          "correct": 0,
+          "explanation": "OR F T = F T T. F = KI, so F T T = KI T T → I T → T. False OR True = True ✓",
+          "xp": 20
+        },
+        {
+          "id": "3-5",
+          "type": "fill_blank",
+          "question": "IF-THEN-ELSE p x y is simply ___ x y (the boolean as selector)",
+          "answer": "p",
+          "explanation": "In Church encoding, the boolean p IS the selector. IF p THEN x ELSE y = p x y. T x y → x (then branch) and F x y → y (else branch).",
+          "xp": 15
+        },
+        {
+          "id": "3-6",
+          "type": "reduction",
+          "question": "Compute: NOT F (where NOT p = p F T). Step through: F F T",
+          "initialExpr": "F F T",
+          "expectedNormal": "T",
+          "steps": [
+            {"from": "F F T", "to": "K I F T", "rule": "F = KI"},
+            {"from": "K I F T", "to": "I T", "rule": "K-rule: K I F → I"},
+            {"from": "I T", "to": "T", "rule": "I-rule: I T → T"}
+          ],
+          "explanation": "NOT F = F F T = (KI) F T → I T → T. False NOT is True ✓",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Church Numerals",
+      "subtitle": "Encoding Natural Numbers as Functions",
+      "xpReward": 160,
+      "theory": {
+        "sections": [
+          {
+            "heading": "Numbers as Iteration",
+            "content": "Church's brilliant encoding represents a natural number n as a function that applies another function n times:\n\n  n f x = f^n(x)  (apply f to x exactly n times)\n\nSo:\n  0 = λf.λx.x          (apply f zero times: just return x)\n  1 = λf.λx.f x        (apply f once)\n  2 = λf.λx.f(f x)     (apply f twice)\n  3 = λf.λx.f(f(f x))  (apply f three times)\n  n = λf.λx.f^n x\n\nIn combinatory logic (using S and K):\n  0 = K I  (same as F!)\n  1 = I    (same as identity!)\n  2 = S (S (K S) K) I\n  ..."
+          },
+          {
+            "heading": "Zero and Successor",
+            "content": "The key operations are:\n  ZERO = K I  (0 applied to f and x returns x, ignoring f)\n  SUCC n = λf.λx.f(n f x)\n\nSUCC adds one more application of f. In combinators:\n  SUCC = S (S (K S) K)\n\nLet's verify SUCC 0 = 1:\n  SUCC 0 = S (S (K S) K) (K I)\n  Applied to f and x:\n  SUCC 0 f x = S (S (K S) K) (K I) f x\n  ... this requires bracket abstraction to expand fully,\n  but conceptually: SUCC 0 f x = f (0 f x) = f x = 1 f x ✓\n\nISZERO: Test if a numeral is zero:\n  ISZERO n = n (K F) T\n  ISZERO 0 = 0 (K F) T = T  ✓  (0 ignores K F and returns T)\n  ISZERO 1 = 1 (K F) T = (K F) T = F  ✓\n  ISZERO 2 = 2 (K F) T = K F (K F T) = K F F = F  ✓"
+          },
+          {
+            "heading": "Predecessor",
+            "content": "The predecessor function (n-1) is trickier. We can't directly 'un-apply' f. The standard technique uses pairs:\n\n  PRED n = FST (n STEP (PAIR 0 0))\n  where STEP p = PAIR (SND p) (SUCC (SND p))\n\nThis builds up pairs (0,0), (0,1), (1,2), ..., (n-1, n), then takes FST.\n\nAlternatively: PRED n f x = n (λg.λh.h(g f)) (λu.x) I\n\nThis is the Kleene predecessor. Let's verify conceptually:\n  PRED 0 = 0  (we define PRED 0 = 0 by convention)\n  PRED 1 = 0\n  PRED 2 = 1\n  PRED (n+1) = n"
+          },
+          {
+            "heading": "Encoding Example: The Number 3",
+            "content": "The number 3 in Church encoding means 'apply f three times':\n  3 f x = f(f(f x))\n\nUsing SUCC starting from 0:\n  1 = SUCC 0\n  2 = SUCC 1 = SUCC (SUCC 0)\n  3 = SUCC 2 = SUCC (SUCC (SUCC 0))\n\nTo verify a Church numeral is correct, apply it to a concrete function and argument:\n  3 SUCC 0 = SUCC(SUCC(SUCC 0)) = SUCC(SUCC 1) = SUCC 2 = 3\n  This is circular but shows self-consistency.\n  \n  More concretely: 3 (λx. x+1) 0 = ((0+1)+1)+1 = 3 in ordinary arithmetic.\n  In CL: apply 3 to the successor function and zero, and count applications."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "4-1",
+          "type": "multiple_choice",
+          "question": "What does the Church numeral n represent as a function?",
+          "choices": [
+            "A list of n elements",
+            "A function that applies its first argument n times to its second",
+            "The nth prime number",
+            "A tuple of n copies of some value"
+          ],
+          "correct": 1,
+          "explanation": "Church numeral n = λf.λx.f^n(x). It takes a function f and applies it n times to x. This encodes n as iteration count.",
+          "xp": 10
+        },
+        {
+          "id": "4-2",
+          "type": "multiple_choice",
+          "question": "ISZERO 0 should return TRUE. In Church encoding, 0 = KI. What is ISZERO 0 = 0 (KF) T?",
+          "choices": ["F", "T", "KF", "0"],
+          "correct": 1,
+          "explanation": "ISZERO 0 = 0 (KF) T = KI (KF) T → I T → T. Zero ignores the function (KF) and returns the base case T.",
+          "xp": 20
+        },
+        {
+          "id": "4-3",
+          "type": "fill_blank",
+          "question": "Church numeral ZERO is defined as K ___ (it ignores its function argument and returns the base)",
+          "answer": "I",
+          "explanation": "ZERO = KI. Applied to f and x: KI f x → I x → x. Zero applies f zero times, so it just returns x.",
+          "xp": 15
+        },
+        {
+          "id": "4-4",
+          "type": "multiple_choice",
+          "question": "Church numeral 1 = I (the identity). Why?",
+          "choices": [
+            "Because 1 is trivial",
+            "Because 1 f x = f x, and I f x = f x",
+            "Because I is the simplest non-trivial combinator",
+            "It is not true; 1 ≠ I"
+          ],
+          "correct": 1,
+          "explanation": "1 f x = f x. I f x = f x. So 1 = I. Applying f exactly once is the same as applying the identity to (f x), giving f x.",
+          "xp": 15
+        },
+        {
+          "id": "4-5",
+          "type": "multiple_choice",
+          "question": "How does SUCC n work conceptually?",
+          "choices": [
+            "SUCC n f x = n f (f x)",
+            "SUCC n f x = f (n f x)",
+            "SUCC n f x = (n f) (f x)",
+            "SUCC n f x = n (f x)"
+          ],
+          "correct": 1,
+          "explanation": "SUCC n f x = f (n f x). We apply f to the result of applying f n times. So n+1 total applications of f.",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Arithmetic in Combinatory Logic",
+      "subtitle": "Addition, Multiplication, and Exponentiation",
+      "xpReward": 180,
+      "theory": {
+        "sections": [
+          {
+            "heading": "Addition",
+            "content": "Given Church numerals m and n, addition m+n applies f a total of m+n times:\n  ADD m n f x = m f (n f x)\n\nThis applies f n times to x (getting n f x), then applies f m more times.\n  ADD = λm.λn.λf.λx. m f (n f x)\n  In combinators: ADD = S (K (S (K S) K)) I ... (complex expression)\n  \nSimpler form using partial application:\n  ADD m n = m SUCC n\n  Because applying SUCC to n exactly m times gives m+n.\n  Verify: ADD 2 3 = 2 SUCC 3 = SUCC (SUCC 3) = SUCC 4 = 5 ✓"
+          },
+          {
+            "heading": "Multiplication",
+            "content": "Multiplication m×n applies f a total of m×n times:\n  MUL m n f = m (n f)\n\nThe idea: (n f) applies f n times. Then m (n f) applies (n f) m times, for a total of m×n applications.\n  MUL = λm.λn.λf. m (n f)\n  In combinators: MUL = S (K S) K\n  \nVerify: MUL 2 3 = 2 (3 f) ... wait:\n  MUL 2 3 f x = 2 (3 f) x = (3 f) ((3 f) x)\n             = 3 f (3 f x) ... apply f 3 times, then 3 more times = 6 times ✓\n             \nNote: MUL = B (function composition)! MUL m n f = m ∘ n applied to f means compose 'apply f n times' with itself m times."
+          },
+          {
+            "heading": "Exponentiation",
+            "content": "Exponentiation m^n is the most elegant of all:\n  EXP m n = n m\n\nJust swap arguments! Why does this work?\n  EXP m n f x = n m f x = m^n f x\n\nProof: n m means 'apply m exactly n times'. Applying m (which multiplies) n times:\n  n m f = m^n f\n  (m applied n times to f means compose m with itself n times)\n  \nAlternatively: EXP m n = n m. Let's verify EXP 2 3 = 2^3 = 8:\n  EXP 2 3 = 3 2 (Church numeral 3 applied to 2)\n           = 2^3 ... we need to trust the definition here.\n  More concretely: EXP 2 3 f x = 3 2 f x = 2 (2 (2 f)) x\n                              = 2 (2 (2 f)) x\n  2 f applies f twice, 2(2f) applies f 4 times, 2(2(2f)) applies f 8 times ✓"
+          },
+          {
+            "heading": "Subtraction and Comparison",
+            "content": "Subtraction is harder due to the one-directional nature of Church numerals.\n\n  MINUS m n = n PRED m  (apply predecessor n times to m)\n  \nThis gives 'monus' (truncated subtraction): MINUS m n = max(0, m-n).\n\nFor comparison:\n  LEQ m n = ISZERO (MINUS m n)  (m ≤ n iff m - n = 0)\n  EQ m n = AND (LEQ m n) (LEQ n m)\n  LT m n = LEQ (SUCC m) n\n\nThese show that basic arithmetic comparisons are all expressible in pure combinatory logic using only S and K (everything we've defined reduces to S and K)."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "5-1",
+          "type": "multiple_choice",
+          "question": "ADD m n = m SUCC n. What is ADD 1 2?",
+          "choices": ["1", "2", "3", "4"],
+          "correct": 2,
+          "explanation": "ADD 1 2 = 1 SUCC 2 = SUCC 2 = 3. Applying SUCC once to 2 gives 3.",
+          "xp": 15
+        },
+        {
+          "id": "5-2",
+          "type": "multiple_choice",
+          "question": "MUL = S (K S) K is also known as which combinator?",
+          "choices": ["I", "B (composition)", "C (flip)", "W (doubling)"],
+          "correct": 1,
+          "explanation": "MUL = B, the composition combinator! MUL m n f = m (n f) = B m n f = (m ∘ n) f. Multiplying by composing function applications.",
+          "xp": 20
+        },
+        {
+          "id": "5-3",
+          "type": "multiple_choice",
+          "question": "EXP m n = n m. What is EXP 2 3?",
+          "choices": ["6", "8", "9", "4"],
+          "correct": 1,
+          "explanation": "EXP 2 3 = 3 2 = Church numeral 3 applied to 2 = 2^3 = 8. Exponentiation is just argument reversal!",
+          "xp": 15
+        },
+        {
+          "id": "5-4",
+          "type": "fill_blank",
+          "question": "To compute m+n, we apply ___ to n exactly m times",
+          "answer": "SUCC",
+          "explanation": "ADD m n = m SUCC n. Applying the successor m times starting from n yields n+m.",
+          "xp": 15
+        },
+        {
+          "id": "5-5",
+          "type": "multiple_choice",
+          "question": "Why is subtraction on Church numerals 'truncated' (monus)?",
+          "choices": [
+            "Subtraction is not computable",
+            "Negative numbers cannot be represented as Church numerals",
+            "PRED of 0 is defined as 0, so subtraction saturates at 0",
+            "Both B and C"
+          ],
+          "correct": 2,
+          "explanation": "PRED 0 = 0 by convention (Church numerals are non-negative). So MINUS m n = max(0, m-n), the truncated subtraction.",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Pairs and Data Structures",
+      "subtitle": "Encoding Structured Data as Functions",
+      "xpReward": 190,
+      "theory": {
+        "sections": [
+          {
+            "heading": "The Pair Constructor",
+            "content": "A pair (a, b) can be represented as a function that applies a selector to a and b:\n  PAIR a b = λs.s a b\n\nThe selector s is either FST (return first) or SND (return second):\n  FST = K     (selects first)\n  SND = K I   (selects second)\n\nVerification:\n  FST (PAIR a b) = PAIR a b FST = (λs.s a b) K = K a b = a ✓\n  SND (PAIR a b) = PAIR a b SND = (λs.s a b) (KI) = KI a b = I b = b ✓\n\nIn pure combinators:\n  PAIR = λa.λb.λs. s a b\n  This translates to: PAIR = B C I (or other encodings)\n  A concrete form: PAIR = S (S (K S) (S (K K) I)) (K (K I))"
+          },
+          {
+            "heading": "Lists Using Pairs",
+            "content": "Linked lists can be built from pairs:\n  NIL = λs.s T ... or a special 'nil' marker\n  CONS h t = PAIR h (PAIR t NIL)\n\nMore precisely, using 'Scott encoding' for lists:\n  NIL = λn.λc. n  (the nil case)\n  CONS h t = λn.λc. c h t  (the cons case)\n\nList operations:\n  NULL NIL = T\n  NULL (CONS h t) = F\n  HEAD (CONS h t) = h\n  TAIL (CONS h t) = t\n\nAny list [a, b, c] = CONS a (CONS b (CONS c NIL))\n\nList operations like MAP, FILTER, FOLD are expressible, though they typically require the Y combinator (Level 7) for handling arbitrary-length lists."
+          },
+          {
+            "heading": "Trees and Algebraic Data Types",
+            "content": "Any algebraic data type can be encoded as a function. The pattern is: the encoded value IS its own eliminator.\n\nFor binary trees:\n  LEAF v = λl.λn. l v\n  NODE t1 t2 = λl.λn. n t1 t2\n  \n  fold_tree leaf_fn node_fn (LEAF v) = leaf_fn v\n  fold_tree leaf_fn node_fn (NODE t1 t2) = node_fn t1 t2\n\nThis is the Böhm-Berarducci encoding. For any inductive type:\n  ∀X. (constructor encodings → X) → X\n\nThe Church numeral is a special case: Nat = ∀X. X → (X → X) → X"
+          },
+          {
+            "heading": "Curry's B, C, W and Pairing",
+            "content": "Haskell Curry identified several useful combinators beyond S and K:\n\n  B = S (K S) K     [Composition: B f g x = f (g x)]\n  C = S (S (K (S (K S) K)) S) (K K)  [Flip: C f x y = f y x]\n  W = S S (S K)     [Doubling: W f x = f x x]\n  \nB is function composition (∘).\nC 'flips' (swaps) the first two arguments of a function.\nW 'duplicates' — passes the same argument twice.\n\nThese are useful building blocks. For instance:\n  PAIR = B C I (Hmm, let's verify: B C I a b = C (I a) b = C a b = b a ... not right)\n  Actually: PAIR = λa.λb.λs. s a b. Direct translation needed.\n  \nThe C combinator is useful for FLIP: FLIP f x y = f y x.\nIf f = FST = K, then C K x y = K y x = y = SND behavior... interesting connections."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "6-1",
+          "type": "multiple_choice",
+          "question": "PAIR a b = λs.s a b. What is FST (PAIR a b)?",
+          "choices": ["b", "a", "PAIR a b", "s a b"],
+          "correct": 1,
+          "explanation": "FST (PAIR a b) = PAIR a b FST = (λs.s a b) K = K a b = a. FST applies K as the selector, which returns the first element.",
+          "xp": 15
+        },
+        {
+          "id": "6-2",
+          "type": "multiple_choice",
+          "question": "SND = K I. Why does PAIR a b SND return b?",
+          "choices": [
+            "KI a b = I a = a ... wait, that gives a",
+            "PAIR a b (KI) = KI a b → I b → b",
+            "SND is defined to return b by magic",
+            "b is always second"
+          ],
+          "correct": 1,
+          "explanation": "PAIR a b (KI) = KI a b. K I a b → I b → b. KI takes two args and returns the second: K I a b → I b → b.",
+          "xp": 20
+        },
+        {
+          "id": "6-3",
+          "type": "fill_blank",
+          "question": "The B combinator is defined as B = S (K ___) K and implements function composition",
+          "answer": "S",
+          "explanation": "B = S (K S) K. B f g x = f (g x). Verify: S (K S) K f g x = K S f (K f) g x = S (K f) g x = K f x (g x) = f (g x) ✓",
+          "xp": 20
+        },
+        {
+          "id": "6-4",
+          "type": "multiple_choice",
+          "question": "In Scott encoding, NIL = λn.λc.n represents the empty list by:",
+          "choices": [
+            "Returning the cons constructor",
+            "Returning the nil case value n",
+            "Returning undefined",
+            "Applying n to c"
+          ],
+          "correct": 1,
+          "explanation": "NIL = λn.λc.n returns n, the 'nil case' result. CONS h t = λn.λc. c h t returns c applied to h and t, the 'cons case'.",
+          "xp": 15
+        },
+        {
+          "id": "6-5",
+          "type": "multiple_choice",
+          "question": "W = S S (S K) is the 'duplicator'. W f x = ?",
+          "choices": ["f x", "f f x", "f x x", "x x"],
+          "correct": 2,
+          "explanation": "W f x = f x x. W duplicates its second argument. Useful when a function needs the same value in two places.",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Recursion and Fixed Points",
+      "subtitle": "The Y Combinator and Self-Reference",
+      "xpReward": 220,
+      "theory": {
+        "sections": [
+          {
+            "heading": "The Problem of Recursion",
+            "content": "In combinatory logic (and lambda calculus), all functions are anonymous — they have no names. How can a function refer to itself? In ordinary programming, a recursive function is defined by name:\n  factorial n = if n = 0 then 1 else n * factorial (n-1)\n\nBut in combinatory logic, 'factorial' is just a term. We need a way for a term to 'know' itself without being named. This is where fixed-point combinators come in.\n\nA fixed point of a function f is a value x such that f x = x. In combinatory logic, every function has a fixed point! This remarkable fact (which contradicts our intuition from ordinary mathematics) is the basis of recursion."
+          },
+          {
+            "heading": "The Y Combinator",
+            "content": "Curry's Y combinator is defined as:\n  Y = S (K (S I I)) (S (S (K S) K) (K (S I I)))\n\nOr more clearly in lambda calculus:\n  Y = λf. (λx. f (x x)) (λx. f (x x))\n\nThe key property: Y f = f (Y f) for all f.\n\nProof:\n  Y f = (λx. f (x x)) (λx. f (x x))\n      = f ((λx. f (x x)) (λx. f (x x)))\n      = f (Y f)\n\nSo Y f is a fixed point of f! This means we can define recursive functions: if f takes a 'self' argument, then Y f is the self-referential version.\n\nWarning: in lambda calculus, Y diverges under applicative order (eager evaluation). The correct fixed-point combinator for call-by-value is:\n  Z = λf.(λx.f(λv.xxv))(λx.f(λv.xxv))"
+          },
+          {
+            "heading": "Turing's Θ Combinator",
+            "content": "Turing discovered a simpler fixed-point combinator:\n  Θ = (λx.λy. y (x x y)) (λx.λy. y (x x y))\n  = A A where A = λx.λy. y (x x y)\n\nKey property: Θ f = f (Θ f)\n\nProof:\n  Θ f = A A f\n       = (λy. y (A A y)) f\n       = f (A A f)\n       = f (Θ f)\n\nΘ is called a 'strict' or 'call-by-name' fixed-point combinator. It differs from Y in that Θ f reduces with the 'f' on the outside, while Y f reduces with the 'f' wrapping the recursion.\n\nBoth Y and Θ can be used for recursion, but they behave differently under different reduction strategies."
+          },
+          {
+            "heading": "Factorial with Y",
+            "content": "Let's implement factorial using Y.\n\nFirst, define a function FACT' that takes 'self' as first argument:\n  FACT' = λself.λn. IF (ISZERO n) 1 (MUL n (self (PRED n)))\n\nThen factorial = Y FACT':\n  Y FACT' = FACT' (Y FACT')\n\nLet's verify FACT 3:\n  Y FACT' 3\n  = FACT' (Y FACT') 3\n  = IF (ISZERO 3) 1 (MUL 3 (Y FACT' (PRED 3)))\n  = MUL 3 (Y FACT' 2)  [since ISZERO 3 = F]\n  = MUL 3 (MUL 2 (Y FACT' 1))\n  = MUL 3 (MUL 2 (MUL 1 (Y FACT' 0)))\n  = MUL 3 (MUL 2 (MUL 1 1))  [since ISZERO 0 = T]\n  = MUL 3 (MUL 2 1)\n  = MUL 3 2\n  = 6  ✓"
+          },
+          {
+            "heading": "Fixed Points Exist for Every Function",
+            "content": "This is a remarkable theorem: in (untyped) combinatory logic, EVERY function has a fixed point.\n\nTheorem: For every combinator f, there exists a term X such that f X = X.\n\nProof: Let X = Y f. Then X = Y f = f (Y f) = f X. ✓\n\nThis seems paradoxical! In ordinary mathematics, not every function has fixed points (e.g., f(x) = x+1 on integers has no fixed point). The difference is that in combinatory logic / untyped lambda calculus, functions operate on functions — the domain and codomain coincide. Self-application (x x) is legal, allowing self-reference.\n\nIn typed combinatory logic (Level 10), the situation is different: recursive types are needed to type the Y combinator, and in simply-typed CL, Y has no type — prohibiting general recursion."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "7-1",
+          "type": "multiple_choice",
+          "question": "The key property of the Y combinator is:",
+          "choices": [
+            "Y f = f",
+            "Y f = f (Y f)",
+            "Y f f = f",
+            "Y = λf.f"
+          ],
+          "correct": 1,
+          "explanation": "Y f = f (Y f). This is the fixed-point property: Y f is a fixed point of f. This allows recursion without explicit self-reference.",
+          "xp": 15
+        },
+        {
+          "id": "7-2",
+          "type": "multiple_choice",
+          "question": "To make factorial recursive using Y, we define FACT' = λself.λn.IF(ISZERO n) 1 (MUL n (self (PRED n))). The actual factorial is:",
+          "choices": ["FACT'", "Y FACT'", "FACT' FACT'", "Y Y FACT'"],
+          "correct": 1,
+          "explanation": "FACT = Y FACT'. Y provides the fixed point: Y FACT' = FACT' (Y FACT'), so 'self' = Y FACT' = FACT. The function refers to itself.",
+          "xp": 20
+        },
+        {
+          "id": "7-3",
+          "type": "fill_blank",
+          "question": "A fixed point of a function f is a value x such that f x = ___",
+          "answer": "x",
+          "explanation": "A fixed point satisfies f x = x. Y provides fixed points: Y f is a fixed point of f because Y f = f (Y f).",
+          "xp": 15
+        },
+        {
+          "id": "7-4",
+          "type": "multiple_choice",
+          "question": "In untyped combinatory logic, how many functions have fixed points?",
+          "choices": ["None", "Only certain functions", "All functions", "Only self-referential ones"],
+          "correct": 2,
+          "explanation": "Every function has a fixed point in untyped CL/lambda calculus. For any f, Y f is a fixed point. This is different from typed systems where Y has no simple type.",
+          "xp": 20
+        },
+        {
+          "id": "7-5",
+          "type": "multiple_choice",
+          "question": "Turing's Θ combinator satisfies:",
+          "choices": ["Θ f = f", "Θ = Y Y", "Θ f = f (Θ f)", "Θ f = Θ (f Θ)"],
+          "correct": 2,
+          "explanation": "Θ f = f (Θ f). Like Y, Θ is a fixed-point combinator. Turing's Θ was discovered independently and is slightly simpler in structure.",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "The Lambda Connection",
+      "subtitle": "Bracket Abstraction: From λ to Combinators",
+      "xpReward": 200,
+      "theory": {
+        "sections": [
+          {
+            "heading": "Lambda Calculus Review",
+            "content": "Lambda calculus, invented by Alonzo Church, uses bound variables for abstraction:\n  Terms: x (variable) | λx.M (abstraction) | M N (application)\n  Reduction: (λx.M) N → M[x:=N]  (beta reduction)\n\nCombinatory logic is variable-free. The key question: can every lambda term be translated to a combinator expression? Yes! The translation is called 'bracket abstraction'.\n\nThe bracket abstraction [x].M (read 'abstract x from M') takes a lambda term M and produces a combinator that, when applied to any argument N, behaves like M[x:=N]. In other words, [x].M represents λx.M as a combinator."
+          },
+          {
+            "heading": "Bracket Abstraction Rules",
+            "content": "The bracket abstraction [x].M is defined by structural induction on M:\n\n  Rule 1 (Variable same): [x].x = I\n    Why: I applied to x gives x. ✓\n\n  Rule 2 (Variable different): [x].y = K y  (for variable y ≠ x)\n    Why: (K y) applied to x gives y (constant, ignoring x). ✓\n\n  Rule 3 (Constant): [x].c = K c  (for any combinator c like S, K)\n    Same as Rule 2 for non-variables.\n\n  Rule 4 (Application): [x].(M N) = S ([x].M) ([x].N)\n    Why: S ([x].M) ([x].N) x = [x].M x ([x].N x) = M[x:=x N[x:=x]] ... wait:\n    S f g x = f x (g x), where f = [x].M and g = [x].N.\n    So S ([x].M) ([x].N) x = [x].M x ([x].N x) = M (N) ✓\n    (The S combinator threads x through both M and N.)"
+          },
+          {
+            "heading": "Translation Examples",
+            "content": "Let's translate λx.x (identity) to combinators:\n  [x].x = I  (Rule 1)\n\nλx.y (constant function returning y):\n  [x].y = K y  (Rule 2)\n\nλx.(x x) (self-application):\n  [x].(x x) = S ([x].x) ([x].x) = S I I\n  Verify: S I I x = I x (I x) = x x ✓\n\nλx.λy.x (K combinator!):\n  [x].(λy.x) = [x].([y].x) = [x].(K x) = S ([x].K) ([x].x) = S (K K) I\n  Verify: S (K K) I x = K K x (I x) = K x = λy.x ✓ ... hmm, but K x y = x, so K x = λy.x ✓"
+          },
+          {
+            "heading": "Optimized Bracket Abstraction",
+            "content": "The basic abstraction produces large terms. Optimizations:\n\nEta reduction: If x does not occur free in M:\n  [x].(M x) = M  (instead of S ([x].M) I)\n\nThis is very useful — [x].(M x) = S ([x].M) ([x].x) = S ([x].M) I, but if we notice the pattern M x where x doesn't appear in M, we can shortcut to just M.\n\nAdditional optimizations:\n  [x].(K M N) = K (K M N) if x not free in K M N\n  [x].(M N) = K (M N) if x not free in M or N (eta for constant functions)\n  [x].(B M g x) = B M g if x not free in M, g\n\nThese optimizations use the B, C, S, K, I basis (BCSKI) rather than just SK, leading to shorter translations.\n\nThe size blowup of bracket abstraction is a real concern. Naive abstraction can produce exponentially large terms. Efficient compilation of lambda calculus to combinators is an active research area (see Turner's SK machine, Kiselyov's linear-size translations)."
+          },
+          {
+            "heading": "The Translation Theorem",
+            "content": "Theorem: The bracket abstraction translation is correct. For any lambda term M with free variable x, and any combinator N:\n  ([x].M) N = M[x:=N]\n\nProof by structural induction:\n- Case M = x: [x].x N = I N = N = x[x:=N] ✓\n- Case M = y ≠ x: [x].y N = K y N = y = y[x:=N] ✓\n- Case M = (P Q):\n  [x].(P Q) N = S ([x].P) ([x].Q) N\n              = [x].P N ([x].Q N)\n              = P[x:=N] (Q[x:=N])  [by induction hypothesis]\n              = (P Q)[x:=N] ✓\n\nThis proves that any lambda term can be faithfully translated to a combinator expression."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "8-1",
+          "type": "multiple_choice",
+          "question": "Bracket abstraction [x].x = ?",
+          "choices": ["K x", "K", "I", "S x"],
+          "correct": 2,
+          "explanation": "[x].x = I by Rule 1. The identity combinator: I x = x for all x.",
+          "xp": 10
+        },
+        {
+          "id": "8-2",
+          "type": "multiple_choice",
+          "question": "Translate λx.y (constant y) using bracket abstraction:",
+          "choices": ["K", "K y", "I y", "S K y"],
+          "correct": 1,
+          "explanation": "[x].y = K y by Rule 2 (y ≠ x is a free variable). K y applied to any x returns y.",
+          "xp": 15
+        },
+        {
+          "id": "8-3",
+          "type": "fill_blank",
+          "question": "The bracket abstraction of (M N) is [x].(M N) = ___ ([x].M) ([x].N)",
+          "answer": "S",
+          "explanation": "[x].(M N) = S ([x].M) ([x].N). The S combinator threads the argument through both parts of an application.",
+          "xp": 20
+        },
+        {
+          "id": "8-4",
+          "type": "multiple_choice",
+          "question": "Translate λx.(x x) using bracket abstraction:",
+          "choices": ["I I", "S I I", "K I", "W I"],
+          "correct": 1,
+          "explanation": "[x].(x x) = S ([x].x) ([x].x) = S I I. Verify: S I I x = I x (I x) = x x ✓",
+          "xp": 20
+        },
+        {
+          "id": "8-5",
+          "type": "multiple_choice",
+          "question": "The eta optimization says [x].(M x) = M when:",
+          "choices": [
+            "M is a combinator",
+            "x does not occur free in M",
+            "M = I",
+            "Always"
+          ],
+          "correct": 1,
+          "explanation": "If x does not appear free in M, then [x].(M x) = M. This avoids the longer S ([x].M) I expansion.",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Completeness of SK",
+      "subtitle": "S and K Can Express Everything",
+      "xpReward": 240,
+      "theory": {
+        "sections": [
+          {
+            "heading": "The Completeness Theorem",
+            "content": "The most fundamental theorem of combinatory logic:\n\nTheorem (Schönfinkel-Curry Completeness): Every lambda term can be translated to an expression using only S and K.\n\nProof: By induction on lambda terms. Every lambda term is built from variables, application, and abstraction. Bracket abstraction translates all of these to S and K:\n- Variables appear only as the abstracted variable (translated to I = SKK) or as free variables (translated to K-wrapped atoms)\n- Application of two translated terms: S t1 t2\n- Abstraction is handled by the bracket abstraction rules, which use only S and K (and I = SKK)\n\nSince I = SKK, we need only S and K. Therefore every lambda term, and hence every computable function, is expressible in terms of S and K alone."
+          },
+          {
+            "heading": "Turing Completeness",
+            "content": "Since lambda calculus is Turing-complete (it can compute any Turing-computable function), and every lambda term is translatable to SK, the SK calculus is also Turing-complete.\n\nThis means:\n- Any algorithm can be expressed in SK\n- SK is as powerful as a Turing machine, Python, or any other general-purpose computing model\n- Despite having only two primitive operations!\n\nThis remarkable minimality is why combinatory logic has fascinated logicians and computer scientists for over a century. With just S and K, you have all of computation.\n\nIn practice, iota-combinator (ι = λf.f S K) is even more minimal — a single combinator from which S and K can be derived, making it a single-combinator complete basis."
+          },
+          {
+            "heading": "The Iota Combinator",
+            "content": "Surprisingly, a SINGLE combinator suffices for Turing completeness. The iota combinator:\n  ι = λf. f S K\n\nReduction: ι x = x S K\n\nWe can recover S and K from iota:\n  K = ι (ι (ι ι))\n  S = ι (ι (ι (ι ι)))\n\nLet's verify K = ι (ι (ι ι)):\n  ι ι = ι S K = S S K  ... \n  ι (ι ι) = ι (S S K) = S S K S K = S K (K K) ...\n  This is complex but correct.\n\nJot is another single-combinator system using binary strings. Chris Barker's Iota and Jot are minimal programming languages based on this."
+          },
+          {
+            "heading": "Expressing Standard Functions in SK",
+            "content": "Let's express some standard combinators purely in SK:\n\n  I = S K K  (or S K S)\n  B = S (K S) K  (composition)\n  C = S (S (K (S (K S) K)) S) (K K)  (flip)\n  W = S S (S K)  (duplicate)\n  Y = S (K (S (S (K S) K) (S (K (S (S (K S) K))) (S (K K) K))))\n        (S (K (S (S (K S) K) (S (K (S (S (K S) K))) (S (K K) K))))\n           (K (S (S (K S) K) (S (K (S (S (K S) K))) (S (K K) K)))))\n  ... Y in SK is very large!\n\nThe size explosion is a fundamental issue. Efficient combinator compilation remains an active research area."
+          },
+          {
+            "heading": "Undecidability of Equality",
+            "content": "A fundamental limitation: equality of combinator expressions is undecidable.\n\nTheorem: There is no algorithm that decides, given combinators M and N, whether M =_β N (whether M and N reduce to the same normal form, or both diverge in the same way).\n\nProof: If equality were decidable, we could decide the halting problem. Given a Turing machine T and input w, encode T(w) as a combinator M. M halts iff M has a normal form iff M = M' for some normal M'. But halting is undecidable. Contradiction.\n\nThis is the combinatory logic analogue of the undecidability of the halting problem and the equivalence problem for lambda terms."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "9-1",
+          "type": "multiple_choice",
+          "question": "Can the identity combinator I be expressed using only S and K?",
+          "choices": ["No, I is primitive", "Yes: I = SKK", "Yes: I = KS", "Yes: I = SS"],
+          "correct": 1,
+          "explanation": "I = SKK. This is the simplest example of expressing a derived combinator purely in SK. SKKx = Kx(Kx) = x.",
+          "xp": 10
+        },
+        {
+          "id": "9-2",
+          "type": "multiple_choice",
+          "question": "Why is SK Turing-complete?",
+          "choices": [
+            "Because it has two combinators",
+            "Because lambda calculus is Turing-complete and every lambda term translates to SK",
+            "Because S has recursion built in",
+            "Because K can simulate any Turing machine directly"
+          ],
+          "correct": 1,
+          "explanation": "Lambda calculus is Turing-complete, and the bracket abstraction translates every lambda term to SK. So SK can express any computable function.",
+          "xp": 20
+        },
+        {
+          "id": "9-3",
+          "type": "multiple_choice",
+          "question": "Is equality of combinatory logic terms decidable?",
+          "choices": [
+            "Yes, by reducing both to normal form",
+            "No, it is undecidable (reduces to halting problem)",
+            "Yes, but only for finite terms",
+            "Yes, using the Church-Rosser theorem"
+          ],
+          "correct": 1,
+          "explanation": "Equality is undecidable: if it were decidable, we could decide the halting problem. The halting problem reduces to testing if a term has a normal form.",
+          "xp": 25
+        },
+        {
+          "id": "9-4",
+          "type": "fill_blank",
+          "question": "The iota combinator ι = λf.f S K can derive both S and K, making it a ___-combinator complete basis",
+          "answer": "single",
+          "explanation": "Iota (ι) is a single combinator from which S and K (and hence all computable functions) can be derived. SK is two-combinator complete; iota is one-combinator complete.",
+          "xp": 15
+        },
+        {
+          "id": "9-5",
+          "type": "multiple_choice",
+          "question": "B = S (K S) K implements function composition: B f g x = ?",
+          "choices": ["g (f x)", "f (g x)", "f x (g x)", "g f x"],
+          "correct": 1,
+          "explanation": "B f g x = f (g x). B is the composition combinator (∘ in Haskell). Verify: S(KS)K f g x = KS f (Kf) g x = S(Kf) g x = Kf x (gx) = f(gx) ✓",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Type Theory",
+      "subtitle": "Simply Typed Combinatory Logic and Curry-Howard",
+      "xpReward": 260,
+      "theory": {
+        "sections": [
+          {
+            "heading": "Simply Typed Combinatory Logic",
+            "content": "In simply typed CL, every term has a type. Types are built from:\n  Base types: o, ι, Bool, Nat, ...\n  Function types: if α and β are types, then α → β is a type\n\nTyping rules:\n  K : α → β → α  (for all types α, β)\n  S : (α → β → γ) → (α → β) → α → γ  (for all types α, β, γ)\n  If M : α → β and N : α, then (M N) : β\n\nKxy → x means K has type α → β → α: takes an α, then a β, returns the α.\nSxyz → xz(yz) means S has type (α→β→γ) → (α→β) → α → γ.\n\nTyped CL is strongly normalizing: every well-typed term reduces to a normal form. This means typed CL is not Turing-complete — it cannot express general recursion."
+          },
+          {
+            "heading": "The Curry-Howard Correspondence",
+            "content": "One of the most profound discoveries in logic and computer science:\n\n  TYPES = PROPOSITIONS\n  TERMS = PROOFS\n  TYPE CHECKING = PROOF VERIFICATION\n  COMPUTATION = PROOF SIMPLIFICATION\n\nThe Curry-Howard correspondence maps:\n  α → β  ↔  A ⊃ B (implication: 'if A then B')\n  α × β  ↔  A ∧ B (conjunction: 'A and B')\n  α + β  ↔  A ∨ B (disjunction: 'A or B')\n  ⊥      ↔  False\n\nUnder this correspondence:\n  K : α → β → α  ↔  K : A ⊃ (B ⊃ A)  (axiom K: if A then B implies A)\n  S : (α→β→γ)→(α→β)→α→γ  ↔  Axiom S of Hilbert calculus!\n\nK and S are exactly the axioms K and S of the Hilbert-style propositional calculus! Combinatory logic IS intuitionistic implicational propositional logic in disguise."
+          },
+          {
+            "heading": "K and S as Logical Axioms",
+            "content": "The Hilbert-style proof system for intuitionistic implicational logic has:\n\n  Axiom K: A → (B → A)\n  Axiom S: (A → B → C) → (A → B) → A → C\n  Modus Ponens: From A and A → B, derive B\n\nThis is exactly the typing rules of SK combinatory logic!\n- K has type α → β → α, corresponding to axiom K: A → (B → A)\n- S has type (α→β→γ)→(α→β)→α→γ, corresponding to axiom S\n- Application corresponds to modus ponens\n\nCorollary: A type is inhabited (has a term of that type) iff the corresponding proposition is provable in intuitionistic implicational logic!\n\nTyping an expression = writing a proof. Reducing an expression = simplifying a proof. This is the Curry-Howard isomorphism."
+          },
+          {
+            "heading": "Type Inference and Completeness",
+            "content": "Given a combinatory term, can we determine its type? For simply typed CL, yes — type inference is decidable and can be done by unification.\n\nPrincipal type theorem: Every typeable term has a most general (principal) type, from which all other types are instances.\n\nExample: I = SKK. What is the type of I?\n  K : α → β → α. Applied to S: α → β → α where α = type of S.\n  S : (a → b → c) → (a → b) → a → c.\n  K S : β → (a → b → c) for any β, with α = (a → b → c).\n  K S K : (a → b → c) with β = type of K.\n  But we need to apply this K again... the type of I = SKK is δ → δ for any δ.\n  This means I is a proof of A → A (the identity axiom). ✓\n\nThus, I = SKK is a proof of A → A in intuitionistic logic. Beautiful."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "10-1",
+          "type": "multiple_choice",
+          "question": "In the Curry-Howard correspondence, types correspond to:",
+          "choices": ["Values", "Programs", "Propositions", "Reduction rules"],
+          "correct": 2,
+          "explanation": "Types = Propositions under Curry-Howard. A type α → β corresponds to proposition A ⊃ B. A term of type τ is a proof of proposition τ.",
+          "xp": 15
+        },
+        {
+          "id": "10-2",
+          "type": "multiple_choice",
+          "question": "K has type α → β → α. Under Curry-Howard, this corresponds to which logical axiom?",
+          "choices": ["Modus ponens", "Axiom K: A → (B → A)", "Double negation", "Excluded middle"],
+          "correct": 1,
+          "explanation": "K : α → β → α corresponds to the K axiom of Hilbert calculus: A → (B → A). 'If A, then B implies A' (A is always derivable given A).",
+          "xp": 20
+        },
+        {
+          "id": "10-3",
+          "type": "multiple_choice",
+          "question": "Is the Y combinator typeable in simply typed CL?",
+          "choices": ["Yes, with type (α → α) → α", "No, Y has no type in simply typed CL", "Yes, with any type", "Only with recursive types"],
+          "correct": 1,
+          "explanation": "Y has no type in simply typed CL. This corresponds to the fact that A → A (with A = the fixed-point equation) creates a paradox in simple type theory. Recursive types (like μX.X→X) are needed.",
+          "xp": 25
+        },
+        {
+          "id": "10-4",
+          "type": "multiple_choice",
+          "question": "Application M N corresponds to which logical rule under Curry-Howard?",
+          "choices": ["Axiom K", "Axiom S", "Modus ponens", "Conjunction introduction"],
+          "correct": 2,
+          "explanation": "If M : α → β (proof of A ⊃ B) and N : α (proof of A), then M N : β (proof of B). This is modus ponens: from A⊃B and A, derive B.",
+          "xp": 20
+        },
+        {
+          "id": "10-5",
+          "type": "fill_blank",
+          "question": "I = SKK has type δ → δ, corresponding to the tautology A → ___ in logic",
+          "answer": "A",
+          "explanation": "I : δ → δ corresponds to A → A (the identity/reflexivity axiom of logic). The identity function is a proof of A → A.",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Advanced Combinators",
+      "subtitle": "B, C, W, and Combinator Optimization",
+      "xpReward": 280,
+      "theory": {
+        "sections": [
+          {
+            "heading": "The BCWK Basis",
+            "content": "While SK is a complete basis, the BCWK (or BCKI) basis is often more convenient and produces smaller terms. These four combinators correspond to structural rules of linear logic:\n\n  B f g x = f (g x)       [Composition — uses each arg once, in order]\n  C f x y = f y x         [Flip/Swap — uses each arg once, reordered]\n  W f x = f x x           [Contraction — uses one arg twice]\n  K x y = x               [Weakening — discards one arg]\n\nIn linear logic:\n  B = identity for linear implication (structural)\n  C = exchange\n  W = contraction (use once more)\n  K = weakening (use not at all)\n\nIn terms of SK:\n  B = S (K S) K\n  C = S (S (K (S (K S) K)) S) (K K)\n  W = S S (S K)\n  K = K  (primitive)"
+          },
+          {
+            "heading": "Extensional Equality",
+            "content": "Two combinators M and N are extensionally equal (M =_η N) if for all arguments x:\n  M x = N x\n\nExtensional equality is also called observational equivalence. It's coarser than definitional equality (identity of normal forms).\n\nThe eta rule captures extensionality:\n  λx.(M x) =_η M  (if x not free in M)\n\nThis says a function is equal to the function that, given x, applies M to x — trivially equal. In CL:\n  [x].(M x) = M  (eta optimization)\n\nExtensionality is a design choice:\n- Intensional CL: equality = reduction to same normal form\n- Extensional CL: add eta rule, larger equality\n\nFor most purposes, extensional equality is more natural (functions that behave the same ARE the same). But intensional CL is sometimes needed for proof-theoretic purposes."
+          },
+          {
+            "heading": "Combinator Optimization",
+            "content": "Bracket abstraction can produce exponentially large terms. For example:\n  [x].[y].(x y) using naive translation:\n  [x].(λy.x y) = [x].S ([y].x) ([y].y) = [x].S (K x) I\n               = S ([x].S) (S ([x].K) ([x].x)) K\n               = S (K S) (S (K K) I) K\n               = B K I ... which simplifies\n\nOptimization techniques:\n1. Eta reduction: replace [x].(M x) with M when x ∉ FV(M)\n2. Use B, C, W, S selectively based on which variables appear\n3. Kiselyov's linear-size translation uses optimal combinators\n4. The Spinal spine machine reduces redex count\n\nKey insight: if only one of M or N in [x].(M N) mentions x:\n  If only M mentions x: [x].(M N) = C ([x].M) N (flip to put x in right position)\n  If only N mentions x: [x].(M N) = B M ([x].N) (compose M with the abstraction)\n  If neither mentions x: [x].(M N) = K (M N)"
+          },
+          {
+            "heading": "Turner's Combinators",
+            "content": "David Turner's seminal 1979 paper introduced an efficient translation using combinators B, C, S, K, I. His key insight:\n\n  [x].(M N) =\n    case (x ∈ FV(M), x ∈ FV(N)) of\n    (false, false) → K (M N)\n    (true,  false) → C ([x].M) N\n    (false, true)  → B M ([x].N)\n    (true,  true)  → S ([x].M) ([x].N)\n\nThis is significantly more efficient than always using S. B and C appear when only one side mentions the bound variable, avoiding the duplication of S.\n\nTurner also introduced combinators for recursive functions:\n  Y (lazy fixed point)\n  B', C' (optimized for curried expressions)\n  S' (optimized S with extra sharing)\n\nThis work became the basis for the Haskell STG machine and modern combinator-based functional language implementations."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "11-1",
+          "type": "multiple_choice",
+          "question": "C f x y = f y x. What does C do?",
+          "choices": ["Duplicates an argument", "Composes two functions", "Flips the order of two arguments", "Discards an argument"],
+          "correct": 2,
+          "explanation": "C = flip. C f x y = f y x swaps the first two arguments of f. In Haskell, flip f x y = f y x.",
+          "xp": 15
+        },
+        {
+          "id": "11-2",
+          "type": "multiple_choice",
+          "question": "W f x = f x x. W is used for:",
+          "choices": [
+            "Discarding an argument",
+            "Duplicating an argument (using it twice)",
+            "Composing functions",
+            "Swapping arguments"
+          ],
+          "correct": 1,
+          "explanation": "W = contraction. W f x = f x x passes x to f twice. This corresponds to the contraction rule in linear logic.",
+          "xp": 15
+        },
+        {
+          "id": "11-3",
+          "type": "multiple_choice",
+          "question": "In Turner's optimization, [x].(M N) uses B M ([x].N) when:",
+          "choices": [
+            "Both M and N mention x",
+            "Neither M nor N mentions x",
+            "Only N mentions x (x ∉ FV(M), x ∈ FV(N))",
+            "Only M mentions x"
+          ],
+          "correct": 2,
+          "explanation": "When only N mentions x, use B M ([x].N) instead of S (K M) ([x].N). B M ([x].N) x = M (([x].N) x) = M (N[x:=x]) ✓",
+          "xp": 25
+        },
+        {
+          "id": "11-4",
+          "type": "fill_blank",
+          "question": "B = S (K ___) K is the composition combinator: B f g x = f (g x)",
+          "answer": "S",
+          "explanation": "B = S (K S) K. This is the most important derived combinator. B f g x = f (g x) is function composition.",
+          "xp": 20
+        },
+        {
+          "id": "11-5",
+          "type": "multiple_choice",
+          "question": "Two functions M and N are extensionally equal when:",
+          "choices": [
+            "They have the same normal form",
+            "M x = N x for all arguments x",
+            "They have the same type",
+            "They are syntactically identical"
+          ],
+          "correct": 1,
+          "explanation": "Extensional equality: M =_η N iff M x = N x for all x. Functions are equal if they behave identically on all inputs.",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Church-Turing Thesis and Equivalences",
+      "subtitle": "The Ultimate Equivalence of Computation Models",
+      "xpReward": 300,
+      "theory": {
+        "sections": [
+          {
+            "heading": "The Church-Turing Thesis",
+            "content": "The Church-Turing Thesis (CTT) states:\n  Every effectively computable function is Turing-computable.\n\nThis is a thesis, not a theorem — it cannot be formally proved because 'effectively computable' is an informal notion. But overwhelming evidence supports it:\n\n1. Every reasonable model of computation (Turing machines, lambda calculus, combinatory logic, register machines, cellular automata, recursive functions, programming languages) has been shown to be equivalent.\n\n2. No one has found a 'more powerful' model of computation that captures functions not computable by a Turing machine.\n\n3. All known 'hypercomputation' proposals require non-physical resources (infinite precision, oracle access to non-computable sets)."
+          },
+          {
+            "heading": "Equivalence of Models",
+            "content": "The three main classical models and their equivalences:\n\n1. Turing Machines (1936): A TM has a tape, read/write head, finite state control. Computes a function f: Σ* → Σ* by manipulating the tape.\n\n2. Lambda Calculus (Church, 1936): Higher-order function application and abstraction. Computes via β-reduction.\n\n3. Combinatory Logic (Schönfinkel 1920, Curry 1930s): Application of combinators, no bound variables. Computes via S and K reduction.\n\nEquivalences:\n  CL ≡ λ-calculus: bracket abstraction translates λ to CL; the translation back is trivial (λx.M is just [x].M).\n  λ-calculus ≡ TM: Church-Turing thesis, made precise by Kleene's computability theory.\n  CL ≡ TM: by transitivity.\n\nAll three models compute exactly the same class of functions: the partial recursive functions."
+          },
+          {
+            "heading": "Gödel's Incompleteness and Undecidability",
+            "content": "Combinatory logic is intimately related to Gödel's incompleteness theorems.\n\nIn any sufficiently strong formal system (one that can express basic arithmetic), there exist true statements that cannot be proved within the system. This is because:\n\n1. The halting problem is undecidable for Turing machines / CL.\n2. If a formal system were complete (proved all true statements), we could use it to decide the halting problem.\n3. Therefore, no consistent formal system is complete.\n\nCombinatory logic provides a clean setting for these results:\n  - Gödel sentences are fixed points of the 'provability' function\n  - Fixed points are easy to construct in CL (via Y)\n  - The undecidability of CL equality is the heart of incompleteness\n\nChurch and Turing independently proved the undecidability of the Entscheidungsproblem (the decision problem for first-order logic) in 1936."
+          },
+          {
+            "heading": "Applications in Programming Languages",
+            "content": "Combinatory logic has profound practical applications:\n\n1. Compilation: Every functional language compiles to combinators (historically, Haskell's predecessor used Turner's SK compilation). Modern use of supercombinators and lambda lifting.\n\n2. Point-free programming: Haskell's Control.Category, Arrows, applicative functors all correspond to combinator patterns. 'point-free' style = variable-free = combinatory style.\n\n3. Theorem provers: Coq, Agda, Lean are based on dependent type theory, which extends the Curry-Howard correspondence. Proofs ARE programs.\n\n4. Category theory: Combinators correspond to morphisms in cartesian closed categories (CCCs). S and K are the canonical morphisms of the CCC of types and functions.\n\n5. Quantum computing: Quantum combinators (where states are superpositions) extend CL to quantum computation.\n\n6. Optimal reduction: Lévy-optimal reduction for lambda calculus uses sharing graphs related to interaction nets — a geometric form of combinatory reduction."
+          },
+          {
+            "heading": "Open Problems",
+            "content": "Combinatory logic still has open problems and active research areas:\n\n1. Optimal bracket abstraction: What is the most compact translation of lambda terms to SK? Is there a polynomial-time optimal translation?\n\n2. Inhabitation in higher-order systems: For dependent types, type inhabitation (does a type have a term?) is undecidable in general — but what fragments are decidable?\n\n3. Confluence of extensions: Adding new reduction rules — when do extended systems remain confluent? What is the most general confluent extension of CL?\n\n4. Complexity theory for CL: What is the precise relationship between combinator reduction complexity and TM time/space complexity?\n\n5. Homotopy type theory (HoTT): The univalence axiom and higher inductive types extend Curry-Howard to homotopy theory. How do combinators work in HoTT?\n\n6. Linear combinators: In linear logic (no K or W), what is the right notion of completeness? Linear CL is more constrained but better models resource usage."
+          }
+        ]
+      },
+      "problems": [
+        {
+          "id": "12-1",
+          "type": "multiple_choice",
+          "question": "The Church-Turing Thesis states that:",
+          "choices": [
+            "Lambda calculus is more powerful than Turing machines",
+            "Every effectively computable function is Turing-computable",
+            "Combinatory logic is undecidable",
+            "S and K can express only primitive recursive functions"
+          ],
+          "correct": 1,
+          "explanation": "The CTT states that 'effectively computable' and 'Turing-computable' are the same thing. It's a thesis (not proven formally), supported by all known computation models being equivalent.",
+          "xp": 15
+        },
+        {
+          "id": "12-2",
+          "type": "multiple_choice",
+          "question": "Gödel sentences in formal arithmetic are related to which CL concept?",
+          "choices": ["K combinator", "Fixed points via Y", "Bracket abstraction", "Church numerals"],
+          "correct": 1,
+          "explanation": "Gödel sentences are fixed points of the 'provability predicate'. In CL, Y provides fixed points for any function, making Gödel's construction especially clean.",
+          "xp": 25
+        },
+        {
+          "id": "12-3",
+          "type": "multiple_choice",
+          "question": "In the Curry-Howard correspondence, computing (beta reduction) corresponds to:",
+          "choices": [
+            "Writing a proof",
+            "Typing a term",
+            "Proof simplification/normalization",
+            "Axiom application"
+          ],
+          "correct": 2,
+          "explanation": "Reduction = proof simplification. β-reduction (or S/K-reduction) corresponds to eliminating cuts/detours in proofs (proof normalization in natural deduction).",
+          "xp": 20
+        },
+        {
+          "id": "12-4",
+          "type": "multiple_choice",
+          "question": "Which is NOT a consequence of CL being Turing-complete?",
+          "choices": [
+            "CL can simulate any Turing machine",
+            "CL equality is undecidable",
+            "CL can compute all partial recursive functions",
+            "CL always terminates"
+          ],
+          "correct": 3,
+          "explanation": "CL being Turing-complete means it can express non-terminating computations (like the halting problem). Termination is NOT guaranteed — CL has divergent terms.",
+          "xp": 20
+        },
+        {
+          "id": "12-5",
+          "type": "multiple_choice",
+          "question": "Point-free programming style in Haskell corresponds to:",
+          "choices": [
+            "Using type classes",
+            "Avoiding explicit arguments (variable-free = combinatory style)",
+            "Using monads",
+            "Lazy evaluation"
+          ],
+          "correct": 1,
+          "explanation": "Point-free (tacit) programming uses combinators like (.), flip, const instead of explicit variables. This is precisely combinatory programming style!",
+          "xp": 15
+        },
+        {
+          "id": "12-6",
+          "type": "fill_blank",
+          "question": "S and K combinators correspond to morphisms in a ___ Closed Category (CCC) in category theory",
+          "answer": "Cartesian",
+          "explanation": "S and K are the evaluation and weakening morphisms in a Cartesian Closed Category. The Curry-Howard-Lambek correspondence: CL = logic = CCCs.",
+          "xp": 25
+        }
+      ]
+    }
+  ]
+}

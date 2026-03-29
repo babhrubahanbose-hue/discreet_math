@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combinatory Logic: A Graduate Textbook</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2128;--border:#30363d;
+  --text:#e6edf3;--text2:#8b949e;--text3:#6e7681;
+  --blue:#58a6ff;--green:#3fb950;--yellow:#e3b341;--purple:#bc8cff;
+  --orange:#f0883e;--red:#f85149;--teal:#39d353;
+  --mono:'JetBrains Mono','Fira Code',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.75;}
+a{color:var(--blue);text-decoration:none;}a:hover{text-decoration:underline;}
+
+/* Cover page */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(88,166,255,0.08) 0%, transparent 70%);
+  border-bottom: 1px solid var(--border);
+}
+.cover-logo {
+  width: 100px; height: 100px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-radius: 24px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.8rem; font-weight: 900; color: white;
+  margin-bottom: 36px;
+  box-shadow: 0 20px 60px rgba(88,166,255,0.25);
+}
+.cover-title {
+  font-size: 3.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 16px; line-height: 1.1;
+}
+.cover-subtitle {
+  font-size: 1.3rem; color: var(--text2);
+  margin-bottom: 32px; max-width: 600px;
+}
+.cover-meta {
+  display: flex; gap: 32px; justify-content: center;
+  margin-bottom: 48px; flex-wrap: wrap;
+}
+.cover-stat {
+  text-align: center;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 24px;
+}
+.cover-stat-num { font-size: 2rem; font-weight: 700; color: var(--blue); }
+.cover-stat-label { font-size: 0.8rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+.cover-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn-cover {
+  padding: 12px 28px; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; border: none; transition: all 0.2s;
+}
+.btn-primary { background: var(--blue); color: #0d1117; }
+.btn-primary:hover { background: #4c9eff; text-decoration: none; }
+.btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+
+/* TOC Section */
+.toc-section {
+  max-width: 900px; margin: 0 auto;
+  padding: 60px 24px;
+}
+.toc-title {
+  font-size: 2rem; font-weight: 800; margin-bottom: 8px;
+}
+.toc-subtitle {
+  color: var(--text2); margin-bottom: 40px; font-size: 0.95rem;
+}
+.toc-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 16px;
+}
+.toc-chapter {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.toc-chapter:hover {
+  border-color: var(--blue); transform: translateY(-2px);
+}
+.toc-chapter-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg3); border-bottom: 1px solid var(--border);
+  text-decoration: none; color: var(--text);
+}
+.toc-chapter-header:hover { text-decoration: none; }
+.ch-num {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem; color: white; flex-shrink: 0;
+}
+.ch-title { font-weight: 700; font-size: 0.95rem; }
+.ch-subtitle { font-size: 0.8rem; color: var(--text2); margin-top: 2px; }
+.toc-sections { padding: 12px 20px; }
+.toc-sec {
+  display: block; padding: 4px 0; font-size: 0.82rem;
+  color: var(--text3); border: none;
+}
+.toc-sec:hover { color: var(--blue); text-decoration: none; }
+.toc-sec::before { content: '§ '; color: var(--border); }
+
+/* Info boxes */
+.info-grid {
+  max-width: 900px; margin: 0 auto; padding: 0 24px 60px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.info-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px;
+}
+.info-card-title { font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; }
+.info-card p { font-size: 0.87rem; color: var(--text2); line-height: 1.6; }
+
+/* Part headers */
+.part-header {
+  max-width: 900px; margin: 0 auto; padding: 0 24px 20px;
+}
+.part-label {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text3); font-weight: 600; margin-bottom: 6px;
+}
+.part-title {
+  font-size: 1.5rem; font-weight: 800; padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+  background: linear-gradient(135deg, var(--text), var(--text2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* Footer */
+footer {
+  text-align: center; padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text3); font-size: 0.82rem;
+}
+footer a { color: var(--text2); }
+
+@media(max-width:600px){
+  .cover-title{font-size:2rem;}
+  .toc-grid{grid-template-columns:1fr;}
+  .cover-meta{gap:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-logo">CL</div>
+  <h1 class="cover-title">Combinatory Logic</h1>
+  <p class="cover-subtitle">A Graduate-Level Textbook: From Schönfinkel's Combinators to the Curry–Howard–Lambek Correspondence</p>
+  <div class="cover-meta">
+    <div class="cover-stat">
+      <div class="cover-stat-num">20</div>
+      <div class="cover-stat-label">Chapters</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">300+</div>
+      <div class="cover-stat-label">Exercises</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">50+</div>
+      <div class="cover-stat-label">Theorems</div>
+    </div>
+    <div class="cover-stat">
+      <div class="cover-stat-num">∞</div>
+      <div class="cover-stat-label">Fixed Points</div>
+    </div>
+  </div>
+  <div class="cover-buttons">
+    <a href="book_part1.html" class="btn-cover btn-primary">Chapters 1–10 →</a>
+    <a href="book_part2.html" class="btn-cover btn-secondary">Chapters 11–20 →</a>
+    <a href="index.html" class="btn-cover btn-secondary">← Game</a>
+  </div>
+</div>
+
+<!-- About section -->
+<div style="max-width:900px;margin:0 auto;padding:48px 24px 0;">
+  <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:12px;">About This Textbook</h2>
+  <p style="color:var(--text2);font-size:0.97rem;line-height:1.8;margin-bottom:24px;">
+    Combinatory logic is one of the most beautiful and fundamental subjects in the foundations of mathematics and computer science. Invented by Moses Schönfinkel in 1920 and systematized by Haskell Curry, it achieves something remarkable: the entirety of computable mathematics expressed with just two primitive operations — K and S. This textbook develops the subject from first principles to the research frontier, covering all the major theorems with full proofs.
+  </p>
+  <div class="info-grid" style="padding:0;margin-bottom:40px;">
+    <div class="info-card">
+      <div class="info-card-title">Prerequisites</div>
+      <p>Mathematical maturity at the undergraduate level. Familiarity with basic set theory, logic, and ideally some exposure to programming languages or automata theory. Chapters 10–17 benefit from category theory background.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">Proof Style</div>
+      <p>All major theorems are proved in full. Sketches are provided for well-known results with pointers to the literature. The proofs use structural induction, reducibility methods, and categorical arguments.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">Exercises</div>
+      <p>Each chapter has 30+ exercises at three levels: standard (accessible after reading), hard (requiring significant insight), and research-level (open or frontier problems suitable for thesis work).</p>
+    </div>
+  </div>
+</div>
+
+<!-- Part I TOC -->
+<div class="part-header">
+  <div class="part-label">Part I</div>
+  <div class="part-title">Foundations: Syntax, Reduction, and Encodings</div>
+</div>
+<div class="toc-section" style="padding-top:20px;">
+  <div class="toc-grid">
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch1">
+        <div class="ch-num">1</div>
+        <div><div class="ch-title">Origins and Motivation</div><div class="ch-subtitle">Schönfinkel, Curry, and the elimination of variables</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">1.1 Schönfinkel's Vision</span>
+        <span class="toc-sec">1.2 Eliminating Variables</span>
+        <span class="toc-sec">1.3 Curry's Contributions</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch2">
+        <div class="ch-num">2</div>
+        <div><div class="ch-title">Syntax and Terms</div><div class="ch-subtitle">Grammar, subterms, and structural induction</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">2.1 The Grammar of Combinatory Terms</span>
+        <span class="toc-sec">2.2 Free Variables</span>
+        <span class="toc-sec">2.3 Structural Induction</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch3">
+        <div class="ch-num">3</div>
+        <div><div class="ch-title">Reduction Systems</div><div class="ch-subtitle">Redexes, strategies, and normal forms</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">3.1 One-Step Reduction</span>
+        <span class="toc-sec">3.2 Reduction Strategies</span>
+        <span class="toc-sec">3.3 Normal Forms and Divergence</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch4">
+        <div class="ch-num">4</div>
+        <div><div class="ch-title">Church–Rosser Theorem</div><div class="ch-subtitle">Confluence, diamond property, uniqueness of normal forms</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">4.1 Confluence and Diamond Property</span>
+        <span class="toc-sec">4.2 Proof via Parallel Reduction</span>
+        <span class="toc-sec">4.3 Consequences</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch5">
+        <div class="ch-num">5</div>
+        <div><div class="ch-title">Combinatorial Completeness</div><div class="ch-subtitle">Bracket abstraction, SK sufficiency, iota combinator</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">5.1 Bracket Abstraction</span>
+        <span class="toc-sec">5.2 Completeness of SK</span>
+        <span class="toc-sec">5.3 Iota and Minimality</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch6">
+        <div class="ch-num">6</div>
+        <div><div class="ch-title">The Lambda Calculus Connection</div><div class="ch-subtitle">Translation, equivalence, size blowup</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">6.1 Lambda Calculus Review</span>
+        <span class="toc-sec">6.2 Translation Theorem</span>
+        <span class="toc-sec">6.3 Turner's Optimized Translation</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch7">
+        <div class="ch-num">7</div>
+        <div><div class="ch-title">Church Encodings</div><div class="ch-subtitle">Booleans, numerals, arithmetic</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">7.1 Church Booleans</span>
+        <span class="toc-sec">7.2 Church Numerals</span>
+        <span class="toc-sec">7.3 Arithmetic Operations</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch8">
+        <div class="ch-num">8</div>
+        <div><div class="ch-title">Data Structures</div><div class="ch-subtitle">Pairs, lists, trees, Scott and BB encodings</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">8.1 Pairs and Products</span>
+        <span class="toc-sec">8.2 Lists and Trees</span>
+        <span class="toc-sec">8.3 Scott and Böhm-Berarducci Encodings</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch9">
+        <div class="ch-num">9</div>
+        <div><div class="ch-title">Fixed Points and Recursion</div><div class="ch-subtitle">Y combinator, Turing's Θ, universal fixed-point theorem</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">9.1 The Y Combinator</span>
+        <span class="toc-sec">9.2 Turing's Θ Combinator</span>
+        <span class="toc-sec">9.3 Recursive Definitions</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part1.html#ch10">
+        <div class="ch-num">10</div>
+        <div><div class="ch-title">Simply Typed CL</div><div class="ch-subtitle">Type system, strong normalization, principal types</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">10.1 Type System</span>
+        <span class="toc-sec">10.2 Strong Normalization (Tait's Method)</span>
+        <span class="toc-sec">10.3 Principal Types</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Part II TOC -->
+<div class="part-header">
+  <div class="part-label">Part II</div>
+  <div class="part-title">Advanced Theory: Logic, Semantics, and Applications</div>
+</div>
+<div class="toc-section" style="padding-top:20px;">
+  <div class="toc-grid">
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch11">
+        <div class="ch-num">11</div>
+        <div><div class="ch-title">Curry–Howard Isomorphism</div><div class="ch-subtitle">Propositions as types, proofs as programs</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">11.1 Propositions as Types</span>
+        <span class="toc-sec">11.2 Proofs as Programs</span>
+        <span class="toc-sec">11.3 Cut Elimination = Beta Reduction</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch12">
+        <div class="ch-num">12</div>
+        <div><div class="ch-title">Advanced Combinators</div><div class="ch-subtitle">BCWK system, linear logic, optimal reduction</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">12.1 The BCWK System</span>
+        <span class="toc-sec">12.2 Linear Logic Perspective</span>
+        <span class="toc-sec">12.3 Optimal Reduction</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch13">
+        <div class="ch-num">13</div>
+        <div><div class="ch-title">Extensionality and Böhm Trees</div><div class="ch-subtitle">Eta equivalence, Böhm's theorem, observational equality</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">13.1 Eta Reduction</span>
+        <span class="toc-sec">13.2 Böhm Trees</span>
+        <span class="toc-sec">13.3 Observational Equivalence</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch14">
+        <div class="ch-num">14</div>
+        <div><div class="ch-title">Denotational Semantics</div><div class="ch-subtitle">Domain theory, Scott's D∞ model, full abstraction</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">14.1 Domain Theory and CPOs</span>
+        <span class="toc-sec">14.2 Scott's D∞ Construction</span>
+        <span class="toc-sec">14.3 Adequacy and Full Abstraction</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch15">
+        <div class="ch-num">15</div>
+        <div><div class="ch-title">Undecidability</div><div class="ch-subtitle">Halting problem, equality undecidable, Scott's theorem</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">15.1 The Halting Problem for CL</span>
+        <span class="toc-sec">15.2 Undecidability of Equality</span>
+        <span class="toc-sec">15.3 Scott's Theorem (Rice analogue)</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch16">
+        <div class="ch-num">16</div>
+        <div><div class="ch-title">Type Theory Extensions</div><div class="ch-subtitle">System F, dependent types, Calculus of Constructions</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">16.1 System F (Girard–Reynolds)</span>
+        <span class="toc-sec">16.2 Dependent Types</span>
+        <span class="toc-sec">16.3 Calculus of Constructions</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch17">
+        <div class="ch-num">17</div>
+        <div><div class="ch-title">Categorical Semantics</div><div class="ch-subtitle">CCCs, Curry-Howard-Lambek triangle, monads</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">17.1 Cartesian Closed Categories</span>
+        <span class="toc-sec">17.2 The Curry-Howard-Lambek Triangle</span>
+        <span class="toc-sec">17.3 Functors and Monads</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch18">
+        <div class="ch-num">18</div>
+        <div><div class="ch-title">Applications</div><div class="ch-subtitle">Functional programming, proof assistants, quantum CL</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">18.1 Functional Programming</span>
+        <span class="toc-sec">18.2 Proof Assistants (Coq, Agda, Lean)</span>
+        <span class="toc-sec">18.3 Quantum Combinators</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch19">
+        <div class="ch-num">19</div>
+        <div><div class="ch-title">Church–Turing Thesis</div><div class="ch-subtitle">Model equivalences, Gödel incompleteness, limits of computation</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">19.1 Equivalence of Computation Models</span>
+        <span class="toc-sec">19.2 Gödel's Incompleteness Theorems</span>
+        <span class="toc-sec">19.3 Hypercomputation</span>
+      </div>
+    </div>
+
+    <div class="toc-chapter">
+      <a class="toc-chapter-header" href="book_part2.html#ch20">
+        <div class="ch-num">20</div>
+        <div><div class="ch-title">Open Problems</div><div class="ch-subtitle">Optimal abstraction, HoTT, quantum CL, proof mining</div></div>
+      </a>
+      <div class="toc-sections">
+        <span class="toc-sec">20.1 Optimal Bracket Abstraction</span>
+        <span class="toc-sec">20.2 Complexity of Normalization</span>
+        <span class="toc-sec">20.3 HoTT and Cubical Combinators</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Key results summary -->
+<div style="max-width:900px;margin:0 auto;padding:0 24px 60px;">
+  <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:20px;">Key Results Proved in This Text</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;">
+    <div style="background:var(--bg2);border:1px solid rgba(88,166,255,.3);border-radius:8px;padding:14px 16px;">
+      <div style="font-weight:700;color:var(--blue);margin-bottom:4px;font-size:.88rem;">Church–Rosser Theorem (Ch. 4)</div>
+      <div style="font-size:.82rem;color:var(--text2);">CL reduction is confluent. Normal forms, when they exist, are unique. Proved via parallel reduction.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(63,185,80,.3);border-radius:8px;padding:14px 16px;">
+      <div style="font-weight:700;color:var(--green);margin-bottom:4px;font-size:.88rem;">Completeness of SK (Ch. 5)</div>
+      <div style="font-size:.82rem;color:var(--text2);">Every lambda term translates to SK. SK is Turing-complete. A single combinator (iota) also suffices.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(188,140,255,.3);border-radius:8px;padding:14px 16px;">
+      <div style="font-weight:700;color:var(--purple);margin-bottom:4px;font-size:.88rem;">Fixed-Point Theorem (Ch. 9)</div>
+      <div style="font-size:.82rem;color:var(--text2);">Every function in untyped CL has a fixed point (via Y combinator). Foundation of all recursive programming.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(240,136,62,.3);border-radius:8px;padding:14px 16px;">
+      <div style="font-weight:700;color:var(--orange);margin-bottom:4px;font-size:.88rem;">Strong Normalization (Ch. 10)</div>
+      <div style="font-size:.82rem;color:var(--text2);">Simply typed CL is strongly normalizing. Proved via Tait's reducibility method. Types prevent divergence.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(88,166,255,.3);border-radius:8px;padding:14px 16px;">
+      <div style="font-weight:700;color:var(--blue);margin-bottom:4px;font-size:.88rem;">Curry–Howard Isomorphism (Ch. 11)</div>
+      <div style="font-size:.82rem;color:var(--text2);">STCL types = intuitionistic logic propositions. K and S are the K and S axioms of Hilbert calculus.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(248,81,73,.3);border-radius:8px;padding:14px 16px;">
+      <div style="font-weight:700;color:var(--red);margin-bottom:4px;font-size:.88rem;">Undecidability Results (Ch. 15)</div>
+      <div style="font-size:.82rem;color:var(--text2);">CL equality and the halting problem are undecidable. Every non-trivial extensional property is undecidable (Scott's theorem).</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(57,211,83,.3);border-radius:8px;padding:14px 16px;">
+      <div style="font-weight:700;color:var(--teal);margin-bottom:4px;font-size:.88rem;">Böhm's Theorem (Ch. 13)</div>
+      <div style="font-size:.82rem;color:var(--text2);">Distinct Böhm trees imply separability. Böhm trees provide the finest observable notion of program equality.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(227,179,65,.3);border-radius:8px;padding:14px 16px;">
+      <div style="font-weight:700;color:var(--yellow);margin-bottom:4px;font-size:.88rem;">Gödel Incompleteness (Ch. 19)</div>
+      <div style="font-size:.82rem;color:var(--text2);">Gödel sentences are fixed points of the provability predicate — Y combinator at the foundation of logic.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Combinatory Logic — A Graduate Textbook &nbsp;·&nbsp; Built for the Interactive CL Game</p>
+  <p style="margin-top:8px;"><a href="index.html">← Back to Game</a> &nbsp;·&nbsp; <a href="book_part1.html">Chapters 1–10</a> &nbsp;·&nbsp; <a href="book_part2.html">Chapters 11–20</a></p>
+</footer>
+
+</body>
+</html>

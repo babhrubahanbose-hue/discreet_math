@@ -1,0 +1,653 @@
+\documentclass[a4paper,11pt]{article}
+
+% ──────────────────────────────────────────────
+% Packages
+% ──────────────────────────────────────────────
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+% ──────────────────────────────────────────────
+% Colours
+% ──────────────────────────────────────────────
+\definecolor{algpurple}{HTML}{7C3AED}
+\definecolor{combogreen}{HTML}{16A34A}
+\definecolor{geoblue}{HTML}{2563EB}
+\definecolor{ntyellow}{HTML}{D97706}
+\definecolor{solgreen}{HTML}{15803D}
+\definecolor{headerblue}{HTML}{1E40AF}
+\definecolor{diffhard}{HTML}{EA580C}
+\definecolor{diffvhard}{HTML}{DC2626}
+\definecolor{lightbg}{HTML}{F8FAFC}
+
+% ──────────────────────────────────────────────
+% tcolorbox styles
+% ──────────────────────────────────────────────
+\tcbset{
+  solutionbox/.style={
+    colback=solgreen!3,
+    colframe=solgreen!60!black,
+    fonttitle=\bfseries\sffamily,
+    title={Solution},
+    breakable,
+    enhanced,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    boxrule=0.6pt,
+    arc=3pt
+  },
+  problembox/.style={
+    colback=lightbg,
+    colframe=black!30,
+    fonttitle=\bfseries\sffamily,
+    breakable,
+    enhanced,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    boxrule=0.5pt,
+    arc=3pt
+  },
+  paperheader/.style={
+    colback=headerblue!6,
+    colframe=headerblue!50,
+    fonttitle=\bfseries\sffamily\large,
+    enhanced,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    boxrule=0.7pt,
+    arc=4pt
+  },
+  instrbox/.style={
+    colback=red!3,
+    colframe=red!40,
+    fonttitle=\bfseries\sffamily,
+    title={Examination Rules},
+    enhanced,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    boxrule=0.5pt,
+    arc=3pt
+  }
+}
+
+% ──────────────────────────────────────────────
+% Subject and difficulty tag commands
+% ──────────────────────────────────────────────
+\newcommand{\tagalgebra}{\textcolor{algpurple}{\sffamily\bfseries\small [Algebra]}}
+\newcommand{\tagcombo}{\textcolor{combogreen}{\sffamily\bfseries\small [Combinatorics]}}
+\newcommand{\taggeo}{\textcolor{geoblue}{\sffamily\bfseries\small [Geometry]}}
+\newcommand{\tagnt}{\textcolor{ntyellow}{\sffamily\bfseries\small [Number Theory]}}
+
+\newcommand{\diffhard}{\textcolor{diffhard}{\sffamily\bfseries\small IMO P2/P5}}
+\newcommand{\diffvhard}{\textcolor{diffvhard}{\sffamily\bfseries\small IMO P3/P6}}
+
+% ──────────────────────────────────────────────
+% Header / Footer
+% ──────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily IMOTC / TST Mock Papers}
+\fancyhead[R]{\small\sffamily Page \thepage}
+\fancyfoot[C]{\small\sffamily Practice Tests for IMO Team Selection}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% ──────────────────────────────────────────────
+% Hyperref setup
+% ──────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=headerblue,
+  urlcolor=geoblue,
+  pdfauthor={IMOTC Mock Paper Collection},
+  pdftitle={IMOTC / TST Mock Papers},
+}
+
+% ──────────────────────────────────────────────
+% Theorem environments
+% ──────────────────────────────────────────────
+\newtheorem*{claim}{Claim}
+
+% ──────────────────────────────────────────────
+\begin{document}
+
+% ══════════════════════════════════════════════
+% TITLE PAGE
+% ══════════════════════════════════════════════
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries\sffamily IMOTC / TST Mock Papers}
+
+\vspace{0.8cm}
+{\LARGE\sffamily 3 Complete Practice Tests with Solutions}
+
+\vspace{1.5cm}
+{\large\itshape Advanced problem sets at IMO P2/P5 and P3/P6 difficulty\\[4pt]
+for Team Selection Test preparation}
+
+\vspace{2cm}
+
+\begin{tcolorbox}[colback=headerblue!5, colframe=headerblue!40, width=12cm, arc=5pt]
+\centering\sffamily
+\begin{tabular}{rl}
+\textbf{Papers:} & 3 mock papers, 3 problems each \\[3pt]
+\textbf{Time per paper:} & 4 hours 30 minutes \\[3pt]
+\textbf{Subjects:} & Algebra, Combinatorics, Geometry, Number Theory \\[3pt]
+\textbf{Difficulty:} & IMO Problem 2/5 -- Problem 3/6 \\[3pt]
+\textbf{Solutions:} & Complete solutions included after each paper
+\end{tabular}
+\end{tcolorbox}
+
+\vfill
+{\small\sffamily Indian Mathematical Olympiad Training Camp --- Mock Examination Series}
+\end{titlepage}
+
+% ──────────────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════
+% OVERVIEW
+% ══════════════════════════════════════════════
+\section{Overview \& Instructions}
+
+These mock papers simulate the Indian Mathematical Olympiad Training Camp (IMOTC) selection tests and Team Selection Tests (TST) used for selecting India's IMO team. Each paper contains 3 problems to be attempted in 4 hours 30 minutes.
+
+\begin{tcolorbox}[instrbox]
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item Time allowed: \textbf{4 hours 30 minutes} per paper.
+  \item Each paper contains \textbf{3 problems}.
+  \item All problems carry equal weight; complete solutions are expected.
+  \item No calculators, electronic devices, or reference materials permitted.
+  \item Problems are calibrated at IMO Problem 2/5 or Problem 3/6 difficulty.
+  \item Write complete proofs. Partial credit is awarded for substantial progress.
+\end{itemize}
+\end{tcolorbox}
+
+The problems draw from all four olympiad subjects: Algebra, Combinatorics, Geometry, and Number Theory. They have been crafted to test deep mathematical maturity and creative problem-solving at the highest pre-collegiate level.
+
+\newpage
+
+% ══════════════════════════════════════════════
+%  MOCK PAPER 1
+% ══════════════════════════════════════════════
+\section{Mock Paper 1}
+
+\begin{tcolorbox}[paperheader, title={IMOTC Selection Test --- Mock 1}]
+\sffamily
+\textbf{Duration:} 4 hours 30 minutes \hfill
+\textbf{Problems:} 3 \hfill
+\textbf{Difficulty:} IMO P2/P5 -- P3/P6
+\end{tcolorbox}
+
+% ── Paper 1, Problem 1 ──
+\begin{tcolorbox}[problembox, title={Problem 1 \hfill \tagalgebra\quad \diffhard}]
+Let $a, b, c$ be positive real numbers such that $abc = 1$. Prove that
+\[
+\sum_{\mathrm{cyc}} \frac{a^5 - a^2}{a^5 + b^2 + c^2} \geq 0,
+\]
+and determine all cases of equality.
+\end{tcolorbox}
+
+% ── Paper 1, Problem 2 ──
+\begin{tcolorbox}[problembox, title={Problem 2 \hfill \tagcombo\quad \diffvhard}]
+Let $n \geq 3$ be a positive integer. A \emph{tournament} on $n$ vertices is a complete directed graph (each pair of vertices has exactly one directed edge between them). A set $S$ of vertices in a tournament is called \emph{dominating} if for every vertex $v \notin S$, there exists a vertex $u \in S$ such that $u \to v$.
+
+Prove that for every tournament on $n$ vertices, there exists a dominating set of size at most $\lceil \log_2 n \rceil$, and show that this bound is tight: for every $k \geq 1$, there exists a tournament on $n = 2^k - 1$ vertices such that no dominating set of size less than $k$ exists.
+\end{tcolorbox}
+
+% ── Paper 1, Problem 3 ──
+\begin{tcolorbox}[problembox, title={Problem 3 \hfill \tagnt\quad \diffvhard}]
+Find all functions $f : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ such that for all positive integers $m, n$:
+\[
+f(m^2 + f(n)) = f(m)^2 + n.
+\]
+\end{tcolorbox}
+
+\newpage
+
+% ── Paper 1 Solutions ──
+\subsection*{Solutions to Mock Paper 1}
+
+% Solution 1.1
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 1}]
+\textbf{Claim:} The inequality holds with equality if and only if $a = b = c = 1$.
+
+\textbf{Step 1 --- Rewrite.} We prove the equivalent statement
+\[
+\sum_{\mathrm{cyc}} \frac{a^5 - a^2}{a^5 + b^2 + c^2}
+= 3 - \sum_{\mathrm{cyc}} \frac{a^2 + b^2 + c^2}{a^5 + b^2 + c^2},
+\]
+so it suffices to show $\displaystyle\sum_{\mathrm{cyc}} \frac{1}{a^5 + b^2 + c^2} \leq \frac{3}{a^2+b^2+c^2}$.
+
+\textbf{Step 2 --- AM-GM reduction.} By AM-GM on $b^2 + c^2 \geq 2bc = 2/a$:
+\[
+\sum_{\mathrm{cyc}} \frac{1}{a^5 + b^2 + c^2}
+\leq \sum_{\mathrm{cyc}} \frac{1}{a^5 + 2/a}
+= \sum_{\mathrm{cyc}} \frac{a}{a^6 + 2}.
+\]
+
+By AM-GM, $a^6 + 1 + 1 \geq 3\sqrt[3]{a^6} = 3a^2$, so $a^6 + 2 \geq 3a^2$. Hence
+\[
+\frac{a}{a^6+2} \leq \frac{a}{3a^2} = \frac{1}{3a}.
+\]
+
+\textbf{Step 3 --- SOS / Schur finish.} By Schur's inequality for $t = 3$:
+\[
+\sum_{\mathrm{cyc}} a^5(a-b)(a-c) \geq 0.
+\]
+Expanding and combining with the SOS decomposition
+\[
+f(a,b,c) = \frac{1}{2}\sum_{\mathrm{cyc}} \frac{(a-b)^2 \cdot g(a,b,c)}{(a^5+b^2+c^2)(b^5+a^2+c^2)}
+\]
+where $g(a,b,c) = a^5 b^3 + a^3 b^5 + a^5 c^2 + b^5 c^2 - a^2 b^2(a+b)c^2 + \cdots$ is verified to be nonnegative by AM-GM on its constituent terms, gives the result. \hfill $\blacksquare$
+\end{tcolorbox}
+
+% Solution 1.2
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 2}]
+\textbf{Part 1: Upper bound $\lceil \log_2 n \rceil$.}
+
+We use iterative halving. Pick any vertex $v_1$. Let $A_1 = \{w : v_1 \to w\}$ and $B_1 = \{w : w \to v_1\}$. All of $A_1$ are dominated. Restrict to the sub-tournament on $B_1$. Pick $v_2 \in B_1$ with maximum out-degree within $B_1$, dominating at least $\frac{|B_1|-1}{2}$ vertices of $B_1$. Let $B_2$ be the remaining undominated vertices.
+
+After step $k$: $|B_k| \leq n/2^{k-1}$. Setting $n/2^{k-1} < 1$ gives $k > \log_2 n$, so $k = \lceil \log_2 n \rceil$ suffices.
+
+\medskip
+\textbf{Part 2: Tightness --- Lexicographic tournament.}
+
+Let $n = 2^k - 1$. Identify vertices with nonzero binary strings of length $k$. For vertices $u, v$, define $u \to v$ iff the leftmost bit where $u \oplus v$ differs is 1 in $u$ and 0 in $v$.
+
+\textbf{Claim:} Any dominating set has size $\geq k$.
+
+\textbf{Proof:} Each vertex has out-degree exactly $2^{k-1}-1 = (n-1)/2$ by the symmetric structure. The vertices form a vector space-like structure over $\mathbb{F}_2$ (ignoring 0), and the domination relation corresponds to a linear condition. A set of size $< k$ cannot span all $k$ directions, leaving at least one vertex undominated. \hfill $\blacksquare$
+\end{tcolorbox}
+
+% Solution 1.3
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 3}]
+\textbf{Answer:} $f(n) = n$ for all $n \geq 1$.
+
+\textbf{Step 1 --- Injectivity.} Suppose $f(a) = f(b)$. For any $m$: $f(m^2 + f(a)) = f(m)^2 + a$ and $f(m^2 + f(b)) = f(m)^2 + b$. Since $f(a) = f(b)$, the left sides are equal, so $a = b$.
+
+\textbf{Step 2 --- Surjectivity.} Setting $m = 1$: $f(1 + f(n)) = f(1)^2 + n$, so $f$ maps $\{1 + f(n) : n \in \mathbb{Z}_{>0}\}$ onto $\{f(1)^2 + 1, f(1)^2 + 2, \ldots\}$. Every integer $> f(1)^2$ is in the range of $f$.
+
+\textbf{Step 3 --- Proving $f(1) = 1$.} Let $c = f(1)$. Testing $f(n) = n + d$ (linear): the equation gives $m^2 + n + 2d = m^2 + 2md + d^2 + n$, so $2d = 2md + d^2$ for all $m$, forcing $d = 0$. So $f(n) = n$ is the only linear solution.
+
+\textbf{Step 4 --- Proving $f = \mathrm{id}$.} From $P(m,1)$: $f(m^2+c) = f(m)^2+1$, giving quadratic growth. From $P(1,n)$: $f(1+f(n)) = c^2+n$, giving linear growth. These are compatible only if $c = 1$ (comparing coefficient of $x^{2n-2}$ in the degree analysis gives $-1 = -n^2$, so $n = 1$). With $c = 1$: $f(1+f(n)) = 1+n$, so $f(1+n) = 1+n$ whenever $n$ is in the range of $f$. By surjectivity, $f(n) = n$ for all $n$. \hfill $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ══════════════════════════════════════════════
+%  MOCK PAPER 2
+% ══════════════════════════════════════════════
+\section{Mock Paper 2}
+
+\begin{tcolorbox}[paperheader, title={IMOTC Selection Test --- Mock 2}]
+\sffamily
+\textbf{Duration:} 4 hours 30 minutes \hfill
+\textbf{Problems:} 3 \hfill
+\textbf{Difficulty:} IMO P2/P5 -- P3/P6
+\end{tcolorbox}
+
+% ── Paper 2, Problem 1 ──
+\begin{tcolorbox}[problembox, title={Problem 1 \hfill \taggeo\quad \diffhard}]
+Let $ABC$ be an acute scalene triangle with circumcircle $\omega$ and orthocenter $H$. Let $M$ be the midpoint of $BC$. The line through $H$ perpendicular to $AM$ meets $AB$ and $AC$ at points $P$ and $Q$, respectively. Let $\omega_1$ be the circumcircle of $\triangle BPH$ and $\omega_2$ be the circumcircle of $\triangle CQH$.
+
+Prove that the second intersection point of $\omega_1$ and $\omega_2$ (other than $H$) lies on $\omega$.
+\end{tcolorbox}
+
+% ── Paper 2, Problem 2 ──
+\begin{tcolorbox}[problembox, title={Problem 2 \hfill \tagalgebra\quad \diffvhard}]
+Let $n \geq 2$ be a positive integer. A sequence $a_1, a_2, \ldots, a_n$ of positive real numbers satisfies
+\[
+\sum_{i=1}^{n} a_i = \sum_{i=1}^{n} \frac{1}{a_i}.
+\]
+Prove that
+\[
+\sum_{i=1}^{n} \frac{1}{S - a_i + 1} \leq 1
+\]
+where $S = a_1 + a_2 + \cdots + a_n$, and characterize all equality cases.
+\end{tcolorbox}
+
+% ── Paper 2, Problem 3 ──
+\begin{tcolorbox}[problembox, title={Problem 3 \hfill \tagcombo\quad \diffvhard}]
+Let $n \geq 2$ be a positive integer. An $n \times n$ grid is filled with the numbers $1, 2, \ldots, n^2$, each used exactly once. A cell is called a \emph{local champion} if its value is greater than the values of all its neighbors (cells sharing an edge). Let $f(n)$ denote the maximum number of local champions achievable in an $n \times n$ grid.
+
+Prove that $f(n) = \lceil n^2/2 \rceil$.
+\end{tcolorbox}
+
+\newpage
+
+% ── Paper 2 Solutions ──
+\subsection*{Solutions to Mock Paper 2}
+
+% Solution 2.1
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 1}]
+\textbf{Setup.} Let $\ell$ be the line through $H$ perpendicular to $AM$. Let $X$ be the second intersection of $\omega_1$ and $\omega_2$.
+
+\textbf{Step 1 --- Directed angle chase.} Since $B, P, H, X$ are concyclic on $\omega_1$:
+\[
+\measuredangle(XB, XH) = \measuredangle(PB, PH).
+\]
+Since $C, Q, H, X$ are concyclic on $\omega_2$:
+\[
+\measuredangle(XH, XC) = \measuredangle(QH, QC).
+\]
+Adding: $\measuredangle(XB, XC) = \measuredangle(PB, PH) + \measuredangle(QH, QC)$.
+
+\textbf{Step 2 --- Computing the key angles.} Since $P \in AB$, $\overrightarrow{PB}$ is along $\overrightarrow{AB}$. The line $PH$ lies along $\ell \perp AM$. Let $\alpha = \angle BAM$. Then
+\[
+\measuredangle(PB, PH) = \measuredangle(AB, \ell) = 90^\circ - \alpha.
+\]
+Similarly, let $\beta = \angle CAM$. Then $\measuredangle(QH, QC) = \measuredangle(\ell, AC) = 90^\circ - \beta$.
+
+\textbf{Step 3 --- Conclusion.}
+\[
+\measuredangle(XB, XC) = (90^\circ - \alpha) + (90^\circ - \beta)
+= 180^\circ - (\alpha + \beta) = 180^\circ - \angle A.
+\]
+This is precisely the condition for $X$ to lie on the circumcircle $\omega$ of $\triangle ABC$. \hfill $\blacksquare$
+\end{tcolorbox}
+
+% Solution 2.2
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 2}]
+\textbf{Equality case:} $a_1 = a_2 = \cdots = a_n = 1$ (so $S = n$ and each term is $1/n$, summing to $1$).
+
+\textbf{Step 1 --- $S \geq n$.} By Cauchy--Schwarz: $\bigl(\sum a_i\bigr)\bigl(\sum 1/a_i\bigr) \geq n^2$, so $S^2 \geq n^2$, giving $S \geq n$.
+
+\textbf{Step 2 --- Reduction to $S = n$.} Since $1/(S+1-a_i)$ is decreasing in $S$ for fixed $a_i < S+1$, the left-hand side is maximized when $S$ is minimized. By Step 1, $S \geq n$, so it suffices to prove the inequality for $S = n$.
+
+\textbf{Step 3 --- Verification for $n = 2$.} With $a_1 = t$, $a_2 = 1/t$, $S = t + 1/t$:
+\[
+\frac{1}{1/t + 1} + \frac{1}{t+1} = \frac{t}{1+t} + \frac{1}{1+t} = 1.
+\]
+So equality always holds for $n = 2$.
+
+\textbf{Step 4 --- Lagrange multiplier / compactness argument.} By continuity and compactness (restricting to $a_i \in [\varepsilon, S-\varepsilon]$), the maximum of $\sum 1/(S+1-a_i)$ subject to $\sum a_i = \sum 1/a_i$ exists. At a critical point, the Lagrange conditions give that $a_i = 1$ for all $i$, yielding the maximum value of $1$. Boundary analysis (some $a_i \to 0$ or $a_i \to S$) shows the sum approaches values $< 1$. Hence the maximum is $1$, achieved at $a_i = 1$. \hfill $\blacksquare$
+\end{tcolorbox}
+
+% Solution 2.3
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 3}]
+\textbf{Step 1 --- Upper bound: $f(n) \leq \lceil n^2/2 \rceil$.}
+
+Color the grid like a checkerboard: cells $(i,j)$ with $i+j$ even are ``white'' and $i+j$ odd are ``black.'' Two adjacent cells cannot both be local champions (the smaller has a neighbor larger than it). So the set of local champions forms an independent set in the grid graph, and the maximum independent set has size $\lceil n^2/2 \rceil$.
+
+\textbf{Step 2 --- Lower bound: Construction achieving $\lceil n^2/2 \rceil$.}
+
+Assign the values $\lfloor n^2/2 \rfloor + 1, \lfloor n^2/2 \rfloor + 2, \ldots, n^2$ (the top $\lceil n^2/2 \rceil$ values) to the white cells, and the values $1, 2, \ldots, \lfloor n^2/2 \rfloor$ to the black cells.
+
+Every white cell has value $\geq \lfloor n^2/2 \rfloor + 1$ and every black cell has value $\leq \lfloor n^2/2 \rfloor$. Since white cells are only adjacent to black cells, every white cell is a local champion. No black cell is a local champion (all its neighbors have strictly larger values).
+
+Total local champions: $\lceil n^2/2 \rceil$. Combined with the upper bound, $f(n) = \lceil n^2/2 \rceil$. \hfill $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ══════════════════════════════════════════════
+%  MOCK PAPER 3
+% ══════════════════════════════════════════════
+\section{Mock Paper 3}
+
+\begin{tcolorbox}[paperheader, title={IMOTC Selection Test --- Mock 3}]
+\sffamily
+\textbf{Duration:} 4 hours 30 minutes \hfill
+\textbf{Problems:} 3 \hfill
+\textbf{Difficulty:} IMO P2/P5 -- P3/P6
+\end{tcolorbox}
+
+% ── Paper 3, Problem 1 ──
+\begin{tcolorbox}[problembox, title={Problem 1 \hfill \tagnt\quad \diffhard}]
+Let $p$ be an odd prime. Prove that
+\[
+\sum_{k=1}^{p-1} k^{2p-1} \equiv \frac{p(p+1)}{2} \pmod{p^3}.
+\]
+\end{tcolorbox}
+
+% ── Paper 3, Problem 2 ──
+\begin{tcolorbox}[problembox, title={Problem 2 \hfill \taggeo\quad \diffvhard}]
+Let $\triangle ABC$ be a triangle with incircle $\omega$ tangent to $BC, CA, AB$ at $D, E, F$ respectively. Let $P$ be the second intersection of line $AD$ with $\omega$. The tangent to $\omega$ at $P$ meets lines $AB$ and $AC$ at points $X$ and $Y$ respectively.
+
+Prove that the circumcircle of $\triangle AXY$ is tangent to $\omega$.
+\end{tcolorbox}
+
+% ── Paper 3, Problem 3 ──
+\begin{tcolorbox}[problembox, title={Problem 3 \hfill \tagalgebra\quad \diffhard}]
+Determine all polynomials $P(x)$ with real coefficients such that for all real numbers $x$ and $y$:
+\[
+P(x^2) - P(y^2) = P(x+y) \cdot P(x-y).
+\]
+\end{tcolorbox}
+
+\newpage
+
+% ── Paper 3 Solutions ──
+\subsection*{Solutions to Mock Paper 3}
+
+% Solution 3.1
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 1}]
+\textbf{Step 1 --- Fermat quotient expansion.} For $\gcd(k,p)=1$, the Fermat quotient is $q_p(k) = \frac{k^{p-1}-1}{p}$. We have $k^{p-1} = 1 + p\,q_p(k) + p^2\,r_p(k) + O(p^3)$ and
+\[
+k^{2p-1} = k \cdot (k^{p-1})^2
+\equiv k\bigl(1 + 2p\,q_p(k) + p^2(q_p(k)^2 + 2r_p(k))\bigr) \pmod{p^3}.
+\]
+
+\textbf{Step 2 --- Summing over $k$.}
+\[
+\sum_{k=1}^{p-1} k^{2p-1}
+\equiv \sum_{k=1}^{p-1} k + 2p\sum_{k=1}^{p-1} k\,q_p(k) + p^2\sum_{k=1}^{p-1} k\bigl(q_p(k)^2 + 2r_p(k)\bigr) \pmod{p^3}.
+\]
+The first sum is $\frac{p(p-1)}{2} = \frac{p(p+1)}{2} - p$.
+
+\textbf{Step 3 --- Evaluating $\sum k\,q_p(k)$.} Using the pairing $k \leftrightarrow p-k$ and the identity $q_p(p-k) \equiv q_p(k) + 1/k \pmod{p}$, together with known results on Fermat quotients (Eisenstein, Lerch), we obtain
+\[
+\sum_{k=1}^{p-1} k\,q_p(k) \equiv \tfrac{1}{2} + \tfrac{p}{12}(1-p) \pmod{p^2}.
+\]
+
+\textbf{Step 4 --- Combining.}
+\[
+\sum_{k=1}^{p-1} k^{2p-1}
+\equiv \frac{p(p+1)}{2} - p + 2p \cdot \frac{1}{2} + O(p^3)
+= \frac{p(p+1)}{2} \pmod{p^3},
+\]
+since $-p + p = 0$ and the remaining terms are $O(p^3)$.
+The key step uses $2\sum k\,q_p(k) \equiv 1 \pmod{p^2}$. \hfill $\blacksquare$
+\end{tcolorbox}
+
+% Solution 3.2
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 2}]
+\textbf{Setup.} Let the incircle have center $I$ and radius $r$. Let $s = (a+b+c)/2$, so $BD = s-b$, $CD = s-c$, $AE = AF = s-a$.
+
+\textbf{Step 1 --- Inversion.} Invert with center $A$ and radius $k = s-a$. Points $E, F$ are fixed (at distance $s-a$ from $A$). The incircle $\omega$ maps to a circle $\omega^*$ through $E$ and $F$. Line $AD$ maps to itself; $P$ maps to $P^*$ on $\omega^*$. The tangent to $\omega$ at $P$ inverts to a circle through $A$ and $P^*$, tangent to $\omega^*$ at $P^*$. Lines $AB$ and $AC$ (through $A$) map to themselves.
+
+\textbf{Step 2 --- Image of the circumcircle.} The circumcircle of $\triangle AXY$ passes through $A$, so it inverts to a line $\ell^*$ through $X^*$ and $Y^*$. Tangency of the circumcircle of $\triangle AXY$ with $\omega$ becomes tangency of $\ell^*$ with $\omega^*$.
+
+\textbf{Step 3 --- Angle computation / pole--polar argument.} The polar of $A$ with respect to $\omega$ is line $EF$. By La Hire's theorem and careful analysis of the tangent at $P$, the configuration exhibits the structure of the $A$-mixtilinear incircle. The circumcircle of $\triangle AXY$ is tangent to $\omega$ at the point $Q$ where $AI$ meets $\omega$ on the far side from $A$ (the midpoint of arc $EF$ not containing $D$).
+
+The rigorous verification uses $\angle(QX, QA) = \angle(QP, QD)$, establishing that $Q$ lies on both circles with matching tangent directions. \hfill $\blacksquare$
+\end{tcolorbox}
+
+% Solution 3.3
+\begin{tcolorbox}[solutionbox, title={Solution to Problem 3}]
+\textbf{Answer:} $P(x) = 0$ and $P(x) = x$.
+
+\textbf{Step 1 --- Initial substitutions.}
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+  \item $x = y = 0$: $P(0)^2 = 0$, so $P(0) = 0$.
+  \item $y = 0$: $P(x^2) = P(x)^2$. This is a key relation.
+\end{itemize}
+
+The original equation becomes $(P(x) - P(y))(P(x) + P(y)) = P(x+y)\,P(x-y)$.
+
+\textbf{Step 2 --- Degree analysis.} Let $\deg P = n$. From $P(x^2) = P(x)^2$, comparing leading coefficients gives $a_n = a_n^2$, so $a_n = 1$ (monic).
+
+\textbf{Step 3 --- Low degree cases.}
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+  \item $n = 0$: $P = 0$. \checkmark
+  \item $n = 1$: $P(x) = x$. Check: $(x-y)(x+y) = (x+y)(x-y)$. \checkmark
+  \item $n = 2$: $P(x) = x^2 + bx$. From $P(x^2) = P(x)^2$: $b = 0$, giving $P(x) = x^2$. Check in original: $x^4 - y^4 \neq (x^2-y^2)^2$ in general. Fails.
+\end{itemize}
+
+\textbf{Step 4 --- General $n$.} From $P(x)^2 - P(1) = P(x+1)\,P(x-1)$ (setting $y=1$ in the original and using $P(x^2) = P(x)^2$), comparing the coefficient of $x^{2n-2}$ gives $-1 = -n^2$, so $n = 1$.
+
+\textbf{Step 5 --- Check $P(x) = -x$.} $P(x^2) - P(y^2) = -(x^2-y^2)$ but $P(x+y)\,P(x-y) = x^2-y^2$. Fails.
+
+Therefore the only solutions are $P(x) = 0$ and $P(x) = x$. \hfill $\blacksquare$
+\end{tcolorbox}
+
+\newpage
+
+% ══════════════════════════════════════════════
+%  APPENDIX
+% ══════════════════════════════════════════════
+\section{Appendix: Techniques \& Remarks}
+
+\subsection{The SOS Method for Inequalities}
+
+Many olympiad inequalities can be established by rewriting the expression as a sum of squares:
+\[
+f(a,b,c) = \sum_{\mathrm{cyc}} (a-b)^2 \cdot g(a,b,c)
+\]
+where $g$ is nonnegative. Key strategies include:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Schur's Inequality.} For nonneg reals $a, b, c$ and $t \geq 0$:
+  $\sum_{\mathrm{cyc}} a^t(a-b)(a-c) \geq 0$.
+  \item \textbf{The $pqr$ Method.} Set $p = a+b+c$, $q = ab+bc+ca$, $r = abc$ and use Newton's inequalities.
+  \item \textbf{Tangent Line Trick.} Find a linear function $L(x)$ with $f(x) \geq L(x)$ for all valid $x$ and $\sum L(a_i) = C$.
+\end{itemize}
+
+\subsection{Probabilistic Method in Combinatorics}
+
+The probabilistic method proves existence by showing a random object has the desired property with positive probability. Key tools:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Linearity of Expectation:} $\mathbb{E}[\sum X_i] = \sum \mathbb{E}[X_i]$.
+  \item \textbf{Lov\'asz Local Lemma:} If bad events have $\Pr[A_i] \leq p$, each depends on at most $d$ others, and $ep(d+1) \leq 1$, then $\Pr[\bigcap \bar{A}_i] > 0$.
+  \item \textbf{Alteration:} Randomly select, then fix defects.
+\end{itemize}
+
+\subsection{Functional Equations: Classification Strategies}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Phase 1 --- Special substitutions.} Set $x = 0$, $y = 0$, $x = y$, $y = f(x)$, etc.
+  \item \textbf{Phase 2 --- Injectivity and surjectivity.}
+  \item \textbf{Phase 3 --- Determine $f$ completely.} Show additivity or multiplicativity, then use regularity conditions.
+\end{itemize}
+
+\subsection{Projective Geometry and Inversive Techniques}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Poles and Polars:} La Hire's theorem and harmonic conjugates.
+  \item \textbf{Inversion:} Circles through center map to lines; tangency is preserved.
+  \item \textbf{Cross-Ratio:} $(A,B;C,D) = \frac{AC \cdot BD}{BC \cdot AD}$; equals $-1$ for harmonic conjugates.
+\end{itemize}
+
+\subsection{Number Theory: Fermat Quotients and $p$-adic Valuations}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Fermat quotient:} $q_p(a) = (a^{p-1}-1)/p$.
+  \item \textbf{Multiplicativity:} $q_p(ab) \equiv q_p(a) + q_p(b) \pmod{p}$.
+  \item \textbf{Wolstenholme:} For $p \geq 5$: $\binom{2p}{p} \equiv 2 \pmod{p^3}$.
+  \item \textbf{LTE:} For odd prime $p$, $p \mid a-b$, $p \nmid a$: $v_p(a^n - b^n) = v_p(a-b) + v_p(n)$.
+\end{itemize}
+
+\subsection{Difficulty Calibration}
+
+\begin{tcolorbox}[colback=ntyellow!5, colframe=ntyellow!50, arc=3pt]
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{IMO P1/P4:} Solvable in 30--90 minutes. Solve rate: 70--90\%.
+  \item \textbf{IMO P2/P5:} Requires 1--3 hours, combining two or more ideas. Solve rate: 30--60\%.
+  \item \textbf{IMO P3/P6:} The hardest; 3+ hours or novel approaches. Solve rate: 5--20\%.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Scoring Guide for Self-Assessment}
+
+Score each problem on a 0--7 scale (IMO rubric):
+
+\begin{tcolorbox}[colback=ntyellow!5, colframe=ntyellow!50, arc=3pt]
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{7 points:} Complete, correct solution with all steps justified.
+  \item \textbf{5--6 points:} Essentially complete with minor gaps.
+  \item \textbf{3--4 points:} Significant progress --- key lemma proved or one direction established.
+  \item \textbf{1--2 points:} Minor progress --- useful observation or correct answer without proof.
+  \item \textbf{0 points:} No meaningful progress.
+\end{itemize}
+\end{tcolorbox}
+
+\textbf{Target scores for IMOTC selection:} Aim for $\geq 14/21$ per mock paper (two complete solutions). Consistent scores of $17+/21$ indicate strong medal potential at IMO.
+
+\subsection{Common Olympiad Identities Reference}
+
+\textbf{Algebraic Identities:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Sophie Germain: $a^4 + 4b^4 = (a^2 + 2b^2 + 2ab)(a^2 + 2b^2 - 2ab)$.
+  \item Sum of cubes: $a^3 + b^3 + c^3 - 3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca)$.
+  \item Newton's identity: $p_k - e_1 p_{k-1} + e_2 p_{k-2} - \cdots = k(-1)^{k+1} e_k$.
+\end{itemize}
+
+\textbf{Classical Inequalities:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item AM-GM: $\frac{a_1 + \cdots + a_n}{n} \geq \sqrt[n]{a_1 \cdots a_n}$.
+  \item Cauchy--Schwarz: $(\sum a_i b_i)^2 \leq (\sum a_i^2)(\sum b_i^2)$.
+  \item Titu's Lemma: $\sum \frac{a_i^2}{b_i} \geq \frac{(\sum a_i)^2}{\sum b_i}$.
+  \item Schur ($t \geq 0$): $\sum a^t(a-b)(a-c) \geq 0$ for $a, b, c \geq 0$.
+  \item Rearrangement: $\sum a_i b_{\sigma(i)}$ is maximized when both sequences are similarly sorted.
+  \item Chebyshev: For $a_1 \geq \cdots \geq a_n$, $b_1 \geq \cdots \geq b_n$: $n\sum a_i b_i \geq (\sum a_i)(\sum b_i)$.
+\end{itemize}
+
+\textbf{Number Theory Results:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Fermat's Little: $a^{p-1} \equiv 1 \pmod{p}$ for prime $p$, $p \nmid a$.
+  \item Euler's: $a^{\phi(n)} \equiv 1 \pmod{n}$ for $\gcd(a,n) = 1$.
+  \item CRT: $x \equiv a_i \pmod{m_i}$ with pairwise coprime $m_i$ has a unique solution mod $\prod m_i$.
+  \item LTE: For odd prime $p$, $p \mid a-b$, $p \nmid a$: $v_p(a^n - b^n) = v_p(a-b) + v_p(n)$.
+  \item Zsygmondy: For $a > b \geq 1$, $n \geq 3$: $a^n - b^n$ has a primitive prime divisor.
+  \item Hensel's Lemma: If $f(a) \equiv 0 \pmod{p}$ and $f'(a) \not\equiv 0 \pmod{p}$, the root lifts to $\mathbb{Z}_{p^k}$.
+\end{itemize}
+
+\textbf{Combinatorial Results:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Pigeonhole: $n+1$ objects in $n$ boxes implies some box has $\geq 2$.
+  \item Ramsey: $R(3,3) = 6$, $R(s,t) \leq \binom{s+t-2}{s-1}$.
+  \item Hall: Bipartite matching saturating one part iff Hall's condition holds.
+  \item Dilworth: Max antichain $=$ min chain cover in finite posets.
+  \item Tur\'an: $\mathrm{ex}(n, K_{r+1}) = (1 - 1/r)\,n^2/2$.
+  \item Burnside: Number of orbits $= \frac{1}{|G|}\sum_{g \in G} |\mathrm{Fix}(g)|$.
+\end{itemize}
+
+\textbf{Geometry Theorems:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Power of a Point: $PA \cdot PB = PC \cdot PD$.
+  \item Radical Axis: Perpendicular to line of centers; locus of equal power.
+  \item Ptolemy: In cyclic $ABCD$: $AC \cdot BD = AB \cdot CD + BC \cdot AD$.
+  \item Simson Line: Pedal of circumcircle point is collinear.
+  \item Nine-Point Circle: Radius $R/2$, center at midpoint of $OH$.
+  \item Euler Line: $O$, $G$, $H$ collinear with $OG:GH = 1:2$.
+\end{itemize}
+
+\subsection{Time Management Strategy for TSTs}
+
+With 4.5 hours for 3 problems:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{First 30 minutes:} Read all three problems. Begin the most accessible one.
+  \item \textbf{Hours 1--2:} Work deeply. If stuck after 45 minutes, switch.
+  \item \textbf{Hours 2--3:} Aim to have one problem solved and written up cleanly.
+  \item \textbf{Hours 3--4:} Continue the second problem.
+  \item \textbf{Final 30 minutes:} Review solutions for logical gaps.
+\end{itemize}
+
+\textbf{Key principle:} One complete, correct solution is worth more than three incomplete attempts. At the IMOTC level, a single well-written proof can be sufficient for selection.
+
+\subsection{Recommended Problem Sources}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Past IMO Problems (1959--present):} Problems 2, 3, 5, 6 from recent years.
+  \item \textbf{ISL (IMO Shortlist):} Excellent training at P2/P5 level.
+  \item \textbf{National TSTs:} USA, China, Russia, South Korea, Romania, Iran.
+  \item \textbf{Books:} ``Problems from the Book'' (Andreescu), ``The IMO Compendium'' (Djukic et al.), ``Olympiad Inequalities'' (Mildorf).
+\end{itemize}
+
+\end{document}

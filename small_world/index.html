@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Small World Networks | Discrete Mathematics</title>
+    <link rel="stylesheet" href="../shared/styles-common.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <a href="../index.html" class="back-link">&larr; All Simulations</a>
+            <h1 class="app-title">Small World Networks</h1>
+            <p class="app-subtitle">Six Degrees of Separation & The Watts-Strogatz Model</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="explore">Explore</button>
+            <button class="tab-btn" data-tab="build">Build</button>
+            <button class="tab-btn" data-tab="spread">Spread</button>
+            <button class="tab-btn" data-tab="analyze">Analyze</button>
+        </nav>
+
+        <!-- ========== EXPLORE TAB ========== -->
+        <section id="tab-explore" class="tab-content active">
+            <div class="explore-grid">
+                <div class="card intro-card">
+                    <h2>The Small World Phenomenon</h2>
+                    <p>In 1967, psychologist <strong>Stanley Milgram</strong> conducted a famous experiment: he asked people in Nebraska to forward a letter to a target person in Boston, but they could only send it to someone they knew on a first-name basis.</p>
+                    <p>The surprising result? Letters that reached the target did so in an average of just <strong>6 steps</strong>&mdash;giving rise to the phrase <em>"six degrees of separation."</em></p>
+                    <div class="highlight-box">
+                        <span class="highlight-number">6</span>
+                        <span class="highlight-label">Average degrees of separation between any two people on Earth</span>
+                    </div>
+                </div>
+
+                <div class="card math-card">
+                    <h2>The Mathematics</h2>
+                    <p>A <strong>small-world network</strong> has two key properties:</p>
+                    <div class="property-row">
+                        <div class="property">
+                            <h3>High Clustering</h3>
+                            <p>Your friends tend to know each other. Measured by the <em>clustering coefficient</em>:</p>
+                            <div class="math-block" id="math-clustering"></div>
+                            <p class="math-caption">The fraction of your friends who are also friends with each other.</p>
+                        </div>
+                        <div class="property">
+                            <h3>Short Path Lengths</h3>
+                            <p>Any two nodes can be connected in surprisingly few steps. The average shortest path grows only logarithmically:</p>
+                            <div class="math-block" id="math-path"></div>
+                            <p class="math-caption">Even in a network of billions, paths stay short.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card model-card">
+                    <h2>The Watts-Strogatz Model (1998)</h2>
+                    <p>Duncan Watts and Steven Strogatz showed that you can create small-world networks by starting with a regular ring lattice and <strong>randomly rewiring</strong> a small fraction of edges:</p>
+                    <div class="model-steps">
+                        <div class="model-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-content">
+                                <h4>Regular Lattice <span class="step-tag">p = 0</span></h4>
+                                <p>Start with N nodes in a ring, each connected to K nearest neighbors. High clustering, but long paths.</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">&rarr;</div>
+                        <div class="model-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-content">
+                                <h4>Small World <span class="step-tag sweet-spot">0 &lt; p &lt; 1</span></h4>
+                                <p>Rewire each edge with probability p. A few random shortcuts dramatically reduce path lengths while preserving clustering.</p>
+                            </div>
+                        </div>
+                        <div class="step-arrow">&rarr;</div>
+                        <div class="model-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-content">
+                                <h4>Random Graph <span class="step-tag">p = 1</span></h4>
+                                <p>All edges rewired randomly. Short paths, but clustering is destroyed.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="insight-box">
+                        <strong>Key Insight:</strong> The "sweet spot" where small-world properties emerge is surprisingly broad&mdash;even a tiny fraction of random shortcuts (p &asymp; 0.01) is enough to drastically shrink the network diameter while keeping neighborhoods tightly knit.
+                    </div>
+                </div>
+
+                <div class="card realworld-card">
+                    <h2>Real-World Small Worlds</h2>
+                    <div class="examples-grid">
+                        <div class="example">
+                            <div class="example-icon">&#129504;</div>
+                            <h4>Neural Networks</h4>
+                            <p>The C. elegans brain: 302 neurons with small-world connectivity enable efficient signal processing.</p>
+                        </div>
+                        <div class="example">
+                            <div class="example-icon">&#9992;</div>
+                            <h4>Airline Routes</h4>
+                            <p>Hub-and-spoke networks let you fly between any two cities in just 2-3 connecting flights.</p>
+                        </div>
+                        <div class="example">
+                            <div class="example-icon">&#127758;</div>
+                            <h4>Social Networks</h4>
+                            <p>Facebook found the average degrees of separation between users is just 3.57.</p>
+                        </div>
+                        <div class="example">
+                            <div class="example-icon">&#129440;</div>
+                            <h4>Disease Spread</h4>
+                            <p>COVID-19 spread globally in weeks because human contact networks are small worlds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== BUILD TAB ========== -->
+        <section id="tab-build" class="tab-content">
+            <div class="build-layout">
+                <div class="controls-panel">
+                    <div class="card">
+                        <h2>Network Parameters</h2>
+                        <div class="control-group">
+                            <label>
+                                <span class="control-label">Nodes (N)</span>
+                            </label>
+                            <input type="number" id="input-nodes" min="4" max="1000000000" value="40" class="num-input">
+                            <div class="scale-presets" id="node-presets">
+                                <button class="preset-btn" data-val="20">20</button>
+                                <button class="preset-btn active" data-val="40">40</button>
+                                <button class="preset-btn" data-val="100">100</button>
+                                <button class="preset-btn" data-val="1000">1K</button>
+                                <button class="preset-btn" data-val="10000">10K</button>
+                                <button class="preset-btn" data-val="1000000">1M</button>
+                                <button class="preset-btn" data-val="1000000000">1B</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>
+                                <span class="control-label">Neighbors (K)</span>
+                            </label>
+                            <input type="number" id="input-neighbors" min="2" max="10000" value="4" step="2" class="num-input">
+                            <div class="scale-presets" id="neighbor-presets">
+                                <button class="preset-btn" data-val="2">2</button>
+                                <button class="preset-btn active" data-val="4">4</button>
+                                <button class="preset-btn" data-val="6">6</button>
+                                <button class="preset-btn" data-val="10">10</button>
+                                <button class="preset-btn" data-val="50">50</button>
+                                <button class="preset-btn" data-val="500">500</button>
+                                <button class="preset-btn" data-val="10000">10K</button>
+                            </div>
+                        </div>
+                        <div class="control-group rewire-control">
+                            <label>
+                                <span class="control-label">Rewiring Probability (p)</span>
+                                <span class="control-value highlight" id="val-rewire">0.00</span>
+                            </label>
+                            <input type="range" id="slider-rewire" min="0" max="1" value="0" step="0.01">
+                            <div class="rewire-labels">
+                                <span>Regular</span>
+                                <span>Small World</span>
+                                <span>Random</span>
+                            </div>
+                        </div>
+                        <div class="mode-indicator" id="mode-indicator">
+                            <span class="mode-icon" id="mode-icon"></span>
+                            <span class="mode-text" id="mode-text">Full simulation + visualization</span>
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn btn-primary" id="btn-generate">Generate Network</button>
+                            <button class="btn btn-secondary" id="btn-animate-rewire">Animate Rewiring</button>
+                        </div>
+                    </div>
+
+                    <div class="card metrics-card">
+                        <h2>Network Metrics</h2>
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <span class="metric-label">Clustering Coefficient</span>
+                                <span class="metric-value" id="metric-clustering">&mdash;</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Avg. Path Length</span>
+                                <span class="metric-value" id="metric-path">&mdash;</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Diameter</span>
+                                <span class="metric-value" id="metric-diameter">&mdash;</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Edges</span>
+                                <span class="metric-value" id="metric-edges">&mdash;</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Computation Mode</span>
+                                <span class="metric-value mode-badge" id="metric-mode">&mdash;</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Compute Time</span>
+                                <span class="metric-value" id="metric-time">&mdash;</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Interaction</h2>
+                        <p class="interaction-hint">Click a node to highlight its neighborhood and find shortest paths to all other nodes.</p>
+                        <div class="selected-node-info" id="selected-node-info" style="display:none;">
+                            <div class="metric">
+                                <span class="metric-label">Selected Node</span>
+                                <span class="metric-value" id="info-node-id">&mdash;</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Degree</span>
+                                <span class="metric-value" id="info-degree">&mdash;</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Local Clustering</span>
+                                <span class="metric-value" id="info-local-cc">&mdash;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="canvas-panel">
+                    <canvas id="network-canvas"></canvas>
+                    <div class="canvas-legend">
+                        <span class="legend-item"><span class="legend-dot regular"></span> Regular Edge</span>
+                        <span class="legend-item"><span class="legend-dot rewired"></span> Rewired Edge</span>
+                        <span class="legend-item"><span class="legend-dot selected"></span> Selected / Path</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SPREAD TAB ========== -->
+        <section id="tab-spread" class="tab-content">
+            <div class="spread-layout">
+                <div class="controls-panel">
+                    <div class="card">
+                        <h2>Epidemic Simulation</h2>
+                        <p class="card-desc">Recovered individuals are <strong>not immune</strong>&mdash;they can be reinfected, and each successive infection makes a person <em>more</em> vulnerable. Transmission probability between any pair = max(&beta;, personal susceptibility).</p>
+                        <div class="control-group">
+                            <label>
+                                <span class="control-label">Base Transmission Rate (&beta;)</span>
+                                <span class="control-value" id="val-beta">0.30</span>
+                            </label>
+                            <input type="range" id="slider-beta" min="0.05" max="1.0" value="0.30" step="0.05">
+                        </div>
+                        <div class="control-group">
+                            <label>
+                                <span class="control-label">Recovery Rate (&gamma;)</span>
+                                <span class="control-value" id="val-gamma">0.10</span>
+                            </label>
+                            <input type="range" id="slider-gamma" min="0.01" max="0.5" value="0.10" step="0.01">
+                        </div>
+                        <div class="control-group reinfection-control">
+                            <label>
+                                <span class="control-label">Reinfection Boost Factor</span>
+                                <span class="control-value" id="val-boost">0.50</span>
+                            </label>
+                            <input type="range" id="slider-boost" min="0.0" max="2.0" value="0.50" step="0.05">
+                            <p class="control-hint">Susceptibility = min(1, &beta; &times; (1 + boost &times; prior infections))</p>
+                        </div>
+                        <div class="control-group">
+                            <label>
+                                <span class="control-label">Initial Infected</span>
+                                <span class="control-value" id="val-initial">1</span>
+                            </label>
+                            <input type="range" id="slider-initial" min="1" max="5" value="1" step="1">
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn btn-primary" id="btn-start-spread">Start Epidemic</button>
+                            <button class="btn btn-secondary" id="btn-pause-spread">Pause</button>
+                            <button class="btn btn-secondary" id="btn-reset-spread">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Epidemic Stats</h2>
+                        <div class="sir-stats">
+                            <div class="sir-stat susceptible">
+                                <span class="sir-dot"></span>
+                                <span class="sir-label">Susceptible</span>
+                                <span class="sir-value" id="stat-susceptible">&mdash;</span>
+                            </div>
+                            <div class="sir-stat infected">
+                                <span class="sir-dot"></span>
+                                <span class="sir-label">Infected</span>
+                                <span class="sir-value" id="stat-infected">&mdash;</span>
+                            </div>
+                            <div class="sir-stat recovered">
+                                <span class="sir-dot"></span>
+                                <span class="sir-label">Recovered</span>
+                                <span class="sir-value" id="stat-recovered">&mdash;</span>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Time Step</span>
+                            <span class="metric-value" id="stat-timestep">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">R&#8320; (Basic Reproduction Number)</span>
+                            <span class="metric-value" id="stat-r0">&mdash;</span>
+                        </div>
+                        <div class="reinfection-stats">
+                            <h3>Reinfection Tracking</h3>
+                            <div class="metric">
+                                <span class="metric-label">Total Reinfections</span>
+                                <span class="metric-value reinfection-val" id="stat-reinfections">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Max Infections (one person)</span>
+                                <span class="metric-value reinfection-val" id="stat-max-infections">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Compare Structures</h2>
+                        <p class="card-desc">Run the epidemic on different network types to see how structure affects spread.</p>
+                        <div class="btn-row btn-col">
+                            <button class="btn btn-outline" id="btn-compare-regular" data-p="0">Regular (p=0)</button>
+                            <button class="btn btn-outline active" id="btn-compare-small" data-p="0.1">Small World (p=0.1)</button>
+                            <button class="btn btn-outline" id="btn-compare-random" data-p="1">Random (p=1)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spread-right">
+                    <div class="canvas-panel">
+                        <canvas id="spread-canvas"></canvas>
+                        <div class="canvas-legend">
+                            <span class="legend-item"><span class="legend-dot susceptible"></span> Susceptible</span>
+                            <span class="legend-item"><span class="legend-dot infected"></span> Infected</span>
+                            <span class="legend-item"><span class="legend-dot recovered"></span> Recovered (1x)</span>
+                            <span class="legend-item"><span class="legend-dot reinfected-mild"></span> Recovered (2-3x)</span>
+                            <span class="legend-item"><span class="legend-dot reinfected-heavy"></span> Recovered (4x+)</span>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <canvas id="sir-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ANALYZE TAB ========== -->
+        <section id="tab-analyze" class="tab-content">
+            <div class="analyze-layout">
+                <div class="card analyze-intro">
+                    <h2>The Watts-Strogatz Transition</h2>
+                    <p>The plot below reproduces the famous result from the 1998 paper. As rewiring probability <em>p</em> increases from 0 to 1, we track two normalized quantities:</p>
+                    <ul>
+                        <li><strong>C(p)/C(0)</strong> &mdash; Clustering coefficient relative to the regular lattice</li>
+                        <li><strong>L(p)/L(0)</strong> &mdash; Average path length relative to the regular lattice</li>
+                    </ul>
+                    <p>The <strong>small-world regime</strong> is the broad region where path length has dropped dramatically but clustering remains high.</p>
+                </div>
+
+                <div class="analyze-controls card">
+                    <div class="control-group inline">
+                        <label>
+                            <span class="control-label">Nodes</span>
+                            <select id="analyze-nodes">
+                                <option value="30">30</option>
+                                <option value="50" selected>50</option>
+                                <option value="100">100</option>
+                                <option value="500">500</option>
+                                <option value="10000">10K (sampled)</option>
+                                <option value="1000000">1M (analytical)</option>
+                                <option value="1000000000">1B (analytical)</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="control-label">Neighbors (K)</span>
+                            <select id="analyze-neighbors">
+                                <option value="4" selected>4</option>
+                                <option value="6">6</option>
+                                <option value="10">10</option>
+                                <option value="50">50</option>
+                                <option value="500">500</option>
+                                <option value="10000">10K</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="control-label">Trials per point</span>
+                            <select id="analyze-trials">
+                                <option value="3">3 (fast)</option>
+                                <option value="5" selected>5</option>
+                                <option value="10">10 (precise)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" id="btn-run-analysis">Run Analysis</button>
+                    <div class="progress-bar" id="analysis-progress" style="display:none;">
+                        <div class="progress-fill" id="analysis-progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="card chart-card large">
+                    <canvas id="ws-chart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h2>Six Degrees Experiment</h2>
+                    <p>Pick any two nodes and find the shortest path between them. In a small-world network, the path is always surprisingly short.</p>
+                    <div class="six-degrees-controls">
+                        <div class="control-group inline">
+                            <label>
+                                <span class="control-label">From Node</span>
+                                <input type="number" id="input-from" min="0" value="0">
+                            </label>
+                            <label>
+                                <span class="control-label">To Node</span>
+                                <input type="number" id="input-to" min="0" value="20">
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" id="btn-find-path">Find Shortest Path</button>
+                    </div>
+                    <div id="path-result" class="path-result" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="network.js"></script>
+    <script src="visualization.js"></script>
+    <script src="simulation.js"></script>
+    <script src="main.js"></script>
+    <script>
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ]
+        });
+    </script>
+</body>
+</html>
